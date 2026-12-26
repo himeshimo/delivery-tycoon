@@ -1,0 +1,42 @@
+'use strict';
+(() => {
+const paths={
+ map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6 2V5',
+ grid:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',
+ apps:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+ chart:'M3 3v18h18M8 17v-5m5 5V7m5 10V4',
+ plan:'M4 5h16a1 1 0 0 1 1 1v14H3V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18M8 15l3 2 5-4',
+ coin:'M3 6 17 3v4M4 7h17v14H4a2 2 0 0 1-2-2V8q0-2 2-2m17 6h-5a2 2 0 0 0 0 4h5',
+ store:'M4 10v11h16V10M2 9l2-6h16l2 6a3.35 3.35 0 0 1-6.67 0 3.34 3.34 0 0 1-6.66 0A3.35 3.35 0 0 1 2 9ZM9 21v-6h6v6',
+ home:'M3 10 12 3l9 7v10H3zM9 20v-7h6v7',
+ news:'M5 4h16v14q0 3-3 3H5q-3 0-3-3V8h3zM5 8v9m4-9h8m-8 4h8m-8 4h5',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01',
+ gear:'M9.6 3 10 1.9h4L14.6 4l2 .9 2.2-1 2.6 3.5L20 9.3l.3 2.3 2 1.6-1.2 4-2.5.1-1.5 1.8.1 2-4 1.1-1.3-1.9-2.4-.3-2 1.4-3-2.6.8-2.4-1-2.1L2 13.5v-4l2.4-.8 1-2.1-.7-2L8 2.7 9.6 4zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ bell:'M3 17c4-7 0-12 9-13 9 1 5 6 9 13zM10 20q2 3 4 0M12 4V2',
+ pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+ moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11ZM17 3v6m3-3h-6',
+ cloud:'M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8z',
+ rain:'M5 15a5 5 0 0 1 0-9 7 7 0 0 1 13 1 4 4 0 0 1 1 8M8 14l-2 5m7-4-2 6m6-5-1 3',
+ pause:'M7 5v14M17 5v14',play:'M6 4v16l13-8Z',skip:'M3 5v14l9-7zM12 5v14l9-7z',
+ loc:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v5m0 12v5M1 12h5m12 0h5M12 11v2',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',close:'M5 5l14 14M5 19 19 5',
+ full:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+ body:'M2 12h5l3-8 4 16 3-8h5',
+ mind:'M12 6c-1-5-8-3-7 2-4 2-3 8 0 9q0 4 5 4l2-2 2 2q5 0 5-4c3-1 4-7 0-9 1-5-6-7-7-2Zm0 0v13M5 8l2 1m12-1-2 1M5 17l2-2m12 2-2-2',
+ motivation:'M12 2c2 5-3 7-4 10l-2-3c-6 9 3 14 6 13 6 0 12-6 5-16l-1 5Z',
+ sleepy:'M3 6h9L3 18h9M15 3h6l-6 8h6',
+ sat:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 14q4 6 8 0M9 9h.01M15 9h.01',
+ target:'M21 12a9 9 0 1 1-9-9M16 12a4 4 0 1 1-4-4m0 4L22 2m-5 0v5h5',
+ motorcycle:'M9 16a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM22 16a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM5 16h7l4-7-2-4h-3m5 4 3 7M5 16l4-7h6M3 8h5',
+ tower:'M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+ flag:'M5 22V4q3-3 8 0t8 0v10q-3 3-8 0t-8 0',
+ bolt:'M14 2 4 14h7l-1 8L20 9h-7z',cup:'M4 9h13v6q0 5-5 5H9q-5 0-5-5zM17 10q7-1 4 4-1 2-4 2M7 3v2m4-3v3m4-2v2',
+ audio:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',
+ mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',
+ save:'M4 3h13l4 4v14H3V3zM7 3v6h9V3M7 21v-8h10v8',
+ check:'M4 12l5 5L20 6',box:'M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10M7 5l10 5'
+};
+globalThis.DT.icon=(name,w=20)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(['skip','play'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='pause'?4:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+})();

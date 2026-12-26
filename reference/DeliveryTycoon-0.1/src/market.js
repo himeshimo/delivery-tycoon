@@ -1,0 +1,434 @@
+/* Delivery Tycoon — 市場 / 店舗 / 公募
+ * read and pay are read-only. Only init, tick, force, generate and weather mutate state.
+ * Demand, rider supply, traffic and price boosts have different clocks.
+ */
+(() => {
+  'use strict';
+  const D = globalThis.DT;
+  const { clamp } = D;
+  const platforms = [
+    {name:'GO EATS', color:'#53e2ac', desc:'終日鳴りやすい。短距離と週間クエストで稼ぐ。', base:210, km:82, minute:4, extra:175, far:.012, adjacent:.26},
+    {name:'DELIPORT', color:'#ff805c', desc:'昼夜のピークに強い。食事時を外すと依頼も単価も落ちる。', base:225, km:84, minute:4, extra:215, far:.012, adjacent:.31},
+    {name:'FLASH NOW', color:'#ffce54', desc:'数は少ないが長距離に強い。帰りの足まで考えて選ぶ。', base:392, km:91, minute:4, extra:220, far:.125, adjacent:.78},
+    {name:'NEX DELIVERY', color:'#ab9aff', desc:'加盟店限定。週ごとにエリアを拡大し、獲得ボーナスを実施。', base:200, km:80, minute:4, extra:175, far:.01, adjacent:.29}
+  ];
+  const quests = [
+    {name:'ライト', count:20, bonus:1500},
+    {name:'スタンダード', count:45, bonus:5100},
+    {name:'チャレンジ', count:75, bonus:11500}
+  ];
+  // Base demand, rider supply, road pressure, NEX rollout week (1-based).
+  const regions = [
+    [.79,.77,.32,6], [.54,.71,.26,4], [1.44,1.28,.48,1],
+    [1.73,1.93,.79,2], [.74,.79,.39,3], [1.03,.94,.36,1],
+    [1.52,1.46,.69,1], [.61,.72,.3,4], [.84,.83,.46,5]
+  ];
+  const neighbors = [[1,4],[2,4,5],[1,3,5,6],[2,6],[1,5,7],[1,2,4,6,7],[2,3,5,7],[4,5,6],[3,6,7]];
+  // Lunch and dinner: center in hours, half-width, magnitude. Rider turnout varies separately.
+  const week = [
+    [12.05,1.85,1.04,19.0,2.3,.96,1.02],
+    [12.10,1.70,.92,19.1,2.2,1.03,.96],
+    [12.15,1.75,1.00,19.1,2.4,1.04,1.04],
+    [12.05,1.85,1.03,19.25,2.4,1.08,.98],
+    [12.15,1.80,1.02,19.65,2.9,1.34,1.08],
+    [12.80,2.7,1.10,19.1,3.25,1.22,1.21],
+    [12.45,2.5,1.22,18.6,2.7,1.29,1.06]
+  ];
+  const holidays = {3:'開港記念日',16:'緑と水の日',24:'市民感謝デー'};
+  const holiday = day => holidays[day%28] || '';
+  const holidayProfile = [12.85,2.9,1.21,18.85,3.0,1.33,1.12];
+  const offDayDemand = [1.10,1.26,.96,.81,1.16,1.18,1.12,1.23,1.12];
+  // Incentives change separately from order volume. The rotation is visible in the notices.
+  const policies = [
+    {extraLong:0,extraRain:0,extraPeak:0, notice:'通常料金に復帰。各社の手当を再確認しよう。'},
+    {extraLong:120,extraRain:0,extraPeak:0, notice:'FLASH NOW が長距離手当を120円増額。'},
+    {extraLong:0,extraRain:45,extraPeak:0, notice:'GO EATS が雨天手当を1件45円増額。'},
+    {extraLong:0,extraRain:0,extraPeak:65, notice:'DELIPORT が食事時の割増上限を65円引き上げ。'}
+  ];
+  const policy=day=>policies[Math.floor(day/7)%policies.length];
+  const rates = {
+    rainDemand:[1,1.11,1.28,1.46], rainSupply:[1,.96,.85,.7],
+    offer:[.21,.14,.041,.065], // Poisson intensities per game minute
+    double:[.042,.245], triple:.065, add:[.0018,.018],
+    peakPay:151, longPay:160, rainPay:65, nexPay:215, nexBase:75,
+    longDistance:6, tariff:{base:.795,lunch:.875,dinner:.912,late:1.105}
+  };
+  // name, service starts, service ends (after midnight = 24+), base prep, popularity.
+  const catalog = [
+    [['遠野そば',7,19,4,1.25],['コメットバーガー',0,24,3,1.44],['肉のたじま',11,21,5,.88],['ピッツァ森の家',11,23,7,1.06],['フクロウ食堂',17,26,5,.92]],
+    [['ベーカリー木の実',7,16,2,1.08],['青葉の茶屋',10,19,4,.79],['ビストロ・テラス',11,22,6,1.22],['青葉マート',0,24,3,.6]],
+    [['中華そば 一路',11,24,4,1.62],['川見餃子',11,23,6,1.27],['タコス・リオ',10,22,3,1.02],['カレー工房ナナ',10,25,4,1.42],['みなも珈琲',7,19,3,.96],['米丸食堂 川見駅前',0,24,3,1.3],['魚河岸すし',11,22,6,1.15],['宵街キッチン',17,27,5,1.06],['川見ロースタリー',8,21,3,1.28]],
+    [['東都ダイナー',0,24,4,1.23],['点心 紅楼',10,23,6,1.51],['ステーキ六番街',11,24,7,1.42],['翠園サラダ',8,20,3,.9],['珈琲アーク',7,21,3,1.12],['夜鳴きそば 八番',17,29,4,1.45],['グリル天王',11,24,6,1.66],['天丼 つばき',10,22,5,1.15],['ミッドナイトピザ',14,28,7,1.39]],
+    [['生坂ベーグル',7,15,3,1.1],['峠の釜めし',10,21,6,1.27],['チキンハウス坂上',10,23,5,1.36],['坂の下商店',0,24,3,.78],['山手カレー',11,22,5,1]],
+    [['桜町バーガー',0,24,3,1.69],['喫茶つばめ',7,19,3,1.12],['とんかつ松葉',11,22,6,1.45],['キッチン日和',10,21,4,.94],['米丸食堂 桜町店',0,24,3,1.35],['麺屋 七福',11,25,5,1.4]],
+    [['新川飯店',11,23,5,1.52],['一番亭の唐揚げ',10,22,6,1.39],['コメットバーガー中央',0,24,3,1.56],['鮨 青海',11,22,6,1.18],['新川シティデリ',7,21,3,1.15],['コーヒーの庭',7,20,4,.77],['スパイス市場',10,25,4,1.32],['夜市チキン',16,28,6,1.33],['パスタ・カンポ',11,23,6,1.08]],
+    [['南野カフェ',8,18,3,.91],['手打ちうどん千鳥',11,21,3,1.3],['南野キッチン',10,22,5,1.09],['南野ストア',0,24,3,.75]],
+    [['港南フィッシュ',10,22,6,1.14],['波止場サンド',6,18,3,1.23],['港南ハンバーグ',11,23,5,1.52],['埠頭食堂',0,24,4,1.07],['海辺のピッツァ',11,24,7,.96],['ラーメン海風',11,26,5,1.22]]
+  ];
+  const stores = [], locations = catalog.map((rows,z) => rows.map(([name,from,to,prep,pop],k) => {
+    const store = {
+      id:stores.length, z, name, from, to, prep, pop,
+      node:z*9 + [4,1,5,3,7,0,2,6,8][k], nex:k===0 || k%3===2,
+      holidayClosed:from!==0 && (k===1 || z===3&&k===3),
+      weekendLate:from!==0 && (k===0 || k===2),
+      debut:z===2 && k===8 ? 3 : 0, final:z===6 && k===5 ? 12 : null
+    };
+    stores.push(store);
+    return store;
+  }));
+  const baseline = locations.map(row=>row.reduce((v,a)=>v+a.pop,0));
+  function isOpen(s,store) {
+    if (typeof store==='number') store=stores[store];
+    const h=s.minute/60;
+    const off=holiday(s.day);
+    if(off && store.holidayClosed) return false;
+    const from=store.from+((off || s.day%7>=5) && store.weekendLate?1:0);
+    return s.day>=store.debut && (store.final===null || s.day<store.final) &&
+      ((h>=from && h<store.to) || h+24<store.to);
+  }
+  function hasNex(s,z) { return 1+Math.floor(s.day/7) >= regions[z][3]; }
+  const rnd=(s,low,high)=>low+Math.floor(D.rand(s)*(high-low+1));
+  function weighted(s,list,weight) {
+    let total=0;
+    for(const v of list) total+=weight(v);
+    if (!(total>0)) return null;
+    let r=D.rand(s)*total;
+    for (const v of list) if ((r-=weight(v))<0) return v;
+    return list[list.length-1];
+  }
+  const choose=(s,arr)=>arr[rnd(s,0,arr.length-1)];
+  // Stateless signals ensure that opening extra panels cannot affect future offers.
+  function noise(seed,index,channel) {
+    let u=seed ^ Math.imul(index+87,0x9e3779b1) ^ Math.imul(channel+47,0x45d9f3b);
+    u=Math.imul(u^(u>>>16),0x7feb352d);
+    u=Math.imul(u^(u>>>15),0x846ca68b);
+    return ((u^(u>>>16))>>>0)/4294967296;
+  }
+  function signal(seed,minutes,period,channel) {
+    const n=Math.floor(minutes/period), k=minutes/period-n;
+    return noise(seed,n,channel)*(1-k) + noise(seed,n+1,channel)*k;
+  }
+  function weatherAt(s,t) {
+    const m=s.market;
+    const sky=signal(m.seed,t,300,93);
+    // Wet fronts persist for multiple hours, while showers change faster.
+    const value=.74*sky+.26*signal(m.seed,t,90,96);
+    const level=m.fixed ?? (t<840 ? 0 : value>.867?3:value>.765?2:value>.667?1:0);
+    return {level,label:level===0 ? (m.fixed===null && value>.47 && t>=840?'曇り':'晴れ') : ['','小雨','雨','大雨'][level]};
+  }
+  function forecast(s,offsetMin=120) { return weatherAt(s,s.t+offsetMin).label; }
+  function applyWeather(s,report=true) {
+    const w=weatherAt(s,s.t);
+    if (report && w.level!==s.rain) {
+      D.log(s,w.level===0 ? '雨が上がった。配達員が街に戻り始める。' : w.label+'の予報が的中。注文と移動時間が増加。',w.level>=2?'warn':'info');
+    }
+    s.rain=w.level;
+    s.weather=w.label;
+  }
+  function weather(s,levelOrNull) {
+    s.market.fixed=levelOrNull==null ? null : clamp(Math.round(levelOrNull),0,3);
+    applyWeather(s);
+    s.market.rev++;
+  }
+  // min/max duration and cooldown in minutes. Public listings reveal starts only.
+  const eventSpecs={
+    rush:{min:35,max:115,cool:120,text:'注文が集中。周辺の店舗にも波及しそうだ。',kind:'good'},
+    late:{min:48,max:145,cool:185,text:'深夜便が不足。割増オファーが増えている。',kind:'good'},
+    promo:{min:155,max:290,cool:500,text:'大口キャンペーン開始。広域で特別単価。',kind:'good'},
+    slump:{min:45,max:125,cool:165,text:'客足が鈍い。食事時でも空振りに注意。',kind:'warn'},
+    supply:{min:60,max:155,cool:210,text:'配達員が流入。案件の取り合いに。',kind:'info'},
+    shortage:{min:55,max:130,cool:195,text:'配達員が不足。近隣で報酬が上昇中。',kind:'good'},
+    works:{min:65,max:200,cool:260,text:'道路工事。周辺の移動に遅れが出ている。',kind:'warn'},
+    accident:{min:19,max:65,cool:420,closes:true,text:'事故で一部通行止め。迂回路も混雑。',kind:'warn'},
+    // day is the slot in a repeating ten-day city calendar. Jobs after dispersal spill into adjacent zones.
+    live:{title:'音楽ライブ',day:0,zones:[3,6],hour:18,min:90,max:143,cool:1800,crowd:57,orders:.24,supply:.48,traffic:.31},
+    sale:{title:'大型セール',day:2,zones:[6,8,5],hour:11,min:210,max:345,cool:1440,crowd:42,orders:.76,supply:.73,traffic:.26},
+    festival:{title:'花火大会',day:4,zones:[2,8],hour:19,min:60,max:104,cool:4320,crowd:74,orders:.64,supply:.33,traffic:.55,closes:true},
+    soccer:{title:'サッカー公式戦',day:5,zones:[0,3,6],hour:15,min:98,max:142,cool:2880,crowd:62,orders:.41,supply:.19,traffic:.44,closes:true},
+    campus:{title:'学園祭',day:8,zones:[1,2,4],hour:10,min:240,max:355,cool:4320,crowd:48,orders:.57,supply:.34,traffic:.32}
+  };
+  function refreshCalendar(s) {
+    const m=s.market;
+    m.agenda=[];
+    for(let d=s.day; d<s.day+7; d++) {
+      for(const [type,spec] of Object.entries(eventSpecs)){
+        if(d%10!==spec.day) continue;
+        const t=d*1440+spec.hour*60+15*Math.floor(noise(m.seed,d,332)*4);
+        const z=spec.zones[Math.floor(noise(m.seed,d,333)*spec.zones.length)];
+        if(t>s.t) m.agenda.push({type,title:spec.title,t,z});
+      }
+    }
+  }
+  function schedule(s) {
+    return s.market.agenda.filter(a=>a.t>s.t).map(({title,t,z})=>({title,t,z}));
+  }
+  function begin(s,type,z,lead=0) {
+    const m=s.market, spec=eventSpecs[type];
+    const start=s.t+lead, clear=start+rnd(m,spec.min,spec.max);
+    const event={type,z,start,clear,end:clear+(spec.crowd||0),power:.86+.32*D.rand(m)};
+    m.waves.push(event);
+    m.cooldown[type]=start+spec.cool;
+    m.rev++;
+    const prefix=type==='promo'?'全市':D.zones[z].name;
+    if (lead>0) D.log(s,prefix+'で予約が急増。店頭が慌ただしくなってきた。','info');
+    else if(spec.title) D.log(s,prefix+'で'+spec.title+'が開幕。'+(spec.closes?'一部区間は通行止め。':'会場周辺で混雑。'),'info');
+    else D.log(s,prefix+'で'+spec.text,spec.kind);
+  }
+  function force(s,type,z) {
+    if (!Object.hasOwn(eventSpecs,type) || !regions[z]) return;
+    // Scenario controls replace the corresponding local disturbance immediately.
+    const group=key=>key==='works'||eventSpecs[key].closes;
+    s.market.waves=s.market.waves.filter(a=>a.z!==z || !!group(type)!==!!group(a.type));
+    begin(s,type,z);
+  }
+  function init(s) {
+    const seed=rnd(s,1,2147483646);
+    s.market={seed,rng:seed,fixed:null,waves:[],rev:0,cooldown:{},backlog:regions.map(()=>0)};
+    s.market.next=s.t+rnd(s.market,25,70);
+    refreshCalendar(s);
+    applyWeather(s,false);
+  }
+  function daily(s){
+    refreshCalendar(s);
+    if(holiday(s.day)) D.log(s,'今日は'+holiday(s.day)+'。休日ダイヤで営業、住宅街の注文が増える。','info');
+    for(const v of stores) {
+      if(v.debut===s.day && v.debut>0) D.log(s,v.name+' が本日オープン。','good');
+      if(v.final===s.day) D.log(s,v.name+' が閉店。','info');
+    }
+    if(s.day%7===0) {
+      const newly=D.zones.filter(z=>regions[z.id][3]===1+s.day/7);
+      if(newly.length) D.log(s,'NEX が'+newly.map(z=>z.name).join('・')+'に進出。','good');
+      D.log(s,'今週の制度変更　'+policy(s.day).notice,'info');
+    }
+  }
+  function tick(s) {
+    const m=s.market;
+    if(s.t%15===0) applyWeather(s);
+    if(s.minute===0) daily(s);
+    if(s.day%7===6 && s.minute===1080) D.log(s,'来週の予告　'+policy(s.day+1).notice,'info');
+    for(const a of m.agenda){
+      if(a.t===s.t+75) D.log(s,D.zones[a.z].name+'で'+D.clock(a.t)+'から'+a.title+'。会場に人が集まり始めた。','info');
+      if(a.t===s.t) begin(s,a.type,a.z);
+    }
+    for(let i=m.waves.length-1;i>=0;i--){
+      const a=m.waves[i], spec=eventSpecs[a.type];
+      if(s.t>=a.end){
+        m.waves.splice(i,1);
+        if(a.type==='accident') D.log(s,D.zones[a.z].name+'で事故処理が完了。通行止め解除。','info');
+      } else if(s.t===a.clear && spec.crowd) {
+        D.log(s,D.zones[a.z].name+'の'+spec.title+'が終了。帰宅客が周辺に流れ、注文が増加。','good');
+      } else if(s.t===a.start && !spec.title && a.type==='rush' && a.warned) {
+        D.log(s,D.zones[a.z].name+'で'+spec.text,spec.kind);
+      }
+    }
+    if(s.t>=m.next){
+      const h=s.minute/60, night=h>=22||h<4, meal=h>=10.5&&h<13.5||h>17&&h<21;
+      const z=choose(m,night?[2,3,3,5,6,6,8]:[0,1,2,2,3,4,5,5,6,6,7,8]);
+      const types=night ? ['late','late','shortage','rush','works','supply','accident'] :
+        meal ? ['rush','rush','slump','slump','supply','shortage','works','promo','accident'] :
+        ['rush','rush','rush','supply','works','shortage','promo','slump','accident'];
+      const pool=types.filter(k=>!(s.t<m.cooldown[k]));
+      if(pool.length && !m.waves.some(a=>a.z===z)){
+        const type=choose(m,pool), lead=type==='rush' && D.rand(m)<.45?rnd(m,10,24):0;
+        begin(s,type,z,lead);
+        if(lead) m.waves[m.waves.length-1].warned=true;
+      }
+      m.next=s.t+rnd(m,meal?64:85,meal?118:157);
+    }
+    if (s.t%5===0) {
+      // An unfulfilled queue can sustain a premium even as new orders taper off.
+      for(let z=0;z<regions.length;z++){
+        const row=read(s,z);
+        m.backlog[z]=clamp(m.backlog[z]*.88 + .15*(row.demand-row.supply),0,1.5);
+      }
+      m.rev++;
+    }
+  }
+  const bell=(h,center,width)=>Math.abs(h-center)>width ? 0 : .5+.5*Math.cos((h-center)*Math.PI/width);
+  const cache=new WeakMap();
+  function read(s,z) {
+    const m=s.market;
+    const enabled=s.enabled, mask=+enabled[0]|(enabled[1]<<1)|(enabled[2]<<2)|(enabled[3]<<3);
+    let record=cache.get(s);
+    if(!record || record.t!==s.t || record.m!==m || record.rev!==m.rev || record.rain!==s.rain || record.mask!==mask) {
+      cache.set(s,record={t:s.t,m,rev:m.rev,rain:s.rain,mask,rows:[]});
+    }
+    if(record.rows[z]) return record.rows[z];
+    const special=holiday(s.day), off=special||s.day%7>=5, eve=s.day%7===4||s.day%7===5||holiday(s.day+1);
+    const h=s.minute/60, [dBase,sBase,tBase]=regions[z], [lc,lw,la,dc,dw,da,staff]=special?holidayProfile:week[s.day%7];
+    const local=signal(m.seed,s.t,44,10+z), riders=signal(m.seed,s.t,101,40+z);
+    const lunch=bell(h,lc,lw), dinner=bell(h,dc,dw);
+    const peak=Math.max(lunch,dinner);
+    const late=(h>=22||h<5);
+    const fee=rates.tariff;
+    const tariff=late?fee.late:fee.base+(fee.lunch-fee.base)*lunch+(fee.dinner-fee.base)*dinner;
+    const shift=bell(h,lc+.28,lw*1.28)*.56 + bell(h,dc+.44,dw*1.14)*.62;
+    const openStores=locations[z].filter(a=>isOpen(s,a));
+    const active=openStores.reduce((n,a)=>n+a.pop,0)/baseline[z];
+    const breakfast=bell(h,off?9.2:8.15,2.2)*(off?.31:.255);
+    const nightBias=(z===3||z===6?.56:.32)*(eve?1.38:off?1.1:1);
+    const daytime=off ? .73 : .62;
+    const regionShift=off ? offDayDemand[z] : 1;
+    let demand=dBase * ((late?nightBias:daytime)+lunch*la*.91+dinner*da*1.24+breakfast)
+      * regionShift * (.79+local*.42) * (.53+.56*active) * rates.rainDemand[s.rain];
+    let supply=sBase * staff * ((late?(eve?.44:.36):off?.77:.7)+shift+breakfast*.32)
+      * (.69+riders*.62) * rates.rainSupply[s.rain];
+    const transit=off ? .44*bell(h,14.3,5.2)+.4*bell(h,18.6,3) : .48*bell(h,8.25,2.6)+.59*bell(h,18,3.1);
+    let traffic=tBase*(.49+transit+.28*lunch+.22*local)+s.rain*.064;
+    if (z===3 && late) traffic+=eve?.49:.34; // taxi queues
+    let works=false, closed=false, restriction='', boost=0, hint='', shock=false, warning=false;
+    for(const a of m.agenda) if(a.z===z && a.t>s.t && a.t<=s.t+75) {
+      traffic+=.16; supply+=.15; hint='開場前の混雑';
+    }
+    for(const e of m.waves){
+      const here=e.z===z;
+      if (e.end<=s.t) continue;
+      if(e.start>s.t) {
+        if(here){hint='予約増加の兆し'; warning=true;}
+        continue;
+      }
+      const spill=!here && neighbors[e.z].includes(z) && s.t>=e.start+13;
+      const age=s.t-e.start;
+      if(!here && !spill && e.type!=='promo') continue;
+      const strength=e.power*(here||e.type==='promo'?1:.33);
+      const spec=eventSpecs[e.type];
+      if(spec.title){
+        const after=s.t>=e.clear;
+        const impact=after && spill?.71:strength;
+        demand+=impact*(after?1.01:spec.orders);
+        supply+=strength*spec.supply*(after?.42:1);
+        traffic+=impact*spec.traffic*(after?.84:1);
+        if(here && !after && spec.closes){closed=true;restriction=spec.title+'の交通規制';}
+        hint=after?'帰宅客が集中':here?spec.title:'近隣イベント';
+        continue;
+      }
+      switch(e.type) {
+        case 'rush': case 'late':
+          demand+=strength*(e.type==='late'?1.48:1.68);
+          boost+=strength*.29;
+          if(age>32) supply+=strength*.34;
+          shock=true; hint=here?(e.type==='late'?'深夜割増':'注文殺到'):'隣街から波及'; break;
+        case 'promo':
+          demand+=.44*strength; boost+=.21*strength;
+          supply+=age>64?.27*strength:0; hint=hint||'広域キャンペーン'; break;
+        case 'slump':
+          if(here){demand*=.35;hint='注文が失速';} break;
+        case 'supply':
+          supply+=1.09*strength; hint=hint||'配達員が流入'; break;
+        case 'shortage':
+          supply*=1-.5*strength; boost+=strength*.16; hint=hint||'配達員不足'; break;
+        case 'works':
+          if(here){traffic+=.43;works=true;restriction=restriction||'道路工事による徐行';hint='工事渋滞';} break;
+        case 'accident':
+          traffic+=.48*strength;
+          if(here){closed=true;restriction='事故による通行止め';hint='事故渋滞';} break;
+      }
+    }
+    demand=openStores.length ? clamp(demand,0,3) : 0;
+    supply=clamp(supply,.15,3);
+    const ratio=clamp(demand/supply,0,3);
+    // Bundles reflect current order density. Price reacts to rider scarcity, independent
+    // platform subsidies and unfinished orders. They need not move together.
+    const backlog=m.backlog[z];
+    const subsidy=(signal(m.seed,s.t,82,385+z)-.5)*.43;
+    const pressure=clamp((ratio-1)*.19,-.16,.22);
+    const price=clamp(1+subsidy+pressure+boost+.113*backlog,.72,1.86);
+    const surge=price>=1.235;
+    const busy=(peak>.44 && demand>=1.03) || shock || demand>=1.92;
+    const multi=rates.double[+busy]+(busy?rates.triple:0);
+    const slope=signal(m.seed,s.t+20,44,10+z)-local + bell(h+.33,lc,lw)+bell(h+.33,dc,dw)-peak;
+    const trend=warning?'予約増加':slope>.17?'上向き':slope<-.17?'下向き':'横ばい';
+    if(!hint) hint=!openStores.length?'全店休業':ratio<.69?'競合が多い':surge?'単価上昇':peak>.53?'食事ピーク':trend==='上向き'?'客足が増加':late?'深夜営業':demand<.76?'注文少なめ':'通常営業';
+    const row={demand,supply,ratio,traffic:clamp(traffic,0,1),surge,hint,open:openStores.length,
+      works,closed,restriction,trend,peak,boost,shock,openStores,backlog,price,busy,multi,tariff};
+    const weights=row.weights=platforms.map((_,i)=>enabled[i]?inputs(s,z,row,i):0);
+    row.frequency=1-Math.exp(-(weights[0]+weights[1]+weights[2]+weights[3]));
+    record.rows[z]=row;
+    return row;
+  }
+  function nexPromo(s) { return noise(s.market.seed,Math.floor(s.t/180),201)>.4; }
+  function campaign(s,p) {
+    const rule=policy(s.day);
+    switch (p) {
+      case 0: return (s.rain?'雨天手当':'雨天時')+' 1件＋¥'+(rates.rainPay+rule.extraRain);
+      case 1: return (read(s,5).peak>.48?'ピーク割増中':'食事時の割増')+' 最大¥'+(rates.peakPay+rule.extraPeak);
+      case 2: return rates.longDistance+'km以上で＋¥'+(rates.longPay+rule.extraLong);
+      case 3: return (nexPromo(s)?'新規獲得キャンペーン':'エリア限定手当')+' ＋¥'+(nexPromo(s)?rates.nexPay:rates.nexBase);
+    }
+  }
+  const affiliated=(p,store)=>p!==3 || store.nex;
+  function inputs(s,z,row,p) {
+    if(!row.open || p===3&&(!hasNex(s,z)||!row.openStores.some(a=>a.nex))) return 0;
+    const {demand,ratio,peak,shock}=row;
+    let k=1;
+    if(p===1) k=.06+peak*1.66+(shock?.63:0);
+    if(p===3) k=(.19+1.34*signal(s.market.seed,s.t,54,170+z))*(nexPromo(s)?1.28:.8);
+    return rates.offer[p]*k*Math.min(1.65,demand**.72)*(.41+.59*ratio);
+  }
+  const isFar=z=>z===0||z===8;
+  function destination(s,z,store,p,previous) {
+    const profile=platforms[p];
+    let zone=z;
+    const roll=D.rand(s);
+    if (previous!==null && (roll<.62 || isFar(Math.floor(previous/9)))) zone=Math.floor(previous/9);
+    else if (roll<profile.far && !isFar(z)) zone=[1,2,4].includes(z)?0:8;
+    else if (roll<profile.far+profile.adjacent) {
+      if (isFar(z)) zone=roll<profile.far ? choose(s,neighbors[z]) : z;
+      else zone=choose(s,neighbors[z]);
+    }
+    let target=zone*9+rnd(s,0,8);
+    // Never hand a meal back to its own store.
+    if (target===store.node || target===previous) target=zone*9+(target%9+4)%9;
+    if (target===store.node || target===previous) target=zone*9+(target%9+2)%9;
+    return target;
+  }
+  function generate(s,z,platformOrNull=null,capacity=3) {
+    if (capacity<1 || !regions[z]) return null;
+    const addon=platformOrNull!==null;
+    const row=read(s,z);
+    const busy=row.busy;
+    let p;
+    if(addon) {
+      p=platformOrNull;
+      const strength=inputs(s,z,row,p);
+      if (!strength || D.rand(s)>=rates.add[+busy]*clamp(strength/rates.offer[p],.21,1.65)) return null;
+    } else {
+      if(!row.frequency || D.rand(s)>=row.frequency) return null;
+      p=weighted(s,[0,1,2,3],i=>row.weights[i]);
+    }
+    let n=1;
+    if(!addon&&capacity>=2) {
+      const roll=D.rand(s), triple=busy&&capacity>=3 ? rates.triple : 0;
+      n=roll<triple?3:roll<triple+rates.double[+busy]?2:1;
+    }
+    const pool=row.openStores.filter(a=>affiliated(p,a));
+    const orders=[];
+    let first;
+    for(let i=0;i<n;i++) {
+      const same=i>0 && (pool.length===1 || D.rand(s)<.51);
+      const store=same?first:weighted(s,pool,a=>a===first?0:a.pop*(.64+.76*signal(s.market.seed,s.t,66,250+a.id)));
+      if(!store) return null;
+      if(!first) first=store;
+      const to=destination(s,z,store,p,i?orders[i-1].to:null);
+      const prep=Math.max(1,store.prep+rnd(s,-2,1)+Math.floor(row.demand*store.pop*.9));
+      orders.push({store:store.id,to,prep});
+    }
+    const spike=p===0 && D.rand(s)<.018+s.rain*.022+row.peak*.04 ? .22+ .31*D.rand(s) : 0;
+    const factor=clamp(row.price-.07+.14*D.rand(s)+spike,.69,1.96);
+    return {p,orders,factor,peak:row.peak,tariff:row.tariff,rain:s.rain,promo:nexPromo(s),day:s.day};
+  }
+  function pay(s,offer,km,minutes) {
+    const {p,orders,factor}=offer, cfg=platforms[p];
+    const n=orders.length, rule=policy(offer.day??s.day);
+    const base=cfg.base+cfg.km*km+cfg.extra*(n-1)+cfg.minute*Math.min(minutes,km*3.1+n*8);
+    const campaignBonus=[
+      (offer.rain??s.rain)>0 ? (rates.rainPay+rule.extraRain)*n : 0,
+      (rates.peakPay+rule.extraPeak)*(offer.peak??read(s,5).peak),
+      km>=rates.longDistance ? rates.longPay+rule.extraLong : 0,
+      (offer.promo??nexPromo(s)) ? rates.nexPay : rates.nexBase
+    ][p];
+    return Math.round(Math.max(185,base*factor*(offer.tariff??read(s,5).tariff))+campaignBonus);
+  }
+  D.market={init,tick,read,generate,pay,stores,isOpen,quests,platforms,campaign,force,weather,forecast,hasNex,holiday,schedule,policy,
+    balance:{regions,week,rates,eventSpecs,holidays,holidayProfile,policies}};
+})();

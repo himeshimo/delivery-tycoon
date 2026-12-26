@@ -1,0 +1,80 @@
+
+/* Keep the street visible even when the rider is asked to make a decision. */
+#moment{position:absolute;left:50%;transform:translateX(-50%);top:62px;width:min(440px,80%);pointer-events:none;z-index:3;filter:drop-shadow(0 8px 12px #09131e42)}
+#moment>div{width:fit-content;max-width:100%;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:12px;background:#09151fef;border-radius:8px;border:1px solid #3a4a5b;border-left:4px solid var(--tint)}
+#moment b{font-size:13px;color:var(--tint);flex-shrink:0}
+#moment span{color:#f2f7fb;line-height:1.5;font-weight:600;font-size:13px}
+#moment.accent span{font-size:14px}
+#moment.animate>div{animation:glide 3.8s ease both}
+#moment.animate.accent>div{animation-duration:4.8s}
+@keyframes glide{0%{opacity:0;transform:translateY(-8px)}5%,80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-5px)}}
+#desk.incoming.effects .ticket{animation:glimmer 1.1s ease 2}
+@keyframes glimmer{0%,100%{box-shadow:inset 0 0 0 transparent}30%{box-shadow:inset 0 0 2px var(--p),inset 0 0 44px color-mix(in srgb,var(--p) 16%,transparent)}}
+#desk .hotOffer{background:linear-gradient(142deg,#443628,#172332 62%);border-top:3px solid #ffcb60}
+.hotOffer .amount,.hotOffer .estimate small,.milestone b{color:#ffda88}
+#rail #desk.urgent{border-top:3px solid #ffa476}
+#rail #desk.strained{box-shadow:inset 3px 0 #ef8d59}
+#desk .thought{border-left:2px solid #97b7cc;background:#192d3c;padding:7px 11px;color:#d6e7f3;border-radius:3px;line-height:1.6}
+#desk .advice{margin:12px 0 8px;padding:11px 12px;border-radius:8px;background:#253542;box-shadow:inset 2px 0 #ffbd74}
+#desk .advice p{color:#e3edf4;font-size:13px;line-height:1.6;margin:5px 0 11px}
+.advice small,.turn>b{color:#ffbf7d;font-weight:700}
+#desk .advice .options{gap:5px}
+#desk .advice button,.turn button{font-size:12px;padding:4px 6px;min-height:34px;background-color:#172534}
+#desk .advice button:hover,.turn button:hover{border-color:var(--lime)}
+#desk .turn button.primary{background:var(--lime)}
+.turn{margin:13px 0}
+.turn h3{margin:4px 0 8px;font-size:18px}
+.turn .option{margin:6px 0;padding:8px 12px;border-radius:5px;background:#10202f;border-left:3px solid #65d2fa}
+.turn .option.alt{border-color:#c391ff}
+.turn small{display:block;font-size:11.5px;line-height:1.48;margin-top:2px}
+#desk .turn p{font-size:12px}
+.milestone{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;gap:4px;background:linear-gradient(110deg,#303128,#232a31);border-color:#665b39;padding:10px 13px;margin-top:10px;line-height:1.45}
+.milestone span,.milestone small{font-size:12px;line-height:1.58}
+.milestone small{color:#dfd6c3}
+dialog.intro{width:920px}
+dialog.intro #mbody{padding:18px 22px}
+.departure{padding:20px 25px;isolation:isolate;position:relative;display:flex;align-items:center;min-height:143px;overflow:hidden;border-radius:9px;margin-bottom:14px;background:linear-gradient(90deg,#172a38 5%,#1c3642b8 42%,#27445100 83%),radial-gradient(circle at 82% 38%,#fff0ba 0 32px,#ffdb9260 33px,transparent 100px),linear-gradient(#639db4,#b9dcd0 76%,#426675 76%,#152635)}
+.departure.end{background:linear-gradient(90deg,#172a38 5%,#182e42bf 48%,transparent),radial-gradient(circle at 82% 43%,#fff0ba 0 32px,#f8a86b65 33px,transparent 97px),linear-gradient(#555887,#ffa76b 76%,#343654 76%,#142637)}
+.departure:after{content:"";position:absolute;inset:7% 0 20% 46%;z-index:-1;background:linear-gradient(90deg,#17314335,#112b42b8);clip-path:polygon(0 100%,0 73%,7% 73%,7% 43%,9% 43%,9% 37%,13% 37%,13% 43%,16% 43%,16% 64%,22% 64%,22% 23%,29% 23%,29% 59%,34% 59%,34% 45%,41% 45%,41% 77%,47% 77%,47% 54%,56% 54%,56% 65%,60% 65%,60% 54%,67% 54%,67% 78%,70% 78%,70% 65%,78% 65%,78% 48%,82% 48%,82% 28%,88% 28%,88% 72%,94% 72%,94% 57%,100% 57%,100% 100%)}
+.departure>svg{position:absolute;width:31%;bottom:-1%;right:4%;max-height:99%}
+.departure>div{max-width:65%;color:#e7f1f3;line-height:1.6;font-size:14px;text-shadow:1px 2px 5px #0e2234}
+.departure small{color:#cbf8b0;font-size:12px;letter-spacing:1.1px;font-weight:700}
+.departure h1{font-size:29px;margin:4px 0;letter-spacing:.05em;color:#fff}
+.setup,.quartet,.bets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.setup{grid-template-columns:1.15fr 1fr .75fr;margin:10px 0 16px;gap:12px}
+.setup>div{line-height:1.95;font-size:13px;color:#c3d6e6}
+.setup svg{color:#a9cbda;vertical-align:middle}
+.setup b{color:#f3f9fc}
+.setup .link{min-height:20px;font-size:12px}
+.quartet>div{border-radius:8px;background:#1a2938;padding:6px 13px 10px}
+.quartet small{font-size:12px}
+.course{margin:20px 0 15px}
+.course p{margin:6px 0 12px}
+.bet{flex-direction:column;text-align:left;align-items:flex-start;padding:12px 14px;gap:6px;border-color:#354b5d;background:#172533;white-space:normal}
+.bet b{font-size:15px}.bet span,.bet small{font-size:12px;color:#acc0d2}
+.bet.chosen,.settings .selected{border-color:#9fdb56;background:#243829;color:#c8fe7a}
+.bet.chosen small,.bet.chosen span{color:#c7e7bf}
+.bet:hover{border-color:var(--lime)}
+.firstplay{border-top:var(--divider);padding:14px 0 6px;gap:10px}
+.firstplay .big{padding-inline:19px;min-height:44px}
+.scenes .card{display:flex;flex-direction:column;align-items:flex-start}
+.scenes .card p{flex:1}
+.scenes .card button+button{margin-top:6px}
+.moments .detail span{flex-shrink:0}
+.moments .detail b{font-size:13px;text-align:right}
+@media(max-height:820px){
+ dialog.intro #mbody{padding:12px 20px}
+ .departure{min-height:108px;padding:11px 19px;margin-bottom:9px}
+ .departure h1{font-size:25px;margin:0}
+ .setup{margin:8px 0 11px}.setup>div{line-height:1.65}
+ .course,.firstplay{margin:12px 0 7px}
+ .course p{font-size:12px;margin:3px 0 8px}.bet{padding:9px 12px;gap:4px}
+ .firstplay{padding:8px 0 0}
+}
+@media(max-width:850px){
+ .setup{grid-template-columns:1fr 1fr}.quartet,.bets{grid-template-columns:repeat(2,1fr)}.firstplay{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){#moment.animate>div,#desk.incoming.effects .ticket{animation:none}}
+
+#desk .pulseNote{display:block;padding:7px 9px;width:100%;white-space:normal;line-height:1.6;text-align:left;margin:5px 0;color:#ffda97;background:#302c24;border-color:#665735;font-size:12px}
+#desk .doorstep{display:grid;gap:3px;font-size:12px;color:#b9ccdf;margin:4px 0 10px}

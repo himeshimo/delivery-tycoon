@@ -1,0 +1,54 @@
+
+'use strict';
+// A timing model with actual buttons from each release and a deterministic scheduler.
+// Wall times are scripted decision delays, not measured human reactions.
+const harness=require('./controls'),assert=require('node:assert/strict');
+function run(version,tempo){
+ const h=harness(false,{observe:true,version,tempo,fresh:true}),{env,get,click}=h;
+ let elapsed=0,ordered=0,started=0,post=null,first=null,expired=0;
+ let stops=0,checks=0,last=null;
+ const waits=[],starts=[];
+ const step=n=>{elapsed+=n;h.elapse(n)};
+ const read=env.readState;
+ const respond=(a,v)=>{for(let j=0;j<40;j++)step(50);click(a,v)};
+ click('speed',40);click('depart');
+ for(let i=0;i<36000;i++){
+  const {s,speed}=read();
+  if(s.mode==='home'&&!s.prompt)break;
+  if(s.last&&last!==s.last){post=elapsed;last=s.last}
+  if(s.offer){
+   if(!s.offer.addon){
+    if(first===null)first=elapsed;
+    if(post!==null){waits.push(elapsed-post);post=null}
+    starts.push(elapsed);ordered++;
+   }
+   checks++;if(!speed)stops++;
+   const o=s.offer;
+   respond(o.addon?'reject':'accept');
+   if(!o.addon&&!s.job)expired++;
+   continue;
+  }
+  if(s.prompt||s.reroute){
+   stops++;checks++;
+   if(s.reroute)respond('reroute','keep');
+   else respond('resolve',s.prompt==='incident'?'wait':'push');
+   continue;
+  }
+  if(s.mode==='idle'&&s.t>=1140){
+   click('speed',0);respond('return');continue;
+  }
+  if(!speed){stops++;respond('speed',40);continue}
+  step(50);
+ }
+ const {s}=read();
+ assert.equal(s.mode,'home');assert.ok(ordered>5);assert.equal(expired,0);
+ const sorted=waits.slice().sort((a,b)=>a-b);
+ return {version,tempo:version>=4?tempo:'original',ordered,checks,stops,expired,first,waits,median:sorted[Math.floor(sorted.length/2)],totalSec:elapsed/1000,gross:s.sessions.at(-1).gross,work:s.sessions.at(-1).work};
+}
+const out=[run(2),run(3),...[4,5].flatMap(version=>['fast','normal','think'].map(k=>run(version,k)))];
+for(const item of out.filter(r=>r.version>=4)){
+ const fast=out.find(r=>r.version===item.version&&r.tempo==='fast');
+ for(const field of ['gross','ordered','work'])assert.equal(item[field],fast[field]);
+}
+console.log(JSON.stringify({protocol:'Seed 77123, first Monday 11:00 to first idle at/after 19:00 then home. Speed 40, 50ms simulated steps, 2s per input. Take all regular, decline extra, wait, keep. Stops including incidents and reroute, excluding final home and running decision clocks. Waits from observed completion to next offer in ms including any pauses. No human measurement.',out},null,2));
+

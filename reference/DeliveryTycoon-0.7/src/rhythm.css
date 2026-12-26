@@ -1,0 +1,42 @@
+/* Fixed rails and two non-interactive layers over the map. */
+#dispatch{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:4;max-width:94%}
+#dispatch>div{display:flex;align-items:center;gap:12px;border:1px solid var(--glow);border-left:5px solid var(--brand);padding:10px 15px;border-radius:9px;box-shadow:0 9px 28px #05152488;background:#0b1826f7;color:#f5f9fe;font-size:13px;white-space:nowrap}
+#dispatch b{font-size:19px;color:var(--glow)}
+#dispatch.fx>div,#moment.animate>div,#moment.animate.accent>div{animation:appear .19s ease-out both}
+@keyframes appear{from{opacity:.35;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#moment{top:55px;width:min(485px,82%)}
+#moment b{font-size:12px;letter-spacing:.05em}
+#moment.victory>div{border:1px solid #edc779;border-left-width:5px;background:linear-gradient(120deg,#43341c,#1b2331);box-shadow:0 0 25px #e9ac4830;gap:18px}
+#moment.victory b{font-size:17px}
+#moment.victory span{font-size:15px}
+#sales .weektrack,.waitline,.scouts{font-size:12px;display:flex;justify-content:space-between;gap:6px}
+#sales .weektrack{color:#a2bdd3;margin-top:5px}
+#sales .weektrack b{color:#87d8e6}
+#sideinfo .services small{line-height:1.2;text-align:right}
+#desk .waitline{margin:12px 0 8px;font-size:13px;color:#c8ebaf}
+.waittools button{min-height:36px;font-size:13px}
+.waitpace{color:#b6cee5;margin:2px 0 4px}
+#desk .waitpace button,#desk .street button,#desk .tip button{font-size:12px;min-height:22px;padding:0}
+.street{margin:6px 0 11px;padding:9px 11px;background:#0b1926aa;line-height:1.7;font-size:13px;color:#cddeed;border-radius:8px}
+.street b{color:#78dfce}
+.scouts{margin:2px 0 4px;color:#d8e4ef}
+#desk .candidate{justify-content:space-between;color:#c7d9e8;font-size:12px;min-height:30px;margin:3px 0}
+.candidate b{color:#f1f5fc}
+#desk p.tip{font-size:12px;color:#bfd2e0;line-height:1.55;margin-bottom:0}
+#desk .receipt{font-size:13px;gap:4px;margin:9px 0 3px}
+.reason{font-size:12px;line-height:1.6;color:var(--p);margin:2px 0 5px;font-weight:650}
+.estimateRoute{line-height:1.1;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:3px;border-left:1px solid #384659;color:#cfdfed;min-height:42px}
+#routes .estimateRoute small:last-child{font-size:10px;color:#a5bacb;letter-spacing:0}
+.estimateRoute:first-child{border:0}
+.estimateRoute.chosen{color:var(--lime)}
+.pacing,.nightline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.pacing button,.nightline>div{display:flex;align-items:flex-start;flex-direction:column;gap:6px;padding:14px}
+.pacing .picked{border-color:var(--lime);color:var(--lime);background:#243827}
+.nightline>div{border-radius:9px;background:#10202e}
+.nightline b{color:#b9ec85;font-size:17px}
+.bedtime{justify-content:flex-start;gap:40px;margin:24px 0}
+.bedtime input{font-size:21px;color-scheme:dark}
+.wrapactions{margin:14px 0;gap:10px}.wrapactions .primary{flex:1}
+@media(max-height:755px){#desk .street{padding:6px 10px;margin:2px 0 6px}#desk .waitline{margin:7px 0}#desk .candidate{min-height:27px}#desk .tip{margin-top:4px}}
+@media(max-width:1200px){#moment b{font-size:11px}#moment span,#moment.accent span{font-size:12px}#moment>div{flex-wrap:wrap;gap:4px}#moment.victory>div{gap:6px}.estimateRoute{font-size:11px}#dispatch>div{gap:6px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#dispatch.fx>div,#moment.animate>div,#moment.animate.accent>div{animation:none}}
