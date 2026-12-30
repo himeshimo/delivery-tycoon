@@ -125,16 +125,7 @@ const icon = (g, x, y, s, bus) => {
   rect(0,0,512,128,pale);rect(0,72,512,30,mint);rect(8,7,60,59,'#0c467c');
   text('K31',38,39,30,pale,56);text('お び ひ ろ',248,32,45,NAVY);text('Obihiro',247,59,19,NAVY);
   text('帯 広',246,88,22);text(k==='K31'?'← 柏林台':'← 札 内',71,115,21,NAVY);text(k==='K31'?'札 内 →':'柏林台 →',450,115,21,NAVY)
- }else if(k==='clock'){
-  rect(0,0,512,128,pale);g.save();g.scale(4,1);g.translate(64,64);
-  g.fillStyle=NAVY;for(let i=0;i<12;i++){g.fillRect(-1.7,-56,3.4,i%3?6:13);g.rotate(Math.PI/6)}
-  g.rotate(-.95);g.fillRect(-3,-36,6,42);g.rotate(2.1);g.fillRect(-2,-48,4,55);g.restore()
- }else{
-  rect(3,4,506,120,'#151d21');
-  text(k==='east'?'1　普通　　 池 田':'4　特急　　 札 幌',261,35,45,amber);
-  text(k==='east'?'2　特急　　 釧 路':'3　普通　　 新 得',261,96,45,'#7bd497');
-  for(let i=1;i<128;i+=3)rect(0,i,512,1,'#13151888')
- }
+ }else return false;
  return true
 }
 function concourse15(g,S){
@@ -265,7 +256,7 @@ function concourse15(g,S){
   F.box(0,2.672,.16,6.86,.098,.168,n?0x25589c:green);
   F.sign(-1.302,3.52,.225,3.85,1.018,n?'@obi1512':'@obi1534',cream,coal);
   F.box(1.94,3.52,.192,2.549,1.071,.046,green);
-  F.sign(1.94,3.52,.226,2.44,.938,n?'@obi15east':'@obi15west',coal,cream);
+  // The inset is occupied by a time-dependent display (station16/hall.js).
   for(let i=-3;i<=3;i++)F.box(i*.914,2.605,.06,.42,.031,.128,light);
   F.box(-2.416,1.338,-.51,1.647,2.368,2.37,0x7c786d);
   F.box(-2.416,1.796,-.47,1.692,1.067,2.512,blue,15);
@@ -279,7 +270,7 @@ function concourse15(g,S){
   F.box(-2.416,1.23,.739,1.8,.094,.492,metal);
   F.sign(-2.416,1.013,.686,1.13,.307,'案 内',green);
   tactile(Q,V+j*1.74,.32,3.49);
-  for(let x of [-1.476,-.374,.352,1.079,1.804,2.529])stationGate15(g,F,x);
+  // Moving wicket banks share this coordinate frame and the .19 m floor.
   F.box(2.82,.786,-.584,.56,1.052,.113,metal);
   for(let i=-3;i<=3;i++)F.box(2.82+i*.079,.812,-.529,.032,1.04,.032,shell);
   const v=n?10.1:24.3;
@@ -345,42 +336,9 @@ function concourse15(g,S){
   }
  }
  for(let x of [22.68,56.9])guide(x,3.61,V,2.95,.723,'帯 広 駅    OBIHIRO',Math.PI/2);
- for(let t of [-1,1]){
-  if(t>0)box(Q,4.39,V,.219,1.08,1.088,slate);
-  g.sign(...clockArgs15(S,Q,t,axis),'@obi15clock',cream,coal)
- }
-}
-function clockArgs15(S,x,t,axis){
- const [u,v]=S.point(x+t*.121,17.25);return [u,4.39,v,1.023,1.023,axis-t*Math.PI*.5]
+ box(Q,4.39,V,.219,1.08,1.088,slate);
 }
 
-// Himeyama/nambu-simulator app/wickets.js. Transfer both body profiles to
-// the Tokachi slab batch. Flaps are open and the indicators are static.
-function stationGate15(g,F,x){
- const LENGTH = 1.6, WIDTH = 0.175, SHELL = 0.13, LANE = 0.55, BROAD = 0.9, TALL = 1;
-const bow = (cl, ch, rl, rh, from, to, n) => Array.from({ length: n + 1 }, (_, i) => { const a = ((from + ((to - from) * i) / n) * Math.PI) / 180; return [cl - Math.cos(a) * rl, ch + Math.sin(a) * rh]; });
-const FOOT = bow(0.09, 0.15, 0.09, 0.09, -80, 0, 5);
-const PLAIN = [...FOOT, ...bow(0.22, 0.6, 0.22, 0.23, 0, 78, 9), [0.34, 0.853], [0.5, 0.864], [0.8, 0.868]];
-const HOOP = [...FOOT, ...bow(0.32, 0.7, 0.32, 0.3, 0, 90, 12), [0.8, TALL]];
-const whole = (near, far) => [...near, ...far.toReversed().slice(1).map(([l, h]) => [LENGTH - l, h])];
- const steel=0xabadac,black=0x232b30,green=0x299464;
- const at=(u,[d,h])=>{const [X,Z]=F.point(x+u,.27-d);return [X,.19+h,Z]};
- for(const [a,b,curve,col] of [[-WIDTH*.5,-WIDTH*.5+SHELL,PLAIN,steel],[-WIDTH*.5+SHELL,WIDTH*.5,HOOP,black]]){
-  const outline=whole(curve,curve);
-  const front=outline.map(z=>at(a,z)),back=outline.map(z=>at(b,z));
-  for(let i=1;i<outline.length;i++){
-   g.face([front[i-1],front[i],back[i],back[i-1]],col);
-   if(i>1)for(const f of [front,back])g.face([f[0],f[i-1],f[i]],f===front?col:steel)
-  }
- }
- F.box(x,.228,-.53,.158,.08,1.51,black);
- F.box(x,.704,.279,.157,.241,.033,black);
- F.box(x,.774,.297,.123,.033,.01,0xfbc640);
- F.box(x,.651,.297,.095,.058,.01,x>2?0xda5131:0x50eb83);
- F.box(x-.021,1.043,-.123,.123,.042,.15,black);
- F.box(x-.021,1.067,-.124,.092,.014,.104,green);
- for(const j of [-1,1])F.box(x+j*.094,.723,-.532,.023,.555,.275,green)
-}
 // Adapted from Himeyama/nambu-simulator app/escalators.js. Preserve the end
 // transitions and nominal angle. Emit static risers on the sampled profile.
 function escalators15(g,S,v){

@@ -1,0 +1,584 @@
+{
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "errors": [],
+  "requests": [],
+  "matrix": [
+    {
+      "side": "north",
+      "exit": false,
+      "lane": 1,
+      "stage": "done",
+      "distance": -4.05,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        0
+      ],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": false,
+      "lane": 2,
+      "stage": "done",
+      "distance": -4.05,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        1
+      ],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": false,
+      "lane": 3,
+      "stage": "refused",
+      "distance": 0.513,
+      "passed": false,
+      "peak": 0,
+      "touch": true,
+      "open": [],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": false,
+      "lane": 4,
+      "stage": "done",
+      "distance": -4.05,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        3
+      ],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": true,
+      "lane": 1,
+      "stage": "refused",
+      "distance": -1.602,
+      "passed": false,
+      "peak": 0,
+      "touch": true,
+      "open": [],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": true,
+      "lane": 2,
+      "stage": "done",
+      "distance": 3.45,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        1
+      ],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": true,
+      "lane": 3,
+      "stage": "done",
+      "distance": 3.45,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        2
+      ],
+      "closed": true
+    },
+    {
+      "side": "north",
+      "exit": true,
+      "lane": 4,
+      "stage": "refused",
+      "distance": -1.602,
+      "passed": false,
+      "peak": 0,
+      "touch": true,
+      "open": [],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": false,
+      "lane": 1,
+      "stage": "done",
+      "distance": -4.05,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        4
+      ],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": false,
+      "lane": 2,
+      "stage": "done",
+      "distance": -4.05,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        5
+      ],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": false,
+      "lane": 3,
+      "stage": "refused",
+      "distance": 0.513,
+      "passed": false,
+      "peak": 0,
+      "touch": true,
+      "open": [],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": false,
+      "lane": 4,
+      "stage": "done",
+      "distance": -4.05,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        7
+      ],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": true,
+      "lane": 1,
+      "stage": "refused",
+      "distance": -1.602,
+      "passed": false,
+      "peak": 0,
+      "touch": true,
+      "open": [],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": true,
+      "lane": 2,
+      "stage": "done",
+      "distance": 3.45,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        5
+      ],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": true,
+      "lane": 3,
+      "stage": "done",
+      "distance": 3.45,
+      "passed": true,
+      "peak": 1,
+      "touch": true,
+      "open": [
+        6
+      ],
+      "closed": true
+    },
+    {
+      "side": "south",
+      "exit": true,
+      "lane": 4,
+      "stage": "refused",
+      "distance": -1.602,
+      "passed": false,
+      "peak": 0,
+      "touch": true,
+      "open": [],
+      "closed": true
+    }
+  ],
+  "led": {
+    "faces": 14,
+    "materials": 8,
+    "stable": true,
+    "first": "10:14",
+    "en": true,
+    "next": "10:30",
+    "loop": true
+  },
+  "pedestrian": [
+    0.556,
+    -3,
+    0.556
+  ],
+  "roundTrip": true,
+  "restore": true,
+  "mobile": true,
+  "angles": {
+    "old": "eb66dbe7d0fa8faa3be0d2f1e731d43a60979c314b2b2d8a7ff22061d716f0ca",
+    "current": "d50952785438b5672b5b5446a530dc12650b5a62849b5ba7e1a760e484c307d8",
+    "poses": [
+      [
+        171.0117581664197,
+        43.18000152587891,
+        223.56804457699437,
+        0.023554655350988937,
+        -0.2733358683980858,
+        0.006695388828283149,
+        0.9616069119067305,
+        61
+      ],
+      [
+        172.13739546103136,
+        43.18000152587891,
+        221.74800592878404,
+        0.006695388828283149,
+        0.9616069119067305,
+        -0.023554655350988937,
+        0.2733358683980858,
+        61
+      ],
+      [
+        168.965302415066,
+        43.24000152587891,
+        223.2077407361165,
+        0.08802511325756811,
+        0.9109262107815037,
+        -0.30698474278958054,
+        0.2611998959449616,
+        61
+      ],
+      [
+        168.0188253597185,
+        43.18000152587891,
+        228.40730621639472,
+        0.06732064295274222,
+        0.9322826821674022,
+        -0.23683681163673292,
+        0.26500048342773025,
+        61
+      ],
+      [
+        196.3430874964635,
+        52.43000152587891,
+        243.6556888981402,
+        0.1471251459508188,
+        0.47987193536358275,
+        -0.08199730331225143,
+        0.8610189076488846,
+        61
+      ]
+    ],
+    "issues": []
+  },
+  "audio": {
+    "edge": "159.0.4402.78",
+    "err": [],
+    "rows": [
+      {
+        "mode": 0,
+        "alloc": 1,
+        "muted": false,
+        "peak": 0.08281867951154709,
+        "first": 0.08294056980328075,
+        "second": 0.08296479458392614,
+        "reject": 1.0820774274731762e-05,
+        "gap": 0.001881910827693206,
+        "tail": 0
+      },
+      {
+        "mode": 1,
+        "alloc": 1,
+        "muted": false,
+        "peak": 0.08447110652923584,
+        "first": 0.0001521483585774619,
+        "second": 0.0001144363478843384,
+        "reject": 0.06398522719857991,
+        "gap": 0.0497808776589824,
+        "tail": 0
+      },
+      {
+        "mode": 2,
+        "alloc": 1,
+        "muted": true,
+        "peak": 0,
+        "first": 0,
+        "second": 0,
+        "reject": 0,
+        "gap": 0,
+        "tail": 0
+      },
+      {
+        "mode": 3,
+        "alloc": 1,
+        "muted": false,
+        "peak": 0.08265141397714615,
+        "first": 0.08296541551113301,
+        "second": 0.08296532068549264,
+        "reject": 3.016839976066461e-05,
+        "gap": 0.0018811923271413427,
+        "tail": 0
+      }
+    ]
+  },
+  "route": [
+    {
+      "low": false,
+      "carHits": [],
+      "cab": true,
+      "metres": 24772.15861471939,
+      "running": false,
+      "spans": 1186,
+      "maxstep": 24,
+      "renders": 16649,
+      "missing": [],
+      "sectors": [
+        "駅前ロータリー",
+        "駅前通り",
+        "国道236号",
+        "道道62・109号",
+        "新帯広空港線",
+        "空港構内",
+        "降車レーン",
+        "空港 到着"
+      ],
+      "minFaces": 183782,
+      "peakGeometries": 648,
+      "contextLost": false,
+      "errors": []
+    },
+    {
+      "low": true,
+      "carHits": [],
+      "cab": true,
+      "metres": 24772.15861471939,
+      "running": false,
+      "spans": 1186,
+      "maxstep": 24,
+      "renders": 2417,
+      "missing": [],
+      "sectors": [
+        "駅前ロータリー",
+        "駅前通り",
+        "国道236号",
+        "道道62・109号",
+        "新帯広空港線",
+        "空港構内",
+        "降車レーン",
+        "空港 到着"
+      ],
+      "minFaces": 90877,
+      "peakGeometries": 453,
+      "contextLost": false,
+      "errors": []
+    }
+  ],
+  "hall": [
+    "ground 帯広駅 東通り南北自由通路 1.8500000000000014 0",
+    "ground 帯広駅 東西自由通路・改札 1.8400000000000034 0",
+    "ground 帯広駅 北改札・1・2番線 1.8100000000000023 0",
+    "ground 帯広駅 改札内・昇降設備 1.75 0",
+    "ground 帯広駅 高架ホーム・3・4番線 11.030000000000001 0",
+    "air 帯広駅 東通り南北自由通路 4.460000000000001 0",
+    "air 帯広駅 東西自由通路・改札 4.079999999999998 0",
+    "air 帯広駅 北改札・1・2番線 4.039999999999999 0",
+    "air 帯広駅 改札内・昇降設備 4.619999999999997 0",
+    "air 帯広駅 高架ホーム・3・4番線 12.740000000000002 0",
+    "cab 帯広駅 東通り南北自由通路 1.3599999999999994 0",
+    "cab 帯広駅 東西自由通路・改札 1.3599999999999994 0",
+    "cab 帯広駅 北改札・1・2番線 1.3599999999999994 0",
+    "cab 帯広駅 改札内・昇降設備 1.3599999999999994 0",
+    "cab 帯広駅 高架ホーム・3・4番線 10.759999999999998 0",
+    "Through passages [[],[],[]]"
+  ],
+  "controls": [
+    "[ '160', 574, 44597, 0 ]",
+    "controls pass",
+    "{\"eyes\":[1.36,1.84],\"intervals\":12387,\"collisions\":[],\"stepsOver4m\":[],\"renderedPath\":24772.79884127636,\"peakTiles\":141,\"atlas\":691}",
+    "arrival [ false, 24772.15861471939, 995.5, 20836.6, '空港 到着' ] []"
+  ],
+  "quality": "16 facades, 721 labels, 11 stops OK",
+  "engine": {
+    "edge": "159.0.4402.78",
+    "errors": [],
+    "net": [],
+    "versions": [
+      {
+        "title": "REAL CITY — TOKACHI 0.1.6-station",
+        "bootMS": 5827,
+        "results": [
+          {
+            "i": 1,
+            "firstMS": 639.7999999523163,
+            "settledMS": 1447.5,
+            "frames": 104,
+            "initial": 3,
+            "pending": 131,
+            "complete": 134,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 1
+          },
+          {
+            "i": 44,
+            "firstMS": 109.69999998807907,
+            "settledMS": 534.3999999761581,
+            "frames": 59,
+            "initial": 4,
+            "pending": 133,
+            "complete": 137,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 44
+          },
+          {
+            "i": 3,
+            "firstMS": 108.10000002384186,
+            "settledMS": 518.1000000238419,
+            "frames": 55,
+            "initial": 3,
+            "pending": 132,
+            "complete": 135,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 3
+          },
+          {
+            "i": 0,
+            "firstMS": 82.5,
+            "settledMS": 552.8999999761581,
+            "frames": 65,
+            "initial": 4,
+            "pending": 138,
+            "complete": 142,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 0
+          },
+          {
+            "i": 55,
+            "firstMS": 190.19999998807907,
+            "settledMS": 210.69999998807907,
+            "frames": 3,
+            "initial": 136,
+            "pending": 9,
+            "complete": 139,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 55
+          },
+          {
+            "i": 49,
+            "firstMS": 53.69999998807907,
+            "settledMS": 323,
+            "frames": 38,
+            "initial": 32,
+            "pending": 123,
+            "complete": 138,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 49
+          },
+          {
+            "i": 52,
+            "firstMS": 29.19999998807907,
+            "settledMS": 310.30000001192093,
+            "frames": 42,
+            "initial": 8,
+            "pending": 128,
+            "complete": 136,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 52
+          },
+          {
+            "i": 4,
+            "firstMS": 62.10000002384186,
+            "settledMS": 139.10000002384186,
+            "frames": 12,
+            "initial": 4,
+            "pending": 100,
+            "complete": 104,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 4
+          },
+          {
+            "i": 1,
+            "firstMS": 124.60000002384186,
+            "settledMS": 874.2000000476837,
+            "frames": 102,
+            "initial": 3,
+            "pending": 131,
+            "complete": 134,
+            "converged": true,
+            "err": 0,
+            "lost": false,
+            "cab": true,
+            "area": 1
+          }
+        ],
+        "engine": {
+          "original": [
+            1360,
+            768,
+            1360,
+            768
+          ],
+          "area": 12,
+          "pending": 0,
+          "cache": {
+            "bytes": 100337628,
+            "hits": 7,
+            "evictions": 557,
+            "limit": 100663296
+          },
+          "count": 34,
+          "shadows": 3,
+          "env": true,
+          "halos": 5,
+          "exposure": true,
+          "samples": 4,
+          "err": 0,
+          "lost": false
+        }
+      }
+    ]
+  }
+}

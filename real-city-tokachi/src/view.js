@@ -99,7 +99,7 @@ function draw(){
  }
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
- parking13();
+ Hall16.visible();parking13();
  engine16.render(S.h,S.air?50:S.cab?64:61,fullRender);fullRender=false;
  if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
  dirty=false
@@ -109,7 +109,7 @@ async function start(){
  resize();
  await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial()});
  await stage(.32,'標高と地表を準備しています',base);
- await stage(.46,'帯広駅周辺を組み立てています',()=>jump(0,false));
+ await stage(.46,'帯広駅周辺を組み立てています',()=>{jump(0,false);Hall16.install()});
  // Assemble expensive single-use landmark meshes in bounded batches. Spatial
  // activation still follows the exact 0.1.5 distances, including both bridges.
  const heavy=staticAreas.filter(l=>!l.mesh&&l.r>=1250&&!l.warm);

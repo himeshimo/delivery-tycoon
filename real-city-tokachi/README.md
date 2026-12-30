@@ -1,14 +1,22 @@
-# REAL CITY — TOKACHI 0.1.6
+# REAL CITY — TOKACHI 0.1.6　帯広駅設備版
 
-配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.6.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
+配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.6-station.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
 
-**景観比較.html** では0.1.5と0.1.6の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
+## 改札を通ってみる
 
-## 今回の見どころ
+画面上の **駅改札** か **G** で帯広駅へ。最初は幅広の両方向通路です。**W** を一度押すとスマホをかざして入場します。通過後は W で折り返し、**Esc** で元の場所へ戻ります。左右キーで通路、R で入出場を切り替えます。入場時に「3 出場」を選ぶと逆方向の警告と扉の停止を確認できます。
+
+「発車案内」から改札上のビジョンと改札内の電光掲示板を、「ホーム」から1～4番線の表示を確認できます。時刻・番線は試遊用の例です。実際の乗車券は不要です。**駅設備比較.html** は保全版0.1.6とこの版の5組を同じ画角で比較します。
+
+[操作と検証結果](station/設備16.md) ／ [自動改札機](station/WICKETS16.md) ／ [案内と時刻](station/LED16.md)
+
+**景観比較.html** では0.1.5と0.1.6駅設備版の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
+
+## 0.1.6の街の見どころ
 
 **45 柏林台・国道38号案内** を選んで C で運転席に入る。午後の光が当たる舗装、電線、案内板の支柱と影を確認できる。**2 札内北栄町** は街路樹と電柱、**13 稲田・バーガーキング** はガラス越しの店舗、**56 帯広駅 東西自由通路・改札** は天井照明と明暗の変化を比較しやすい。
 
-[エンジン移行](engine16/README.md) ／ [店舗の奥行き](front16/README.md) ／ [植栽](nature16/README.md) ／ [街路設備](street16/README.md) ／ [実測と判断](検証0.1.6.md)
+[エンジン移行](engine16/README.md) ／ [店舗の奥行き](front16/README.md) ／ [植栽](nature16/README.md) ／ [街路設備](street16/README.md) ／ [駅設備追加前の実測と判断](検証0.1.6.md)
 
 ジャンプ先は近景から描画し、遠景が順に現れる。全域を見比べる場合は数秒待つ。初回は起動中に大型施設と描画プログラムを準備する。「？」から軽量表示にすると画面全体の陰影・露出処理と分割影も省く。
 
@@ -42,11 +50,11 @@
 - R で地点の初期位置、M で地図、H で操作表示を切り替えます。店舗検索では館内テナントを含む168件の施設情報を参照できます。「？」から軽量表示を選べます。軽量表示では窓の周辺建物の反射計算や石材の詳細を省きます。
 - 「空港へ自動走行」で駅北口から約24.77 kmを走ります。倍率は1、2、4、8、16倍。Space で一時停止と再開、バーで途中に移動、Esc で自由移動に戻ります。自動走行中は経路を保ったままカメラだけを操作できます。停止・再開で視点を戻します。速度計は再生倍率適用前の車速を示します。
 
-案内板の文言・位置、設備、店舗意匠、階数の一部とガラスに見える景観は推定。信号表示は固定。自由移動に物理衝突や交通規制はない。駅構内の設備・表示は静止例。フレスポの上階駐車面は外観用。駅北は地下車路の開口まで、空港立体駐車場は外観を主に再現した。将来の完成形や地下の区画は含めていない。施設の利用案内やナビゲーションには使えない。
+案内板の文言・位置、設備、店舗意匠、階数の一部とガラスに見える景観は推定。信号表示は固定。改札付近の地上移動には通過判定がある。街全域の物理衝突や交通規制は未実装。駅の時計と発車案内は試遊用。フレスポの上階駐車面は外観用。駅北は地下車路の開口まで、空港立体駐車場は外観を主に再現した。将来の完成形や地下の区画は含めていない。施設の利用案内やナビゲーションには使えない。
 
 ## 再ビルドと試験
 
-新しい検査はモジュール直下で final ビルド後、PowerShell で `$env:OUT='REAL-CITY-TOKACHI-0.1.6.html'` を指定して行う。`node engine16/atlas.cjs`、`node front16/check.cjs`、`node nature16/check.cjs $env:OUT`、`node street16/check.cjs $env:OUT`。`node engine16/check.cjs` は旧版 before.html を使い、初回と完成時間を測る。復元後に現行版だけを検査する場合は `$env:CURRENT_ONLY='1'` を指定する。再ビルドの前に `Remove-Item Env:OUT -ErrorAction SilentlyContinue` で出力先の指定を解除しておく。
+新しい検査はモジュール直下で final ビルド後、PowerShell で `$env:OUT='REAL-CITY-TOKACHI-0.1.6-station.html'` を指定して行う。`node engine16/atlas.cjs`、`node front16/check.cjs`、`node nature16/check.cjs $env:OUT`、`node street16/check.cjs $env:OUT`。`node engine16/check.cjs` は旧版 before.html を使い、初回と完成時間を測る。復元後に現行版だけを検査する場合は `$env:CURRENT_ONLY='1'` を指定する。再ビルドの前に `Remove-Item Env:OUT -ErrorAction SilentlyContinue` で出力先の指定を解除しておく。
 
 - メッシュ生成の数値照合は `node stream15.cjs`。新規検査は `node sites/check.cjs` と、OUT にモジュール直下の単体HTML名を設定して `node station/interior15.cjs`、`node bridges/test.cjs` を実行。橋の長押し走行は BRIDGE_DRIVE=1 を追加。新旧の比較には[0.1.5のソース](https://github.com/himeshimo/delivery-tycoon/tree/50fcb2760f6755bdb7f315af70265e3bb0c236c9/real-city-tokachi)からも旧版をビルドできる。
 
@@ -54,4 +62,4 @@
 - Windows 版 Edge と Node.js を使用。テスト用コピーで `npm install --no-save --no-package-lock playwright sharp`、`python assemble.py` を実行して test.html を用意する。
 - `node quality14.cjs`、`node traffic/test.cjs test.html`、`node station/layout13.cjs`、`node rail/check.cjs`、`node viaduct/audit12.cjs`、`node mouse.cjs`、`node check.cjs`、`node through.cjs`、`node bench.cjs`、`node motion.cjs`、`node routeperf.cjs`、`node station/validate.cjs`、`node shops/review.cjs`（この試験だけ OUT は shops からの相対位置を指定。既定は ../test.html）、`node airport/validate.cjs`。軽量通走は LITE=1。試験は記録ファイルを更新する。
 - 比較を再撮影する場合は保全した0.1.5 HTMLを before.html として配置し、`node captures.cjs` → `python gallery.py` → `node contact.cjs` → `node gallerytest.cjs`。比較HTMLの試遊リンクには同じフォルダに final 版が必要。
-- [出典・素材台帳](ASSETS.md)、[駅北口](station/駅前.md)、[空港](airport/空港.md)、[住宅・店舗](shops/店舗近景.md)、[検証結果](検証0.1.6.md) を参照。地理原典の再処理には保全した0.1.2 ZIPの osm と dem が必要。地理データは加工済みの同一JSONを継承。
+- [出典・素材台帳](ASSETS.md)、[駅北口](station/駅前.md)、[空港](airport/空港.md)、[住宅・店舗](shops/店舗近景.md)、[駅設備追加前の検証結果](検証0.1.6.md) を参照。地理原典の再処理には保全した0.1.2 ZIPの osm と dem が必要。地理データは加工済みの同一JSONを継承。

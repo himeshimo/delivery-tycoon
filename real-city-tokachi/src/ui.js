@@ -137,11 +137,13 @@ function hud(force=false){
  $('speed').hidden=S.air||(!S.drive&&abs(S.v)<.1);$('speed').textContent=(S.drive?(S.run?speedAt(S.s):0):round(S.v*3.6))+' km/h';
  if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / 24.77 km';$('roadName').textContent=travelName()}
  mapAt=[x,z,S.air?.48:.82];paintMap($('map'),...mapAt);
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.6</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.6  STATION</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function frame(dt){
  if(!modal()){
-  if(S.drive&&S.run){
+  const lastX=S.x,lastZ=S.z;
+  if(Hall16.active)Hall16.step(dt);
+  else if(S.drive&&S.run){
    S.s=min(pathLength,S.s+dt*S.rate*speedAt(S.s)/3.6);setTourPose();
    if(S.s>=pathLength){S.run=false;sync();notify('とかち帯広空港の降車レーンに到着しました')}
   }else if(!S.drive){
@@ -156,11 +158,13 @@ function frame(dt){
     S.x=clamp(S.x,-6900,5350);S.z=clamp(S.z,-3600,22500);dirty=freeMoved=true
    }
   }
+  Hall16.tick(dt,lastX,lastZ);
   if(dirty||queue.length){stream(...focus());draw();hud()}
  }
 
 }
 function controls(){
+ Hall16.controls();
  stops.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s[0];b.dataset.index=i;b.onclick=()=>selectSpot(i);$('places').appendChild(b)});
  $on('place',()=>{
   let options=$('places');options.hidden=!options.hidden;
@@ -182,6 +186,12 @@ function controls(){
  window.addEventListener('keydown',e=>{
   if(modal())return;
   let k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(k==='KeyG'||Hall16.active){
+   if(!e.repeat)Hall16.key(k);
+   if(k!=='Tab'&&k!=='Enter')e.preventDefault();
+   return
+  }
+  if(k==='KeyW'||k==='ArrowUp')Hall16.unlock();
   if(k==='Space'||k.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;
   if(/^Digit[1-9]$/.test(k))selectSpot(+k.slice(-1)-1);
   if(k==='KeyC')mode12(S.air||!S.cab);if(k==='KeyN')cycle12();if(k==='KeyV')changeMode(!S.air);if(k==='KeyH')hideUI(!$('hud').hidden,false);
@@ -211,6 +221,8 @@ function controls(){
   drag.x=e.clientX;drag.y=e.clientY;
   if(!dx&&!dy)return;
   if(drag.pan){
+   if(Hall16.active)return;
+   const oldX=S.x,oldZ=S.z;
    // Grab the map in screen coordinates without changing yaw, pitch or eye height.
    const scale=(S.air?S.h:10)/dom.clientHeight;
    if(S.drive){
@@ -222,6 +234,7 @@ function controls(){
     S.z=clamp(S.z+scale*(-dx*cos(S.yaw)+dy*sin(S.yaw)),-3600,22500);
     S.v=0;freeMoved=true
    }
+   Hall16.pan(oldX,oldZ);
   }else if(S.drive){
    S.look=clamp(S.look+dx*(S.air?-.004:.004),-pi,pi);
    S.tilt=clamp(S.pitch+S.tilt-dy*(S.air?.004:.003),S.air?-1.55:-1.45,S.air?-.26:1.4)-S.pitch
@@ -243,7 +256,9 @@ Promise.all(decoded).then(start).then(()=>{controls();setupFinder();
  const query=new URLSearchParams(location.hash.slice(1)),place=Number(query.get('place'));
  if(query.has('place')&&Number.isInteger(place)&&place>=0&&place<overviewCount12){
    S.cab=query.get('view')==='c';selectSpot(place,query.get('view')==='a');draw()
- }$('loading').hidden=true;engine16.run(frame);window.ready=true
+ }
+ if(query.get('gate'))Hall16.enter(query.get('gate')==='south');
+ $('loading').hidden=true;engine16.run(frame);window.ready=true
 }).catch(e=>{
  $('loadtext').textContent='描画を開始できませんでした。ブラウザのハードウェア アクセラレーションをご確認ください。';
  console.error(e);throw e

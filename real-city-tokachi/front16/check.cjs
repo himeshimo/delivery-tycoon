@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(0,400))});
   page.on('pageerror',error=>errors.push(error.message));
   page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('external request')});
-  const file=process.env.OUT||'REAL-CITY-TOKACHI-0.1.6.html';
+  const file=process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-station.html';
   await page.goto(pathToFileURL(resolve(file)).href,{timeout:90000});
   await page.waitForFunction(()=>window.ready,null,{timeout:90000});
   const result=await page.evaluate(()=>{

@@ -22,7 +22,7 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
       if(img.naturalWidth!==1536||img.naturalHeight!==864)throw Error('image size mismatch');
      }
      if(!$('stem').textContent||$('spot').selectedIndex!==i)throw Error('inconsistent captions');
-     if(!$('launch').href.endsWith('REAL-CITY-TOKACHI-0.1.6.html#place='+chosen[i]+'&view='+mode))throw Error('broken launch link');
+     if(!$('launch').href.endsWith('REAL-CITY-TOKACHI-0.1.6-station.html#place='+chosen[i]+'&view='+mode))throw Error('broken launch link');
      cnt+=2;
     }
    }
@@ -44,7 +44,7 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
   await p.click('#launch');
   await p.waitForFunction(()=>window.ready,null,{timeout:90000});
   const loc=await p.evaluate(()=>[S.area,S.cab,S.air,stops[S.area][0],document.title]);
-  assert.deepEqual(loc.slice(0,3),[47,true,false]);assert(loc[4].endsWith('TOKACHI 0.1.6'));
+  assert.deepEqual(loc.slice(0,3),[47,true,false]);assert(loc[4].endsWith('TOKACHI 0.1.6-station'));
   const r={images,loc,errors,net};console.log(r);
   fs.writeFileSync('gallerytest.json',JSON.stringify(r)+'\n');assert(!errors.length&&!net.length);
  }finally{await b.close()}

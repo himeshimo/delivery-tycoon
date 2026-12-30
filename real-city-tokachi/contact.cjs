@@ -17,7 +17,7 @@ async function make(files,w,cols,to){
   const caption=`<svg width="${w}" height="${bar}" xmlns="http://www.w3.org/2000/svg">
    <rect width="100%" height="100%" fill="#122932"/>
    <g font-family="Arial,sans-serif" font-size="${w<400?10:16}" font-weight="bold">
-    <text x="10" y="${bar*.68}" fill="${release==='pre'?'#bcccd6':'#9eeaca'}">${release==='pre'?'0.1.5':'0.1.6'}</text>
+    <text x="10" y="${bar*.68}" fill="${release==='pre'?'#bcccd6':'#9eeaca'}">${release==='pre'?'0.1.5':'0.1.6-station'}</text>
     <text x="${w<400?48:90}" y="${bar*.68}" fill="#edf7f6">${number}  /  ${title}</text>
     <text x="${w-10}" y="${bar*.68}" text-anchor="end" fill="#bdcfd4">${labels[view]}</text>
    </g></svg>`;

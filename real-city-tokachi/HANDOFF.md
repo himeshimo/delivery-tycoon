@@ -1,5 +1,13 @@
 # REAL CITY 十勝版　0.1.6 引き継ぎ
 
+## 0.1.6 駅設備版　今回の提出範囲
+
+- [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の real-city-tokachi/ だけを更新。保全版は [7ed3d915474d1c5a43544018be766d6959213f0b](https://github.com/himeshimo/delivery-tycoon/tree/7ed3d915474d1c5a43544018be766d6959213f0b/real-city-tokachi)。従来版のHTMLは SHA-256 `eb66dbe7d0fa8faa3be0d2f1e731d43a60979c314b2b2d8a7ff22061d716f0ca`、ZIP は `c3cab53bf5341e76cdb90638a35889ee34c2e8cc5eaed49fcba95eeeab6ee463`。outputs 内の TOKACHI-0.1.6 と TOKACHI-0.1.6-station を分離。
+- [ビルド](README.md)後、G で改札に入る。駅の組立は src/station16/hall.js。src/concourse15.js に静止した改札を戻すと機器が重なる。[流用履歴・試験方法](station/設備16.md)、[検証記録](evidence/station16.json)、[未確認事項](BACKLOG.md)を参照。
+- 配布HTML、比較2種、画像、配布ZIPはGit管理外。駅比較は保全版0.1.6を使い、景観比較は従来通り0.1.5を before.html として使う。駅設備版の正式受入は未実施。次期版への着手、main統合、タグ作成は行わない。
+
+## 既存の0.1.6本体
+
 正本は [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の `real-city-tokachi/`。0.1.6の技術検証までで作業を停止。正式受入待ち。通常開発のルールは [AGENTS.md](AGENTS.md)。main統合、タグ、PR、公開設定の変更は行わない。
 
 - 0.1.5 の起点 `50fcb2760f6755bdb7f315af70265e3bb0c236c9`。旧配布ZIPのSHA-256は `3b35936712a870c87f5d043c2f3f6bc3d84c7d5de049f28a173d5530b4e43c8f`、旧単体HTMLは `8337c606142afc4ca7a774af9fba269d1332427213dd1965d7baabf9d24d61ee`。両版をローカルの outputs 以下で版ごとに分離。旧コミットのアーカイブも検証用に保管。

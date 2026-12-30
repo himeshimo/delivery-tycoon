@@ -1,9 +1,9 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
-const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.6.html';
+const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-station.html';
 const before=process.env.BEFORE||(fs.existsSync('before.html')?'before.html':'REAL-CITY-TOKACHI-0.1.5.html');
 // Four stops in each section. Both releases use the new build's stops.
 const chosen=[44,45,63,48, 47,60,24,46, 0,28,55,58, 59,37,1,62, 61,3,12,13, 49,52,4,39];
-const versions={pre:'0.1.5',post:'0.1.6'};
+const versions={pre:'0.1.5',post:'0.1.6-station'};
 const viewport={width:1536,height:864};
 const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 (async()=>{
