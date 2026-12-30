@@ -198,3 +198,18 @@ body.nob-photo #controls,body.nob-photo header,body.nob-photo #tags{display:none
 @media(max-width:1270px){#tools button{padding:0 9px}#tools button .icon{display:none}}
 @media(max-width:1090px){#tools button{padding:0 6px;font-size:12px}}
 @media(max-width:830px){.areas{display:block}#areaList{width:100%;max-width:none}.areaFoot{padding:8px;gap:6px;flex-wrap:wrap;position:sticky;bottom:0;background:white}.areaFoot button{padding:8px}#areaState{display:none}}
+
+/* Station controls leave the gate and the hanging display in view. */
+body.station-focus :is(#dest,#tour,#hint,#hud,#meter,#tags,#mini,#live){display:none}
+#stationBar{position:fixed;z-index:8;left:50%;bottom:30px;transform:translateX(-50%);max-width:96vw;white-space:nowrap;text-align:center}
+#stationTip{display:inline-block;color:#fff;background:#10252be6;backdrop-filter:blur(8px);border-radius:11px 11px 0 0;font-size:13px;padding:8px 18px;letter-spacing:.035em}
+.platformStrip,#stationActions:not([hidden]){display:flex;align-items:center;justify-content:center;gap:5px}
+.platformStrip{padding:7px;background:#fffffff5;border:1px solid #e8eeeb;border-radius:14px;box-shadow:0 5px 25px #05252d39;flex-wrap:wrap}
+#stationBar :is(button,select){height:36px;padding:0 10px;font-weight:600;font-size:13px;border:0;border-radius:8px;cursor:pointer;background:#ebf1f1;color:#19353c}
+#stationBar select{background:#fff;font-weight:bold}
+#stationBar button:is(#stationPrev,#stationNext,#stationClose){font-size:21px;padding:0 11px}
+#stationBar button:is(#stationPass,#stationUse:not(:disabled)){color:#fff;background:#126755}
+#stationBar button:hover{filter:brightness(.91)}
+#stationBar button:disabled{opacity:.45;cursor:default}
+body.station-photo>*:not(#map){visibility:hidden}
+@media(max-width:880px),(max-height:650px){#stationBar{bottom:8px;width:max-content}body.station-focus #modes{display:none}#stationActions{order:2}}

@@ -11,7 +11,7 @@ def check():
     if sys.version_info < (3, 9):
         raise RuntimeError("Python 3.9 or later is required")
     # Git migration retained the authored files, but retired ORIGINAL.sha256.
-    # Use the signed-off Detail 1 file list for this source distribution.
+    # Check the versioned asset list, including the station equipment modules.
     from tools.protect24 import verify
     verify()
     for name in ['index.html','app.js','city.js','screen.css','scenery.js','railway.js','stations.js','station-art.js','integrity.js','road-atlas.js','pavement.js','signage.js','storefronts.js','streets.js','architecture.js','landscape.js','tools/prepare.js',

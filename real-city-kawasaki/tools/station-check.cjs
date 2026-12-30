@@ -7,11 +7,34 @@ const bundle=Geo.prepare(osm,dem,require('../data/plateau.json'));
 const {width:w,stats}=require('../integrity.js').prepare(bundle,buildings);
 if(!stats.active)throw Error('This test requires the packaged GIS data.');
 const {H}=Landscape.prepare(osm,dem,w,Geo);
-global.window={};
+const equipped=process.argv.includes('--stations');
+global.window=equipped?{StationSystems03:true,Escalator03:true}:{};
 global.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{}})})};
 require('../station-art.js');require('../passage.js');require('../stations.js');
 const scene=new T.Scene();
-window.Stations.create({T,scene,osm,H,w,buildings});
+const stations=window.Stations.create({T,scene,osm,H,w,buildings});
+if(equipped){
+ // Independent expected gate centres. Check fixed station meshes before adding props.
+ const layouts={south:[.88,2.69,2,2],north:[2.96,3.24,2,1],jr:[6.49,4.25,3,6],
+  shuku:[3.22,5.5,1,1],od:[0,3.67,3,3]};
+ const meshes=[], ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,1,0),.02,1.43);
+ scene.updateMatrixWorld(true);
+ scene.traverse(m=>{if(m.isMesh&&!m.material.transparent)meshes.push(m)});
+ let points=0;
+ for(const h of stations.halls){
+  const [u,v,n,m]=layouts[h.id];
+  for(let i=-n;i<=m;i++){
+   const x=u+(h.id==='shuku'?i*1.28:i*.9+Math.sign(i)*.175)+(h.id==='jr'&&i===-n?-.175:0);
+   for(let j=-8;j<=13;j++){
+    const [e,N,z]=h.f(x,v+j*.2);ray.ray.origin.set(e,z+.39,-N);
+    if(ray.intersectObjects(meshes,false).length)throw Error('Station obstructs gate '+[h.id,i,j]);
+    points++
+   }
+  }
+ }
+ if(points!==29*22||stations.displays.length!==8)throw Error('Missing station anchors');
+ console.log('Gate centres tested',points,'positions')
+}
 const key=(i,j)=>i*1024+j;
 const bins=new Map(),floor=x=>Math.floor(x/5);
 let count=0;

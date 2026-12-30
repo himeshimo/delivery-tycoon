@@ -75,6 +75,8 @@ window.NoboritoPassage=(()=>{
   };
   obj.doors={yoshinoya:[1.46,11.8],yoshiSide:[-1.69,14.87],hidakaya:[-1.69,19.84],starbucks:[7.52,11.8],starbucksPlaza:[11.68,19.35]};
   const route=[[-22,10.94],[-17.8,10.52],[-12.66,10.04],[-9,9.6],[-6,9.19],[-4.7,9.06],[-4.04,9.24],[-3.46,9.72],[-3.24,10.3],[-3.24,11.03],[-3.24,13.07],[-3.21,15.35],[-3.25,17.07],[-3.38,18.8],[-3.88,19.99],[-4.69,20.7],[-5.54,21],[-6.22,20.97],[-6.63,20.67],[-6.53,20.3],[-6.01,20.14],[-5.22,20.14],[-4.43,19.85],[-3.96,19.24],[-3.76,18.18],[-3.79,15.35],[-3.79,13.07],[-3.79,11.03],[-3.58,9.91],[-2.97,9.2],[-2.12,8.71],[-.78,8.51],[1.49,8.46],[3.62,8.4],[5.5,8.23],[7.49,8.01],[9.76,7.89],[11.91,7.91],[12.68,8.16],[13.14,8.68],[13.39,10.94],[13.58,14.3],[13.7,17.28],[13.88,18.52],[14.32,19.36],[15.05,19.55],[15.75,19.24],[16.07,18.33],[16.18,16.93],[16.31,14.19],[16.46,11.74],[17.04,9.35],[18.16,7.42],[19.34,6.36],[22.5,6.1],[24.49,5.9],[28.7,5.48],[32.12,5.12]];
+  // Pass behind the moving escalator's rounded handrail on both legs of the shop tour.
+  if(window.Escalator03)route.splice(14,9,[-3.88,20.25],[-4.69,21.28],[-5.54,21.69],[-6.22,21.81],[-6.63,21.62],[-6.53,21.31],[-6.01,21.21],[-5.22,21.23],[-4.43,20.51]);
   obj.path=route;obj.walk=route.map(([u,v])=>from(u,v,(floor(u,v)??mapFloor(u,v))+eyeHeight));
 
   obj.views=[
@@ -1152,17 +1154,20 @@ window.NoboritoPassage=(()=>{
   for(let i=0;i<2;i++)box(gate,2.125,1.01+i*1.09,.008,.674,.985,1.93,i?0xdadbd6:0x164076,1);
   // Stair and up escalator, with stainless skirt, twin handrails and grooved treads.
   const rise=top-street,run=head-foot,lo=-1.598,hi=1.598,count=39,step=run/count;
-  beam(flight(0,foot,-.16),flight(0,head,rise-.16),3.324,0xbab7ae,0,.295);
+  if(window.Escalator03)beam(flight(.646,foot,-.16),flight(.646,head,rise-.16),1.931,0xbab7ae,0,.295);
+  else beam(flight(0,foot,-.16),flight(0,head,rise-.16),3.324,0xbab7ae,0,.295);
   for(let k=0;k<count;k++){
    const v=foot+step*(k+.5),h=rise*(k+1)/count;
    box(flight,.646,v,h-.239,1.847,step+.003,.262,0xb6b2aa,1);
    box(flight,.646,v-step*.417,h+.021,1.827,.043,.017,0xe5b73a,1);
+   if(window.Escalator03)continue;
    box(flight,-.994,v,h-.228,1.023,step+.005,.248,0x454a4f,1);
    box(flight,-.994,v-step*.479,h+.019,1.034,.027,.016,0xe9b644,1);
    for(let j=-4;j<=4;j++)box(flight,-.998+j*.101,v,h+.024,.021,step-.036,.014,0x71787c,1)
   }
   for(let x of [lo,-.337,hi]){
    const esc=x<0;
+   if(esc&&window.Escalator03)continue;
    beam(flight(x,foot,.385),flight(x,head,rise+.385),esc?.125:.112,esc?0x819199:0xd5d3c6,1,.965);
    beam(flight(x,foot,.981),flight(x,head,rise+.981),esc?.117:.069,esc?0x24262d:0xa0a4a7,1,.072);
    if(esc){
@@ -1173,7 +1178,7 @@ window.NoboritoPassage=(()=>{
     }
    }else for(let j=0;j<=13;j++)box(flight,x,foot+run*j/13,rise*j/13+.691,.057,.047,.287,metal,1)
   }
-  for(const x of [-.449,-1.504])beam(flight(x,foot,.032),flight(x,head,rise+.032),.026,0xecbe43,1,.032);
+  if(!window.Escalator03)for(const x of [-.449,-1.504])beam(flight(x,foot,.032),flight(x,head,rise+.032),.026,0xecbe43,1,.032);
   // Landing beyond the risers connects to the existing concourse; the transverse
   // OSM pedestrian path remains clear underneath it.
   box(f, .572,head+1.423,rise-.367,18.876,2.912,.372,0xb9b6ae);

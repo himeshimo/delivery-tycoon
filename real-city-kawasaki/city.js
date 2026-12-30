@@ -76,6 +76,7 @@ function createCity(bundle, demo, startTime, buildings, network) {
  const garden=real?PlazaGarden.create({T,scene,road:plaza,H}):null;
  const passage=real?window.NoboritoPassage:null;
  const station=real?Stations.create({T,scene,osm,H,w,rail,buildings}):null;
+ const equipment=station&&window.StationSystems03?.({T,scene,rail,station,passage});
  // Precompute 2D extents once. The close-up canvas is only 144 m across.
  const bounds=new WeakMap;
  function envelope(p){
@@ -430,7 +431,7 @@ function createCity(bundle, demo, startTime, buildings, network) {
   if(mode===1||drag[2]){yaw+=dx*.006;if(mode===0)angle=clamp(angle+dy*.005,.14,1.55);else pitch=clamp(pitch-dy*.005,-1.15,1.32)}
   else shift(-dx*range/innerHeight,dy*range/innerHeight/sin(angle))
  };
- function zoom(t){if(mode===1){if(choice==='E'||typeof eye==='number')clearTour();shift(0,-t*10)}else if(mode===2)follow=clamp(follow*Math.exp(t),15,170);else range=clamp(range*Math.exp(t),25,3400)}
+ function zoom(t){if(mode===1){if(choice==='E'||typeof eye==='number')clearTour();shift(0,equipment?.slow()?clamp(-t*10,-.18,.18):-t*10)}else if(mode===2)follow=clamp(follow*Math.exp(t),15,170);else range=clamp(range*Math.exp(t),25,3400)}
  let follow=32;
  surface.onwheel=e=>{e.preventDefault();if(bench)return;zoom(clamp(e.deltaY*.0016,-.35,.35))};
  $('plus').onclick=()=>zoom(-.27);$('minus').onclick=()=>zoom(.27);$('north').onclick=()=>{if(mode===2)change(0);yaw=0};
@@ -546,7 +547,7 @@ function createCity(bundle, demo, startTime, buildings, network) {
     if(walkPos>=walkDist.at(-1)){walking=false;nobHint()}
    }
    if(mode===1&&keymove&&typeof eye==='number')eye=null;
-   let s=dt*(mode===1?(passage?.eye(x,y)!=null?3.1:8):range*.46);
+   let s=dt*(mode===1?(equipment?.slow()?2.33:passage?.eye(x,y)!=null?3.1:8):range*.46);
    if(down.has('KeyA')||down.has('KeyD')||down.has('KeyW')||down.has('KeyS')){if(choice==='E')clearTour();freeView()}
    shift((down.has('KeyD')-down.has('KeyA'))*s,(down.has('KeyW')-down.has('KeyS'))*s)
   }
@@ -577,8 +578,10 @@ function createCity(bundle, demo, startTime, buildings, network) {
    }
   }
   let h=mode===2&&touring()?roadSurface(x,y):surface03(x,y);
+  const floor=equipment?.step(dt,x,y,cam.position.y,mode===1&&eye===null&&!walking&&!bench,$('buildings').checked,muted?0:$('volume').value/100);
+  if(floor){x=floor.x;y=floor.y}
   if(mode===1&&eye===null&&passage){
-   const foot=passage.eye(x,y,cam.position.y);
+   const foot=floor?.eye??passage.eye(x,y,cam.position.y);
    if(foot!=null)h=foot-2.3
   }
   if(mode===1&&eye!==null){
@@ -616,6 +619,8 @@ function createCity(bundle, demo, startTime, buildings, network) {
   garden?.update(night,$('roads').checked,cam);
   station?.update(cam,{enabled:$('buildings').checked,full,night});
   rail?.update(dt,cam,{enabled:$('rails').checked,full,night,volume:muted?0:$('volume').value/100});
+  equipment?.update(dt,{cam,phase:sky.current(),night,enabled:$('buildings').checked,rails:$('rails').checked,full});
+  refreshEquipment();
   railDetail?.update(cam,{enabled:$('rails').checked,full,night});
   sky.update(cam,x,y,full,dt);
   const life={night,full,enabled:$('life').checked&&$('roads').checked,railEnabled:$('rails').checked,driverPosition:mode===2?[x,y]:null};
@@ -647,13 +652,69 @@ function createCity(bundle, demo, startTime, buildings, network) {
   requestAnimationFrame(frame)
  }
  let muted=false;
- function unlock(){rail?.unlockAudio()}
+ function unlock(){rail?.unlockAudio();equipment?.unlock()}
  addEventListener('pointerdown',unlock,{once:true});addEventListener('keydown',unlock,{once:true});
  function mute(m){muted=m;$('mute').setAttribute('aria-pressed',String(m))}
  $('mute').onclick=()=>{unlock();mute(!muted);if(!muted&&+$('volume').value===0)$('volume').value=32};
  $('volume').oninput=()=>{unlock();mute(+$('volume').value===0)};
  const buttons=[...document.querySelectorAll('[data-scene]')];
- function clearTour(){nobEnd();choice='';eye=null;$('live').hidden=true;buttons.forEach(b=>b.classList.remove('on'))}
+ let selected='',lastPanel='';
+ function leaveEquipment(){
+  if(!equipment)return;
+  if(selected){cam.fov=48;cam.updateProjectionMatrix()}
+  equipment.leave();selected='';lastPanel='';
+  $('stationBar').hidden=true;document.body.classList.remove('station-focus','station-photo')
+ }
+ function visitEquipment(id,spot='gate'){
+  if(!equipment||bench||$('panel').open)return false;
+  const pose=equipment.visit(id,spot);
+  if(!pose)return false;
+  if(!selected){
+   nobEnd();choice='';eye=null;$('live').hidden=true;buttons.forEach(b=>b.classList.remove('on'));
+   setRoad();change(1,false);freeView();closeLayers();toggleTour(false);
+   $('buildings').checked=$('rails').checked=$('roads').checked=true;quality()
+  }
+  down.clear();selected=id;[x,y,yaw,pitch]=pose;
+  eye=null;cam.position.set(x,pose[4],-y);
+  cam.fov=spot==='machine'?61:id.startsWith('track-')?48:57;cam.updateProjectionMatrix();
+  document.body.classList.add('station-focus');
+  $('stationBar').hidden=false;$('stationSelect').value=id;
+  document.activeElement?.blur();refreshEquipment();
+  return true
+ }
+ function refreshEquipment(){
+  if(!selected)return;
+  const s=equipment.ui(),key=JSON.stringify(s);
+  if(!s||key===lastPanel)return;lastPanel=key;
+  $('stationTip').textContent=s.message;
+  $('stationActions').hidden=!s.bank;
+  $('stationPass').textContent=s.pass;
+  $('stationMachine').textContent=s.paid?'精算機へ':'券売機へ';
+  $('stationUse').disabled=!s.device;
+  $('stationUse').textContent=s.paid?'E　精算':'E　発券'
+ }
+ if(equipment){
+  const ids=equipment.order;
+  ids.forEach(id=>$('stationSelect').add(new Option(equipment.label(id),id)));
+  const cycle=back=>visitEquipment(ids[selected?(ids.indexOf(selected)+ids.length+(back?-1:1))%ids.length:back?ids.length-1:0]);
+  $('stationTour').onclick=e=>cycle(e.shiftKey);
+  $('stationSelect').onchange=e=>visitEquipment(e.target.value);
+  $('stationNext').onclick=()=>cycle(false);$('stationPrev').onclick=()=>cycle(true);
+  $('stationClose').onclick=leaveEquipment;
+  $('stationGate').onclick=()=>visitEquipment(selected);
+  $('stationMachine').onclick=()=>visitEquipment(selected,'machine');
+  $('stationPass').onclick=()=>{equipment.toggle();refreshEquipment()};
+  $('stationUse').onclick=()=>{equipment.interact();refreshEquipment()};
+  addEventListener('keydown',e=>{
+   if(bench||e.repeat||e.altKey||e.ctrlKey||e.metaKey||$('panel').open||e.target.tagName==='SELECT')return;
+   if(e.code==='KeyG')cycle(e.shiftKey);
+   if(e.code==='KeyE'&&mode===1)equipment.interact();
+   if(!selected)return;
+   if(e.code==='Escape')leaveEquipment();
+   if(e.code==='KeyP')document.body.classList.toggle('station-photo')
+  })
+ }
+ function clearTour(){leaveEquipment();nobEnd();choice='';eye=null;$('live').hidden=true;buttons.forEach(b=>b.classList.remove('on'))}
  function scenic(id){
   if(bench||!rail)return;
   if(id!=='H'){clearTour();setRoad(id==='F',id);change(1,false);freeView();$('rails').checked=$('buildings').checked=$('roads').checked=true;quality()}
@@ -696,9 +757,9 @@ function createCity(bundle, demo, startTime, buildings, network) {
   if(m!==2)free.textContent=p.name+' 周辺'
  }
  const wide=district?Atlas03({R:Region03,edge,district,move:enterArea,position:()=>{down.clear();return {x,y}}}):null;
- window.CityDemo={wide,light,fusion:()=>({tracks:track03?.stats(),boards:panels?.stats(),district:district?.stats(),core:core03.stats(),trains:railDetail?.stats(),time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
+ window.CityDemo={wide,light,equipment:equipment&&{visit:visitEquipment,stats:equipment.stats,leave:leaveEquipment},fusion:()=>({tracks:track03?.stats(),boards:panels?.stats(),district:district?.stats(),core:core03.stats(),trains:railDetail?.stats(),time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
   noboritoInfo:()=>({nob,fov:cam.fov,sight:cam.getWorldDirection(new V()).toArray(),walkPos,walkLength:walkDist.at(-1),walking,walkPause,night,views:nobViews,route:plaza?.route,busRoute:plaza?.busRoute,posts:garden?.posts,trees:garden?.trees,edges:garden?.edges,bays:garden?.bays,walk:walkPoints,eye:[cam.position.x,-cam.position.z,cam.position.y],yaw,pitch,steps:steps.at(-1),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls}),grade:land.grade,status:()=>({speedKmh,headingRad:yaw,eastTrip,driver,lamps:streets.lights.length,rail:rail?.status(),x,y,mode,choice,dist,paused,cross,grade:outside()?slope03():land.grade(x,y,yaw),integrity:integrity.stats})};
- if(real)window.RealCity=CityLink03.create({osm,network,region:Region03,status:()=>CityDemo.status(),time:()=>sky.current(),rail,surface:surface03,w});
+ if(real)window.RealCity=Object.freeze({...CityLink03.create({osm,network,region:Region03,status:()=>CityDemo.status(),time:()=>sky.current(),rail,surface:surface03,w}),stationAssets:window.StationKit03?.list,stationStatus:equipment?.stats});
  const phases=['軽量・静止','詳細・全景','旋回・移動','地上','追従'];
  let saved=null;
  function cancelTest(msg){

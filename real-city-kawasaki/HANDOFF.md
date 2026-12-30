@@ -1,3 +1,9 @@
+# 川崎版 0.3 Stations　試遊・受入待ち
+
+正本は dev/kawasaki の real-city-kawasaki/。直前の 0.3 は 5947d86ded8821c034e5300ac3b62d3d43a5c7d8 で保全。[駅設備](docs/stations03.md) と [復元・試験](docs/station-validation03.md) を優先。保全対象は現行44件。前版の試遊物と区別するため配布物名に Stations を付す。
+
+部品は川崎版内の StationKit03 として切り出した。十勝側やルートへの変更なし。第三者への配布と公開は素材台帳に沿って別途判断する。0.3 本体と追加試遊版は正式受入待ち。次の作業は [課題](BACKLOG.md) を参照。
+
 # 川崎版 0.3　試遊・受入待ち
 
 正本は dev/kawasaki の real-city-kawasaki/。0.2.4 の基準 4e9241869015c576db13714c86250f4d19db0d62、直前の0.2.4 SouthLight c6ff506b6b589a646cc9164d744ce4d0a72be074 を履歴と外部成果物で保全。訂正後の指定は南口の文字だけ夜間発光。北口発光は採用しない。0.2.4 と 0.3 は正式承認待ち。

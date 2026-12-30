@@ -33,6 +33,7 @@ Himeyama「南武線シミュレーター」 https://github.com/Himeyama/nambu-s
 app/noborito.js、app/noborito-inside.js、app/plaza.js、app/shops.js、scripts/build_shops.py を参照。
 0.2.4 は同作品の app/surface.js、light.js、blocks.js、props.js、cars.js、people.js、gait.js、facades.js、forest.js、city.js 等の技術を改変利用。
 0.3 は同作品 f55cace443171e3b6fa390d719c99397c9f08187 の都市データ、区画管理、E233系・小田急4000形を改変利用。
+駅設備は同版の app/wickets.js・sellers.js・passage.js・led.js・escalators.js を改変利用。各機の位置や台数、案内時刻は試遊用。
 広域地理情報は © OpenStreetMap contributors（ODbL 1.0）、国土交通省 PLATEAU 川崎市2022年・横浜市2024年（CC BY 4.0）、国土地理院 最適化ベクトルタイル・標高タイル・全国最新写真の派生データを加工。
 個別の許諾は一般向けの再配布許諾を意味しません。参照先の画像や店舗ロゴファイルは未収録。
 原写真や映像は含みません。個人試遊用です。出典と利用条件はファイルと一緒に保持してください。
@@ -44,6 +45,10 @@ readme="""URBAN DIORAMA　／　REAL CITY 0.3　試遊版
 ZIPを展開し、REAL-CITY-0.3-Play.html を Windows は Edge または Chrome、Mac は Chrome で開いてください。
 WebGL 対応のPC用です。インストール、Python、サーバー起動は不要です。
 Windowsで検証しました。Mac実機は未検証です。
+
+G で駅設備へ。Shift + G で逆順。駅名から移動先も選べます。Wで改札を通過。Sで後退。
+券売機へ → E で発券 → 改札へ。入場後は精算機を選べます。各操作は模擬です。
+エスカレーターは W で踏段に乗り、手を離します。P で表示切替、Esc で終了します。
 
 デッキから開始。Tキーで昼・夕暮れ・夜・朝を順に選択。「レイヤー」から時間帯と人・車の表示を選べます。
 下部の「③から出る」で駅構内から左右の出口へ向かいます。「① 店舗前」でスターバックスとの並び、「小下がり」で日高屋、「スタバ広場側」で2つ目の扉を確認できます。画面下のボタンで場所を選べます。

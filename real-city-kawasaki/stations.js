@@ -3,7 +3,7 @@
 'use strict';
 window.Stations=(()=>{
  const ids=[7653,7710,5967,6453,6963,5918,6191,6595,5517,5524,6538,7160,3406,3801,3867,4146,8437,8773];
- function create({T,scene,osm,H,w,buildings}){
+ function create({T,scene,osm,H,w,buildings,rail}){
   const B=buildings?.buildings||buildings;
   if(!B?.[7653]||B[7653][1][0]!==113.3||B[6538][1][0]!==-323.2) return {update(){}};
   const {max,min,sin,cos,hypot,PI}=Math;
@@ -12,6 +12,13 @@ window.Stations=(()=>{
   lit.side=T.DoubleSide;
   let batches,site;
   const luminous=[];
+  const halls=[],displays=[],live=!!window.StationSystems03;
+  function hall(id,f,floor){
+   halls.push({id,f:(u,v,h=0)=>f(u,v,h+floor)})
+  }
+  function board(id,a,b,clear,reverse){
+   displays.push({id,f:frame(...a,b[1]-a[1],a[0]-b[0]),clear,reverse})
+  }
   const art=window.StationArt.mount(T,worldPoint,sideFace);
   function worldPoint(a){return [a[0],a[2],-a[1]]}
   function sideFace(c,pts,k){face(c,pts,k)}
@@ -136,19 +143,19 @@ window.Stations=(()=>{
    }
    box(f,x,y,base+2.95,w-.65,.09,.048,light,2)
   }
-  function entryStairs(a,b,width,canopy=false){ // a at the upper landing
+  function entryStairs(a,b,width,canopy=false,walkWidth=width){ // a at the upper landing
    const len=hypot(b[0]-a[0],b[1]-a[1]),dz=b[2]-a[2],f=frame(...a,b[0]-a[0],b[1]-a[1]),n=Math.ceil(-dz/.176);
-   beam(f(0,0,-.42),f(len,0,dz-.42),width,steel,0,.6);
+   beam(f(0,0,-.42),f(len,0,dz-.42),walkWidth,steel,0,.6);
    for(let i=0;i<n;i++){
-    box(f,(i+.5)*len/n,0,dz*(i+1)/n-.25,len/n+.003,width,.25,i%9===0?gray:silver,1);
-    if(i%9===0)box(f,i*len/n+.04,0,dz*(i+1)/n,.06,width,.01,yellow,1)
+    box(f,(i+.5)*len/n,0,dz*(i+1)/n-.25,len/n+.003,walkWidth,.25,i%9===0?gray:silver,1);
+    if(i%9===0)box(f,i*len/n+.04,0,dz*(i+1)/n,.06,walkWidth,.01,yellow,1)
    }
    for(let y of [-width/2,width/2]){
     beam(f(0,y,-.43),f(len,y,dz-.43),.25,pale,0,1.15);
     walkwayRail(f,0,len,y,0,dz)
    }
    if(canopy){
-    walkwayRail(f,0,len,.19,0,dz);
+    if(walkWidth===width)walkwayRail(f,0,len,.19,0,dz);
     for(let y of [-width/2,width/2]){
      beam(f(0,y,3.5),f(len,y,dz+3.5),.22,silver,0,.35);
      for(let i=0;i<4;i++)box(f,i*len/3,y,dz*i/3,.16,.16,3.47,pale,1)
@@ -195,6 +202,11 @@ window.Stations=(()=>{
     }
     if(endOf(A.t))continue;
     const clear=mode==='od'?5.41:4.91;
+    if(live&&i===Math.floor(n*.20)-(Math.floor(n*.20)%2)+1&&Math.abs(A.b-A.a)>2.1){
+     const ways=left.concat(right||[]).map(i=>Number(String(osm.rails[i].id).replace(/^w/,'')));
+     const active=rail?.trains?.some(tr=>tr.spec.route.some(w=>ways.includes(Math.abs(w))));
+     board(mode,pos(A,.5,1.13),pos(B,.5,1.13),clear-1.13,!active)
+    }
     prism(0x767b80,rib(A,clear),rib(B,clear));
     if(i%2===0){
      beam(pos(A,.5,1.13),pos(A,.5,clear),.19,steel,0);
@@ -426,9 +438,11 @@ window.Stations=(()=>{
     box(f,x,-1.92,cz-.149,.59,.14,.059,light,2)
    }
    box(f,north?-3.185:0,0,-.76,north?3.168:.2,.36,3.75,north?0xfcf8ef:ivory,north?3:0);
-   box(f,0,3.94,-.6,9.2,.23,3.65,brown);
+   if(!live)box(f,0,3.94,-.6,9.2,.23,3.65,brown);
    box(f,0,1.3,-.54,9.13,6.47,.592,0xafa28e);
    const entryX=north?2.27:0;
+   if(live)hall(north?'north':'south',f,.056);
+   else{
    doors(f,entryX,3.28,.03,north?4.42:6.51,2.68,blue);
    for(let a=0;a<4;a++){
     const x=entryX+(a-1.5)*.94;
@@ -445,6 +459,7 @@ window.Stations=(()=>{
     box(f,x,-.129,1.076,.35,.044,.18,0x96bfce,1);
     box(f,x,-.109,.67,.37,.069,.078,charcoal,1);
     box(f,x,-.138,.81,.72,.151,.052,0x757a7c,1)
+   }
    }
    box(f,entryX,.4,.054,.23,4.9,.023,yellow,1);
    if(north){
@@ -561,7 +576,13 @@ window.Stations=(()=>{
    }
    for(let l of [0,47.2])box(f2,l,0,-.71,2.9,3.9,11.05,0xbfbcb4);
    entryStairs([-371.2,149.2,z+6.95],[-354.8,157.89,z+.16],2.7);
-   entryStairs([-349.18,107.52,z+6.95],[-364.93,105.83,z+.16],2.7);
+   // Lower flight feeds the paid side of the south gate behind the wall.
+   if(live){
+    const south=frame(-359.24,101.17,z,13.6,7.5);
+    const knee=south(4.53,7.76,3.11);
+    entryStairs([-349.18,107.52,z+6.95],knee,2.34);
+    entryStairs(knee,south(-2.74,7.76,.16),2.34)
+   }else entryStairs([-349.18,107.52,z+6.95],[-364.93,105.83,z+.16],2.7);
   }
   platform([49,54],[18],0,-446,-258,'yuen');
   platform([19],[55],0,-440,-253,'yuen');
@@ -601,18 +622,20 @@ window.Stations=(()=>{
    // Preserve the whole perimeter at concourse level with the highest roof on the centre block.
    const roof=level+B[7710][0],north=outline.slice(18).concat(outline.slice(0,8),[f(51.7,10),f(-18.4,10)]);
    slab(north,roof,roof-deck,0xb6b9b6);
-   for(const [from,to,h,y] of [[-18.4,0,14.6,-6.93],[0,36.5,15.25,0],[36.5,51.1,12.66,0],[51.1,64.75,12.66,.95]]){
-    let span=to-from,u=(from+to)/2,dh=h-d;
-    box(f,u,(10+y)/2,d,span,10-y,dh,0xdcddda);
+   const centre=live?[[0,14,15.25,0],[14,36.5,15.25,0]]:[[0,36.5,15.25,0]];
+   for(const [from,to,h,y] of [[-18.4,0,14.6,-6.93],...centre,[36.5,51.1,12.66,0],[51.1,64.75,12.66,.95]]){
+    const base=d+(live&&from===0?3.52:0);
+    let span=to-from,u=(from+to)/2,dh=h-base;
+    box(f,u,(10+y)/2,base,span,10-y,dh,0xdcddda);
     box(f,u,(10+y)/2,h,span+.21,10-y+.69,.33,ivory);
-    box(f,u,y-.125,d+.27,span,.25,dh-.38,glass);
-    for(let a=0;a<3;a++)box(f,u,y-.267,d+.26+a*(dh-.34)/3,span,.045,.08,silver,1);
+    box(f,u,y-.125,base+.27,span,.25,dh-.38,glass);
+    for(let a=0;a<3;a++)box(f,u,y-.267,base+.26+a*(dh-.34)/3,span,.045,.08,silver,1);
     const n=Math.ceil(span/1.56);
     for(let i=0;i<n;i++){
      const x=from+span*i/n;
-     box(f,x,y-.46,d+.22,.25,.69,dh-.23,ivory);
-     box(f,x+.21,y-.28,d+.24,.12,.10,dh-.28,0x536a73,1);
-     glassFront(f,x+.123+span/(2*n),y-.258,d+.27,span/n-.07,dh-.38,i%4===2?0x999e9b:0x8895a0,i%2===1?0x4e6983:0x5e7180)
+     box(f,x,y-.46,base+.22,.25,.69,dh-.23,ivory);
+     box(f,x+.21,y-.28,base+.24,.12,.10,dh-.28,0x536a73,1);
+     glassFront(f,x+.123+span/(2*n),y-.258,base+.27,span/n-.07,dh-.38,i%4===2?0x999e9b:0x8895a0,i%2===1?0x4e6983:0x5e7180)
     }
    }
    // Plinth, equipment room and stair cut-out facing the rotary.
@@ -664,18 +687,26 @@ window.Stations=(()=>{
     box(f,5+a*2,39,.23,.2,.8,16.84,ivory,1);
     for(let b of [7.61,11.54])box(f,5.98+a*2,39.16,b,1.74,.75,3.04,glass,1)
    }
+   if(live){
+    hall('jr',f,d+.045);
+    box(f,6.95,-.38,d+3.46,13.91,1.14,.67,0x495c66)
+   }else{
    box(f,6.95,-.38,d,13.91,1.14,4.13,0x495c66);
    doors(f,6.96,-1.001,d,13.32,3.67,yellow);
+   }
    sign(f,6.96,-1.047,d+3.73,8.36,1.03,'JR  登戸駅','Noborito Station','#ffffff','#237552');
    for(let i=0;i<5;i++){
     box(f,2+i*3.03,-1.17,d,.23,.25,3.46,pale,1);
     box(f,1.8+i*2.7,-1.29,d+3.08,2.63,.16,.06,light,2)
    }
    // Escalator and stairs on OSM ways 199094644 / 153685879.
-   entryStairs([131.07,515.78,deck],[147.77,507.21,level+.03],5.87,true);
-   const stair=frame(131.07,515.78,deck,16.70,-8.57);
-   beam(stair(0,1.64,.024),stair(18.76,1.64,level-deck+.04),2.62,0x59636b,1,.106);
-   for(let s of [.32,2.93])beam(stair(0,s,1.04),stair(18.76,s,level-deck+1.07),.155,charcoal);
+   // The moving pair flanks the middle stairs. Keep the original roof and outside rails.
+   entryStairs([131.07,515.78,deck],[147.77,507.21,level+.03],5.87,true,window.Escalator03?2.16:5.87);
+   if(!window.Escalator03){
+    const stair=frame(131.07,515.78,deck,16.70,-8.57);
+    beam(stair(0,1.64,.024),stair(18.76,1.64,level-deck+.04),2.62,0x59636b,1,.106);
+    for(let s of [.32,2.93])beam(stair(0,s,1.04),stair(18.76,s,level-deck+1.07),.155,charcoal);
+   }
    // Elevator with posts, shaft glazing, horizontal metal joints, and a pedestrian landing at deck level.
    const elevator=frame(127.6,513.1,level,34.9,-17.6);
    box(elevator,0,0,-.66,3.2,3.21,d+4.46,nightglass);
@@ -789,13 +820,21 @@ window.Stations=(()=>{
    }
    // Station entrance faces the pedestrian deck to JR.
    const f=frame(81.37,508.43,deck,10,16.3);
-   box(f,0,4.74,-.69,26.1,8.99,5.86,0x9aafb3);
+   if(live){
+    hall('od',f,.05);
+    for(const s of [-1,1])box(f,s*9.245,4.74,-.69,7.61,8.99,5.86,0x9aafb3);
+    box(f,0,4.74,3.01,10.9,8.99,2.16,0x9aafb3)
+   }else box(f,0,4.74,-.69,26.1,8.99,5.86,0x9aafb3);
    for(let i=-6;i<=6;i++){
     const x=i*2;
-    box(f,x,.12,0,.08,.32,5.13,silver,1);
-    box(f,x+.95,.1,.15,1.82,.27,4.98,i%2?0x99aeb5:0xb2c7c8)
+    if(!live||Math.abs(x)>5.45)box(f,x,.12,0,.08,.32,5.13,silver,1);
+    if(!live||Math.abs(x+.95)>5.45)box(f,x+.95,.1,.15,1.82,.27,4.98,i%2?0x99aeb5:0xb2c7c8)
    }
-   for(let j=0;j<5;j++)box(f,0,-.086,1.17*j,26.02,.19,.084,steel,1);
+   for(let j=0;j<5;j++){
+    if(j<3&&live)for(const s of [-1,1])box(f,s*9.245,-.086,1.17*j,7.61,.19,.084,steel,1);
+    else box(f,0,-.086,1.17*j,26.02,.19,.084,steel,1)
+   }
+   if(!live){
    // Gates seen through the lower entrance. Leave the dark openings readable.
    box(f,0,-.211,.026,10.95,.101,3.16,0x24292a,1);
    box(f,0,-.351,2.523,10.95,.235,.147,0xb7b3a8,1);
@@ -806,9 +845,10 @@ window.Stations=(()=>{
    for(let a of [-2.59,.07,3.109])box(f,a,-.57,2.373,1.891,.11,.047,light,2);
    for(let a of [-3.86,-1.93,0,1.93,3.86])box(f,a,-.478,1.86,.76,.192,.397,0x172429,1);
    for(let j=0;j<8;j++)box(f,-3.85+1.101*j,-1.04,2.547,.59,.069,.042,light,2);
+   }
    for(let a of [-3.64,3.64])box(f,a,-2.585,.034,.234,4.278,.033,0xb99538,1);
    box(f,0,-.55,3.03,11.1,.83,1.64,ivory);
-   for(let i=0;i<6;i++){
+   if(!live)for(let i=0;i<6;i++){
     let x=(i-2.5)*1.49;
     box(f,x,-1.38,0,.28,1.23,.87,steel,1);
     box(f,x,-1.38,.87,.31,1.27,.09,blue,1);
@@ -963,13 +1003,15 @@ window.Stations=(()=>{
    box(g,9.58,3.563,.85,3.62,.12,1.83,glass,1);
    for(let j=0;j<3;j++)box(g,7.71+j*1.82,3.48,.82,.082,.13,1.91,post,1);
    box(g,9.49,3.39,.93,3.78,.53,.096,silver,1);
-   for(let j=0;j<3;j++){
+   if(live)hall('shuku',g,.246);
+   else for(let j=0;j<3;j++){
     const u=12.17+j*1.08;
     box(g,u,3.54,.66,.92,.36,1.54,silver,1);box(g,u,3.33,1.31,.71,.073,.52,0x325661,1);
     box(g,u,3.331,.96,.62,.068,.11,0x253734,1);box(g,u,3.34,2.051,.82,.063,.084,green,1)
    }
    box(g,13.04,3.48,2.28,3.36,.08,.73,ivory,1);
    for(let j=0;j<6;j++)box(g,13.09,3.42,2.41+.083*j,2.97,.03,.034,j===4?green:0x888b86,1);
+   if(!live){
    for(let j=0;j<5;j++){
     let u=1.3+j*1.28;
     box(g,u,5.5,.20,.37,1.52,.94,0x393c39,1);
@@ -981,6 +1023,7 @@ window.Stations=(()=>{
     const u=1.94+j*1.28;
     box(g,u,5.57,.376,.835,.071,.443,0x36423d,1);
     box(g,u,5.519,.71,.072,.053,.075,green,2);
+   }
    }
    box(g,.21,6.86,.15,.21,12.02,3.54,0xc6beb0,1);
    box(g,.33,4.46,1.01,.054,4.37,1.76,0x8b9594,1);
@@ -1039,6 +1082,7 @@ window.Stations=(()=>{
       beam(A(.979),A(.979,1.11),.077,silver)
      }
      if(a<(up?-58.6:-.97)||b>(up?59:118.8)||a<37&&b>16.4)continue;
+     if(live&&a<=(up?-13:48)&&b>(up?-13:48))board('shuku',A(.42),D(.42),3.42,up);
      const underside=q=>[q(-.104,3.32),q(1.03,3.58),q(1.03,3.76),q(-.104,3.52)];
      prism(0x919394,underside(A),underside(D));
      beam(A(.01,3.31),D(.01,3.31),.135,ivory,1,.217);
@@ -1104,7 +1148,7 @@ window.Stations=(()=>{
     s.near.visible=hypot(a.x-s.x,-a.z-s.y,a.y-25)<(full?610:290)
    }
   }
-  return {update,views:art.views}
+  return {update,views:art.views,halls,displays}
  }
  return {ids,create}
 })();
