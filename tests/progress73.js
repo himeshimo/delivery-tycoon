@@ -19,9 +19,9 @@ assert.match(bid(),/8分経過/);assert.match(bar(),/track73 flow/);assert.doesN
 click('speed',1);ms(570);click('speed',0);assert.equal(G.day(s).wait73,9);
 click('open','break');click('nap',30);assert.equal(s.session.idleSince,undefined);
 click('finishActivity');assert.equal(G.day(s).wait73,9);assert.equal(s.session.idleSince,s.t);
-scene('tri');assert.match(bid(),/受取 受取×2 お届け1 お届け2 お届け3/);
-scene('C');assert.match(bid(),/受取 受取 お届け1 お届け2/);
-scene('plus');click('accept');assert.match(bid(),/追加込み.*お届け1.*お届け2/);
+scene('tri');assert.match(bid(),/配達工程 0 \/ 5 完了 1 受取 .*2 受取 ×2 .*3 お届け .*4 お届け .*5 お届け/);
+scene('C');assert.match(bid(),/配達工程 0 \/ 4 完了 1 受取 .*2 受取 .*3 お届け .*4 お届け/);
+scene('plus');click('accept');assert.match(bid(),/追加込み.*お届け .*お届け /);
 function reload(){click('open','settings');click('save',1);click('load',1);return read()}
 for(let [k,d] of [['instant',1650],['cooked',1200],['door',1250]]){
  s=scene(k);let t=s.t,day=G.day(s),gross=day.gross,count=day.count,w=s.weekCounts[0];
@@ -46,8 +46,8 @@ assert.match(bid(),/残り 58分/);click('finishActivity');assert.doesNotMatch(b
 click('toPlan');assert.equal(s.t,990);assert.equal(s.mode,'home');
 click('open','scenes');click('mission','F');click('kitchen',7);
 if(read().prompt)click('resolve','wait');
-assert.doesNotMatch(bid(),/受取×2|お届け2/);
-assert.match(bid(),/お届け1/);
+assert.doesNotMatch(bid(),/受取 ×2|3 お届け/);
+assert.match(bid(),/2 お届け/);
 scene('F');click('open','home');get('picked').value='18:30';click('timepick','watchSleep');
 assert.match(bid(),/就寝中/);click('finishActivity');assert.equal(read().t,1110);
 const old=require('./controls')(true,{release72:true,observe:true});

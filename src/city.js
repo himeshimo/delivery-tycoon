@@ -875,7 +875,7 @@
         reserve(x,y,27,27);
         circle(x,y,13.5,'#071628');circle(x,y,11.4,col);
         c.font='900 13px '+cssFont;c.fillStyle='#091727';c.textAlign='center';c.textBaseline='middle';
-        c.fillText(String(i+1),x,y+.5);
+        c.fillText(String(stop.number??i+1),x,y+.5);
       }
     }
     function house(tx){

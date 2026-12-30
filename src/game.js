@@ -501,7 +501,7 @@ function completeStop(s){
   return;
  }
  s.job.leg73=s.t;
- (s.job.done73??=[]).push({type:b.type,qty:b.ids.length});
+ (s.job.done73??=[]).push({type:b.type,qty:b.ids.length,node:b.node,store:b.store,ids:b.ids.slice()});
  const items=s.job.orders.filter(o=>b.ids.includes(o.id));
  if(b.type==='pickup'){
   for(const o of items){o.picked=true;o.hour=Math.floor(s.minute/60)}
@@ -678,7 +678,7 @@ function view(s,selected=null,mode='demand',compare=null){
  const trip=steps.length?T.itinerary(s,steps,s.routeMode):{nodes:[],minutes:0,km:0};
  const alt=s.reroute&&!compare?s.reroute.alternative:compare&&steps.length&&compare!==s.routeMode?(preview?T.plan(s,s.offer.orders,compare):T.itinerary(s,steps,compare)):null;
  return {t:s.t,weather:s.weather,wind:s.wind,leg:s.leg,pos,mode,selected,markets:D.zones.map(z=>M.read(s,z.id)),preview,minute:s.minute,rain:s.rain,vehicle:s.vehicle,
-  routeMode:s.routeMode,steps,altRoute:alt?[pos,...alt.nodes.map(n=>D.nodes[n])]:[],route:steps.length?[pos,...trip.nodes.map(n=>D.nodes[n])]:[],stops:steps.map(b=>({...D.nodes[b.node],type:b.type})),trip};
+  routeMode:s.routeMode,steps,altRoute:alt?[pos,...alt.nodes.map(n=>D.nodes[n])]:[],route:steps.length?[pos,...trip.nodes.map(n=>D.nodes[n])]:[],stops:steps.map((b,i)=>({...D.nodes[b.node],type:b.type,number:i+1+(!preview&&s.job?(s.job.done73?.length||0):0)})),trip};
 }
 function encode(s){return JSON.stringify(s)}
 function migrate(old){
@@ -871,7 +871,7 @@ function decode(str){
   }
   for(const o of s.job.orders)if(o.done)done.push({type:'drop',qty:1});
  }
- if(s.job&&!list(s.job.done73,null,x=>x&&['pickup','drop'].includes(x.type)&&int(x.qty,1,3)))fail();
+ if(s.job&&!list(s.job.done73,null,x=>x&&['pickup','drop'].includes(x.type)&&int(x.qty,1,3)&&(x.node==null||idx(x.node,D.nodes))&&(x.store==null||idx(x.store,M.stores))&&(x.ids==null||list(x.ids,x.qty,id=>int(id,1)))))fail();
  if(s.session?.idleSince!=null&&!int(s.session.idleSince,0,s.t)||day(s).wait73!=null&&!int(day(s).wait73,0,day(s).work))fail();
  if(s.clock73&&(!int(s.clock73.start,0,s.t)||!['body','mind','hunger','sleepy'].every(k=>Number.isFinite(s.clock73[k]))))fail();
  if(!s.steps.every(b=>b.from73==null||int(b.from73,0,s.t))||s.leg?.held73!=null&&!int(s.leg.held73,0,999))fail();

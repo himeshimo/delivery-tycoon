@@ -22,7 +22,7 @@ function persist(slot){
 
  const prefs={recap:false,fx:!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches),offer:false,cook:true,traffic:true,fatigue:true,rest:false,home:false,goal:false,market:false,announce:false,quest:false,silent:false,rain:false};
 
- const R=D.rhythm,stream=R.feed();
+ const R=D.rhythm,stream=D.notification.queue();
  const savedReading=load('reading');
  let reading=Object.hasOwn(D.reading,savedReading)?savedReading:'clear',shownTrip;
  const wallMs=()=>view73.wallTime(s,reading,pace()||1,shownTrip);
@@ -109,10 +109,10 @@ function drawMap(v){
  '<p>1分の受信率 '+pct(m.frequency)+'　複数件 '+pct(m.multi)+'　滞留 '+m.backlog.toFixed(1)+'</p><p>需要 '+m.trend+' ・ 単価 '+m.priceTrend+'</p>'+(m.restriction?'<p class="orange">'+m.restriction+'</p>':'')+
  '<div class="row">'+btn('open','営業 '+m.open+'店','stores')+btn(s.mode==='home'?'depart':'move',s.loc===target?'現在地':(s.mode==='home'?'出発 ':s.offer?'見送り・移動 ':'移動 ')+trip.km.toFixed(1)+'km・'+Math.ceil(trip.minutes)+'分',z,'primary grow',!['idle','home'].includes(s.mode)||s.loc===target||!!s.prompt||s.mode==='home'&&Math.max(s.body,s.sleepy)>=100)+'</div>');
 }
-function routeList(steps){
+function routeList(steps,offset=0){
  return '<div class="route-list">'+steps.map((b,i)=>{
  const pickup=b.type==='pickup';
- return '<div class="'+b.type+'"><i>'+(i+1)+'</i><span>'+(pickup?M.stores[b.store].name:D.address(b.node))+'</span><small>'+(b.type==='move'?'目的地':pickup?'受取'+(b.ids.length>1?' ×'+b.ids.length:''):'お届け')+'</small></div>'
+ return '<div class="'+b.type+'"><i>'+(i+1+offset)+'</i><span>'+(pickup?M.stores[b.store].name:D.address(b.node))+'</span><small>'+(b.type==='move'?'目的地':pickup?'受取'+(b.ids.length>1?' ×'+b.ids.length:''):'お届け')+'</small></div>'
  }).join('')+'</div>';
 }
 function decision(){
@@ -137,7 +137,7 @@ const delays=j=>{
 let compare=null;
 function navigation(){
  html('nav',Object.keys(menu).slice(0,9).map(key=>btn('open',I(menu[key][1],17)+menu[key][0],key,key==='map'?'active':key==='news'&&s.logs.some(e=>e.t>lastNews&&e.kind==='warn')?'badge':'')).join('')+
- `<span class="version">PROTOTYPE <b>0.7.3a</b></span>`);
+ `<span class="version">PROTOTYPE <b>0.7.3b</b></span>`);
 }
 function strategy72(){
  const l=D.living,h=G.day(s),a=l.agenda(s),base=l.styles[s.style];
@@ -265,7 +265,7 @@ function dock(v,risk,back){
   out=D.routePrompt(s,r,{btn,km,yen,status});
  }else if(s.prompt){
   kind='decide';
-  out=(b&&j&&s.prompt==='incident'?view73.action(s,t):'')+'<div class="incident">'+decision()+'</div>';
+  out=(b&&j&&s.prompt==='incident'?view73.layout(s,t):'')+'<div class="incident">'+decision()+'</div>';
  }else if(!s.ready)out=link('intro','出発の準備へ','primary');
  else if(selected!=null&&(home||s.mode==='idle')){
   const a=D.zones[selected],l=v.markets[selected],u=T.path(s,s.loc,9*selected+4);
@@ -292,12 +292,13 @@ function dock(v,risk,back){
   out+=actions((!count?link('apps','アプリを選ぶ','primary'):paceBtn)+showLoc+link('break',ico('cup','休憩'))+goHome);
  }else if(b){
   const wait=b.type==='pickup'&&b.remaining>1;
-  out=view73.whole(s,t)+view73.action(s,t);
+  out=j?'':view73.action(s,t);
   if(j){
    const open=j.orders.filter(o=>!o.cancelled),remain=open.filter(o=>!o.done).reduce((a,o)=>a+o.pay,0);
    const rate=yen(60*open.reduce((a,o)=>a+o.pay,0)/Math.max(1,s.t-j.start+t.minutes));
    out+=`<div class="split73 sub73"><span>残り報酬 ${yen(remain)}</span><span>予想時給 ${rate}</span></div>`;
   }else out+=s.session.forced?'<div class="orange">疲労限界 ・ 受信停止中</div>':G.online(s)?view73.waiting(s):'<div class="pHint">オフライン</div>';
+  if(j)out=view73.layout(s,t,out);
   out+=D.roadNotice(s);
   if(wait||b.type==='pickup'&&b.remaining===1&&b.spent)out+=(wait?Y.review(s,true):'')+actions((wait?btn('kitchen','調理待ちを再判断','review'):'')+btn('finishCooking','受け取りまで進める'));
   else out+=actions(j?link('trips','配達履歴')+btn('return',s.returnNext?'帰宅予約を解除':'完了後に帰宅を予約','',s.returnNext?'warn':''):
@@ -308,7 +309,17 @@ function dock(v,risk,back){
     actions(btn('resume','切り上げる')+(!s.session&&D.living.agenda(s).next&&(!D.living.agenda(s).active||s.receipt&&D.living.agenda(s).next?.resume)?btn('toPlan','稼働予定までスキップ'):link('special','臨時クエスト'))+btn('finishActivity','完了まで進める','','primary'));
  }
  $('dock').className='state-'+kind+(s.offer&&M.value(s,s.offer,T.plan(s,s.offer.orders)).hot?' boom':'');
- html('bid',(!s.offer&&!s.reroute&&!b?.visit&&!view73.site(s)?.visit?onSite72(b):'')+out);
+ const priorList=$('bid').querySelector?.('.process-scroll73'),priorStop=priorList?.querySelector('[aria-current="step"]')?.dataset.stop,priorTop=priorList?.scrollTop||0;
+ html('bid',(!s.job&&!s.offer&&!s.reroute&&!b?.visit&&!view73.site(s)?.visit?onSite72(b):'')+out);
+ const list=$('bid').querySelector?.('.process-scroll73'),current=list?.querySelector('[aria-current="step"]');
+ if(list&&current){
+  list.scrollTop=priorTop;
+  if(current.dataset.stop!==priorStop){
+   const frame=list.getBoundingClientRect(),row=current.getBoundingClientRect();
+   if(row.bottom>frame.bottom)list.scrollTop+=row.bottom-frame.bottom;
+   if(row.top<frame.top)list.scrollTop-=frame.top-row.top;
+  }
+ }
  $('bid').style.animationPlayState=speed&&!modal&&!s.prompt&&!s.reroute&&!grace?'running':'paused';
  view73.paint(credit);
 }
@@ -319,7 +330,7 @@ function secondary(v,risk,back){
  html('status6',`<span>${I('pin',15)} ${D.zones[z].name}</span><b>${state}</b>`);
  html('risk',btn('open',`<b style="color:${tints[risk.level]}">${risk.label}</b><small>${risk.reason} ・ 限界目安 ${hh(risk.mins)}</small>`,'home','risk6')+`<div class="clocks6">${[['起床後',s.t-s.lastWake],['累計',s.dutyMin],['連続',s.streakMin],['休憩',s.breakMin]].map(([a,x])=>`<span>${a}<b>${hh(x)}</b></span>`).join('')}</div>`);
  html('back',`<div class="row"><b>${I('home',15)} 桜凪町まで</b><strong class="${back.minutes>=35?'orange':''}">${km(back.km)} ・ ${back.minutes}分</strong></div>`);
- let info=s.job&&!s.offer?delivery(s.job,t)+routeList(s.steps):'';
+ let info=s.job&&!s.offer?delivery(s.job,t)+(s.reroute?routeList(s.steps,s.job.done73?.length||0):''):'';
  if(!info&&s.mode==='home')info=`<div class="pWindow">${H.windowArt(s)}</div>`;
  const warning=s.offer&&s.flow.find(f=>f.t===s.t&&['fatigue','forced','restriction'].includes(f.type));
  if(warning)info+=btn('open',warning.text,'moments','link orange');
@@ -366,14 +377,14 @@ function notices(){
 function animateCity(){city.draw(annotate(G.view(s,selected,layer,compare)))}
 
 function present(ms=0){
- const item=stream.tick(ms,!!(s.offer||s.prompt||s.reroute));
+ const {item,phase}=stream.tick(ms,s.t),m=$('moment');
  if(item!==visible){
   visible=item;
-  const m=$('moment');
-  m.innerHTML=item?`<div style="--tint:${item.tint}"><b>${item.caption}</b><span>${item.text}</span></div>`:'';
-  m.className=item?`${prefs.fx?'animate':'still'} ${item.priority>1?'accent':''} ${item.kind==='goal'?'victory':''}`:'';
-  if(item&&!item.played&&item.sound){sound(item.sound);item.played=true}
+  const esc=D.notification.esc;
+  m.innerHTML=item?`<div class="notice73b" style="--tint:${item.tint}"><span class="notice-icon73b">${item.icon}</span><div class="notice-copy73b"><div class="notice-meta73b"><span>${esc(item.source)}</span><time>${D.clock(item.t)}</time></div><b>${esc(item.caption)}</b><span class="notice-description73b">${esc(item.text).replaceAll('&lt;br&gt;',' ・ ')}</span></div></div>`:'';
+  if(item?.sound)sound(item.sound);
  }
+ m.className=item?'notice-'+phase+(prefs.fx?'':' notice-static'):'';
  if(dispatchMs>0){
   dispatchMs=Math.max(0,dispatchMs-ms);
   if(!dispatchMs||!s.offer)clearArrival();
@@ -382,9 +393,9 @@ function present(ms=0){
 function clearArrival(){
  dispatchMs=0;$('dispatch').innerHTML='';$('field').style.boxShadow='';
 }
+// Routine action confirmations remain in the central dock, NEWS or the toast.
 function lead(caption,text,tint='#bffc62',urgent=false,kind='',tone=''){
- stream.push({caption,text,tint,kind:kind||(urgent?'incident':'hint'),sound:tone});
- present();
+ if(tone)sound(tone);
 }
 function arrival(){
  const o=s.offer,p=M.platforms[o.p],value=M.value(s,o,T.plan(s,o.orders));
@@ -413,25 +424,43 @@ function checkWeek(){
  if(!modal&&needsWeek()){setSpeed(0);open('weekly')}
 }
 
-function signal(e){
- if(!e)return;
- const captions={newQuest:'クエスト発表',questStart:'クエスト開始',questDeadline:'締切間近',questEnd:'クエスト終了',kitchen:'店舗からの連絡',goal:'目標達成',surge:'市況上昇',cool:'市況に変化',forced:'稼働限界',fatigue:'コンディション',restriction:'交通規制',congestion:'混雑情報',quest:'週間クエスト',questWin:'クエスト達成',traffic:'迂回案',delay:'走行中の遅れ',home:'帰りどき',rest:'ひと休み',again:'あと1件を完了',recap:'おかえりなさい',rain:'WEATHER UPDATE',phase:e.data?.en,silent:'受信状況',far:'帰路に注意',week:'新しい週',wake:'おはようございます'};
- const goal=e.type==='goal',good=goal||['newQuest','questWin','surge','recap'].includes(e.type);
+function signal(e,defer=false){
+ if(!e||!D.notification.allowed.has(e.type))return;
+ const d=e.data||{};
+ if(e.type==='phase'&&!d.name?.includes('ピーク'))return;
+ if(e.type==='fatigue'&&!d.interrupt)return;
+ const captions={newQuest:'クエスト発表',questStart:'臨時クエスト開始',questDeadline:'締切間近',questEnd:'クエスト終了',goal:'目標達成',surge:'市況上昇',cool:'市況に変化',forced:'稼働限界',fatigue:'強い疲労',restriction:'交通規制',congestion:'混雑情報',quest:'週間クエスト',questWin:'クエスト達成',home:'帰りどき',rest:'ひと休み',rain:'WEATHER UPDATE',phase:d.name,demand:'注文需要が増加',far:'帰路に注意',schedule:'稼働予定時刻',hunger:'空腹に注意'};
+ const goal=e.type==='goal',good=goal||['newQuest','questWin','surge'].includes(e.type);
  const important=R.importance[e.type]>1;
- const d=e.data;
- const text=goal?`${d.name} ${yen(d.gross)}　${d.pct}%<br>${D.clock(e.t)} 達成 ・ 稼働 ${hh(d.work)}`:e.text;
- const tint=good?'#ffdb82':e.type==='rain'?'#87cdff':important?'#ffac80':'#9bd9f8';
- lead(goal?'★ 目標達成':captions[e.type]||'青凪市',text,tint,important,e.type,goal?'goal':e.type==='newQuest'?'quest':good?'pay':important?'tap':'');
+ const text=goal?`${d.name} ${yen(d.gross)}　${d.pct}% ・ ${D.clock(e.t)} 達成 ・ 稼働 ${hh(d.work)}`:e.text;
+ const platform=Number.isInteger(d.p)?d.p:['quest','questWin'].includes(e.type)&&!d.sleep?0:null;
+ const p=M.platforms[platform],weather=e.type==='rain',traffic=['restriction','congestion','far'].includes(e.type),market=['phase','surge','cool','demand'].includes(e.type);
+ const source=p?.name||(weather?'天気情報':traffic?'交通情報':market?'青凪市 市場':e.type==='newQuest'?'配達アプリ':'ライフ・稼働');
+ const icon=p?`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${logoPaths[platform]}"/></svg>`:I(weather?'cloud':traffic?'map':market?'chart':goal?'flag':'clock',22);
+ const tint=p?.color||(good?'#ffdb82':weather?'#87cdff':important?'#ffac80':'#9bd9f8');
+ const q=s.special?.list.find(q=>q.id===d.id);
+ stream.push({caption:captions[e.type]||'青凪市',text,tint,kind:e.type,source,icon,t:e.t,key:e.id!=null?'event:'+e.id:undefined,
+  group:['rain','phase','surge','cool','demand','fatigue','congestion'].includes(e.type)?e.type+'|'+(d.z??''):undefined,
+  expires:q&&['newQuest','questStart','questDeadline'].includes(e.type)?q.end:undefined,
+  sound:goal?'goal':e.type==='newQuest'?'quest':good?'pay':important?'tap':''},s.t);
+ if(!defer)present();
 }
 function announce(events){
- // Events are newest first. After long jumps only show the latest weather/phase and market observation.
- const seen=new Set(),chosen=[];
- for(const e of events){
-  if(e.type==='recap'&&prefs.recap&&s.ended)continue;
-  if(!['goal','questWin','restriction','forced'].includes(e.type)&&seen.has(e.type))continue;
-  seen.add(e.type);chosen.push(e);
+ // Existing history remains authoritative. Queue only recent, significant observations.
+ for(const e of [...events].sort((a,b)=>a.t-b.t||a.id-b.id))signal(e,true);
+ present();
+}
+function contextNotices(prev,hunger,plan){
+ const recent=s.lastPulse;
+ if(recent?.t>prev&&recent.key?.startsWith('demand'))signal({type:'demand',t:recent.t,text:recent.text});
+ if(s.session&&hunger<80&&s.hunger>=80){
+  const text='空腹が強くなっています。食事・休憩を検討してください。';
+  D.log(s,text,'warn');signal({type:'hunger',t:s.t,text});
  }
- for(const e of chosen.reverse().sort((a,b)=>(R.importance[b.type]||1)-(R.importance[a.type]||1)))signal(e);
+ if(plan!=null&&prev<plan&&s.t>=plan&&!s.session&&s.t-plan<=45){
+  const text='稼働予定の時刻になりました。出発・予定変更は自由です。';
+  D.log(s,text);signal({type:'schedule',t:plan,text});
+ }
 }
 const category={newQuest:'announce',questStart:'announce',questDeadline:'quest',restriction:'traffic',traffic:'traffic',far:'fatigue',fatigue:'fatigue',cool:'market',surge:'market',questWin:'quest',quest:'quest',rain:'rain',silent:'silent',rest:'rest',home:'home',goal:'goal'};
 function pauseAt(e){
@@ -444,7 +473,7 @@ function advance(jump=false,finish=false,boundary=null){
  if(!s.ready){open('intro');return}
  if(needsWeek()){checkWeek();return}
  if(s.offer||s.prompt||s.reroute)return;
- const before=s.mode,last=s.last,prev=s.t,seq=s.flowSeq,passive=['sleep','rest','nap','break','wait','hobby','return'].includes(before);
+ const before=s.mode,last=s.last,prev=s.t,priorHunger=s.hunger,priorPlan=!s.session?D.living.agenda(s).next?.from:null,seq=s.flowSeq,passive=['sleep','rest','nap','break','wait','hobby','return'].includes(before);
  let seen=seq,stop=false,autoCook='',autoRoute='';
  const inspect=()=>{
   if(!jump&&s.prompt==='incident'&&!prefs.cook){
@@ -471,7 +500,7 @@ function advance(jump=false,finish=false,boundary=null){
  mutated=true;
  const news=s.flow.filter(e=>e.id>seq),highlight=news[0];
  if(before!==s.mode)breathing('after');
- announce(news);
+ announce(news);contextNotices(prev,priorHunger,priorPlan);
  if(s.offer){
   selected=null;compare=null;arrival();$('rail').scrollTop=0;
   lastSaveSecond=-1;setSpeed(prefs.offer||stop?0:speed||lastSpeed);
@@ -503,7 +532,7 @@ function consume(now=performance.now()){
 
 setInterval(()=>{
  const now=performance.now(),elapsed=now-clockStamp;
- if(!modal&&!document.hidden)present(Math.max(0,now-bannerTime));
+ present(Math.max(0,now-bannerTime));
  bannerTime=now;
  if(s.offer){consume(now);return}
  clockStamp=now;
@@ -575,7 +604,7 @@ function command(a,v,watch=false){
  if(a==='confirmQuest')showReceipt();
  if(a==='accept'||a==='depart')sound('tap');
  if(['accept','depart','move','return','resolve','advice','reroute'].includes(a)){
-  stream.dismiss(['hint','incident','traffic','silent','rest','home','again']);present();
+  present();
  }
  if(a==='start'){setSpeed(0);lead('おはようございます',D.clock(s.t)+' 起床　'+D.living.styles[s.style].name+' ・ 予定は自由に変更できます。')}
  if(a==='confirmQuest')setSpeed(0);
@@ -671,11 +700,11 @@ function execute(a,v){
   if(modal)open(modal,true);draw();return;
  }
  if(a==='toPlan'){
-  const old=s.t,marker=s.flowSeq,jump=G.toPlan(s,true);
+  const old=s.t,marker=s.flowSeq,priorHunger=s.hunger,priorPlan=D.living.agenda(s).next?.from,jump=G.toPlan(s,true);
   if(!jump)return;
   setSpeed(0);grace=0;
   const msg=jump.reason+(jump.reached?'':' ・ 再度押すと再開');
-  announce(s.flow.filter(e=>e.id>marker&&e.type==='newQuest'));
+  announce(s.flow.filter(e=>e.id>marker));contextNotices(old,priorHunger,priorPlan);
   credit=0;notify(msg);checkWeek();checkpoint();draw();summary73('自由時間',old);return;
  }
  if(a==='finishActivity'){if(s.until>s.t&&!s.offer&&!s.prompt){advance(true,true);draw()}return}

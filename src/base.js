@@ -2,7 +2,7 @@
 (() => {
 const D=globalThis.DT={};
 D.config={
- version:7,release:'0.7.3a',decisionSec:20,phoneSeconds:5,silence:[10,25,45],home:49,seed:77123,offerMinutes:5,phoneExtension:3,maxOrders:3,
+ version:7,release:'0.7.3b',decisionSec:20,phoneSeconds:5,silence:[10,25,45],home:49,seed:77123,offerMinutes:5,phoneExtension:3,maxOrders:3,
  handoff:2,shortShift:90,delay:60,break:30,hobby:120,rest:60,
  goals:[13000,75000,300000],lateChance:.13,lateMax:9,logLimit:160,
  vehicleSpeed:[1,2],msPerMinute:560,returnBreak:20,nearerKm:.2,maxSaveDays:36500,

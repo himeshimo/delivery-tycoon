@@ -81,7 +81,7 @@
     card('交通規制・制度',`<p>${D.zones.map(z=>{const r=M.read(s,z.id).restriction;return r?z.name+'　'+r:''}).filter(Boolean).join('<br>')||'現在、特別な規制はありません。'}</p><p>${s.day<7?'初期料金で稼働中。22時〜翌5時は深夜料金です。':M.policy(s.day).notice}</p><p>GO EATS　${rank.name} ・ ${rank.benefit}</p>`))+
     card('市況一覧',`<div class="market-table"><div><b>地区</b><b>需要</b><b>競合</b><b>受信率</b><b>単価</b><b>複数件</b><b>状況</b></div>`+D.zones.map(a=>{const m=M.read(s,a.id);return `<div><b>${a.name}</b><span>${m.demand.toFixed(2)}</span><span>${m.supply.toFixed(2)}</span><span>${Math.round(m.frequency*100)}%</span><b class="${m.surge?'orange':''}">×${m.price.toFixed(2)}</b><span>${Math.round(m.multi*100)}%</span><span>${m.hint||m.trend}</span></div>`}).join('')+'</div><p>需要・競合は1.00を基準にした指数です。受信率は待機設定による1分間の推定値、複数件は通常オファー内の割合です。</p>')+
     card('イベント履歴',s.logs.map(e=>`<div class="newsline ${e.kind}"><time>${eventTime(e.t)}</time><span>${e.text}</span></div>`).join(''));
-  case 'settings':return `<div class="row"><h3>DELIVERY TYCOON</h3>${chip('PROTOTYPE 0.7.3a')}</div>`+
+  case 'settings':return `<div class="row"><h3>DELIVERY TYCOON</h3>${chip('PROTOTYPE 0.7.3b')}</div>`+
    X.tempo(u)+card('プレイ設定',row('配達完了・待機中の見送りで自動停止',btn('autoPause',u.autoPause?'オン':'オフ'))+row('効果音',btn('audio',u.audioOn?'オン':'オフ'))+row('オファーの判断時間（実時間 8〜90秒）',input('timerSeconds',s.decisionSec,8,90)+btn('timerSetting','適用','','',!!s.offer||!!s.prompt))+'<p>受信中は街の時刻が止まります。速度にかかわらず実時間で進み、Space と詳細画面で停止します。高性能スマホでさらに5秒延長。受信中は変更できません。</p>')+
    card('セーブ・ロード',`<p>${u.storageWarn?'自動保存が使えない可能性があります。':'このブラウザに保存されます。'}ファイルの移動や端末の変更前には JSON を書き出してください。0.1〜0.7.2のJSONも読み込めます。</p>`+['auto',1,2,3].map(k=>{
      const raw=load(k);let desc='空きスロット',ok=false;

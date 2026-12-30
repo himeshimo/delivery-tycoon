@@ -52,3 +52,54 @@
  #bid .site72{margin:0 0 4px}
 }
 @media(prefers-reduced-motion:reduce){#bid .flow i,#bid .recap73 i{animation:none}#bid .track73 i{transition:none}}
+
+/* 0.7.3b: only the lower delivery panel; extra stops scroll in place. */
+#bid .process-grid73{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:start}
+#bid .process-action73{min-width:0}
+#bid .process73{min-width:0;padding:0 0 0 8px;border-left:1px solid #34495c}
+#bid .process-head73{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px;margin:0 0 4px}
+#bid .process-head73 span{color:#b6cadd;font-size:11px;white-space:nowrap}
+#bid .process-scroll73{height:112px;overflow:auto;scrollbar-width:thin;display:grid;gap:3px}
+#bid .process-row73{--stop:#60d9ee;display:grid;grid-template-columns:20px minmax(0,1fr);gap:5px;align-items:start;border:1px solid transparent;border-radius:5px;padding:3px 4px;background:#152536}
+#bid .process-row73.drop{--stop:#ffc259}
+#bid .process-row73 i{font-style:normal;font-weight:900;font-size:12px;background:var(--stop);color:#091727;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
+#bid .process-row73 div{display:grid;min-width:0;gap:1px}
+#bid .process-row73 small{color:var(--stop);font-size:10px;line-height:1.1}
+#bid .process-row73 b{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+#bid .process-row73 span{font-size:10px;line-height:1.2;color:#b6cadd}
+#bid .process-row73.here{border-color:var(--stop);background:#243b4e}
+#bid .process-row73.here span{color:var(--stop)}
+#bid .process-row73.pending{opacity:.66}
+#bid .process-row73.past span{color:#98d7c4}
+#board #bid .load73{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;padding:6px 7px;text-align:left}
+#bid .load73 .store-main73{min-width:0;gap:6px;align-items:center}
+#bid .load73 .store-symbol73{flex:none;padding:4px;background:#223649;border:1px solid #40556a;border-radius:6px}
+#bid .load73 .store-symbol73 svg{width:26px;height:26px}
+#bid .load73 .store-meta73{min-width:0;display:grid;gap:2px}
+#bid .load73 .store-meta73 b{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+#bid .load73 .store-meta73 small{font-size:10px;line-height:1.15}
+#bid .load73 .store-load73{display:grid;gap:0;text-align:right;justify-items:end}
+#bid .load73 .store-load73 strong{font-size:12px;line-height:1.1}
+#bid .load73 .store-load73 i{font-size:14px;line-height:1;color:inherit}
+#bid .load73.lv0 .store-load73 i{color:#72e5ae}
+#bid .load73.lv2 .store-load73 i{color:#ffc361}
+#bid .load73.lv3 .store-load73 i{color:#ff8584}
+#bid .load73 .store-status73{grid-column:1/-1;font-size:11px;color:#b9cede;padding-top:3px;border-top:1px solid #34495c}
+@media(max-width:1100px){#bid .process-grid73{gap:5px}#bid .process73{padding-left:5px}#bid .load73 .store-symbol73 svg{width:23px;height:23px}}
+
+/* One notification within the map, clear of the current time and zoom controls. */
+#field #moment{left:auto;right:57px;top:57px;transform:none;width:min(320px,calc(100% - 70px));max-width:100%;z-index:4;pointer-events:none;filter:none}
+#field #moment>.notice73b{width:100%;max-width:100%;margin:0;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:9px;border:1px solid #536779;border-radius:10px;padding:10px;background:#132333f5;box-shadow:0 7px 20px #03070e77;box-sizing:border-box}
+#moment .notice-icon73b{width:34px;height:34px;display:grid;place-items:center;background:#25384b;border-radius:8px;color:var(--tint)}
+#moment .notice-icon73b svg{width:22px;height:22px}
+#moment .notice-copy73b{display:grid;gap:3px;min-width:0}
+#moment .notice-meta73b{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#b6cadd;font-size:10px}
+#moment .notice-meta73b span{color:var(--tint);font-size:11px;font-weight:700}
+#moment .notice-copy73b b{color:#f5f9ff;letter-spacing:0;font-size:14px;line-height:1.3}
+#moment .notice-description73b{color:#c7d5e2;font-size:12px;font-weight:400;line-height:1.45;overflow-wrap:anywhere}
+#field #moment.notice-enter>.notice73b{animation:notice-in73b .3s ease-out both}
+#field #moment.notice-exit>.notice73b{animation:notice-out73b .3s ease-in both}
+#field #moment.notice-hold>.notice73b,#field #moment.notice-static>.notice73b{animation:none;transform:none}
+@keyframes notice-in73b{from{transform:translateX(calc(100% + 61px))}to{transform:translateX(0)}}
+@keyframes notice-out73b{from{transform:translateX(0)}to{transform:translateX(calc(100% + 61px))}}
+@media(prefers-reduced-motion:reduce){#field #moment>.notice73b{animation:none!important}}

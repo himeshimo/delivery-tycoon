@@ -36,8 +36,11 @@ ms(410);assert.equal(read().t,finished+1);
 console.log('PASS   2x, 0.95s entry, independent deadlines, recommended route, 2.3s handoff.');
 mission('A');click('open','areas');assert.match(getText('mbody'),/新川中央/);click('close');
 mission('B');click('speed',2);ms(290);
-assert.match(getText('moment'),/WEATHER UPDATE.*小雨/);assert.equal(read().rain,1);
-click('speed',0);ms(4300);assert.match(getText('moment'),/WEATHER UPDATE/);ms(400);
+assert.match(getText('moment'),/クエスト発表.*雨の日/);assert.equal(read().rain,1);
+click('speed',0);ms(6200);assert.match(getText('moment'),/クエスト発表/);
+ms(500);assert.equal(getText('moment'),'');
+ms(500);assert.match(getText('moment'),/WEATHER UPDATE.*小雨/);
+ms(6200);assert.match(getText('moment'),/WEATHER UPDATE/);ms(500);
 assert.doesNotMatch(getText('moment'),/WEATHER UPDATE/);
 let b=read();for(const level of [3,2,0]){
  const was=b.rain;M.weather(b,level);G.weatherChange(b,was);

@@ -43,18 +43,22 @@
    const elapsed=Math.max(0,s.t-(b.from73??s.job?.leg73??s.job?.start??s.t));
    return Math.max(normal,target/Math.max(1,elapsed+(trip?.firstMinutes||1)));
  }
- function steps(s){
-   const j=s.job;
-   // Derive missing legacy stops if a save predates stop tracking.
-   const done=Array.isArray(j.done73)?j.done73:[];
-   const seq=[...done,...s.steps];
-   let n=0;
-   return '<div class="stages73">'+seq.map((b,i)=>{
-     const pick=b.type==='pickup',qty=b.qty||b.ids?.length||1;
-     const label=pick?'受取'+(qty>1?'×'+qty:''):'お届け'+(++n);
-     return `<span class="${i<done.length?'past':i===done.length?'here':''}">${i<done.length?'✓ ':i===done.length?'▶ ':''}${label}</span>`;
-   }).join('')+'</div>';
+ // Read-only projection: the completed prefix never renumbers; remaining stops
+ // follow the live itinerary, including add-ons and partial cancellations.
+ function sequence(s){
+   if(!s.job)return [];
+   const done=s.job.done73||[],used=new Set();
+   // Exclude later, explicitly recorded stops when recovering an old prefix.
+   const recorded=new Set(done.flatMap(b=>(b.ids||[]).map(id=>b.type+id)));
+   return [...done.map(b=>{
+     const pick=b.type==='pickup',candidates=s.job.orders.filter(o=>(pick?o.picked:o.done)&&!used.has(b.type+o.id)&&(!recorded.has(b.type+o.id)||b.ids?.includes(o.id)));
+     const matching=b.ids?candidates.filter(o=>b.ids.includes(o.id)):candidates.filter(o=>pick?o.store===candidates[0]?.store:o.id===candidates[0]?.id).slice(0,b.qty);
+     const exact=b.node!=null||(!b.ids&&candidates.length===b.qty);
+     if(exact)matching.forEach(o=>used.add(b.type+o.id));
+     return {...b,store:b.store??(exact?matching[0]?.store:undefined),node:b.node??(exact?matching[0]?.to:undefined),done:true};
+   }),...s.steps.filter(b=>b.type!=='move')].map((b,i)=>({...b,number:i+1,state:b.done?'past':i===done.length?'here':'pending'}));
  }
+ D.deliverySequence=sequence;
  D.progress73=({btn,I,km,yen,hh})=>{
   const bar=(type,n,total)=>`<div class="track73 ${type}" ${type==='flow'?'':'role="progressbar" aria-label="'+(type==='whole'?'配達全体':'現在の行動')+'" aria-valuenow="'+Math.round(100*n/Math.max(1,total))+'"'}><i ${type==='flow'?'':'id="'+(type==='whole'?'total73':'fill73')+'" data-past="'+n+'" data-span="'+total+'" style="width:'+Math.min(100,100*n/Math.max(1,total))+'%"'}></i></div>`;
   const head=(icon,title,time)=>`<div class="title73"><strong>${I(icon,19)}${title}</strong><b>${time}</b></div>`;
@@ -63,12 +67,26 @@
   function whole(s,t){
    const j=s.job;if(!j)return '';
    const spent=s.t-j.start,est=spent+t.minutes,diff=est-j.initialEta-j.addedEta;
-   return `<div class="overall73">${line('配達全体　<b>残り 約'+t.minutes+'分</b>',at(s,t.minutes)+' 完了予定')}${bar('whole',spent,est)}${line('経過 '+spent+'分 ／ 見込み '+est+'分',j.legacy?'当初記録なし':(j.addedEta?'追加込み ':'当初 ')+(j.initialEta+j.addedEta)+'分 ・ '+(diff===0?'予定通り':Math.abs(diff)+'分'+(diff>0?'超過見込':'短縮見込')))}${steps(s)}</div>`;
+   return `<div class="overall73">${line('配達全体　<b>残り 約'+t.minutes+'分</b>',at(s,t.minutes)+' 完了予定')}${bar('whole',spent,est)}${line('経過 '+spent+'分 ／ 見込み '+est+'分',j.legacy?'当初記録なし':(j.addedEta?'追加込み ':'当初 ')+(j.initialEta+j.addedEta)+'分 ・ '+(diff===0?'予定通り':Math.abs(diff)+'分'+(diff>0?'超過見込':'短縮見込')))}</div>`;
   }
   function crowd(b){
    if(!b?.visit)return '';
    const lv=b.visit.level,shop=M.stores[b.store];
-   return btn('store72',`<span>${M.badge(b.store)}${shop.name}</span><strong><i>${'▮'.repeat(lv+1)}<em>${'▮'.repeat(3-lv)}</em></i>${M.crowds[lv]}</strong><small>${['余裕あり','平常の注文量','注文が集中','厨房がフル稼働'][lv]} ›</small>`,b.store,'load73 lv'+lv);
+   const status=b.remaining===1?'商品はすでに完成しています':b.reason==='店舗への確認待ち'?'店舗に完成予定を確認中': ['比較的スムーズに受け取れます','通常の注文量です','注文が集中しています','厨房が非常に混雑しています'][lv];
+   return btn('store72',`<span class="store-main73"><span class="store-symbol73">${M.badge(b.store)}</span><span class="store-meta73"><b>${shop.name}</b><small>${shop.food} ・ ${shop.family?'チェーン店':'個人店'}</small><small>${D.zones[shop.z].name}</small></span></span><span class="store-load73"><small>店舗混雑度</small><strong>${M.crowds[lv]}</strong><i aria-label="${M.crowds[lv]}">${'▮'.repeat(lv+1)}<em>${'▮'.repeat(3-lv)}</em></i></span><span class="store-status73">${status} ›</span>`,b.store,'load73 lv'+lv);
+  }
+  function dashboard(s){
+    const rows=sequence(s),p=site(s),done=rows.filter(b=>b.done).length;
+    if(!rows.length)return '';
+    return `<section class="process73" aria-label="配達工程"><div class="process-head73"><b>配達工程</b><span>${done} / ${rows.length} 完了</span></div><div class="process-scroll73">${rows.map(b=>{
+      const pick=b.type==='pickup',qty=b.qty||b.ids?.length||1;
+      const label=pick?M.stores[b.store]?.name||'受取店舗（過去記録）':D.nodes[b.node]?D.address(b.node):'配達先（過去記録）';
+      const status=b.done?'✓ 完了':b.state==='pending'?'未実施':p?(pick?(p.remaining===1?'商品受け取り中':p.reason==='店舗への確認待ち'?'店舗へ確認中':'調理待ち（受取まで '+E.waitLabel(p)+'）'):(p.remaining===1?'商品お渡し中':'お届け先で待機中')):s.leg?.delay?'交通待ち':pick?'店舗へ移動中':'配達先へ移動中';
+      return `<div class="process-row73 ${b.type} ${b.state}" data-stop="${b.number}" ${b.state==='here'?'aria-current="step"':''}><i>${b.number}</i><div><small>${pick?'受取':'お届け'}${qty>1?' ×'+qty:''}</small><b>${label}</b><span>${status}</span></div></div>`;
+    }).join('')}</div></section>`;
+  }
+  function layout(s,t,extra=''){
+    return whole(s,t)+'<div class="process-grid73"><div class="process-action73">'+action(s,t)+extra+'</div>'+dashboard(s)+'</div>';
   }
   function action(s,t){
    const b=s.steps[0],l=s.leg,p=site(s);
@@ -114,7 +132,7 @@
     el.parentElement?.setAttribute('aria-valuenow',Math.round(pct));
    }
   }
-  return {whole,action,waiting,life,paint,site,duration,bar,wallTime};
+  return {whole,action,layout,dashboard,waiting,life,paint,site,duration,bar,wallTime};
  };
  D.duration73=duration;
 })();

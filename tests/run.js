@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {spawnSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
-const list=['check','controls','decision','flow','pickup','roads','reroute','sky','spirit','endurance','legacy','scenario','scenes','rhythm','weather4','timing4','motion5','network5','special5','living5','trips5','interface5','home6','tempo6','returnUI6','tempo7','review7','market7','identity71','living72','progress73','reading73'];
+const list=['check','controls','decision','flow','pickup','roads','reroute','sky','spirit','endurance','legacy','scenario','scenes','rhythm','weather4','timing4','motion5','network5','special5','living5','trips5','interface5','home6','tempo6','returnUI6','tempo7','review7','market7','identity71','living72','progress73','reading73','refinement73b'];
 const page=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');
 assert.ok(page.includes('<title>DELIVERY TYCOON 0.7'));
 for(const name of fs.readdirSync(path.join(root,'src')).filter(x=>/\.(js|css)$/.test(x))){
