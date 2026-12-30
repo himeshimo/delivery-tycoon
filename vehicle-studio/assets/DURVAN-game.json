@@ -1,0 +1,769 @@
+{
+  "name": "DURVAN-game",
+  "size": [
+    1.8210325837135315,
+    1.8798552870750427,
+    3.390000000208616
+  ],
+  "replacement": [
+    "BadgeFront",
+    "PlateMountF",
+    "Registration_van",
+    "BadgeRear",
+    "PlateMountR",
+    "Registration_van_1",
+    "BadgeMark"
+  ],
+  "meshes": 143,
+  "triangles": 104686,
+  "removed": 0,
+  "bytes": 3098872,
+  "missing": [],
+  "materials": [
+    {
+      "name": "Laminated glass",
+      "base": "#405663",
+      "roughness": 0.154,
+      "metalness": 0.238,
+      "opacity": 0.316,
+      "extras": {}
+    },
+    {
+      "name": "Rear privacy glass",
+      "base": "#20252a",
+      "roughness": 0.149,
+      "metalness": 0.204,
+      "opacity": 0.819,
+      "extras": {}
+    },
+    {
+      "name": "Satin script",
+      "base": "#e2e3e4",
+      "roughness": 0.232,
+      "metalness": 0.42,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Plate_bracket",
+      "base": "#14151b",
+      "roughness": 0.62,
+      "metalness": 0.16,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Pressed_enamel_van",
+      "base": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.09,
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/049b6b6fcf456083.png"
+    },
+    {
+      "name": "Plate_screws",
+      "base": "#c6cacf",
+      "roughness": 0.21,
+      "metalness": 0.85,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Plate_bracket",
+      "base": "#14151b",
+      "roughness": 0.62,
+      "metalness": 0.16,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Pressed_enamel_van",
+      "base": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.09,
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/049b6b6fcf456083.png"
+    },
+    {
+      "name": "Plate_screws",
+      "base": "#c6cacf",
+      "roughness": 0.21,
+      "metalness": 0.85,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Mirror substrate",
+      "base": "#99afb8",
+      "roughness": 0.11,
+      "metalness": 0.82,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Black enamel",
+      "base": "#17191d",
+      "roughness": 0.26,
+      "metalness": 0.34,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Weatherstrips",
+      "base": "#15191c",
+      "roughness": 0.77,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Graphite cladding",
+      "base": "#25262a",
+      "roughness": 0.44,
+      "metalness": 0.18,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Lamp lens",
+      "base": "#c3d3e3",
+      "roughness": 0.075,
+      "metalness": 0.15,
+      "opacity": 0.105,
+      "extras": {}
+    },
+    {
+      "name": "Glass frit",
+      "base": "#101215",
+      "roughness": 0.34,
+      "metalness": 0.02,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Vent shadow",
+      "base": "#070b0f",
+      "roughness": 0.85,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "BodyPaint",
+      "base": "#55565d",
+      "roughness": 0.302,
+      "metalness": 0.607,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Pillar black",
+      "base": "#1c1d22",
+      "roughness": 0.27,
+      "metalness": 0.31,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Steel",
+      "base": "#4c565f",
+      "roughness": 0.32,
+      "metalness": 0.64,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Dash.SoftTouch",
+      "base": "#343336",
+      "roughness": 0.66,
+      "metalness": 0.04,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Satin polymer",
+      "base": "#161619",
+      "roughness": 0.37,
+      "metalness": 0.05,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "ABS_Dark",
+      "base": "#212124",
+      "roughness": 0.54,
+      "metalness": 0.03,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Tyre compound",
+      "base": "#171a1f",
+      "roughness": 0.78,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Satin rim",
+      "base": "#b7b9bb",
+      "roughness": 0.29,
+      "metalness": 0.69,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Machined aluminium",
+      "base": "#c7d3db",
+      "roughness": 0.22,
+      "metalness": 0.79,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Seat charcoal / Cushion L",
+      "base": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {
+        "stitch": "Cushion L"
+      },
+      "map": "textures/a3f53948ba5a0abd.png"
+    },
+    {
+      "name": "Seat charcoal / Cushion R",
+      "base": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {
+        "stitch": "Cushion R"
+      },
+      "map": "textures/a0ec2442aa14e97b.png"
+    },
+    {
+      "name": "Seat charcoal / Back panel",
+      "base": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {
+        "stitch": "Back panel"
+      },
+      "map": "textures/26cf06244cf0d8d6.png"
+    },
+    {
+      "name": "Seat charcoal / Side bolster",
+      "base": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {
+        "stitch": "Side bolster"
+      },
+      "map": "textures/443b937b1084f28f.png"
+    },
+    {
+      "name": "Seat charcoal / Headrest",
+      "base": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {
+        "stitch": "Headrest"
+      },
+      "map": "textures/6fbbe0ed594295cb.png"
+    },
+    {
+      "name": "Buckle.release",
+      "base": "#ad2a16",
+      "roughness": 0.48,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Buckle.release",
+      "base": "#ad2a16",
+      "roughness": 0.48,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Seat charcoal",
+      "base": "#353437",
+      "roughness": 0.94,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Seat herringbone",
+      "base": "#52514e",
+      "roughness": 0.98,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Nickel",
+      "base": "#afaba7",
+      "roughness": 0.25,
+      "metalness": 0.79,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "DigitalCluster",
+      "base": "#ffffff",
+      "opacity": 1,
+      "extras": {
+        "readout": {
+          "speed": 0,
+          "night": false,
+          "clock": "10:00",
+          "bars": 7,
+          "distance": "000128",
+          "blue": false,
+          "test": false,
+          "left": false,
+          "right": false,
+          "gear": "P"
+        }
+      },
+      "map": "textures/08897ccf6a0b2f0b.png"
+    },
+    {
+      "name": "Illustrated route",
+      "base": "#ffffff",
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/dd5a35fdc2ac9af7.png"
+    },
+    {
+      "name": "Air scales",
+      "base": "#ffffff",
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/bc555fd9cf150f3a.png"
+    },
+    {
+      "name": "AT range",
+      "base": "#ffffff",
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/c58d4a0087caea3a.png"
+    },
+    {
+      "name": "Nappa leather",
+      "base": "#29282b",
+      "roughness": 0.52,
+      "metalness": 0.04,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Nappa leather / Inner rim",
+      "base": "#ffffff",
+      "roughness": 0.52,
+      "metalness": 0.04,
+      "opacity": 1,
+      "extras": {
+        "stitch": "Inner rim"
+      },
+      "map": "textures/1056bcc8425cd745.png"
+    },
+    {
+      "name": "Inside mirror",
+      "base": "#bcb4ad",
+      "roughness": 0.19,
+      "metalness": 0.8,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Load floor rubber",
+      "base": "#353539",
+      "roughness": 0.87,
+      "metalness": 0.05,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "RoofPaint",
+      "base": "#191b21",
+      "roughness": 0.364,
+      "metalness": 0.35,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Satin aluminium",
+      "base": "#929fa8",
+      "roughness": 0.31,
+      "metalness": 0.61,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Smoked black enamel",
+      "base": "#111316",
+      "roughness": 0.164,
+      "metalness": 0.27,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Ruby surround",
+      "base": "#7c1018",
+      "roughness": 0.23,
+      "metalness": 0.3,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Taillight bezel",
+      "base": "#790f19",
+      "roughness": 0.16,
+      "metalness": 0.38,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Light_brake",
+      "base": "#790c09",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "brake",
+        "strength": 3.8
+      }
+    },
+    {
+      "name": "Light_drl",
+      "base": "#e7f8ff",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "drl",
+        "strength": 2.05
+      }
+    },
+    {
+      "name": "Turn reflector",
+      "base": "#59341a",
+      "roughness": 0.18,
+      "metalness": 0.48,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Light_left",
+      "base": "#522a03",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "left",
+        "strength": 3
+      }
+    },
+    {
+      "name": "Light_head",
+      "base": "#6e7579",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "head",
+        "strength": 3.9
+      }
+    },
+    {
+      "name": "Light_right",
+      "base": "#522a03",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "right",
+        "strength": 3
+      }
+    },
+    {
+      "name": "Light_tail",
+      "base": "#77080b",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "tail",
+        "strength": 1.8
+      }
+    },
+    {
+      "name": "Gaskets",
+      "base": "#0b0b0e",
+      "roughness": 0.72,
+      "metalness": 0.01,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Smoked chrome",
+      "base": "#534f4e",
+      "roughness": 0.32,
+      "metalness": 0.55,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Hairline sill",
+      "base": "#948e88",
+      "roughness": 0.38,
+      "metalness": 0.57,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Light_display",
+      "base": "#ffce8b",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "display",
+        "strength": 0.45
+      }
+    },
+    {
+      "name": "Light_display",
+      "base": "#ff482f",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "display",
+        "strength": 0.8
+      }
+    },
+    {
+      "name": "Light_display",
+      "base": "#f9f4ee",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "display",
+        "strength": 0.82
+      }
+    },
+    {
+      "name": "Well interior",
+      "base": "#0b0b0e",
+      "roughness": 0.72,
+      "metalness": 0.01,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Floor textile",
+      "base": "#101013",
+      "roughness": 0.98,
+      "metalness": 0.01,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Headliner textile",
+      "base": "#88827d",
+      "roughness": 0.92,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Visor fabric",
+      "base": "#77716d",
+      "roughness": 0.92,
+      "metalness": 0,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Light_cabin",
+      "base": "#ffc174",
+      "roughness": 0.22,
+      "metalness": 0.08,
+      "opacity": 1,
+      "extras": {
+        "role": "cabin",
+        "strength": 1.6
+      }
+    }
+  ],
+  "data": {
+    "eye": [
+      0.341,
+      1.382,
+      -0.157
+    ],
+    "look": [
+      0.316,
+      1.203,
+      -1.163
+    ],
+    "fov": 71,
+    "bag": [
+      0,
+      0.632,
+      1.04
+    ],
+    "make": "軽ワゴン",
+    "model": "DURVAN",
+    "bodySize": [
+      1.475,
+      1.88,
+      3.39
+    ],
+    "wheelbase": 2.42,
+    "track": 1.28,
+    "interior": {
+      "eye": [
+        0.016,
+        1.42,
+        0.481
+      ],
+      "look": [
+        0.031,
+        1.216,
+        -0.965
+      ],
+      "fov": 47
+    },
+    "detail": {
+      "eye": [
+        0.317,
+        1.251,
+        -0.199
+      ],
+      "look": [
+        0.32,
+        1.059,
+        -0.72
+      ],
+      "fov": 39
+    },
+    "cargo": {
+      "eye": [
+        -1.29,
+        1.116,
+        0.38
+      ],
+      "look": [
+        0.107,
+        1.021,
+        0.462
+      ],
+      "fov": 77
+    },
+    "cockpit": {
+      "eye": [
+        -0.617,
+        1.336,
+        -0.185
+      ],
+      "look": [
+        0.177,
+        1.179,
+        -0.741
+      ],
+      "fov": 72
+    },
+    "code": "van",
+    "name": "DURVAN",
+    "reading": "ダーバン",
+    "emblem": "DUR:VAN",
+    "type": "ダーバン  /  AT",
+    "year": "CONCEPT",
+    "label": "DURVAN",
+    "dimensions": [
+      3.39,
+      1.475,
+      1.88
+    ],
+    "base": 2.42,
+    "radius": [
+      0.3,
+      0.3
+    ],
+    "weight": null,
+    "info": "軽ワゴン　右ハンドル・AT・2人乗り",
+    "power": "オリジナル設計",
+    "ride": [
+      0,
+      2.35,
+      6.14
+    ],
+    "target": [
+      0,
+      0.84,
+      -0.4
+    ],
+    "collision": {
+      "type": "box",
+      "size": [
+        1.475,
+        1.88,
+        3.39
+      ],
+      "centre": [
+        0,
+        0.94,
+        -0.011
+      ]
+    },
+    "paint": [
+      [
+        "ガンメタリック",
+        "#55565d"
+      ],
+      [
+        "ウォームアイボリー",
+        "#ddd6bd"
+      ],
+      [
+        "ブルーグレー",
+        "#486886"
+      ],
+      [
+        "ポーセリンホワイト",
+        "#e6ebee"
+      ],
+      [
+        "パプリカ",
+        "#d45836"
+      ],
+      [
+        "ティールグリーン",
+        "#316563"
+      ]
+    ],
+    "gameplay": {
+      "acceleration": 2.23,
+      "deceleration": 3.7,
+      "gradeLoss": 0.54,
+      "cargo": "high",
+      "weather": "enclosed",
+      "parking": "limited",
+      "fatigue": "low",
+      "maneuver": "limited"
+    }
+  }
+}

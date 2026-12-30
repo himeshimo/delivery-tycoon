@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VEHICLE STUDIO 0.3　|　DELIVERY TYCOON</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="svg-camera" viewBox="0 0 24 24"><path d="M2 8h4l2-3h8l2 3h4v12H2z"/><circle cx="12" cy="13.5" r="4"/></symbol>
+<symbol id="svg-full" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="svg-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.6 9a2.5 2.5 0 1 1 3.8 2.1c-1.2.8-1.4 1.1-1.4 2.2M12 17v.1"/></symbol>
+<symbol id="svg-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="svg-track" viewBox="0 0 24 24"><path d="M3 22V3c6-4 12 4 18 0v12c-6 4-12-4-18 0"/><path d="M3 3q2.5-1.5 6-.4v6q-3.5-1-6 .4zm6 5.6 6 1.8v6l-6-1.8zm6-4.2q3.5 1 6-.4v6q-2.5 1.5-6 .4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="svg-ico-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+<symbol id="svg-lamp" viewBox="0 0 24 24"><path d="m6 5 12-2 3 7-12 3ZM12 13v8M7 21l5-4 5 4M2 12l2-1m1 5 2-2M2 7l2 .2"/></symbol>
+<symbol id="svg-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="svg-moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/></symbol>
+<symbol id="svg-loop" viewBox="0 0 24 24"><path d="M13 7C2 6-2 15 10 16m6-8c10 2 6 8-2 8m2-3-3 3 3 3"/></symbol>
+<symbol id="svg-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="1.8"/><path d="M3 10q9-5 18 0m-18 2q8 0 8 9m2 0q0-9 8-9"/></symbol>
+<symbol id="svg-look" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="svg-light" viewBox="0 0 24 24"><path d="M10 5a9 7 0 0 1 0 14Q6 12 10 5ZM2 8l4-1m-4 6 4-1m-4 6 4-1"/></symbol>
+<symbol id="svg-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6"/><path d="M4 5a11 11 0 0 0 0 14M20 5a11 11 0 0 1 0 14M12 9v3m0 3v.1"/></symbol>
+<symbol id="svg-bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM9 7V3h6v4M4 12h16m-8-1v3"/></symbol>
+<symbol id="svg-wiper" viewBox="0 0 24 24"><path d="M2 7q10-6 20 0l-4 11q-6-3-12 0ZM12 17l6-9m-2 0 4 2"/></symbol>
+<symbol id="svg-hide" viewBox="0 0 24 24"><path d="m5 5 14 14m-7-7h-.1"/></symbol>
+<symbol id="svg-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+<symbol id="svg-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="svg-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v6m0-10v.2"/></symbol>
+<symbol id="svg-levels" viewBox="0 0 24 24"><path d="M3 7h12m4 0h2M3 17h3m4 0h11"/><circle cx="17" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><svg viewBox="0 0 42 34"><path fill="#ed4c2b" d="m0 3 10 0 7 15L28 3h12L18 32h-5zM13 3h10l-5.6 8z"/></svg>VEHICLE STUDIO<small>0.3</small></div>
+<nav><button id="studio" class="active"><svg><use href="#svg-cube"/></svg>スタジオ</button><button id="test"><svg><use href="#svg-track"/></svg>テストコース</button></nav>
+<div class="toolbar"><button id="helpButton" title="操作ガイド（?）" aria-label="操作ガイド"><svg><use href="#svg-help"/></svg></button><button id="clean" title="UIを隠す（H）" aria-label="UIを隠す"><svg><use href="#svg-full"/></svg></button><button id="save" title="PNGを保存（P）"><svg><use href="#svg-camera"/></svg><span>撮影</span></button></div>
+</header>
+<main>
+<section id="viewport">
+<div id="render"></div>
+<div id="loading"><strong>VEHICLE STUDIO</strong><span>スタジオを準備しています</span></div>
+<div id="hud">
+<div id="identity"><div class="make"><i></i><b id="make"></b><span id="type"></span></div><h1 id="vehicle"></h1><button id="specs"><span id="size"></span> mm <svg><use href="#svg-info"/></svg></button></div>
+<div id="lights" class="seg"><button data-mode="studio" aria-label="スタジオ照明" title="スタジオ照明"><svg><use href="#svg-lamp"/></svg></button><button data-mode="day" aria-label="昼間" title="昼間"><svg><use href="#svg-sun"/></svg></button><button data-mode="night" aria-label="夜間" title="夜間"><svg><use href="#svg-moon"/></svg></button></div>
+<div id="innerCams" class="seg"><button data-inspect="driver">運転席</button><button data-inspect="detail">計器</button><button data-inspect="interior">車内全景</button><button data-inspect="cockpit">前席</button><button data-inspect="cargo">荷室</button><button data-inspect="swing">後輪機構</button></div>
+<div id="lens"><button id="zin" title="拡大">＋</button><button id="zout" title="縮小">−</button><hr><button id="raise" title="視点を上げる"><svg><use href="#svg-up"/></svg></button><button id="lower" title="視点を下げる"><svg><use href="#svg-down"/></svg></button><hr><button id="focus" title="視点を戻す（R）"><svg><use href="#svg-look"/></svg></button></div>
+<div id="cameras"><button id="rotate" title="360度自動回転（スペース）" aria-label="自動回転"><svg><use href="#svg-loop"/></svg><span>360°</span></button><div class="seg"><button data-cam="hero">斜め</button><button data-cam="front">正面</button><button data-cam="side">側面</button><button data-cam="rear">背面</button><button data-cam="top">上面</button><button data-cam="chase">追従</button><button data-cam="driver"><svg><use href="#svg-wheel"/></svg>運転席</button></div></div>
+<div id="metrics"><i></i><b id="fps">— FPS</b><span id="draws"></span></div>
+<div id="hint">ドラッグで回転　・　ホイールでズーム</div>
+<div id="telemetry"><div><strong id="actual">0</strong> km/h</div><div><b id="zone">直線</b><small id="travel"></small></div></div>
+<div id="runbar"><button id="pause" title="一時停止・再開">Ⅱ</button><input id="progress" type="range" min="0" max="556" step=".1" value="0" aria-label="走行位置"><button id="again" title="スタートに戻す"><svg><use href="#svg-ico-reset"/></svg></button></div>
+<div id="toast" hidden></div>
+</div>
+<button id="restore" title="操作パネルを戻す" aria-label="操作パネルを戻す"><svg><use href="#svg-levels"/></svg></button>
+<button id="drawer" aria-label="設定を表示"><svg><use href="#svg-levels"/></svg></button>
+</section>
+<aside>
+<div class="block topblock">
+<div class="row"><h2>車両選択</h2><button id="reset" title="設定を初期化"><svg><use href="#svg-ico-reset"/></svg>リセット</button></div>
+<div id="cards"><button data-car="pcx"><canvas width="300" height="146"></canvas><span>PCX 125</span></button><button data-car="van"><canvas width="300" height="146"></canvas><span>DURVAN</span></button><button data-car="gyro" title="HONDA GYRO CANOPY"><canvas width="300" height="146"></canvas><span>GYRO</span></button></div>
+</div>
+<div class="block paint"><div class="row"><h2>ボディカラー</h2><small id="shade"></small></div><div id="colors"></div>
+<div class="row" id="twoRow"><span>ツートンルーフ</span><button class="switch" id="two" aria-label="ツートンルーフ"></button></div></div>
+<div class="block">
+<div class="row"><h2 id="lab">動作テスト</h2><small id="moving"></small></div>
+<div class="slider"><div class="row"><label for="speed" id="speedLabel">速度</label><output for="speed" id="speedVal"></output></div><input type="range" id="speed" min="0" max="100" step="1" value="0"></div>
+<div class="slider" id="steering"><div class="row"><label for="steer">操舵角</label><output for="steer" id="steerVal"></output></div><input type="range" id="steer" min="-30" max="30" value="0"></div>
+<div class="slider" id="leaning"><div class="row"><label for="lean">車体の傾き</label><output for="lean" id="leanVal"></output></div><input type="range" id="lean" min="-30" max="30" value="0"></div>
+<div class="row" id="swingRow" hidden><span>スイング実演</span><button id="swingDemo" type="button" class="switch" aria-label="スイング実演"></button></div>
+<div class="row" id="autoRow"><span>交差点で自動停止</span><button class="switch" id="auto" aria-label="交差点で自動停止"></button></div>
+</div>
+<div class="block aux">
+<div class="row"><svg><use href="#svg-light"/></svg>ヘッドライト<button class="switch" id="head" aria-label="ヘッドライト"></button></div>
+<div class="row"><svg><use href="#svg-brake"/></svg>ブレーキ<button class="switch" id="brake" aria-label="ブレーキ"></button></div>
+<div class="row"><svg><use id="extraIcon" href="#svg-bag"/></svg><span id="extraLabel">配達バッグ</span><button class="switch" id="extra" aria-label="装備"></button></div>
+<label class="signalLabel">ウインカー</label><div class="seg" id="signals"><button data-signal="off">OFF</button><button data-signal="left">左</button><button data-signal="right">右</button><button data-signal="hazard" title="ハザード">△</button></div>
+</div>
+<details class="block instruments" id="instruments">
+<summary>メーター設定</summary>
+<div class="row"><label for="clock">時刻</label><input id="clock" type="time" value="10:00"></div>
+<div class="row"><label for="odometer">積算距離 (km)</label><input type="number" id="odometer" value="128" min="0" max="999999" step=".1"></div>
+<div class="slider"><div class="row"><label for="fuel">燃料残量</label><output id="fuelVal" for="fuel"></output></div><input id="fuel" type="range" min="0" max="100" step="1" value="82"></div>
+<div class="row"><span>ハイビーム</span><button id="highBeam" class="switch" aria-label="ハイビーム"></button></div>
+<div class="row"><span>表示灯テスト</span><button id="lampTest" class="switch" aria-label="表示灯テスト"></button></div>
+<button id="inspectDial">計器を拡大して確認　↗</button>
+</details>
+<div class="block quality"><div class="row"><span>モデル精度</span><div class="seg"><button id="fine">高精細</button><button id="lite">軽量</button></div></div></div>
+</aside>
+</main>
+<dialog id="dialog"><form method="dialog"><button title="閉じる">×</button></form><div id="detail"></div></dialog>
+<script src="vendor/three.min.js"></script><script src="instruments.js"></script><script src="kit.js"></script><script src="plates.js"></script><script src="cabin.js"></script><script src="badges-honda.js"></script><script src="pcx.js"></script><script src="van.js"></script><script src="gyro-cockpit.js"></script><script src="gyro.js"></script><script src="vehicles.js"></script><script src="stage.js"></script><script src="course.js"></script><script src="mirrors.js"></script><script src="studio.js"></script>
+</body></html>

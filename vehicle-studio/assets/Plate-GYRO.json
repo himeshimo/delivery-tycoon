@@ -1,0 +1,70 @@
+{
+  "name": "Plate-GYRO",
+  "size": [
+    0.1720000058412552,
+    0.10199999809265137,
+    0.010094999990477225
+  ],
+  "replacement": [
+    "Registration_gyro"
+  ],
+  "meshes": 11,
+  "triangles": 1438,
+  "removed": 0,
+  "bytes": 191132,
+  "missing": [],
+  "materials": [
+    {
+      "name": "Folded_edge_gyro",
+      "base": "#539bb9",
+      "roughness": 0.35,
+      "metalness": 0.33,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Pressed_enamel_gyro",
+      "base": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.09,
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/a783b5b36de4c2ef.png"
+    },
+    {
+      "name": "Plate_screws",
+      "base": "#c6cacf",
+      "roughness": 0.21,
+      "metalness": 0.85,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Plate_bracket",
+      "base": "#14151b",
+      "roughness": 0.62,
+      "metalness": 0.16,
+      "opacity": 1,
+      "extras": {}
+    }
+  ],
+  "data": {
+    "replaceable": true,
+    "kind": "gyro",
+    "display": {
+      "region": "川崎市",
+      "kana": "み",
+      "digits": "8316",
+      "size": [
+        0.17,
+        0.1
+      ],
+      "color": "#88d6f3",
+      "ink": "#152330",
+      "sticker": [
+        "11",
+        "4"
+      ]
+    }
+  }
+}

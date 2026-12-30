@@ -1,0 +1,206 @@
+[
+  {
+    "name": "PCX-125",
+    "size": [
+      0.8830209970474243,
+      1.2343945448269604,
+      1.9349999436733913
+    ],
+    "replacement": [
+      "BadgeHondaNose",
+      "BadgeHondaDrive",
+      "PlateMountR",
+      "Registration_pcx",
+      "BadgeHondaTail",
+      "BadgeHondaWing"
+    ],
+    "meshes": 659,
+    "triangles": 149702,
+    "removed": 338,
+    "bytes": 5393704,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "DURVAN",
+    "size": [
+      1.821449504635033,
+      1.8799854636192321,
+      3.3900000000118746
+    ],
+    "replacement": [
+      "BadgeFront",
+      "PlateMountF",
+      "Registration_van",
+      "BadgeRear",
+      "PlateMountR",
+      "Registration_van_1",
+      "BadgeMark"
+    ],
+    "meshes": 1359,
+    "triangles": 321091,
+    "removed": 0,
+    "bytes": 14289736,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "PCX-125-game",
+    "size": [
+      0.8827384114265442,
+      1.2338397790517117,
+      1.9349999436733913
+    ],
+    "replacement": [
+      "BadgeHondaNose",
+      "BadgeHondaDrive",
+      "PlateMountR",
+      "Registration_pcx",
+      "BadgeHondaTail",
+      "BadgeHondaWing"
+    ],
+    "meshes": 72,
+    "triangles": 30840,
+    "removed": 46,
+    "bytes": 997584,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "DURVAN-game",
+    "size": [
+      1.8210325837135315,
+      1.8798552870750427,
+      3.390000000208616
+    ],
+    "replacement": [
+      "BadgeFront",
+      "PlateMountF",
+      "Registration_van",
+      "BadgeRear",
+      "PlateMountR",
+      "Registration_van_1",
+      "BadgeMark"
+    ],
+    "meshes": 143,
+    "triangles": 104686,
+    "removed": 0,
+    "bytes": 3098880,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "DeliveryBag",
+    "size": [
+      0.44900000002607704,
+      0.45918272095918655,
+      0.3960000003799796
+    ],
+    "replacement": [],
+    "meshes": 17,
+    "triangles": 8522,
+    "removed": 0,
+    "bytes": 211612,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "Plate-PCX",
+    "size": [
+      0.1720000058412552,
+      0.10199999809265137,
+      0.010094999990477225
+    ],
+    "replacement": [
+      "Registration_pcx"
+    ],
+    "meshes": 11,
+    "triangles": 1438,
+    "removed": 0,
+    "bytes": 191012,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "Plate-DURVAN",
+    "size": [
+      0.3319999873638153,
+      0.16699999570846558,
+      0.012094999990477227
+    ],
+    "replacement": [
+      "Registration_van"
+    ],
+    "meshes": 11,
+    "triangles": 1042,
+    "removed": 0,
+    "bytes": 161104,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "GYRO-CANOPY",
+    "size": [
+      0.8394906975236794,
+      1.6899812329769135,
+      1.9714000108479521
+    ],
+    "replacement": [
+      "BadgeGyroHandle",
+      "PlateMountR",
+      "Registration_gyro"
+    ],
+    "meshes": 1218,
+    "triangles": 340762,
+    "removed": 1721,
+    "bytes": 10597604,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "GYRO-CANOPY-game",
+    "size": [
+      0.8383165597915649,
+      1.6899722922801972,
+      1.9714000108479521
+    ],
+    "replacement": [
+      "BadgeGyroHandle",
+      "PlateMountR",
+      "Registration_gyro"
+    ],
+    "meshes": 147,
+    "triangles": 59408,
+    "removed": 729,
+    "bytes": 2275996,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  },
+  {
+    "name": "Plate-GYRO",
+    "size": [
+      0.1720000058412552,
+      0.10199999809265137,
+      0.010094999990477225
+    ],
+    "replacement": [
+      "Registration_gyro"
+    ],
+    "meshes": 11,
+    "triangles": 1438,
+    "removed": 0,
+    "bytes": 191132,
+    "missing": [],
+    "numErrors": 0,
+    "numWarnings": 0
+  }
+]
