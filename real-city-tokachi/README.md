@@ -54,6 +54,8 @@
 
 ## 再ビルドと試験
 
+南武線シミュレーターからの流用は、許諾された原本の直接移植を指す。[必須条件](AGENTS.md)と[駅設備の原本照合例](ASSETS.md)を参照。
+
 新しい検査はモジュール直下で final ビルド後、PowerShell で `$env:OUT='REAL-CITY-TOKACHI-0.1.6-station.html'` を指定して行う。`node engine16/atlas.cjs`、`node front16/check.cjs`、`node nature16/check.cjs $env:OUT`、`node street16/check.cjs $env:OUT`。`node engine16/check.cjs` は旧版 before.html を使い、初回と完成時間を測る。復元後に現行版だけを検査する場合は `$env:CURRENT_ONLY='1'` を指定する。再ビルドの前に `Remove-Item Env:OUT -ErrorAction SilentlyContinue` で出力先の指定を解除しておく。
 
 - メッシュ生成の数値照合は `node stream15.cjs`。新規検査は `node sites/check.cjs` と、OUT にモジュール直下の単体HTML名を設定して `node station/interior15.cjs`、`node bridges/test.cjs` を実行。橋の長押し走行は BRIDGE_DRIVE=1 を追加。新旧の比較には[0.1.5のソース](https://github.com/himeshimo/delivery-tycoon/tree/50fcb2760f6755bdb7f315af70265e3bb0c236c9/real-city-tokachi)からも旧版をビルドできる。

@@ -1,5 +1,9 @@
 # REAL CITY 十勝版　0.1.6 引き継ぎ
 
+## 南武の流用条件
+
+制作者の許諾範囲で原本を直接移植する。割合の上限はない。原実装の改変箇所、参考利用、独自制作を分けて記録する。[必須条件](AGENTS.md)と[照合例](ASSETS.md)を引き継ぐ。今回の追記は文書のみ。試遊版・配布物は既存の駅設備版を維持する。
+
 ## 0.1.6 駅設備版　今回の提出範囲
 
 - [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の real-city-tokachi/ だけを更新。保全版は [7ed3d915474d1c5a43544018be766d6959213f0b](https://github.com/himeshimo/delivery-tycoon/tree/7ed3d915474d1c5a43544018be766d6959213f0b/real-city-tokachi)。従来版のHTMLは SHA-256 `eb66dbe7d0fa8faa3be0d2f1e731d43a60979c314b2b2d8a7ff22061d716f0ca`、ZIP は `c3cab53bf5341e76cdb90638a35889ee34c2e8cc5eaed49fcba95eeeab6ee463`。outputs 内の TOKACHI-0.1.6 と TOKACHI-0.1.6-station を分離。
