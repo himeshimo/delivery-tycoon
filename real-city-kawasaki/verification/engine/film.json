@@ -1,0 +1,491 @@
+{
+  "edge": "159.0.4402.78",
+  "before": [
+    {
+      "id": "jr",
+      "version": "old",
+      "name": "old-jr.webm",
+      "seconds": 5.3,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 990.2628298552543,
+        "y": -55.84879323226038,
+        "eye": [
+          990.2628298552543,
+          -55.84879323226038,
+          21.246095741802915
+        ],
+        "sight": [
+          0.6005644429377649,
+          0.009482746268457215,
+          0.7995201232001983
+        ],
+        "night": false,
+        "fov": 54,
+        "train": {
+          "station": null,
+          "d": 1164.129657552324,
+          "v": 4.928000000000001,
+          "consist": 6
+        },
+        "detailed": null
+      },
+      "end": {
+        "size": 3315213,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 990.2628298552543,
+        "y": -55.84879323226038,
+        "train": {
+          "station": "宿河原",
+          "d": 1174.971257552324,
+          "v": 0,
+          "consist": 6
+        }
+      }
+    },
+    {
+      "id": "oda",
+      "version": "old",
+      "name": "old-oda.webm",
+      "seconds": 5.3,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 119.75809559195119,
+        "y": 642.136610053223,
+        "eye": [
+          119.75809559195119,
+          642.136610053223,
+          36.6
+        ],
+        "sight": [
+          -0.8070656842647553,
+          0.008768135572978494,
+          0.5903965625584523
+        ],
+        "night": false,
+        "fov": 54,
+        "train": {
+          "station": null,
+          "d": 1406.7826226885788,
+          "v": 4.928000000000001,
+          "consist": 10
+        },
+        "detailed": null
+      },
+      "end": {
+        "size": 2264500,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 119.75809559195119,
+        "y": 642.136610053223,
+        "train": {
+          "station": "小田急登戸",
+          "d": 1417.6242226885788,
+          "v": 0,
+          "consist": 10
+        }
+      }
+    },
+    {
+      "id": "south",
+      "version": "old",
+      "name": "old-south.webm",
+      "seconds": 2.5,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314,
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "night": false,
+        "fov": 54,
+        "detailed": null
+      },
+      "end": {
+        "size": 821395,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314
+      }
+    },
+    {
+      "id": "southnight",
+      "version": "old",
+      "name": "old-southnight.webm",
+      "seconds": 2.5,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314,
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "night": true,
+        "fov": 54,
+        "detailed": null
+      },
+      "end": {
+        "size": 608510,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314
+      }
+    },
+    {
+      "id": "drive",
+      "version": "old",
+      "name": "old-drive.webm",
+      "seconds": 6.8,
+      "start": {
+        "eastTrip": "J",
+        "driver": true,
+        "dist": 0,
+        "mode": 2,
+        "x": 183,
+        "y": 488.15,
+        "eye": [
+          183,
+          488.15,
+          22.598931746482847
+        ],
+        "sight": [
+          0.6999649301824669,
+          -0.062078538022337176,
+          0.7114740695427091
+        ],
+        "night": false,
+        "fov": 59,
+        "detailed": null
+      },
+      "end": {
+        "size": 8034090,
+        "eastTrip": "J",
+        "driver": true,
+        "dist": 62.50770000000049,
+        "mode": 2,
+        "x": 192.3693077395005,
+        "y": 442.69387109763295
+      }
+    }
+  ],
+  "after": [
+    {
+      "id": "jr",
+      "version": "new",
+      "name": "new-jr.webm",
+      "seconds": 5.3,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 990.2628298552543,
+        "y": -55.84879323226038,
+        "eye": [
+          990.2628298552543,
+          -55.84879323226038,
+          21.246095741802915
+        ],
+        "sight": [
+          0.6005644429377649,
+          0.009482746268457215,
+          0.7995201232001983
+        ],
+        "night": false,
+        "fov": 54,
+        "train": {
+          "station": null,
+          "d": 1164.129657552324,
+          "v": 4.928000000000001,
+          "consist": 6
+        },
+        "detailed": [
+          {
+            "name": "E233 Nambu / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "E233 Nambu / middle / skin",
+            "count": 4
+          }
+        ],
+        "pending": 0
+      },
+      "end": {
+        "size": 3539490,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 990.2628298552543,
+        "y": -55.84879323226038,
+        "train": {
+          "station": "宿河原",
+          "d": 1174.971257552324,
+          "v": 0,
+          "consist": 6
+        }
+      }
+    },
+    {
+      "id": "oda",
+      "version": "new",
+      "name": "new-oda.webm",
+      "seconds": 5.3,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 119.75809559195119,
+        "y": 642.136610053223,
+        "eye": [
+          119.75809559195119,
+          642.136610053223,
+          36.6
+        ],
+        "sight": [
+          -0.8070656842647553,
+          0.008768135572978494,
+          0.5903965625584523
+        ],
+        "night": false,
+        "fov": 54,
+        "train": {
+          "station": null,
+          "d": 1406.7826226885788,
+          "v": 4.928000000000001,
+          "consist": 10
+        },
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "pending": 0
+      },
+      "end": {
+        "size": 2452725,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": 119.75809559195119,
+        "y": 642.136610053223,
+        "train": {
+          "station": "小田急登戸",
+          "d": 1417.6242226885788,
+          "v": 0,
+          "consist": 10
+        }
+      }
+    },
+    {
+      "id": "south",
+      "version": "new",
+      "name": "new-south.webm",
+      "seconds": 2.5,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314,
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "night": false,
+        "fov": 54,
+        "detailed": [],
+        "pending": 0
+      },
+      "end": {
+        "size": 858015,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314
+      }
+    },
+    {
+      "id": "southnight",
+      "version": "new",
+      "name": "new-southnight.webm",
+      "seconds": 2.5,
+      "start": {
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314,
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "night": true,
+        "fov": 54,
+        "detailed": [],
+        "pending": 0
+      },
+      "end": {
+        "size": 616877,
+        "eastTrip": "",
+        "driver": false,
+        "dist": 0,
+        "mode": 1,
+        "x": -363.8519561626225,
+        "y": 89.901909640314
+      }
+    },
+    {
+      "id": "drive",
+      "version": "new",
+      "name": "new-drive.webm",
+      "seconds": 6.8,
+      "start": {
+        "eastTrip": "J",
+        "driver": true,
+        "dist": 0,
+        "mode": 2,
+        "x": 183,
+        "y": 488.15,
+        "eye": [
+          183,
+          488.15,
+          22.598931746482847
+        ],
+        "sight": [
+          0.6999649301824669,
+          -0.062078538022337176,
+          0.7114740695427091
+        ],
+        "night": false,
+        "fov": 59,
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "pending": 0
+      },
+      "end": {
+        "size": 8056640,
+        "eastTrip": "J",
+        "driver": true,
+        "dist": 62.382600000000394,
+        "mode": 2,
+        "x": 192.44916355678683,
+        "y": 442.79016781847827
+      }
+    },
+    {
+      "id": "wide",
+      "version": "new",
+      "name": "new-wide.webm",
+      "seconds": 10,
+      "start": {
+        "eastTrip": "W",
+        "driver": true,
+        "dist": 0,
+        "mode": 2,
+        "x": 8311.29,
+        "y": -4420.67,
+        "eye": [
+          8311.29,
+          -4420.67,
+          9.312242261290313
+        ],
+        "sight": [
+          0.9708285152012558,
+          -0.07687967734168756,
+          0.22711562976590438
+        ],
+        "night": false,
+        "fov": 59,
+        "detailed": [],
+        "pending": 0
+      },
+      "end": {
+        "size": 9136249,
+        "eastTrip": "W",
+        "driver": true,
+        "dist": 91.26090000000114,
+        "mode": 2,
+        "x": 8327.853397867428,
+        "y": -4489.499826943156
+      }
+    }
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 1440,
+    "height": 810,
+    "duration": "32.400000",
+    "nb_frames": "972"
+  }
+}

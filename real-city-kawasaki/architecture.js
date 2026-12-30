@@ -65,10 +65,17 @@ const Architecture=(()=>{
   return true
  }
  const spacings=[3.07,3.28,3.16,2.87,2.51,3.63,2.72,4.52,3.5];
- function construct(chunk,land,custom,extras,context){
+ // Share the exact same geometry path with the synchronous offline tools.
+ function* compose(chunk,land,custom,extras,context){
+  const clock=()=>globalThis.performance?.now()??Date.now();
+  let tick=clock(),cpuMs=0,rows=0;
+  const fronts=[];
   const nearby=indexFor(context);
   const metric=[],items=[],v=[],c=[],tex=[],inds=[],attrs=[],color=new T.Color;
   for(let row of chunk){
+   if(rows++===32){
+    cpuMs+=clock()-tick;yield;tick=clock();rows=1
+   }
    if(custom.has(row))continue;
    let [h,p,use]=row,ring=[];
    for(let i=0;i<p.length;i+=2)ring.push(new T.Vector2(p[i],p[i+1]));
@@ -125,7 +132,7 @@ const Architecture=(()=>{
     }
     if(reserved||len<2.9||i!==front||!openTrim(a,b,len,nearby))continue;
     let u=(b.x-a.x)/len,t=(b.y-a.y)/len,rot=Math.atan2(t,u);
-    if(cols)context?.blocks?.register({p,x:a.x,y:a.y,u,t,len,datum,eaves,storey,floors,cols,type,seed});
+    if(cols&&context?.blocks)fronts.push({p,x:a.x,y:a.y,u,t,len,datum,eaves,storey,floors,cols,type,seed});
     const add=(r,z,l,d,h,col,along=.5)=>extras.box(a.x+u*len*along+t*r,a.y+t*len*along-u*r,z,l,d,h,rot,col);
     // Use only shallow relief on the selected street side. Most fittings are in the atlas.
     const tint=seed%3===0?0x454748:seed%3===1?0x7d7064:0xd2cfc1;
@@ -162,9 +169,22 @@ const Architecture=(()=>{
    }
    items.push({h,use,p,end:inds.length,roof,lo,hi,type})
   }
+  cpuMs+=clock()-tick;yield;tick=clock();
   let g=new T.BufferGeometry;
   for(let [name,array,size] of [['position',v,3],['color',c,3],['uv',tex,2],['form',attrs,4],['baySize',metric,2]])g.setAttribute(name,new T.Float32BufferAttribute(array,size));
-  g.setIndex(inds);g.computeVertexNormals();return {items,g}
+  g.setIndex(inds);
+  cpuMs+=clock()-tick;yield;tick=clock();
+  g.computeVertexNormals();
+  cpuMs+=clock()-tick;yield;tick=clock();
+  // A cancelled task must not leave isolated trim in an unloaded district.
+  for(const r of fronts)context.blocks.register(r);
+  return {items,g,cpuMs:cpuMs+clock()-tick}
  }
- return {construct,profile}
+ function construct(...args){
+  const it=compose(...args);
+  let step;
+  do{step=it.next()}while(!step.done);
+  return step.value
+ }
+ return {construct,compose,profile}
 })();

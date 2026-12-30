@@ -4,7 +4,7 @@ pushd "%~dp0" || goto badpath
 title REAL CITY - Local preview
 set "openOption="
 if /I "%~1"=="--no-open" set "openOption=--no-open"
-echo REAL CITY 0.2.4 - Windows
+echo REAL CITY 0.3 - Windows
 echo Project folder
 cd
 if not exist "index.html" goto missing
@@ -16,8 +16,8 @@ python -c "import sys;sys.exit(sys.version_info < (3,9))" >nul 2>&1
 if not errorlevel 1 goto usepython
 echo Python 3.9+ was not detected. Opening browser-only mode.
 echo Install Python from https://www.python.org/downloads/windows/ for the server.
-if not exist "REAL-CITY-0.2.4-Play.html" goto missing
-start "" "%CD%\REAL-CITY-0.2.4-Play.html"
+if not exist "REAL-CITY-0.3-Play.html" goto missing
+start "" "%CD%\REAL-CITY-0.3-Play.html"
 popd
 exit /b 0
 :usepy

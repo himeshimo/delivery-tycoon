@@ -15,7 +15,7 @@ def check():
     from tools.protect24 import verify
     verify()
     for name in ['index.html','app.js','city.js','screen.css','scenery.js','railway.js','stations.js','station-art.js','integrity.js','road-atlas.js','pavement.js','signage.js','storefronts.js','streets.js','architecture.js','landscape.js','tools/prepare.js',
-                 'tools/roads-route.js','vendor/three.min.js','urban/surface.js','urban/grove.js','urban/sky.js','urban/blocks.js','urban/people.js','urban/traffic.js','urban/library.js']:
+                 'tools/roads-route.js','vendor/three.min.js','urban/surface.js','urban/grove.js','urban/sky.js','urban/blocks.js','urban/people.js','urban/traffic.js','urban/library.js','engine/district03.js','engine/atlas03.js','engine/link03.js','engine/trips03.js','engine/stream03.js','engine/region-data.js','engine/rail03.js','engine/rail03-data.js','engine/verge03.js','engine/shops03.js','engine/track03.js']:
         if not (ROOT / name).is_file():
             raise RuntimeError("Missing file: "+name)
 

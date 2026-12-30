@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>都市部品の地域比較 | REAL CITY 0.2.4</title>
+<title>都市部品の地域比較 | REAL CITY 0.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef1ef;color:#162b34;font:15px/1.6 system-ui,sans-serif}
 main{width:min(1400px,96%);margin:2rem auto}small{letter-spacing:.16em;font-weight:bold;color:#37635e}
@@ -13,7 +13,7 @@ output{display:block;margin:1.2rem 0;color:#274e4f}input{accent-color:#24705f}
 @media(max-width:720px){section{grid-template-columns:1fr}}
 </style>
 <main>
-<small>REAL CITY　/　0.2.4</small>
+<small>REAL CITY　/　0.3</small>
 <h1>都市部品の地域比較</h1>
 <label>表示　<select id="asset"><option value="">街区全体</option></select></label>
 <label>店舗　<select id="brand"><option value="family">FamilyMart</option><option value="yoshi">吉野家</option><option value="plain">無地</option></select></label>
@@ -27,10 +27,10 @@ output{display:block;margin:1.2rem 0;color:#274e4f}input{accent-color:#24705f}
 </main>
 <script src="../vendor/three.min.js"></script><script src="../signage.js"></script>
 <script src="people.js"></script><script src="traffic.js"></script><script src="grove.js"></script>
-<script src="surface.js"></script><script src="library.js"></script>
+<script src="surface.js"></script><script src="library.js"></script><script src="../engine/link03.js"></script>
 <script>
 (async()=>{
- const T=THREE,L=UrbanLibrary,assets=L.list(),$=id=>document.getElementById(id);
+ const T=THREE,L=CityLink03.library,assets=L.list(),$=id=>document.getElementById(id);
  await Signage.ready;
  for(const a of assets)$('asset').add(new Option(a.label,a.id));
  const views=Array.from(document.querySelectorAll('canvas'),(canvas,i)=>{
@@ -41,7 +41,7 @@ output{display:block;margin:1.2rem 0;color:#274e4f}input{accent-color:#24705f}
   Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,far:95});sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.025;
   const root=new T.Group();scene.add(sun,new T.HemisphereLight(0xf8fbff,0xffefe0,1.78),root);
-  return {renderer,scene,camera,root,plan:L.plan(i?'tokachi':'kawasaki')}
+  return {renderer,scene,camera,root,plan:UrbanLibrary.plan(i?'tokachi':'kawasaki')}
  });
  function draw(){
   const angle=+$('yaw').value*Math.PI/180;

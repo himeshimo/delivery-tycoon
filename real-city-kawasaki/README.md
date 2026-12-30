@@ -1,15 +1,15 @@
-# REAL CITY 川崎版　0.2.4　Photoreal Urban Fusion
+# REAL CITY 川崎　0.3　Engine Fusion
 
-南口発光版（SouthLight）。起動直後に L で南口、Shift + L で北口。夜景では南口の和文・英文のみ暖白色に点灯する。北口は従来の壁面照明に戻した。
+個人試遊用。開発枝 dev/kawasaki。登戸・向ヶ丘遊園・宿河原を核に、新百合ヶ丘、和泉多摩川、武蔵小杉、川崎、南側住宅地へ地図を拡張。
 
-南口看板修正版（SouthBlack）。起動直後に L キーを押すと向ヶ丘遊園駅南口の黒い駅名看板に移動する。Shift + L は北口。
+[移行報告](docs/engine03.md) ｜ [試験結果](docs/validation03.md) ｜ [区画の読み込み](docs/stream03.md) ｜ [地理・店舗](docs/region03.md) ｜ [広域の鉄道](docs/track03.md) ｜ [車両](docs/rail03.md) ｜ [外部接続と共通部品](docs/link03.md) ｜ [素材台帳](docs/ASSET-REGISTER.md) ｜ [引き継ぎ](HANDOFF.md)
 
-[技術比較・採否](docs/fusion24.md) ｜ [検証結果](docs/validation24.md) ｜ [共通部品の利用](docs/library24.md) ｜ [素材台帳](docs/ASSET-REGISTER.md) ｜ [引き継ぎ](HANDOFF.md)
-
-Windows / Mac 共通の試遊 ZIP を展開し、REAL-CITY-0.2.4-Play.html を WebGL 2 対応の Edge または Chrome で開く。サーバー、ダウンロード、ログインは不要。Windows 実機で検証。Mac は未検証。
+試遊 ZIP を展開し、REAL-CITY-0.3-Play.html を Windows は Edge または Chrome、Mac は Chrome で開く。WebGL 2 を使用。単体版はサーバー・ログイン・通信不要。Windows で試験し、Mac 実機は未検証。8 で軽量表示。起動直後に L で向ヶ丘遊園駅南口、Shift + L で北口へ移動する。南口の和文・英文は昼は黒、夜だけ暖白色で点灯。北口は壁面照明のまま。
 
 |操作|動作|
 |---|---|
+|U、広域地図|20駅・3住宅地の制作状況、俯瞰・地上・運転席。宿河原から久地方面へ出発して旧境界を通過|
+|WASD、ドラッグ|地上を歩く、見回す。広域の地上は近隣道路から開始|
 |T、レイヤー|昼、夕暮れ、夜、朝。歩行者と車、詳細・軽量の切替|
 |N、Shift + N|登戸の見どころを順に移動。画面下から直接指定も可能|
 |M、WASD、マウスドラッグ|高架下の自動歩行、手動歩行、見回し|

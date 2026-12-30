@@ -1,0 +1,14 @@
+{
+  "os": "Windows 11 Home",
+  "browser": "159.0.4402.78",
+  "time": "2026-12-30T22:12:53.180Z",
+  "protocol": "file:",
+  "offline": true,
+  "errors": [],
+  "scenes": 11,
+  "stoppedAndResumed": true,
+  "export": true,
+  "restart": true,
+  "stores": true,
+  "driver": true
+}

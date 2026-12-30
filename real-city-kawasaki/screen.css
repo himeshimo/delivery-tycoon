@@ -169,3 +169,32 @@ body.nob-photo #controls,body.nob-photo header,body.nob-photo #tags{display:none
 .solar button{justify-content:center;font-size:12px;padding:8px 0;border-radius:7px}
 .solar button[aria-pressed=true]{background:#155c51;color:white}
 #layerPanel{width:235px;max-height:calc(100vh - 114px);overflow:auto}
+
+/* Regional coverage and route selection */
+#regionMap{width:min(1210px,96vw);padding:0;max-height:95vh;overflow:auto;background:#f8fbfd;border:none;border-radius:19px;box-shadow:0 23px 120px #0a192d70}
+#regionMap::backdrop{background:#06152280;backdrop-filter:blur(4px)}
+.areaTop,.areaFoot,.areas,.coverKey{display:flex;align-items:center}
+.areaTop,.areaFoot{gap:12px;padding:13px 24px}
+.areaTop h2{font-size:20px;letter-spacing:.07em;margin:0}
+.areaTop small{letter-spacing:.16em;color:#6b8597}
+#closeArea{margin-left:auto;font:24px sans-serif;height:32px;width:32px}
+.areas{align-items:stretch;background:#142c3d}
+.areaChart{min-width:0;flex:1;align-self:center}
+#areaMap{display:block;width:100%;height:auto;cursor:crosshair}
+.coverKey{color:white;gap:15px;padding:0 20px 18px;flex-wrap:wrap;font-size:12px}
+.coverKey span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:#f4a354}
+.coverKey span:nth-child(2):before{background:#34847f}
+.coverKey span:nth-child(3):before{background:#496177}
+.coverKey span:nth-child(4):before{background:#142c3d;border:1px solid #607c92}
+#areaList{width:316px;max-width:37%;padding:6px 16px 15px;background:#edf3f7}
+#areaList h4{margin:13px 5px 4px;color:#5b7285;font-size:11px;letter-spacing:.12em}
+#areaList button{font-size:13px;padding:6px 9px;display:inline-block;height:auto;margin:2px;white-space:nowrap;background:#fff;border:1px solid #d8e3eb;border-radius:7px}
+#areaList button:hover{color:#ca4a0f;border-color:#f59051}
+#areaList button[aria-pressed=true],.areaFoot button:last-child{color:white;background:#17384e;border-color:transparent}
+.areaFoot div:first-child{margin-right:auto}
+#areaName{font-size:20px}#areaState,#areaTrip{color:#5b7285;font-size:12px}
+.areaFoot button{background:#e3eef1;padding:10px 20px}
+.areaFoot button:hover{background:#ac471a;color:white}
+@media(max-width:1270px){#tools button{padding:0 9px}#tools button .icon{display:none}}
+@media(max-width:1090px){#tools button{padding:0 6px;font-size:12px}}
+@media(max-width:830px){.areas{display:block}#areaList{width:100%;max-width:none}.areaFoot{padding:8px;gap:6px;flex-wrap:wrap;position:sticky;bottom:0;background:white}.areaFoot button{padding:8px}#areaState{display:none}}

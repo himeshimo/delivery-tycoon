@@ -1,3 +1,15 @@
+# 川崎版素材台帳　0.3
+
+共通の改変元は Himeyama 氏 [nambu-simulator](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187)。制作者から開発支援のため流用・改変の許可を取得した旨の依頼者申告に基づく。第三者への頒布・Public化は別途確認。固定版、対象ファイル、改変、第三者の利用条件は下記の台帳に分けた。
+
+|対象|由来と範囲|扱い|
+|---|---|---|
+|engine/stream03.js、architecture.js|[都市処理](stream03.md) の移植・座標変換・中断処理|開発利用。元のゲームUI・進行は対象外|
+|engine/region-data.js、shops03.js、trips03.js、excluded03.json|[地理・店舗](region03.md) の加工と実在店の自作図案、試走経路。© OpenStreetMap contributors ODbL 1.0、国土交通省 PLATEAU 川崎2022・横浜2024 CC BY 4.0、国土地理院タイル等を加工|帰属表示を維持。広域道路、駅、施設、線路、試走経路は情報画面から出力可能。結合データ・建物・商標の公開は再点検|
+|engine/rail03.js、rail03-data.js、track03.js|[車両台帳](rail03.md)・[線路台帳](track03.md)。車両2種の幾何形状・内装、標識と設備を改変|上流の実画像、フォント、録音は収録しない。外部配布未確認|
+|engine/atlas03.js、district03.js、verge03.js、link03.js|地図・地域描画・接続APIと [27品の共通部品](link03.md)。店舗・設備の表現は自作または既存部品から構成|下記の依存元ごとの条件を維持。第三者商標は交換可能|
+|試験媒体|ブラウザ画面、地理院年度別空中写真を接合したローカル比較資料、操作動画|すべてGit外。一般公開しない。旧版の資料や参考動画・ストリートビュー画面の転用なし|
+
 # 川崎版素材台帳　0.2.4
 
 [技術別の移植・改変と見送り](fusion24.md) ｜ [看板の原本・商標・公開区分](brands24.md) ｜ [共通部品の範囲](library24.md)

@@ -29,7 +29,7 @@ async function save(k,d){
 }
 function launchBundled(reason){
  const p=el('message'),a=document.createElement('a');
- a.href='./REAL-CITY-0.2.4-Play.html';
+ a.href='./REAL-CITY-0.3-Play.html';
  a.textContent='同梱地図で駅舎・鉄道を表示';
  p.replaceChildren(reason+' ',a);
 }
@@ -45,7 +45,7 @@ async function init(){
  // together, including its railway topology and station-building references.
  if(location.protocol==='file:' && location.hash!=='#setup'){
   note('同梱の地図を開いています。');
-  location.replace('./REAL-CITY-0.2.4-Play.html'+location.search+location.hash);
+  location.replace('./REAL-CITY-0.3-Play.html'+location.search+location.hash);
   return
  }
  if(byHttp)await Promise.all(names.map(async k=>{
@@ -118,7 +118,11 @@ async function openMap(input,test,start){
   else if(!input.plateau){el('region').textContent='多摩区・OSM建物で代用';el('credit').hidden=true}
   else if(input.plateau.metadata.failed){el('region').textContent='一部の建物データ欠損'}
   if(new URLSearchParams(location.search).has('lite'))el('enhance').checked=false;
-  createCity(bundle,test,start,input.plateau?.buildings);
+  let network=input.network;
+  if(!test&&byHttp&&!network){
+   const res=await fetch('data/network.json');if(res.ok)network=await res.json()
+  }
+  createCity(bundle,test,start,input.plateau?.buildings,network);
   el('setup').hidden=true;el('controls').hidden=false
  }catch(e){console.error(e);log(String(e));note('表示を開始できません。'+e.message+'　WebGL と取得ログを確認してください。');busy(false)}
 }
@@ -142,7 +146,7 @@ el('launch').onclick=async()=>{
  }catch(e){note('取得を中断しました。'+e.message+'　保存済みのデータは保持されます。');el('launch').textContent='未取得分を再試行';busy(false)}
 };
 el('sample').onclick=()=>openMap(diagnostic(),true,performance.now());
-el('export').onclick=()=>downloadFile('REAL-CITY-data.json',new Blob([JSON.stringify(data)],{type:'application/json'}));
+el('export').onclick=()=>downloadFile('REAL-CITY-data.json',new Blob([JSON.stringify({...data,wide:Region03.exportOSM(),drives:Trips03})],{type:'application/json'}));
 el('import').onchange=async e=>{
  busy(true);
  try{

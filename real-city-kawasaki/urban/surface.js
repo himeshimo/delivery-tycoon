@@ -106,6 +106,8 @@ window.UrbanSurface=(()=>{
   apply(ground,true);
   const square=scene.getObjectByName('交通広場・連続舗装と区画線');
   if(square)apply(square,false);
+  // Additional regional ground meshes share the core aggregate and LOD uniform.
+  detailed.region=mesh=>apply(mesh,true);
   return detailed
  }
  return {install,aggregate,seed}

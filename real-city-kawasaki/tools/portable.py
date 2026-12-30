@@ -5,14 +5,14 @@ base=root
 def src(p):
     return (base/p).read_text(encoding='utf-8-sig')
 (root/'work'/'dist').mkdir(parents=True,exist_ok=True)
-out=root/'work'/'dist'/'REAL-CITY-0.2.4-Play.html'
+out=root/'work'/'dist'/'REAL-CITY-0.3-Play.html'
 zipout=out.with_suffix('.zip')
-notice="""REAL CITY 0.2.4　／　川崎市多摩区　登戸・向ヶ丘遊園・宿河原
+notice="""REAL CITY 0.3　／　川崎広域　新百合ヶ丘・登戸・武蔵小杉・川崎
 
 © OpenStreetMap contributors　https://www.openstreetmap.org/copyright
 道路・鉄道・地点等の派生データは ODbL 1.0 で提供します。
 https://opendatacommons.org/licenses/odbl/1-0/
-画面右上の「情報」→「地理データ保存」で加工データを保存できます。
+画面右上の「情報」→「地理データ保存」で従来の地図と広域の道路、駅、線路、施設、試走経路を保存できます。
 
 川崎市・国土交通省 Project PLATEAU　川崎市3D都市モデル（2022年度）を加工。
 https://www.geospatial.jp/ckan/dataset/plateau-14130-kawasaki-shi-2022
@@ -32,14 +32,16 @@ Himeyama「南武線シミュレーター」 https://github.com/Himeyama/nambu-s
 作者の許諾を得た旨の依頼者申告に基づき、駅・上屋・樹木・店舗の配置と描画処理を一部移植・変更。
 app/noborito.js、app/noborito-inside.js、app/plaza.js、app/shops.js、scripts/build_shops.py を参照。
 0.2.4 は同作品の app/surface.js、light.js、blocks.js、props.js、cars.js、people.js、gait.js、facades.js、forest.js、city.js 等の技術を改変利用。
+0.3 は同作品 f55cace443171e3b6fa390d719c99397c9f08187 の都市データ、区画管理、E233系・小田急4000形を改変利用。
+広域地理情報は © OpenStreetMap contributors（ODbL 1.0）、国土交通省 PLATEAU 川崎市2022年・横浜市2024年（CC BY 4.0）、国土地理院 最適化ベクトルタイル・標高タイル・全国最新写真の派生データを加工。
 個別の許諾は一般向けの再配布許諾を意味しません。参照先の画像や店舗ロゴファイルは未収録。
 原写真や映像は含みません。個人試遊用です。出典と利用条件はファイルと一緒に保持してください。
 
 Three.js r160
 """+src('vendor/LICENSE-three.txt')
-readme="""URBAN DIORAMA　／　REAL CITY 0.2.4　試遊版
+readme="""URBAN DIORAMA　／　REAL CITY 0.3　試遊版
 
-ZIPを展開し、REAL-CITY-0.2.4-Play.html を Windows は Edge または Chrome、Mac は Chrome で開いてください。
+ZIPを展開し、REAL-CITY-0.3-Play.html を Windows は Edge または Chrome、Mac は Chrome で開いてください。
 WebGL 対応のPC用です。インストール、Python、サーバー起動は不要です。
 Windowsで検証しました。Mac実機は未検証です。
 
@@ -64,11 +66,13 @@ L キーまたは「街を巡る」の「駅看板を巡る」で写真順に6�
 警報音は右上のスピーカーで消音できます。
 俯瞰ではドラッグで移動、右ドラッグで旋回、ホイールでズームします。
 地上はWASDで移動、ドラッグで見回します。追従中はスペースで停止・再開します。
+U で広域地図。地点を選び、俯瞰・地上・運転席を選びます。拡張側の駅や道路には簡易描画が含まれます。
+L で向ヶ丘遊園駅南口、Shift + L で北口。南口の文字は夜間に点灯します。
 処理が重い場合は数字キーの8で軽量表示にします。終了時はタブを閉じてください。
 
 """+notice
 s=src('index.html').replace('<link rel="stylesheet" href="screen.css">','<style>'+src('screen.css')+'</style>')
-s=s.replace('地理データを取得して開く','街を開く').replace('REAL CITY —','REAL CITY 0.2.4 —')
+s=s.replace('地理データを取得して開く','街を開く').replace('REAL CITY —','REAL CITY 0.3 —')
 s=re.sub('<button id="sample">.*?</details>', '<pre id="log" hidden></pre>',s,flags=re.S)
 s=re.sub('<p><a href="docs/licenses.md".*?</p>',lambda _: '<details><summary style="cursor:pointer">出典とライセンス ／ Three.js MIT</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 sans-serif">'+html.escape(notice)+'</pre></details>',s)
 bundle={key:json.loads(src(f'data/{key}.json')) for key in ['osm','plateau','dem','network','streets-extra']}
@@ -84,7 +88,7 @@ async function init(){
 }
 """+app[app.index('async function openMap('):app.index("el('launch').onclick=")]+"""
 el('launch').onclick=()=>openMap(data,false,performance.now());
-el('export').onclick=()=>downloadFile('REAL-CITY-data.json',new Blob([JSON.stringify({...data,roadAtlas:RoadAtlas})],{type:'application/json'}));
+el('export').onclick=()=>downloadFile('REAL-CITY-data.json',new Blob([JSON.stringify({...data,roadAtlas:RoadAtlas,wide:Region03.exportOSM(),drives:Trips03})],{type:'application/json'}));
 init().catch(e=>{note(e.message);busy(false)});
 """
 app=app.replace('data={}',"data=JSON.parse(document.getElementById('local-data').textContent)")

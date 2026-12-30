@@ -1,5 +1,5 @@
 'use strict';
-function createCity(bundle, demo, startTime, buildings) {
+function createCity(bundle, demo, startTime, buildings, network) {
  const T=THREE, $=id=>document.getElementById(id), C=bundle.core,{osm,dem,views,stats,route}=C, L=1024;
  const integrity=Integrity.prepare(bundle,buildings), w=r=>integrity.width(r);
  const land=Landscape.prepare(osm,dem,w,Geo),{H,n,ny,heights,step}=land;
@@ -69,6 +69,7 @@ function createCity(bundle, demo, startTime, buildings) {
  const streets=Streets.setup({scene,osm,land,w,bundle});
  const lampTexture=streets.illumination();
  const rail=real?Railway.create({T,scene,osm,H,w,buildings}):null;
+ const railDetail=rail&&Rail03.attach(T,rail);
  const stores=real?Storefronts.create({T,scene,osm,H,w,buildings,land}):null;
  const plaza=real?PlazaRoad.create({T,scene,osm,H,w,buildings}):null;
  const plazaShops=real?PlazaShops.create({T,scene,osm,H,w,buildings,land}):null;
@@ -157,11 +158,19 @@ function createCity(bundle, demo, startTime, buildings) {
  const lifeContext={T,scene,osm,H,w,rail,streets,land,plaza,bundle,buildings};
  const traffic=real?window.UrbanTraffic.create(lifeContext):null;
  const people=real?window.UrbanPeople.create(lifeContext):null;
- function construct(id){
-  const t=performance.now(),extras=Streets.batch();
-  const {g,items}=Architecture.construct(bundle.chunks[id],land,custom,extras,{osm,w,blocks});
-  let mesh=new T.Mesh(g,wallMat);mesh.userData.extras=extras.finish(mesh,false);mesh.userData.items=items;mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);built.set(id,mesh);times.push(performance.now()-t);return mesh
+ function* construct(id){
+  const extras=Streets.batch();
+  const {g,items,cpuMs}=yield* Architecture.compose(bundle.chunks[id],land,custom,extras,{osm,w,blocks});
+  let mesh=new T.Mesh(g,wallMat);mesh.userData.extras=extras.finish(mesh,false);mesh.userData.items=items;mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);built.set(id,mesh);times.push(cpuMs);return mesh
  }
+ const core03=UrbanStream.core({bundle,cols,built,construct,scene,renderer});
+ const district=real?District03({T,scene,R:Region03,land,edge,renderer,groundDetail}):null;
+ const surface03=(x,y)=>district?.level(x,y)??H(x,y);
+ const zone03=district&&{T,R:Region03,scene,level:surface03,within:district.within};
+ const panels=zone03&&Shops03(zone03),track03=zone03&&Track03(zone03);
+ let prepareDrive=false;
+ const outside=()=>district&&!district.within(x,y);
+ let lastX=0,lastY=0,tripLabel='',speedKmh=0;
  // Keep per-feature index ranges even though the buildings share a GPU mesh.
  let outline=null;
  function dismiss(){
@@ -289,6 +298,7 @@ function createCity(bundle, demo, startTime, buildings) {
   }
  });
  function surfaceAt(x,y){
+  if(eastTrip==='W')return surface03(x,y);
   if(touring())return roadSurface(x,y);
   return eastTrip?driveH(x,y):H(x,y)
  }
@@ -300,6 +310,7 @@ function createCity(bundle, demo, startTime, buildings) {
  }
 
  function setRoad(useCross=false,next=''){
+  prepareDrive=next==='W';
   eastTrip=eastPaths[next]?next:'';
   cross=!!(useCross&&second);guide.visible=false;guide=eastTrip?eastGuides[eastTrip]:cross?secondGuide:originalGuide;
   road=eastTrip?eastPaths[eastTrip]:cross?second.p:route.p;steps=[0];dist=0;
@@ -328,7 +339,7 @@ function createCity(bundle, demo, startTime, buildings) {
   if(driver&&m!==2)cab(false);
   dismiss();mode=m;document.body.classList.remove('plate-focus','plate-photo');
   if(m===1&&snap){
-   let q=Geo.nearest(osm.roads,x,y,Geo.drivable),v=views[+$('location').value];
+   let q=outside()?wide.near(x,y):Geo.nearest(osm.roads,x,y,Geo.drivable),v=views[+$('location').value];
    if(Number.isFinite(q.d)){
     x=q.x;y=q.y;yaw=q.angle;
     if(v&&hypot(v.x-x,v.y-y)<1&&v.id!=null){
@@ -367,7 +378,7 @@ function createCity(bundle, demo, startTime, buildings) {
  for(let [i,v] of views.entries())$('location').add(new Option(v.name,i));
  const free=new Option('自由移動','free');free.disabled=true;free.hidden=true;$('location').add(free);
  function freeView(){if(document.body.classList.contains('plate-focus'))leavePlate();
-  $('location').value='free';free.textContent=mode===2?(eastTrip==='K'?'宿河原駅前商店会':eastTrip==='J'?'登戸 → 宿河原':cross?'船島踏切':'駅間ルート'):'自由移動'
+  $('location').value='free';free.textContent=mode===2?(eastTrip==='W'?tripLabel:eastTrip==='K'?'宿河原駅前商店会':eastTrip==='J'?'登戸 → 宿河原':cross?'船島踏切':'駅間ルート'):'自由移動'
  }
  function leavePlate(){
   document.body.classList.remove('plate-focus','plate-photo');$('hint').textContent=hints[mode]
@@ -392,7 +403,8 @@ function createCity(bundle, demo, startTime, buildings) {
  };
  $('visit').hidden=!stores;
  $('location').onchange=e=>{clearTour();setRoad();goto(views[+e.target.value]);e.target.blur()};
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const carry=+b.dataset.mode===2&&eastTrip;clearTour();setRoad(false,carry||'');change(+b.dataset.mode)});
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(outside()&&+b.dataset.mode===2)return wide.go(wide.closest(x,y).name,2);
+  const carry=+b.dataset.mode===2&&eastTrip;clearTour();setRoad(false,carry||'');change(+b.dataset.mode)});
  goto(views[0]);change(0);
  const down=new Set;
  addEventListener('keydown',e=>{if(bench||$('panel').open||e.target.tagName==='SELECT')return;
@@ -458,7 +470,7 @@ function createCity(bundle, demo, startTime, buildings) {
  addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!$('panel').open)light(hours[(hours.indexOf(sky.current())+1)%4])});
  const mini=$('mini'),mc=mini.getContext('2d');
  mini.width=navigation.width;
- mini.onclick=e=>{clearTour();setRoad();let b=mini.getBoundingClientRect();x=(e.clientX-b.left)/b.width*W-L;y=L-(e.clientY-b.top)/b.height*2048;change(0);freeView();range=470};
+ mini.onclick=e=>{if(outside())return wide.open();clearTour();setRoad();let b=mini.getBoundingClientRect();x=(e.clientX-b.left)/b.width*W-L;y=L-(e.clientY-b.top)/b.height*2048;change(0);freeView();range=470};
  const labels=Array.from({length:29},()=>{let el=document.createElement('div');$('tags').append(el);return el});
  const places=osm.points.filter(p=>['station','place','food'].includes(p.kind)&&(p.name||p.kind==='food')).map(p=>p.name?p:{...p,name:'飲食店（名称不明）'}).sort((a,b)=>['station','place','food'].indexOf(a.kind)-['station','place','food'].indexOf(b.kind));
  function updateUI(){
@@ -468,8 +480,10 @@ function createCity(bundle, demo, startTime, buildings) {
    $('live').classList.toggle('closed',choice==='F'&&s.closed);
    $('live').lastElementChild.textContent=choice==='F'?'船島踏切　'+s.state+(s.waiting?'　車両停止中':''):choice==='E'?'JR 南武線　'+(s.trains[0].station?s.trains[0].station+' 停車中':Math.round(s.trains[0].kmh)+' km/h'):'描画設定　'+$('qualityLabel').textContent+'　再選択で比較';
   }
+  const away=outside();
+  if(wide)$('region').textContent=away?wide.closest(x,y).name+' 周辺':'川崎市 多摩区';
   const occupied=[],seen=new Set;let idx=0;
-  for(let p of places){
+  for(let p of (away?[]:places)){
    if(idx>=labels.length)break;
    if(p.kind==='food'?!$('food').checked:!$('stations').checked)continue;
    if(mode!==0&&p.kind!=='food')continue;
@@ -499,7 +513,8 @@ function createCity(bundle, demo, startTime, buildings) {
   }
   while(idx<labels.length)labels[idx++].hidden=true;
   $('needle').style.transform='rotate('+(-yaw)+'rad)';
-  $('coords').textContent='標高 '+H(x,y).toFixed(1)+' m　'+built.size+' / '+bundle.chunks.length+'\n'+(demo?'TEST AREA':(35.616+y/110950).toFixed(5)+'  '+(139.5685+x/90596).toFixed(5));
+  $('coords').textContent='標高 '+surface03(x,y).toFixed(1)+' m　'+(away?district.stats().visible+' 区画':built.size+' / '+bundle.chunks.length)+'\n'+(demo?'TEST AREA':(35.616+y/110950).toFixed(5)+'  '+(139.5685+x/90596).toFixed(5));
+  if(away)return wide.inset(mc,x,y,yaw,mode===2?road:null);
   mc.drawImage(navigation,0,0);
   mc.save();mc.translate(180,180);mc.scale(180/L,-180/L);
   if(mode===2){mc.strokeStyle='#f96a29';mc.lineWidth=32;mc.beginPath();for(let i=0;i<road.length;i+=2)mc.lineTo(road[i],road[i+1]);mc.stroke()}
@@ -535,10 +550,15 @@ function createCity(bundle, demo, startTime, buildings) {
    if(down.has('KeyA')||down.has('KeyD')||down.has('KeyW')||down.has('KeyS')){if(choice==='E')clearTour();freeView()}
    shift((down.has('KeyD')-down.has('KeyA'))*s,(down.has('KeyW')-down.has('KeyS'))*s)
   }
-  y=clamp(y,-L,L);x=clamp(x,-L,edge(y));marker.visible=mode===2&&!driver;guide.visible=mode===2&&!driver&&$('roads').checked;
+  if(!district){y=clamp(y,-L,L);x=clamp(x,-L,edge(y))}
+  else if(!district.valid(x,y)){x=lastX;y=lastY}
+  lastX=x;lastY=y;speedKmh=0;
+  marker.visible=mode===2&&!driver;guide.visible=mode===2&&!driver&&$('roads').checked;
   if(mode===2){
-   if(!paused){
+   if(!paused&&!prepareDrive){
+    const prevDist=dist;
     dist=cross?min(dist+dt*9,rail.driveLimit(dist)):dist+dt*(touring()?nobSpeed():9);
+    if(dt>0)speedKmh=(dist-prevDist)*3.6/dt;
     if(dist>=steps.at(-1)){dist=0;if(cross)rail.cue('crossing');if(touring()){const a=sample(0),b=sample(2);yaw=Math.atan2(b[0]-a[0],b[1]-a[1])}}
    }
    [x,y]=sample(dist);let a=sample(max(0,dist-(touring()?1.1:5))),b=sample(dist+(touring()?2.1:9));
@@ -553,10 +573,10 @@ function createCity(bundle, demo, startTime, buildings) {
    guide.material.uniforms.passed.value=dist;
    if(t-lastUI>85){
     slider.value=dist;$('pause').textContent=paused?'▶':'Ⅱ';
-    $('trip').textContent=(demo?'テスト':eastTrip==='R'?'一般車乗降場':eastTrip==='T'?'専用ロータリー':eastTrip==='J'?'登戸 → 宿河原':eastTrip==='K'?'宿河原駅前商店会':cross?'船島踏切':C.stations.map(s=>s.name).join(' → '))+'　'+Math.round(dist)+' / '+Math.round(steps.at(-1))+' m'
+    $('trip').textContent=(demo?'テスト':eastTrip==='R'?'一般車乗降場':eastTrip==='T'?'専用ロータリー':eastTrip==='J'?'登戸 → 宿河原':eastTrip==='W'?tripLabel:eastTrip==='K'?'宿河原駅前商店会':cross?'船島踏切':C.stations.map(s=>s.name).join(' → '))+'　'+Math.round(dist)+' / '+Math.round(steps.at(-1))+' m'
    }
   }
-  let h=mode===2&&touring()?roadSurface(x,y):H(x,y);
+  let h=mode===2&&touring()?roadSurface(x,y):surface03(x,y);
   if(mode===1&&eye===null&&passage){
    const foot=passage.eye(x,y,cam.position.y);
    if(foot!=null)h=foot-2.3
@@ -574,10 +594,10 @@ function createCity(bundle, demo, startTime, buildings) {
    cam.position.set(x,h+2.3,-y);cam.lookAt(x+sin(yaw)*cos(pitch),h+2.3+sin(pitch),-y-cos(yaw)*cos(pitch));
   }else{
    let r=mode===2?follow:range,a=mode===2 ? (cross?.364:.65):angle,X=x-r*cos(a)*sin(yaw),Y=y-r*cos(a)*cos(yaw);
-   cam.position.set(X,max(H(X,Y)+2.8,h+r*sin(a)),-Y);if(mode===2&&cross)cam.lookAt(x+sin(yaw)*4.6,h+2.25,-y-cos(yaw)*4.6);else cam.lookAt(x,h+1,-y)
+   cam.position.set(X,max(surface03(X,Y)+2.8,h+r*sin(a)),-Y);if(mode===2&&cross)cam.lookAt(x+sin(yaw)*4.6,h+2.25,-y-cos(yaw)*4.6);else cam.lookAt(x,h+1,-y)
   }
   if(mode===2&&driver){
-   const grade=touring()?(roadSurface(x+2.3*sin(yaw),y+2.3*cos(yaw))-roadSurface(x-2.3*sin(yaw),y-2.3*cos(yaw)))/4.6:land.grade(x,y,yaw,5.2),z=marker.position.y+1.63;
+   const grade=eastTrip==='W'?slope03():touring()?(roadSurface(x+2.3*sin(yaw),y+2.3*cos(yaw))-roadSurface(x-2.3*sin(yaw),y-2.3*cos(yaw)))/4.6:land.grade(x,y,yaw,5.2),z=marker.position.y+1.63;
    cam.position.set(x,z,-y);
    cam.lookAt(x+sin(yaw)*9,z+9*grade-.59,-y-cos(yaw)*9)
   }
@@ -596,25 +616,21 @@ function createCity(bundle, demo, startTime, buildings) {
   garden?.update(night,$('roads').checked,cam);
   station?.update(cam,{enabled:$('buildings').checked,full,night});
   rail?.update(dt,cam,{enabled:$('rails').checked,full,night,volume:muted?0:$('volume').value/100});
+  railDetail?.update(cam,{enabled:$('rails').checked,full,night});
   sky.update(cam,x,y,full,dt);
   const life={night,full,enabled:$('life').checked&&$('roads').checked,railEnabled:$('rails').checked,driverPosition:mode===2?[x,y]:null};
   people?.update(dt,cam,life);traffic?.update(dt,cam,life);
   forest?.userData.update?.(cam);
 
-  useLocal.value=uniforms.detailLevel.value&&(mode!==0||range<135)?1:0;
+  useLocal.value=(!district||district.gap(x,y)<80)&&uniforms.detailLevel.value&&(mode!==0||range<135)?1:0;
   if(useLocal.value&&hypot(x-focus.x,y-focus.y)>30){focus.set(x,y);const before=performance.now();paint(true);localPaintTimes.push(performance.now()-before);if(localPaintTimes.length>180)localPaintTimes.shift()}
   // Keep building arrays resident. Stream only the merged GPU meshes.
-  let visible=$('buildings').checked, radius=mode===0?min(3400,range*1.65+480):1150,need=[];
-  for(let id=0;id<bundle.chunks.length;id++){
-   let d=hypot((id%cols)*512-768-x,Math.floor(id/cols)*512-768-y),mesh=built.get(id);
-   if(mesh)mesh.userData.extras.visible=full&&d<560&&cam.position.y<215;
-   if(visible&&d<radius&&!mesh)need.push({id,d});
-   if(mesh&&(!visible||d>radius+530)){scene.remove(mesh);mesh.userData.extras.traverse(o=>{o.dispose?.();o.geometry?.dispose();o.material?.dispose()});mesh.geometry.dispose();built.delete(id);renderer.shadowMap.needsUpdate=true}
-  }
-  if(need.length){
-   const q=need.sort((a,b)=>a.d-b.d)[0];construct(q.id).userData.extras.visible=full&&q.d<560&&cam.position.y<215;
-   if(need.length===1)renderer.shadowMap.needsUpdate=true
-  }
+  const visible=$('buildings').checked,view={x,y,mode,range,full,height:cam.position.y,enabled:visible,dt,night};
+  const need=core03.update(view);
+  district?.update(view);
+  panels?.update(view);
+  track03?.update({...view,enabled:$('rails').checked});
+  if(prepareDrive&&!district.stats().pending&&!need.length)prepareDrive=false;
   blocks?.update(cam,{full,night,enabled:visible});
   renderer.render(scene,cam);
   if(first===null)first=performance.now()-startTime;
@@ -657,8 +673,32 @@ function createCity(bundle, demo, startTime, buildings) {
  $('tourToggle').onclick=()=>{if(document.body.classList.contains('plate-focus'))return leavePlate();toggleTour($('scenes').hidden)};toggleTour(innerHeight>=745&&innerWidth>=950);
  buttons.forEach(b=>b.onclick=()=>{scenic(b.dataset.scene);b.blur()});
  addEventListener('keydown',e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('panel').open&&!bench){if(e.code==='KeyL')nextPlate(e.shiftKey);if(e.code==='KeyK')scenic('K');if(/^Digit[0-9]$/.test(e.code))scenic('JABCDEFGHI'[Number(e.code.slice(-1))])}});
- window.CityDemo={light,fusion:()=>({time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
-  noboritoInfo:()=>({nob,fov:cam.fov,sight:cam.getWorldDirection(new V()).toArray(),walkPos,walkLength:walkDist.at(-1),walking,walkPause,night,views:nobViews,route:plaza?.route,busRoute:plaza?.busRoute,posts:garden?.posts,trees:garden?.trees,edges:garden?.edges,bays:garden?.bays,walk:walkPoints,eye:[cam.position.x,-cam.position.z,cam.position.y],yaw,pitch,steps:steps.at(-1),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls}),grade:land.grade,status:()=>({eastTrip,driver,lamps:streets.lights.length,rail:rail?.status(),x,y,mode,choice,dist,paused,cross,grade:land.grade(x,y,yaw),integrity:integrity.stats})};
+ function slope03(){
+  const dx=sin(yaw)*4,dy=cos(yaw)*4;
+  return (surface03(x+dx,y+dy)-surface03(x-dx,y-dy))/8
+ }
+ function enterArea(p,m){
+  if(bench)return;
+  down.clear();clearTour();setRoad();closeLayers();toggleTour(false);
+  $('buildings').checked=$('rails').checked=$('roads').checked=true;quality();
+  if(m===2){
+   const prev=eastGuides.W;
+   if(prev){scene.remove(prev);prev.geometry.dispose();prev.material.dispose()}
+   tripLabel=p.name+' → '+p.to+'方面';
+   eastPaths.W=p.p;
+   const line=eastGuides.W=Scenery.routeMesh(p.p,surface03);
+   line.visible=false;scene.add(line);setRoad(false,'W');change(2);cab(true);follow=25
+  }else{change(m,false);freeView()}
+  [x,y]=m===0?[p.x,p.y]:p.p;
+  const a=p.p;
+  yaw=m===0?-.25:Math.atan2(a[2]-a[0],a[3]-a[1]);
+  angle=.85;range=545;pitch=.035;
+  if(m!==2)free.textContent=p.name+' 周辺'
+ }
+ const wide=district?Atlas03({R:Region03,edge,district,move:enterArea,position:()=>{down.clear();return {x,y}}}):null;
+ window.CityDemo={wide,light,fusion:()=>({tracks:track03?.stats(),boards:panels?.stats(),district:district?.stats(),core:core03.stats(),trains:railDetail?.stats(),time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
+  noboritoInfo:()=>({nob,fov:cam.fov,sight:cam.getWorldDirection(new V()).toArray(),walkPos,walkLength:walkDist.at(-1),walking,walkPause,night,views:nobViews,route:plaza?.route,busRoute:plaza?.busRoute,posts:garden?.posts,trees:garden?.trees,edges:garden?.edges,bays:garden?.bays,walk:walkPoints,eye:[cam.position.x,-cam.position.z,cam.position.y],yaw,pitch,steps:steps.at(-1),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls}),grade:land.grade,status:()=>({speedKmh,headingRad:yaw,eastTrip,driver,lamps:streets.lights.length,rail:rail?.status(),x,y,mode,choice,dist,paused,cross,grade:outside()?slope03():land.grade(x,y,yaw),integrity:integrity.stats})};
+ if(real)window.RealCity=CityLink03.create({osm,network,region:Region03,status:()=>CityDemo.status(),time:()=>sky.current(),rail,surface:surface03,w});
  const phases=['軽量・静止','詳細・全景','旋回・移動','地上','追従'];
  let saved=null;
  function cancelTest(msg){

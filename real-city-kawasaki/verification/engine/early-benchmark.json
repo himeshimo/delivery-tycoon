@@ -1,0 +1,741 @@
+{
+  "browser": "159.0.4402.78",
+  "os": "Windows 11 Home",
+  "viewport": [
+    1440,
+    900
+  ],
+  "offline": true,
+  "errors": [],
+  "versions": [
+    {
+      "sha256": "b8b40c268ce8dcd429ea348dfb1a9a93dc29a1c9ceabfc46d2fe06ccf58235b7",
+      "file": "REAL-CITY-0.3-Play.html",
+      "readyMs": 7238,
+      "scenes": [
+        {
+          "label": "deck",
+          "wide": {
+            "built": 6,
+            "evictions": 0,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 137,
+            "peakStepMs": 1.300000011920929,
+            "peakFrameMs": 3.699999988079071,
+            "visible": 6,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 6,
+            "busy": 0,
+            "queued": 0,
+            "lead": 0
+          },
+          "frames": 540,
+          "durationMs": 3806,
+          "fps": 141.88,
+          "low1": 61.16,
+          "meanMs": 7.05,
+          "p95ms": 7.1,
+          "p99ms": 7.1,
+          "maxMs": 62.4,
+          "over50": 1,
+          "edges": [],
+          "heapHighMiB": 347.14,
+          "triangles": 2321935,
+          "calls": 166,
+          "first": {
+            "x": 95.55,
+            "y": 494.85,
+            "dist": 0,
+            "driver": false,
+            "cell": "1/7"
+          },
+          "last": {
+            "x": 95.55,
+            "y": 494.85,
+            "dist": 0,
+            "driver": false,
+            "cell": "1/7"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 127,
+          "textures": 28,
+          "paintMs": [
+            1.300000011920929
+          ]
+        },
+        {
+          "label": "passage",
+          "wide": {
+            "built": 6,
+            "evictions": 0,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 137,
+            "peakStepMs": 1.300000011920929,
+            "peakFrameMs": 3.699999988079071,
+            "visible": 6,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 6,
+            "busy": 0,
+            "queued": 0,
+            "lead": 0
+          },
+          "frames": 548,
+          "durationMs": 3806,
+          "fps": 143.98,
+          "low1": 140.52,
+          "meanMs": 6.95,
+          "p95ms": 7,
+          "p99ms": 7.1,
+          "maxMs": 7.2,
+          "over50": 0,
+          "edges": [],
+          "heapHighMiB": 347.14,
+          "triangles": 2182331,
+          "calls": 217,
+          "first": {
+            "x": 74.35389970077651,
+            "y": 511.58126262437787,
+            "dist": 0,
+            "driver": false,
+            "cell": "1/7"
+          },
+          "last": {
+            "x": 74.35389970077651,
+            "y": 511.58126262437787,
+            "dist": 0,
+            "driver": false,
+            "cell": "1/7"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 226,
+          "textures": 94,
+          "paintMs": [
+            1.300000011920929
+          ]
+        },
+        {
+          "label": "yuen",
+          "wide": {
+            "built": 9,
+            "evictions": 3,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 241,
+            "peakStepMs": 1.300000011920929,
+            "peakFrameMs": 3.699999988079071,
+            "visible": 6,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 6,
+            "busy": 0,
+            "queued": 0,
+            "lead": 0
+          },
+          "frames": 548,
+          "durationMs": 3806,
+          "fps": 143.98,
+          "low1": 140.85,
+          "meanMs": 6.95,
+          "p95ms": 7,
+          "p99ms": 7.1,
+          "maxMs": 7.1,
+          "over50": 0,
+          "edges": [],
+          "heapHighMiB": 347.14,
+          "triangles": 2700315,
+          "calls": 125,
+          "first": {
+            "x": -347.5,
+            "y": 191,
+            "dist": 0,
+            "driver": false,
+            "cell": "-6/2"
+          },
+          "last": {
+            "x": -347.5,
+            "y": 191,
+            "dist": 0,
+            "driver": false,
+            "cell": "-6/2"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 262,
+          "textures": 96,
+          "paintMs": [
+            1.300000011920929,
+            1
+          ]
+        },
+        {
+          "label": "shuku",
+          "wide": {
+            "built": 19,
+            "evictions": 9,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 439,
+            "peakStepMs": 2.100000023841858,
+            "peakFrameMs": 4.200000047683716,
+            "visible": 10,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 10,
+            "busy": 0,
+            "queued": 0,
+            "lead": 0
+          },
+          "frames": 548,
+          "durationMs": 3806,
+          "fps": 143.99,
+          "low1": 140.85,
+          "meanMs": 6.95,
+          "p95ms": 7,
+          "p99ms": 7.1,
+          "maxMs": 7.1,
+          "over50": 0,
+          "edges": [],
+          "heapHighMiB": 347.14,
+          "triangles": 2146817,
+          "calls": 112,
+          "first": {
+            "x": 987.7,
+            "y": -96.4,
+            "dist": 0,
+            "driver": false,
+            "cell": "15/-2"
+          },
+          "last": {
+            "x": 987.7,
+            "y": -96.4,
+            "dist": 0,
+            "driver": false,
+            "cell": "15/-2"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 288,
+          "textures": 102,
+          "paintMs": [
+            1.300000011920929,
+            1,
+            1.399999976158142
+          ]
+        },
+        {
+          "label": "hill",
+          "wide": {
+            "built": 23,
+            "evictions": 12,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 574,
+            "peakStepMs": 2.100000023841858,
+            "peakFrameMs": 4.200000047683716,
+            "visible": 9,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 11,
+            "busy": 0,
+            "queued": 0,
+            "lead": 0
+          },
+          "frames": 548,
+          "durationMs": 3806,
+          "fps": 143.98,
+          "low1": 140.85,
+          "meanMs": 6.95,
+          "p95ms": 7,
+          "p99ms": 7.1,
+          "maxMs": 7.1,
+          "over50": 0,
+          "edges": [],
+          "heapHighMiB": 347.14,
+          "triangles": 1370154,
+          "calls": 52,
+          "first": {
+            "x": 516.22,
+            "y": -671.08,
+            "dist": 0,
+            "driver": false,
+            "cell": "8/-11"
+          },
+          "last": {
+            "x": 516.22,
+            "y": -671.08,
+            "dist": 0,
+            "driver": false,
+            "cell": "8/-11"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 309,
+          "textures": 106,
+          "paintMs": [
+            1,
+            1.399999976158142,
+            1.0999999642372131
+          ]
+        },
+        {
+          "label": "plaza",
+          "wide": {
+            "built": 28,
+            "evictions": 21,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 704,
+            "peakStepMs": 2.100000023841858,
+            "peakFrameMs": 4.200000047683716,
+            "visible": 6,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 7,
+            "busy": 0,
+            "queued": 0,
+            "lead": 39.87022138246995
+          },
+          "frames": 936,
+          "durationMs": 6501,
+          "fps": 143.98,
+          "low1": 140.85,
+          "meanMs": 6.95,
+          "p95ms": 7,
+          "p99ms": 7.1,
+          "maxMs": 7.1,
+          "over50": 0,
+          "edges": [],
+          "heapHighMiB": 347.14,
+          "triangles": 1932622,
+          "calls": 136,
+          "first": {
+            "x": 68.57613296937161,
+            "y": 489.9766201147641,
+            "dist": 4.626825548604643,
+            "driver": true,
+            "cell": "1/7"
+          },
+          "last": {
+            "x": 88.26671200855958,
+            "y": 486.61126874928823,
+            "dist": 25.79277623959522,
+            "driver": true,
+            "cell": "1/7"
+          },
+          "added": 2,
+          "evicted": 0,
+          "geometries": 312,
+          "textures": 107,
+          "paintMs": [
+            1.399999976158142,
+            1.0999999642372131,
+            0.9000000357627869
+          ]
+        },
+        {
+          "label": "drive",
+          "wide": {
+            "built": 28,
+            "evictions": 21,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 704,
+            "peakStepMs": 2.100000023841858,
+            "peakFrameMs": 4.200000047683716,
+            "visible": 6,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 7,
+            "busy": 0,
+            "queued": 0,
+            "lead": 107.99999930206873
+          },
+          "frames": 3694,
+          "durationMs": 25802,
+          "fps": 143.17,
+          "low1": 90.82,
+          "meanMs": 6.98,
+          "p95ms": 7.1,
+          "p99ms": 7.1,
+          "maxMs": 62.5,
+          "over50": 1,
+          "edges": [
+            {
+              "cell": "3/6",
+              "atMs": 4612,
+              "ms": 7,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "2/6",
+              "atMs": 5445,
+              "ms": 6.9,
+              "nextMs": 7
+            },
+            {
+              "cell": "3/6",
+              "atMs": 13891,
+              "ms": 6.9,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "3/5",
+              "atMs": 14502,
+              "ms": 6.8,
+              "nextMs": 7
+            },
+            {
+              "cell": "4/5",
+              "atMs": 23399,
+              "ms": 7,
+              "nextMs": 7
+            },
+            {
+              "cell": "4/4",
+              "atMs": 25316,
+              "ms": 6.9,
+              "nextMs": 6.9
+            }
+          ],
+          "heapHighMiB": 347.14,
+          "triangles": 1953282,
+          "calls": 123,
+          "first": {
+            "x": 192.37982673812417,
+            "y": 477.6330647642702,
+            "dist": 14.127300000000005,
+            "driver": true,
+            "cell": "3/7"
+          },
+          "last": {
+            "x": 272.87407313179483,
+            "y": 317.2283194897808,
+            "dist": 246.34349999999512,
+            "driver": true,
+            "cell": "4/4"
+          },
+          "added": 10,
+          "evicted": 12,
+          "geometries": 341,
+          "textures": 111,
+          "paintMs": [
+            1.699999988079071,
+            0.6000000238418579,
+            0.5999999642372131
+          ]
+        },
+        {
+          "label": "repeat",
+          "wide": {
+            "built": 28,
+            "evictions": 21,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 704,
+            "peakStepMs": 2.100000023841858,
+            "peakFrameMs": 4.200000047683716,
+            "visible": 6,
+            "pending": 0,
+            "prefetched": 0,
+            "resident": 7,
+            "busy": 0,
+            "queued": 0,
+            "lead": 107.99999930151009
+          },
+          "frames": 3701,
+          "durationMs": 25802,
+          "fps": 143.44,
+          "low1": 103.66,
+          "meanMs": 6.97,
+          "p95ms": 7.1,
+          "p99ms": 7.1,
+          "maxMs": 21,
+          "over50": 0,
+          "edges": [
+            {
+              "cell": "3/6",
+              "atMs": 4612,
+              "ms": 6.9,
+              "nextMs": 7
+            },
+            {
+              "cell": "2/6",
+              "atMs": 5445,
+              "ms": 6.9,
+              "nextMs": 7
+            },
+            {
+              "cell": "3/6",
+              "atMs": 13891,
+              "ms": 7,
+              "nextMs": 7
+            },
+            {
+              "cell": "3/5",
+              "atMs": 14502,
+              "ms": 6.9,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "4/5",
+              "atMs": 23399,
+              "ms": 6.9,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "4/4",
+              "atMs": 25316,
+              "ms": 7,
+              "nextMs": 7
+            }
+          ],
+          "heapHighMiB": 347.14,
+          "triangles": 2121420,
+          "calls": 114,
+          "first": {
+            "x": 192.3787714701397,
+            "y": 477.63452298561174,
+            "dist": 14.125500000000022,
+            "driver": true,
+            "cell": "3/7"
+          },
+          "last": {
+            "x": 272.8726727546197,
+            "y": 317.2294503937456,
+            "dist": 246.3416999999923,
+            "driver": true,
+            "cell": "4/4"
+          },
+          "added": 10,
+          "evicted": 9,
+          "geometries": 340,
+          "textures": 111,
+          "paintMs": [
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ]
+        },
+        {
+          "label": "kosugi",
+          "wide": {
+            "built": 50,
+            "evictions": 28,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 1416,
+            "peakStepMs": 2.299999952316284,
+            "peakFrameMs": 4.799999952316284,
+            "visible": 18,
+            "pending": 0,
+            "prefetched": 3,
+            "resident": 22,
+            "busy": 0,
+            "queued": 0,
+            "lead": 107.99999987193468
+          },
+          "frames": 1939,
+          "durationMs": 13502,
+          "fps": 143.61,
+          "low1": 113.25,
+          "meanMs": 6.96,
+          "p95ms": 7.1,
+          "p99ms": 7.1,
+          "maxMs": 27.8,
+          "over50": 0,
+          "edges": [
+            {
+              "cell": "129/-70",
+              "atMs": 5535,
+              "ms": 7,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "129/-71",
+              "atMs": 7501,
+              "ms": 7,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "130/-71",
+              "atMs": 7758,
+              "ms": 6.9,
+              "nextMs": 6.9
+            }
+          ],
+          "heapHighMiB": 347.14,
+          "triangles": 230832,
+          "calls": 35,
+          "first": {
+            "x": 8321.226766608273,
+            "y": -4423.160254532105,
+            "dist": 10.440000000000001,
+            "driver": true,
+            "cell": "130/-70"
+          },
+          "last": {
+            "x": 8358.73948205196,
+            "y": -4515.99220584588,
+            "dist": 131.95439999999837,
+            "driver": true,
+            "cell": "130/-71"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 336,
+          "textures": 123,
+          "paintMs": [
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ]
+        },
+        {
+          "label": "kosugiRepeat",
+          "wide": {
+            "built": 50,
+            "evictions": 28,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 1416,
+            "peakStepMs": 2.299999952316284,
+            "peakFrameMs": 4.799999952316284,
+            "visible": 18,
+            "pending": 0,
+            "prefetched": 3,
+            "resident": 22,
+            "busy": 0,
+            "queued": 0,
+            "lead": 107.99999997511918
+          },
+          "frames": 1940,
+          "durationMs": 13502,
+          "fps": 143.69,
+          "low1": 117.86,
+          "meanMs": 6.96,
+          "p95ms": 7.1,
+          "p99ms": 7.1,
+          "maxMs": 20.8,
+          "over50": 0,
+          "edges": [
+            {
+              "cell": "129/-70",
+              "atMs": 5126,
+              "ms": 7,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "129/-71",
+              "atMs": 7091,
+              "ms": 7,
+              "nextMs": 6.9
+            },
+            {
+              "cell": "130/-71",
+              "atMs": 7348,
+              "ms": 7,
+              "nextMs": 7
+            }
+          ],
+          "heapHighMiB": 347.14,
+          "triangles": 230842,
+          "calls": 35,
+          "first": {
+            "x": 8324.700456028724,
+            "y": -4424.397050028643,
+            "dist": 14.1273,
+            "driver": true,
+            "cell": "130/-70"
+          },
+          "last": {
+            "x": 8361.531043186946,
+            "y": -4518.401223844908,
+            "dist": 135.64169999999814,
+            "driver": true,
+            "cell": "130/-71"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 339,
+          "textures": 124,
+          "paintMs": [
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ]
+        },
+        {
+          "label": "housing",
+          "wide": {
+            "built": 71,
+            "evictions": 50,
+            "cancelled": 0,
+            "errors": 0,
+            "steps": 2006,
+            "peakStepMs": 2.299999952316284,
+            "peakFrameMs": 4.799999952316284,
+            "visible": 18,
+            "pending": 0,
+            "prefetched": 6,
+            "resident": 21,
+            "busy": 0,
+            "queued": 0,
+            "lead": 107.9995115696357
+          },
+          "frames": 878,
+          "durationMs": 6105,
+          "fps": 143.82,
+          "low1": 126.05,
+          "meanMs": 6.95,
+          "p95ms": 7,
+          "p99ms": 7.1,
+          "maxMs": 13.7,
+          "over50": 0,
+          "edges": [
+            {
+              "cell": "-20/-31",
+              "atMs": 4014,
+              "ms": 6.9,
+              "nextMs": 7
+            }
+          ],
+          "heapHighMiB": 347.14,
+          "triangles": 1182612,
+          "calls": 37,
+          "first": {
+            "x": -1216.4813779889244,
+            "y": -2014.607956351838,
+            "dist": 11.87550000000001,
+            "driver": true,
+            "cell": "-20/-32"
+          },
+          "last": {
+            "x": -1245.5811256135296,
+            "y": -1968.001579633417,
+            "dist": 66.82049999999965,
+            "driver": true,
+            "cell": "-20/-31"
+          },
+          "added": 0,
+          "evicted": 0,
+          "geometries": 312,
+          "textures": 118,
+          "paintMs": [
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ]
+        }
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "detail": true,
+      "dpr": 1
+    }
+  ]
+}
