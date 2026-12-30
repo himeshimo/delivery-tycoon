@@ -67,7 +67,7 @@ const Architecture=(()=>{
  const spacings=[3.07,3.28,3.16,2.87,2.51,3.63,2.72,4.52,3.5];
  function construct(chunk,land,custom,extras,context){
   const nearby=indexFor(context);
-  const items=[],v=[],c=[],tex=[],inds=[],attrs=[],color=new T.Color;
+  const metric=[],items=[],v=[],c=[],tex=[],inds=[],attrs=[],color=new T.Color;
   for(let row of chunk){
    if(custom.has(row))continue;
    let [h,p,use]=row,ring=[];
@@ -89,7 +89,9 @@ const Architecture=(()=>{
    const proj=a=>a.x*axis.x+a.y*axis.y,coords=ring.map(proj),low=min(...coords),high=max(...coords),mid=(low+high)/2;
    const peak=flat?0:min(1.62,(high-low)*.19,(roof-datum)*.21);
    const eaves=roof-peak,floors=max(1,round((eaves-datum)/(type===7?5:type===4||type===5?3.8:3.06))),storey=(eaves-datum)/floors;
-   const put=(a,z,u,t,k=1,side=0)=>{v.push(a.x,z,-a.y);c.push(color.r*k,color.g*k,color.b*k);tex.push(u,t);attrs.push(type,seed,side,floors)};
+   // Pass each bay's true physical dimensions to the near material. Zero protects custom facades and their roofs.
+   let pitch=1;
+   const put=(a,z,u,t,k=1,side=0)=>{metric.push(reserved?0:pitch,storey);v.push(a.x,z,-a.y);c.push(color.r*k,color.g*k,color.b*k);tex.push(u,t);attrs.push(type,seed,side,floors)};
    const peakZ=a=>peak?roof-peak*abs(proj(a)-mid)/max(.01,high-mid):roof;
    // Clip cap triangles on both sides of the ridge, leaving every XY boundary unchanged.
    color.set(top);
@@ -107,6 +109,7 @@ const Architecture=(()=>{
     let a=ring[i],b=ring[(i+1)%ring.length];if(area<0)[a,b]=[b,a];
     let len=a.distanceTo(b);if(len<.01)continue;
     const cols=len<1.58?0:max(1,round(len/(spacings[type]*(.92+.04*(seed%5)))));
+    pitch=len/max(1,cols);
     const side=cols===0?-3:reserved?4:i===front?2:len>long*.64?1:0;
     let base=v.length/3,foundation=lo-.22;
     put(a,foundation,0,(foundation-datum)/storey,.68,side);put(b,foundation,cols,(foundation-datum)/storey,.68,side);
@@ -122,6 +125,7 @@ const Architecture=(()=>{
     }
     if(reserved||len<2.9||i!==front||!openTrim(a,b,len,nearby))continue;
     let u=(b.x-a.x)/len,t=(b.y-a.y)/len,rot=Math.atan2(t,u);
+    if(cols)context?.blocks?.register({p,x:a.x,y:a.y,u,t,len,datum,eaves,storey,floors,cols,type,seed});
     const add=(r,z,l,d,h,col,along=.5)=>extras.box(a.x+u*len*along+t*r,a.y+t*len*along-u*r,z,l,d,h,rot,col);
     // Use only shallow relief on the selected street side. Most fittings are in the atlas.
     const tint=seed%3===0?0x454748:seed%3===1?0x7d7064:0xd2cfc1;
@@ -159,7 +163,7 @@ const Architecture=(()=>{
    items.push({h,use,p,end:inds.length,roof,lo,hi,type})
   }
   let g=new T.BufferGeometry;
-  for(let [name,array,size] of [['position',v,3],['color',c,3],['uv',tex,2],['form',attrs,4]])g.setAttribute(name,new T.Float32BufferAttribute(array,size));
+  for(let [name,array,size] of [['position',v,3],['color',c,3],['uv',tex,2],['form',attrs,4],['baySize',metric,2]])g.setAttribute(name,new T.Float32BufferAttribute(array,size));
   g.setIndex(inds);g.computeVertexNormals();return {items,g}
  }
  return {construct,profile}

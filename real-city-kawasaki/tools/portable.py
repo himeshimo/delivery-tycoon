@@ -5,9 +5,9 @@ base=root
 def src(p):
     return (base/p).read_text(encoding='utf-8-sig')
 (root/'work'/'dist').mkdir(parents=True,exist_ok=True)
-out=root/'work'/'dist'/'REAL-CITY-0.2.3-Detail1-Play.html'
+out=root/'work'/'dist'/'REAL-CITY-0.2.4-Play.html'
 zipout=out.with_suffix('.zip')
-notice="""REAL CITY 0.2.3　／　川崎市多摩区　登戸・向ヶ丘遊園・宿河原
+notice="""REAL CITY 0.2.4　／　川崎市多摩区　登戸・向ヶ丘遊園・宿河原
 
 © OpenStreetMap contributors　https://www.openstreetmap.org/copyright
 道路・鉄道・地点等の派生データは ODbL 1.0 で提供します。
@@ -31,18 +31,20 @@ https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
 Himeyama「南武線シミュレーター」 https://github.com/Himeyama/nambu-simulator
 作者の許諾を得た旨の依頼者申告に基づき、駅・上屋・樹木・店舗の配置と描画処理を一部移植・変更。
 app/noborito.js、app/noborito-inside.js、app/plaza.js、app/shops.js、scripts/build_shops.py を参照。
+0.2.4 は同作品の app/surface.js、light.js、blocks.js、props.js、cars.js、people.js、gait.js、facades.js、forest.js、city.js 等の技術を改変利用。
 個別の許諾は一般向けの再配布許諾を意味しません。参照先の画像や店舗ロゴファイルは未収録。
 原写真や映像は含みません。個人試遊用です。出典と利用条件はファイルと一緒に保持してください。
 
 Three.js r160
 """+src('vendor/LICENSE-three.txt')
-readme="""URBAN DIORAMA　／　REAL CITY 0.2.3　試遊版
+readme="""URBAN DIORAMA　／　REAL CITY 0.2.4　試遊版
 
-ZIPを展開し、REAL-CITY-0.2.3-Detail1-Play.html を Windows は Edge または Chrome、Mac は Chrome で開いてください。
+ZIPを展開し、REAL-CITY-0.2.4-Play.html を Windows は Edge または Chrome、Mac は Chrome で開いてください。
 WebGL 対応のPC用です。インストール、Python、サーバー起動は不要です。
 Windowsで検証しました。Mac実機は未検証です。
 
-デッキから開始。下部の「③から出る」で駅構内から左右の出口へ向かいます。「① 店舗前」でスターバックスとの並び、「小下がり」で日高屋、「スタバ広場側」で2つ目の扉を確認できます。画面下のボタンで場所を選べます。
+デッキから開始。Tキーで昼・夕暮れ・夜・朝を順に選択。「レイヤー」から時間帯と人・車の表示を選べます。
+下部の「③から出る」で駅構内から左右の出口へ向かいます。「① 店舗前」でスターバックスとの並び、「小下がり」で日高屋、「スタバ広場側」で2つ目の扉を確認できます。画面下のボタンで場所を選べます。
 N で次の地点、Shift + N で前の地点、M で高架下の自動歩行を開始します。
 「車で進入」は一般車、「専用車路」はタクシーで、広場入口から交差点の出口まで走行します。
 V で運転席と追従を切り替え、スペースで車や歩行の一時停止・再開。WASD で手動歩行に移れます。
@@ -66,7 +68,7 @@ L キーまたは「街を巡る」の「駅看板を巡る」で写真順に6�
 
 """+notice
 s=src('index.html').replace('<link rel="stylesheet" href="screen.css">','<style>'+src('screen.css')+'</style>')
-s=s.replace('地理データを取得して開く','街を開く').replace('REAL CITY —','REAL CITY 0.2.3 Detail 1 —')
+s=s.replace('地理データを取得して開く','街を開く').replace('REAL CITY —','REAL CITY 0.2.4 —')
 s=re.sub('<button id="sample">.*?</details>', '<pre id="log" hidden></pre>',s,flags=re.S)
 s=re.sub('<p><a href="docs/licenses.md".*?</p>',lambda _: '<details><summary style="cursor:pointer">出典とライセンス ／ Three.js MIT</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 sans-serif">'+html.escape(notice)+'</pre></details>',s)
 bundle={key:json.loads(src(f'data/{key}.json')) for key in ['osm','plateau','dem','network','streets-extra']}

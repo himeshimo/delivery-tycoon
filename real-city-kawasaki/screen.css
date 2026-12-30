@@ -165,4 +165,7 @@ body.nob-tour #meter{bottom:106px}
 body.nob-photo #controls,body.nob-photo header,body.nob-photo #tags{display:none!important}
 @media(max-width:1060px){#nobPlaces button{padding:10px 7px;font-size:12px}#nobBar{max-width:96vw}body.nob-tour #modes{top:78px;bottom:auto}body.nob-tour #meter{display:none}}
 @media(max-width:700px){.n-head{display:none}#nobBar{width:96vw}body.nob-tour #modes,body.nob-tour #hint{display:none}}
-
+.solar{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr;background:#e4ebe9;padding:3px;border-radius:9px;margin:7px 0 9px}
+.solar button{justify-content:center;font-size:12px;padding:8px 0;border-radius:7px}
+.solar button[aria-pressed=true]{background:#155c51;color:white}
+#layerPanel{width:235px;max-height:calc(100vh - 114px);overflow:auto}

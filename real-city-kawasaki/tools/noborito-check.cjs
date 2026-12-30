@@ -13,7 +13,7 @@ const page=async()=>{let p=await b.newPage({offline:true,viewport:{width:1600,he
 const load=async (p,f)=>{await p.goto(url.pathToFileURL(path.resolve(f)).href,{waitUntil:'commit'});await p.waitForSelector('#map[data-ready=true]',{state:'attached',timeout:45000})};
 const p=await page(),cap=async (q,k,ms=480)=>{await q.mouse.move(3,3);await q.waitForTimeout(ms);await q.screenshot({path:path.join(dest,k+'.jpg'),quality:96})};
 const info=()=>p.evaluate(()=>{let q=CityDemo.noboritoInfo(),s=CityDemo.status();return {n:q.nob,walk:q.walkPos,length:q.walkLength,walking:q.walking,night:q.night,pos:q.eye,look:q.sight,fov:q.fov,trip:s.eastTrip,driver:s.driver,dist:s.dist,road:q.steps,paused:s.paused,triangles:q.triangles,calls:q.drawCalls,heap:performance.memory?.usedJSHeapSize}});
-let tic=Date.now();await load(p,'REAL-CITY-0.2.3-Detail1-Play.html');res.readyMs=Date.now()-tic;assert.equal((await info()).n,2);
+let tic=Date.now();await load(p,'REAL-CITY-0.2.4-Play.html');res.readyMs=Date.now()-tic;assert.equal((await info()).n,2);
 await cap(p,'opening',940);await p.click('#nobClose');await p.click('#nobTour');assert.equal((await info()).n,0);await p.keyboard.press('p');
 const seek=async t=>{await p.evaluate(t=>{const e=document.getElementById('progress');e.value=t*+e.max;e.dispatchEvent(new Event('input'))},t);await p.waitForTimeout(880)};
 for(let i=0;i<6;i++){

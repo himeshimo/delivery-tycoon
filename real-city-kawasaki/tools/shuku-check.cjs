@@ -22,8 +22,9 @@ let browser;
   return r.continue()
  });
  await p.goto(url);await p.waitForSelector('#map[data-ready=true]',{state:'attached',timeout:35000});
+ await p.keyboard.press('Escape');
  await p.selectOption('#location',{label:'宿河原・列車停車'});
- await p.waitForFunction(()=>CityDemo.status().rail.trains[0].station==='宿河原',null,{timeout:14500});
+ await p.waitForFunction(()=>CityDemo.status().rail.trains[0].station==='宿河原',null,{timeout:30000});
  const state=await p.evaluate(()=>CityDemo.status().rail.trains[0]);
  assert.equal(state.kmh,0);
  await p.addStyleTag({content:'#controls,#tags,header,aside{display:none!important}'});

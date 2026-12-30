@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),url=require('url'),assert=require('n
  try{
  const p=await b.newPage({viewport:{width:1440,height:900},offline:true});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(url.pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.2.3-Detail1-Play.html')).href+'#exit');
+ await p.goto(url.pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.2.4-Play.html')).href+'#exit');
  await p.waitForSelector('#map[data-ready=true]',{state:'attached',timeout:50000});
  await p.waitForTimeout(1600);await p.keyboard.press('m');
  const a=await p.evaluate(async()=>{

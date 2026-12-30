@@ -29,7 +29,7 @@ async function save(k,d){
 }
 function launchBundled(reason){
  const p=el('message'),a=document.createElement('a');
- a.href='./REAL-CITY-0.2.3-Detail1-Play.html';
+ a.href='./REAL-CITY-0.2.4-Play.html';
  a.textContent='同梱地図で駅舎・鉄道を表示';
  p.replaceChildren(reason+' ',a);
 }
@@ -45,7 +45,7 @@ async function init(){
  // together, including its railway topology and station-building references.
  if(location.protocol==='file:' && location.hash!=='#setup'){
   note('同梱の地図を開いています。');
-  location.replace('./REAL-CITY-0.2.3-Detail1-Play.html'+location.search+location.hash);
+  location.replace('./REAL-CITY-0.2.4-Play.html'+location.search+location.hash);
   return
  }
  if(byHttp)await Promise.all(names.map(async k=>{

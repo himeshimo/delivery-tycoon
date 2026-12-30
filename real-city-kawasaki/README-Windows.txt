@@ -1,9 +1,6 @@
-real-city-kawasaki で python -B tools/portable.py を実行します。
-REAL CITY 0.2.3　登戸駅と交通広場
-
-展開後に REAL-CITY-0.2.3-Detail1-Play.html を Edge で開きます。初回からオフラインで動きます。
-画面下から見たい場所を選べます。Nで次の場所、Mで高架下の自動歩行、Pで表示切替です。
-Escで通常の地図に戻ります。車の試遊中はVで運転席と追従を切り替えます。
-
-開発用のローカル起動は Start-REAL-CITY.bat を使います。
-20組の新旧比較は 版別保管のWindows-Mac.zip 内の docs/detail-compare.html、操作方法と出典は README.md を参照してください。
+REAL CITY 0.2.4　川崎版
+ZIP を展開し、REAL-CITY-0.2.4-Play.html を Edge または Chrome で開きます。
+N で登戸駅、M で高架下を歩行、0 で運転席、V で追従、T で時間帯を変更します。
+「レイヤー」で歩行者と車、詳細描画を切り替えられます。
+開発用に Git から取得した場合は python -B tools/portable.py で単体版を生成してください。
+開発用サーバーは Start-REAL-CITY.bat で起動できます。詳しくは README.md を参照してください。

@@ -8,7 +8,7 @@ const folder='evidence/detail';
   fs.mkdirSync(folder,{recursive:true});
   const p=await b.newPage({offline:true,viewport:{width:1440,height:900}});
   p.on('pageerror',e=>result.errors.push(e.message));p.on('request',r=>{if(/^http/.test(r.url()))result.errors.push(r.url())});
-  const src=url.pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.2.3-Detail1-Play.html')).href+'#exit';
+  const src=url.pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.2.4-Play.html')).href+'#exit';
   const where=()=>p.evaluate(()=>{
    const q=CityDemo.noboritoInfo();
    return {uv:NoboritoPassage.to(...q.eye),eyeZ:q.eye[2],yaw:q.yaw,nob:q.nob,pitch:q.pitch}

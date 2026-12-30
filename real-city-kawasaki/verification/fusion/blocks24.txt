@@ -1,0 +1,14 @@
+{
+  "base": "56b61c842721ef6e3eaf9709a766f7fba3213571",
+  "stations": 19,
+  "stores": 14,
+  "buildings": 11838,
+  "vertices": 712526,
+  "beforeParts": 60293,
+  "frontages": 9859,
+  "fittings": 334254,
+  "tileLoads": 66,
+  "evictions": 66,
+  "maxDepth": 0.41100000000021647,
+  "indexed": 1024
+}

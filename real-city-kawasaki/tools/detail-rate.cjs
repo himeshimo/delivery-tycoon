@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),url
   const p=await b.newPage({offline:true,viewport:{width:1440,height:900}});
   p.on('pageerror',e=>results.errors.push(e.message));
   p.on('console',m=>{if(m.type()==='error')results.errors.push(m.text().slice(0,256))});
-  for(const [version,name] of [['Layout 3',process.argv[2]],['Detail 1','work/portable-check/REAL-CITY-0.2.3-Detail1-Play.html']]){
+  for(const [version,name] of [['Detail 1',process.argv[2]],['0.2.4','work/portable-check/REAL-CITY-0.2.4-Play.html']]){
    const start=Date.now();
    await p.goto(url.pathToFileURL(path.resolve(name)).href+'#exit');
    await p.waitForSelector('#map[data-ready=true]',{state:'attached',timeout:55000});

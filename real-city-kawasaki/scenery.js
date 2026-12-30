@@ -253,6 +253,7 @@ const Scenery=(()=>{
    let r=1.5+rand()*2.8;items.push([x,H(x,y),-y,r,rand()])
   }
   if(!items.length)return null;
+  if(window.UrbanGrove)return UrbanGrove.make(T,scene,items);
   const group=new T.Group(),dummy=new T.Object3D(),color=new T.Color();
   const parts=[[new T.DodecahedronGeometry(1),false],[new T.CylinderGeometry(.21,.36,1,5),true]];
   for(const [geometry,trunk] of parts){

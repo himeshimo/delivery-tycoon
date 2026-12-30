@@ -2,11 +2,13 @@ const {chromium}=require('playwright'), {pathToFileURL}=require('url'),path=requ
 (async()=>{
 const browser=await chromium.launch({channel:'msedge',headless:true});
 try{
+require('fs').mkdirSync('evidence/detail',{recursive:true});
 const ctx=await browser.newContext({offline:true,viewport:{width:1440,height:900}});
 const p=await ctx.newPage(),errors=[];
+p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))});
 p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
 p.on('request',r=>{if(r.url().startsWith('http'))errors.push(r.url())});
-await p.goto(pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.2.3-Detail1-Play.html')).href);
+await p.goto(pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.2.4-Play.html')).href);
 await p.waitForSelector('#map[data-ready=true]',{state:'attached',timeout:30000});
 const state=()=>p.evaluate(()=>CityDemo.status());
 assert.equal((await state()).integrity.rendered,11857);

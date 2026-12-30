@@ -20,14 +20,14 @@ function createCity(bundle, demo, startTime, buildings) {
  const hemi=new T.HemisphereLight(0xe7f0ff,0xe3cdc0,1.44), sun=new T.DirectionalLight(0xfff1dc,2.62);
  sun.position.set(-1540,1820,-770);scene.add(hemi,sun);
  scene.fog=new T.FogExp2(0xd9efff,.00020);scene.background=new T.Color(0xd1e3e9);
- const sky=Scenery.sky(scene);
+ const sky=UrbanSky(T,scene,renderer,sun,hemi);
  renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.shadowMap.autoUpdate=false;
  function resize(){renderer.setPixelRatio(min(devicePixelRatio,$('enhance').checked?1.45:1));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
  resize();addEventListener('resize',resize);
  // Re-use one draped texture for the ground, water and streets. The minimap samples the same raster.
  const atlas=document.createElement('canvas'), dim=atlas.height=min(4096,Math.floor(renderer.capabilities.maxTextureSize*2048/W/2)*2);
- atlas.width=dim*W/2048; 
+ atlas.width=dim*W/2048;
  const baseCtx=atlas.getContext('2d',{alpha:false});
  let ctx=baseCtx;
  const texture=new T.CanvasTexture(atlas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=min(8,renderer.capabilities.getMaxAnisotropy());
@@ -55,11 +55,6 @@ function createCity(bundle, demo, startTime, buildings) {
      float blend=1.-smoothstep(.36,.49,max(abs(delta.x),abs(delta.y)));
      street=mix(street,texture2D(localMap,delta+.5),blend);
     }
-    vec2 grainUV=vMapUv*vec2(${W}.,2048.);
-    vec2 grainId=floor(grainUV*24.);
-    float grain=fract(52.982*fract(dot(grainId,vec2(.06711056,.00583715))));
-    float vignette=1.-smoothstep(22.,77.,length(cameraPosition.xz-vec2(grainUV.x-1024.,1024.-grainUV.y)));
-    street.rgb*=1.+(grain-.5)*.155*vignette;
     diffuseColor*=street;
   `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
     if(lampLevel>.0)totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.78,.49)*texture2D(lampMap,vMapUv).r*lampLevel;
@@ -96,6 +91,18 @@ function createCity(bundle, demo, startTime, buildings) {
  }
  const navigation=document.createElement('canvas');navigation.width=360*W/2048;navigation.height=360;
  const navctx=navigation.getContext('2d');navctx.imageSmoothingQuality='high';
+ // Store rows in the original paint order. A query covers the entire 144 m
+ // canvas plus its 24 m fringe, even when a building straddles a tile edge.
+ const paintBins=new Map(),bucket=v=>Math.floor(v/128);
+ for(const chunk of bundle.chunks)for(const row of chunk){
+  if(custom.has(row))continue;
+  const [l,r,b,t]=envelope(row[1]);
+  for(let i=bucket(l-96);i<=bucket(r+96);i++)for(let j=bucket(b-96);j<=bucket(t+96);j++){
+   const k=i+','+j;
+   if(!paintBins.has(k))paintBins.set(k,[]);
+   paintBins.get(k).push(row)
+  }
+ }
  function paint(near=false){
   const d=near?detail.width/144:dim/2048,plus=$('enhance').checked;
   const roads=near?osm.roads.filter(r=>local(r.p)):osm.roads;
@@ -121,7 +128,8 @@ function createCity(bundle, demo, startTime, buildings) {
   if($('grid').checked)for(let k=-L;k<=W-L;k+=512){path([k,-L,k,L],'#d35a3c',2,[8,5]);path([-L,k,W-L,k],'#d35a3c',2,[8,5])}
   if($('buildings').checked){
    ctx.setLineDash([]);ctx.beginPath();
-   for(const chunk of bundle.chunks)for(const row of chunk){
+   const chunks=near?[paintBins.get(bucket(focus.x)+','+bucket(focus.y))||[]]:bundle.chunks;
+   for(const chunk of chunks)for(const row of chunk){
     if(custom.has(row))continue;const p=row[1];
     if(near&&!local(p))continue;
     ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath()
@@ -144,9 +152,14 @@ function createCity(bundle, demo, startTime, buildings) {
  paint();
  let forest=$('enhance').checked?Scenery.forest(ctx,dim,H,scene,edge):null;
  const built=new Map, times=[], {material:wallMat,uniforms}=Scenery.buildings();
+ const groundDetail=UrbanSurface.install(T,ground,scene);
+ const blocks=real?window.UrbanBlocks?.create({T,scene,land,wallMat,uniforms,custom,buildings}):null;
+ const lifeContext={T,scene,osm,H,w,rail,streets,land,plaza,bundle,buildings};
+ const traffic=real?window.UrbanTraffic.create(lifeContext):null;
+ const people=real?window.UrbanPeople.create(lifeContext):null;
  function construct(id){
   const t=performance.now(),extras=Streets.batch();
-  const {g,items}=Architecture.construct(bundle.chunks[id],land,custom,extras,{osm,w});
+  const {g,items}=Architecture.construct(bundle.chunks[id],land,custom,extras,{osm,w,blocks});
   let mesh=new T.Mesh(g,wallMat);mesh.userData.extras=extras.finish(mesh,false);mesh.userData.items=items;mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);built.set(id,mesh);times.push(performance.now()-t);return mesh
  }
  // Keep per-feature index ranges even though the buildings share a GPU mesh.
@@ -423,14 +436,26 @@ function createCity(bundle, demo, startTime, buildings) {
   if(!forest&&full)forest=Scenery.forest(ctx,dim,H,scene,edge);
   if(forest)forest.visible=full&&!$('relief').checked;
   uniforms.detailLevel.value=full?1:0;
+  groundDetail.value=full&&!$('relief').checked&&!$('grid').checked?1:0;
   renderer.shadowMap.needsUpdate=true;
   renderer.shadowMap.enabled=full;sun.castShadow=full;
-  Object.assign(sun.shadow.camera,{left:-1460,right:1460,top:1460,bottom:-1460,near:.5,far:4600});
-  sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(min(4096,dim),min(4096,dim));sun.shadow.bias=-.00018;sun.shadow.normalBias=.52;
+
+  sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(min(4096,dim),min(4096,dim));
  }
  quality();
  $('layerPanel').onchange=quality;
- $('day').onclick=()=>{night=!night;uniforms.nightLight.value=+night;document.body.classList.toggle('night',night);hemi.intensity=night ? .66:1.44;sun.intensity=night ? .29:2.62;hemi.color.set(night?0x4788ed:0xe7f0ff);scene.background.set(night?0x15273b:0xd1e3e9);scene.fog.color.copy(scene.background);$('day').querySelector('span').textContent=night?'昼景':'夜景'};
+ const hours=['morning','day','evening','night'];
+ function light(phase){
+  if(!hours.includes(phase))return;
+  sky.select(phase);night=phase==='night';
+  uniforms.nightLight.value=night?1:phase==='evening'?.52:0;
+  document.body.classList.toggle('night',night);
+  $('day').querySelector('span').textContent=night?'昼景':'夜景';
+  document.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sky===phase)))
+ }
+ $('day').onclick=()=>light(night?'day':'night');
+ document.querySelectorAll('[data-sky]').forEach(b=>b.onclick=()=>light(b.dataset.sky));
+ addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!$('panel').open)light(hours[(hours.indexOf(sky.current())+1)%4])});
  const mini=$('mini'),mc=mini.getContext('2d');
  mini.width=navigation.width;
  mini.onclick=e=>{clearTour();setRoad();let b=mini.getBoundingClientRect();x=(e.clientX-b.left)/b.width*W-L;y=L-(e.clientY-b.top)/b.height*2048;change(0);freeView();range=470};
@@ -571,9 +596,13 @@ function createCity(bundle, demo, startTime, buildings) {
   garden?.update(night,$('roads').checked,cam);
   station?.update(cam,{enabled:$('buildings').checked,full,night});
   rail?.update(dt,cam,{enabled:$('rails').checked,full,night,volume:muted?0:$('volume').value/100});
-  sky(cam,night);
+  sky.update(cam,x,y,full,dt);
+  const life={night,full,enabled:$('life').checked&&$('roads').checked,railEnabled:$('rails').checked,driverPosition:mode===2?[x,y]:null};
+  people?.update(dt,cam,life);traffic?.update(dt,cam,life);
+  forest?.userData.update?.(cam);
+
   useLocal.value=uniforms.detailLevel.value&&(mode!==0||range<135)?1:0;
-  if(useLocal.value&&hypot(x-focus.x,y-focus.y)>30){focus.set(x,y);const before=performance.now();paint(true);localPaintTimes.push(performance.now()-before)}
+  if(useLocal.value&&hypot(x-focus.x,y-focus.y)>30){focus.set(x,y);const before=performance.now();paint(true);localPaintTimes.push(performance.now()-before);if(localPaintTimes.length>180)localPaintTimes.shift()}
   // Keep building arrays resident. Stream only the merged GPU meshes.
   let visible=$('buildings').checked, radius=mode===0?min(3400,range*1.65+480):1150,need=[];
   for(let id=0;id<bundle.chunks.length;id++){
@@ -586,6 +615,7 @@ function createCity(bundle, demo, startTime, buildings) {
    const q=need.sort((a,b)=>a.d-b.d)[0];construct(q.id).userData.extras.visible=full&&q.d<560&&cam.position.y<215;
    if(need.length===1)renderer.shadowMap.needsUpdate=true
   }
+  blocks?.update(cam,{full,night,enabled:visible});
   renderer.render(scene,cam);
   if(first===null)first=performance.now()-startTime;
   if(streaming&&elapsed>0){
@@ -627,7 +657,7 @@ function createCity(bundle, demo, startTime, buildings) {
  $('tourToggle').onclick=()=>{if(document.body.classList.contains('plate-focus'))return leavePlate();toggleTour($('scenes').hidden)};toggleTour(innerHeight>=745&&innerWidth>=950);
  buttons.forEach(b=>b.onclick=()=>{scenic(b.dataset.scene);b.blur()});
  addEventListener('keydown',e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('panel').open&&!bench){if(e.code==='KeyL')nextPlate(e.shiftKey);if(e.code==='KeyK')scenic('K');if(/^Digit[0-9]$/.test(e.code))scenic('JABCDEFGHI'[Number(e.code.slice(-1))])}});
- window.CityDemo={scene:scenic,noborito:goNob,
+ window.CityDemo={light,fusion:()=>({time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
   noboritoInfo:()=>({nob,fov:cam.fov,sight:cam.getWorldDirection(new V()).toArray(),walkPos,walkLength:walkDist.at(-1),walking,walkPause,night,views:nobViews,route:plaza?.route,busRoute:plaza?.busRoute,posts:garden?.posts,trees:garden?.trees,edges:garden?.edges,bays:garden?.bays,walk:walkPoints,eye:[cam.position.x,-cam.position.z,cam.position.y],yaw,pitch,steps:steps.at(-1),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls}),grade:land.grade,status:()=>({eastTrip,driver,lamps:streets.lights.length,rail:rail?.status(),x,y,mode,choice,dist,paused,cross,grade:land.grade(x,y,yaw),integrity:integrity.stats})};
  const phases=['軽量・静止','詳細・全景','旋回・移動','地上','追従'];
  let saved=null;

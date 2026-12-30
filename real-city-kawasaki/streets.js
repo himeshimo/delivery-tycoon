@@ -2,12 +2,13 @@
 const Streets=(()=>{
  const T=THREE,{min,max,hypot,sin,cos,abs,PI,round,floor}=Math;
  // Local XY east / north, Z elevation; store matrices in Three's east / up / south.
+ let crown;
  function batch(){
   const list={},rot=new T.Quaternion,dir=new T.Vector3,up=new T.Vector3(0,1,0),m=new T.Matrix4,point=new T.Vector3,s=new T.Vector3;
-  function item(type,x,y,z,a,b,c,tint){
-   m.compose(point.set(x,z,-y),rot,s.set(a,c,b));(list[type]??=[]).push([m.clone(),tint])
+  function item(type,x,y,z,a,b,c,tint,lamp){
+   m.compose(point.set(x,z,-y),rot,s.set(a,c,b));(list[type]??=[]).push([m.clone(),tint,lamp])
   }
-  function box(x,y,z,a,b,c,yaw,tint,type='box'){rot.setFromAxisAngle(up,yaw);item(type,x,y,z,a,b,c,tint)}
+  function box(x,y,z,a,b,c,yaw,tint,type='box',lamp){rot.setFromAxisAngle(up,yaw);item(type,x,y,z,a,b,c,tint,lamp)}
   function beam(a,b,r,col,type='box',depth=r){
    dir.set(b[0]-a[0],b[2]-a[2],a[1]-b[1]);let len=dir.length();if(len<.001)return;
    rot.setFromUnitVectors(up,dir.normalize());item(type,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,depth,len,col)
@@ -15,9 +16,10 @@ const Streets=(()=>{
   function finish(parent,shadows=true){
    let group=new T.Group,mat=new T.MeshLambertMaterial({flatShading:true}),color=new T.Color;
    for(let [t,arr] of Object.entries(list)){
-    let g=t==='tree'?new T.DodecahedronGeometry(.5):t==='pole'?new T.CylinderGeometry(.5,.51,1,7):new T.BoxGeometry;
-    let mesh=new T.InstancedMesh(g,t==='lit'?new T.MeshBasicMaterial:mat,arr.length);
-    arr.forEach(([matrix,col],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color.set(col))});
+    if(t==='canopy'&&globalThis.UrbanGrove)crown??=UrbanGrove.leafy(T,true);
+    let g=t==='canopy'&&crown?crown.geo:t==='canopy'||t==='tree'?(globalThis.UrbanGrove?.lump(T)??new T.DodecahedronGeometry(.5)):t==='pole'?new T.CylinderGeometry(.5,.51,1,7):new T.BoxGeometry;
+    let mesh=new T.InstancedMesh(g,t==='canopy'&&crown?crown.mat:t==='lit'?new T.MeshBasicMaterial:t==='tree'?new T.MeshLambertMaterial({vertexColors:g.hasAttribute('color')}):mat,arr.length);
+    arr.forEach(([matrix,col,lamp],i)=>{if(lamp){lamp.mesh=mesh;lamp.slot=i}mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color.set(col))});
     mesh.castShadow=shadows&&t!=='lit';mesh.receiveShadow=true;group.add(mesh)
    }
    parent.add(group);return group
@@ -101,13 +103,16 @@ const Streets=(()=>{
   for(let s of osm.points.filter(p=>p.kind==='signal')){
    const q=Geo.nearest(osm.roads,s.x,s.y,r=>Geo.drivable(r)&&w(r)>5.4);if(q.d>6)continue;
    if(signals.some(a=>hypot(a.x-q.x,a.y-q.y)<15))continue;
-   const width=w(osm.roads[q.id]),u=sin(q.angle),v=cos(q.angle);signals.push({...q,width});
+   const width=w(osm.roads[q.id]),u=sin(q.angle),v=cos(q.angle);const lamps=[];signals.push({...q,width,lamps});
    for(let sign of [1,-1]){
     let x=q.x+sign*(v*(width*.5+.86)+u*10),y=q.y+sign*(-u*(width*.5+.86)+v*10);if(!clear(x,y))continue;
     let z=H(x,y),{box,beam}=zone(x,y),t=sign*v,b=-sign*u;
     box(x,y,z+2.8,.19,.19,6.1,0,0x676760,'pole');beam([x,y,z+5.42],[x-t*3.1,y-b*3.1,z+5.42],.1,0x616867);
-    box(x-t*2.78,y-b*2.78,z+5.13,1.33,.28,.52,q.angle,0x2c3439);
-    for(let j=-1;j<=1;j++)box(x-t*(2.78+j*.41),y-b*(2.78+j*.41),z+5.13,.29,.31,.29,q.angle,j===1?0x39ddb2:0x161f23,'lit')
+    box(x-t*2.78,y-b*2.78,z+5.13,1.33,.28,.52,-q.angle,0x2c3439);
+    for(let j=-1;j<=1;j++){
+     const lamp={state:1-j};lamps.push(lamp);
+     box(x-t*(2.78+j*.41),y-b*(2.78+j*.41),z+5.13,.29,.31,.29,-q.angle,j===1?0x39ddb2:0x161f23,'lit',lamp)
+    }
    }
   }
   // Roadside dressing. Leave railway clearance, intersections and occupied footprints open.
@@ -127,7 +132,7 @@ const Streets=(()=>{
       if(seed%3!==0)for(let j of [-1,1]){
        let a=x+u*j*5,b=y+v*j*5;if(!clear(a,b,.4))continue;let h=H(a,b);
        box(a,b,h+1.78,.23,.23,3.95,0,0x594837,'pole');
-       for(let k of [0,1,2])box(a+sin(k*4)*.71,b+cos(k*4)*.68,h+3.87+k*.48,2.85,2.55,3.6,k+seed,[0x567a40,0x759449,0x83a457][k],'tree');
+       for(let k of [0,1,2])box(a+sin(k*4)*.71,b+cos(k*4)*.68,h+3.87+k*.48,2.85,2.55,3.6,k+seed,[0xced5c7,0xe9e8c4,0xfdfad8][k],'canopy');
        trees.push([a,b])
       }
      }else{
@@ -263,7 +268,7 @@ const Streets=(()=>{
    }
    for(let [x,y] of trees){ctx.fillStyle='rgba(34,42,25,.19)';ctx.beginPath();ctx.arc(x,y,1.5,0,2*PI);ctx.fill()}
   }
-  return {update,stripe,illumination,lights}
+  return {update,stripe,illumination,lights,signals}
  }
  return {setup,batch}
 })();

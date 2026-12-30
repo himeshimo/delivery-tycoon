@@ -1,4 +1,8 @@
-# 川崎版　Git初回移行
-正式な作業先は dev/kawasaki の real-city-kawasaki/。管理基点 313508806a634f15d2ccf408a8536f7a8a1d587b。初回移行対象は0.2.3 Detail 1。既存資料の送信保留は移行前の記録。Layout 3 の配置は確認済み。外観再試遊・0.2.3正式承認は保留中。機能追加なし。
-ローカル原本 REAL-CITY-0.2.3-Detail1-Windows-Mac.zip の SHA-256 は d5150c717eb811d5463b90d50506d1be0f3711d2045924817b2a331c53717e0a。旧版・差分・画像・配布物は outputs の版別保存。復元後の単体HTMLの期待SHA-256は 05420e22f952e0789dc45ed711ea74f3ed87568edaf54e45a57a9a4f8f03761a。
-テストは README のビルド後、Node.js で tools/passage-geometry.cjs、tools/offline.cjs、tools/exit-walk.cjs の順。後二者は Playwright と Edge が必要。移行元の検証記録は verification、再試験は evidence に分離。公開制限は docs/ASSET-REGISTER.md を優先。
+# 川崎版 0.2.4　試遊・受入待ち
+
+正本は [dev/kawasaki](https://github.com/himeshimo/delivery-tycoon/tree/dev/kawasaki/real-city-kawasaki) 内のみ。承認版 0.2.3 Detail 1 は 56b61c842721ef6e3eaf9709a766f7fba3213571。旧版単体SHA-256 は 05420e22f952e0789dc45ed711ea74f3ed87568edaf54e45a57a9a4f8f03761a、旧版 Windows-Mac.zip は d5150c717eb811d5463b90d50506d1be0f3711d2045924817b2a331c53717e0a。旧版は outputs 内で分離保管。今回の単体版ハッシュと試験値は [検証記録](docs/validation24.md)。
+
+1. [ビルド](README.md) と tools/protect24.py を実行する。保護対象を更新する場合は理由を記録し、ユーザーの承認を得る。照合表を無条件に再生成しない。
+2. 登戸③から左が広場、右が踏切。吉野家の2方向、スターバックスの2扉、日高屋の小下がりは維持。旧版の確認済み施設は上書きしない。歩行・列車・夜景・車両の回帰と負荷を再確認する。
+3. 川崎内の [共通部品案](docs/library24.md) と [権利状態](docs/ASSET-REGISTER.md) を統合管理室と協議してから共通配置へ進む。提案段階。十勝版・他室・ルート変更なし。
+4. 町全域への交通展開は [残作業](BACKLOG.md) を参照。現状は専用枝のみ。0.2.4の正式承認、main統合、タグ・公開の判断は分ける。
