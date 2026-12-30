@@ -2,7 +2,7 @@
   "uri": "GYRO-CANOPY.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-30T11:31:44.209Z",
+  "validatedAt": "2026-12-30T11:53:25.718Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -13,25 +13,25 @@
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/1012"
+        "pointer": "/nodes/1014"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/1013"
+        "pointer": "/nodes/1015"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/1295"
+        "pointer": "/nodes/1297"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/1296"
+        "pointer": "/nodes/1298"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
@@ -122,7 +122,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 9305496
+        "byteLength": 9491864
       },
       {
         "pointer": "/images/0",
@@ -378,9 +378,9 @@
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 1217,
-    "totalVertexCount": 229827,
-    "totalTriangleCount": 338376,
+    "drawCallCount": 1218,
+    "totalVertexCount": 236985,
+    "totalTriangleCount": 340762,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 4

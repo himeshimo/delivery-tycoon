@@ -62,7 +62,7 @@ async function main(){
    const replacement=[];
    parsed.scene.traverse(o=>{if(/^(Badge|Registration_|PlateMount)/.test(o.name)&&!o.isMesh)replacement.push(o.name)});
    if(!bag){
-    for(const key of (id!=='van'?['PlateMountR']:['PlateMountR','PlateMountF','BadgeRear','BadgeFront','BadgeMark']))if(!replacement.includes(key))missing.push(key)
+    for(const key of (id==='pcx'?['PlateMountR','BadgeHondaWing','BadgeHondaNose','BadgeHondaDrive','BadgeHondaTail']:id==='gyro'?['PlateMountR','BadgeGyroHandle']:['PlateMountR','PlateMountF','BadgeRear','BadgeFront','BadgeMark']))if(!replacement.includes(key))missing.push(key)
    }
    const size=new T.Box3().setFromObject(parsed.scene,true).getSize(new T.Vector3).toArray();
    window.payload=new Uint8Array(r);window.maps=tex;

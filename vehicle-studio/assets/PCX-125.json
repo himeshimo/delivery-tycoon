@@ -6,13 +6,17 @@
     1.9349999436733913
   ],
   "replacement": [
+    "BadgeHondaNose",
+    "BadgeHondaDrive",
     "PlateMountR",
-    "Registration_pcx"
+    "Registration_pcx",
+    "BadgeHondaTail",
+    "BadgeHondaWing"
   ],
-  "meshes": 655,
-  "triangles": 142090,
+  "meshes": 659,
+  "triangles": 149702,
   "removed": 338,
-  "bytes": 4795188,
+  "bytes": 5393704,
   "missing": [],
   "materials": [
     {
@@ -86,6 +90,14 @@
       "base": "#0c101a",
       "roughness": 0.23,
       "metalness": 0.28,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "PCX_SatinBadge",
+      "base": "#d5deea",
+      "roughness": 0.24,
+      "metalness": 0.67,
       "opacity": 1,
       "extras": {}
     },
@@ -278,6 +290,14 @@
       "opacity": 1,
       "extras": {},
       "normalMap": "textures/c63cf2681209c570.png"
+    },
+    {
+      "name": "PCX_DiamondCut",
+      "base": "#f4f9ff",
+      "roughness": 0.22,
+      "metalness": 0.72,
+      "opacity": 1,
+      "extras": {}
     },
     {
       "name": "PCX_Powdercoat",

@@ -40,3 +40,14 @@
 - 検査・記録には [Blender](https://www.blender.org/)、[glTF Validator](https://github.com/KhronosGroup/glTF-Validator)、[Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/)、esbuild、Markedを使用。開発ツールの実行環境は同梱していない。
 - 市街地の検証画像と別添動画はREAL CITY 0.2.2 Signsの画面。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)、[国土地理院・標高タイル](https://maps.gsi.go.jp/development/ichiran.html)加工、川崎市・国土交通省 [PLATEAU川崎市2022年度](https://www.geospatial.jp/ckan/dataset/plateau-14130-kawasaki-shi-2022)加工 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。都市データ、店舗の看板、駅舎等の都市用モデルは車両の試遊版には同梱していない。
 
+
+## 承認原本の標章照合と復元
+
+| 標章 | 照合元と判定 | Git版 |
+|---|---|---|
+| Hondaウイング | 提供資料04を元にした承認原本の5本の羽形、下部のHONDA文字、全体の縦横比を [File:Honda Logo.svg](https://commons.wikimedia.org/wiki/File:Honda_Logo.svg) と照合。Honda Motor Co., Ltd.、2017年版のベクトル化 Юкатан。ページの表示はPD-textlogo・Trademarked | 承認原本の輪郭・材質・位置でPCXとGYROのハンドルに復元 |
+| HONDA文字 | 同じ資料04の下段の5文字とO・D・Aの抜き。上記二輪用標章の文字部分、および [File:Honda logo.svg](https://commons.wikimedia.org/wiki/File:Honda_logo.svg) の横長の文字図案に対応。後者の作者表示はTTTNIS。PD-textlogo・Trademarked | PCX前部・駆動部・後部に復元 |
+| PCX専用ロゴ | 資料03の斜体の3文字、Xの交差。市販部品・ベクター配布例はあるが同じ図案のWikiファイルページと利用条件を特定できず | 左右カウルと液晶周辺は保留 |
+| GYRO CANOPYデカール | 提供写真の黒CANOPY・橙GYROと原本のデカール生成器を照合。[CommonsのHonda Gyro分類](https://commons.wikimedia.org/wiki/Category:Honda_Gyro)には車体写真がある。該当デカール自体の利用条件は特定できず | 左右デカールは保留 |
+
+復元した形状の直接の出典は提供資料から描き起こした承認版 badges-pcx.js。WikiのSVGは図案と掲載条件の照合に使用した。提供画像の取得元URL・バイト単位の同一性は未確認。PD-textlogoは掲載者の著作権上の分類。商標の注記は引き続き適用される。Privateプロジェクト内の実車識別に使用。

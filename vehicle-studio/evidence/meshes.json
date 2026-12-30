@@ -7,13 +7,17 @@
       1.9349999436733913
     ],
     "replacement": [
+      "BadgeHondaNose",
+      "BadgeHondaDrive",
       "PlateMountR",
-      "Registration_pcx"
+      "Registration_pcx",
+      "BadgeHondaTail",
+      "BadgeHondaWing"
     ],
-    "meshes": 655,
-    "triangles": 142090,
+    "meshes": 659,
+    "triangles": 149702,
     "removed": 338,
-    "bytes": 4795188,
+    "bytes": 5393704,
     "missing": [],
     "numErrors": 0,
     "numWarnings": 0
@@ -50,13 +54,17 @@
       1.9349999436733913
     ],
     "replacement": [
+      "BadgeHondaNose",
+      "BadgeHondaDrive",
       "PlateMountR",
-      "Registration_pcx"
+      "Registration_pcx",
+      "BadgeHondaTail",
+      "BadgeHondaWing"
     ],
-    "meshes": 68,
-    "triangles": 30334,
+    "meshes": 72,
+    "triangles": 30840,
     "removed": 46,
-    "bytes": 976936,
+    "bytes": 997584,
     "missing": [],
     "numErrors": 0,
     "numWarnings": 0
@@ -145,13 +153,14 @@
       1.9714000108479521
     ],
     "replacement": [
+      "BadgeGyroHandle",
       "PlateMountR",
       "Registration_gyro"
     ],
-    "meshes": 1217,
-    "triangles": 338376,
+    "meshes": 1218,
+    "triangles": 340762,
     "removed": 1721,
-    "bytes": 10410244,
+    "bytes": 10597604,
     "missing": [],
     "numErrors": 0,
     "numWarnings": 0
@@ -164,13 +173,14 @@
       1.9714000108479521
     ],
     "replacement": [
+      "BadgeGyroHandle",
       "PlateMountR",
       "Registration_gyro"
     ],
-    "meshes": 146,
-    "triangles": 59256,
+    "meshes": 147,
+    "triangles": 59408,
     "removed": 729,
-    "bytes": 2270108,
+    "bytes": 2275996,
     "missing": [],
     "numErrors": 0,
     "numWarnings": 0

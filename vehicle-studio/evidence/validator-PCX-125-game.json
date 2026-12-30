@@ -2,7 +2,7 @@
   "uri": "PCX-125-game.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-30T11:31:39.586Z",
+  "validatedAt": "2026-12-30T11:53:23.462Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -13,85 +13,85 @@
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/16"
+        "pointer": "/nodes/24"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/17"
+        "pointer": "/nodes/25"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/19"
+        "pointer": "/nodes/27"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/20"
+        "pointer": "/nodes/28"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/22"
+        "pointer": "/nodes/30"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/52"
+        "pointer": "/nodes/60"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/53"
+        "pointer": "/nodes/61"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/65"
+        "pointer": "/nodes/73"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/66"
+        "pointer": "/nodes/74"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/90"
+        "pointer": "/nodes/98"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/91"
+        "pointer": "/nodes/99"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/92"
+        "pointer": "/nodes/100"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/93"
+        "pointer": "/nodes/101"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/94"
+        "pointer": "/nodes/102"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
@@ -121,7 +121,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 908404
+        "byteLength": 924304
       },
       {
         "pointer": "/images/0",
@@ -151,14 +151,14 @@
       }
     ],
     "animationCount": 0,
-    "materialCount": 35,
+    "materialCount": 37,
     "hasMorphTargets": false,
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 68,
-    "totalVertexCount": 24795,
-    "totalTriangleCount": 30334,
+    "drawCallCount": 72,
+    "totalVertexCount": 25331,
+    "totalTriangleCount": 30840,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 3

@@ -1,11 +1,11 @@
 [
   {
     "asset": "PCX-125",
-    "meshes": 655,
+    "meshes": 659,
     "packedImages": 11,
     "blender": "5.2.6 LTS",
     "reopened": true,
-    "seconds": 2.0881989002227783
+    "seconds": 1.14210844039917
   },
   {
     "asset": "DURVAN",
@@ -17,11 +17,11 @@
   },
   {
     "asset": "GYRO-CANOPY",
-    "meshes": 1217,
+    "meshes": 1218,
     "packedImages": 19,
     "blender": "5.2.6 LTS",
     "reopened": true,
-    "seconds": 3.8451714515686035
+    "seconds": 2.070272445678711
   },
   {
     "asset": "DeliveryBag",

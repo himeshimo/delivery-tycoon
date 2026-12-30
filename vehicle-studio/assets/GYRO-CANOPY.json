@@ -6,13 +6,14 @@
     1.9714000108479521
   ],
   "replacement": [
+    "BadgeGyroHandle",
     "PlateMountR",
     "Registration_gyro"
   ],
-  "meshes": 1217,
-  "triangles": 338376,
+  "meshes": 1218,
+  "triangles": 340762,
   "removed": 1721,
-  "bytes": 10410244,
+  "bytes": 10597604,
   "missing": [],
   "materials": [
     {
@@ -515,7 +516,7 @@
         "role": "cabin",
         "strength": 0.7
       },
-      "map": "textures/419a611d69ee1cae.png"
+      "map": "textures/f555458ce99c4e99.png"
     },
     {
       "name": "GYR_Odometer",
@@ -527,7 +528,7 @@
         "role": "cabin",
         "strength": 0.7
       },
-      "map": "textures/01c2c2423f1aa9e5.png"
+      "map": "textures/75ba909bd0c82eb3.png"
     },
     {
       "name": "GYR_Needle",

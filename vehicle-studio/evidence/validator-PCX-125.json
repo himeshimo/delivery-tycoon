@@ -2,7 +2,7 @@
   "uri": "PCX-125.glb",
   "mimeType": "model/gltf-binary",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-30T11:31:34.560Z",
+  "validatedAt": "2026-12-30T11:53:21.277Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -13,49 +13,49 @@
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/463"
+        "pointer": "/nodes/471"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/675"
+        "pointer": "/nodes/683"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/676"
+        "pointer": "/nodes/684"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/677"
+        "pointer": "/nodes/685"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/678"
+        "pointer": "/nodes/686"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/679"
+        "pointer": "/nodes/687"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/680"
+        "pointer": "/nodes/688"
       },
       {
         "code": "NODE_EMPTY",
         "message": "Empty node encountered.",
         "severity": 2,
-        "pointer": "/nodes/681"
+        "pointer": "/nodes/689"
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
@@ -128,7 +128,7 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 4166652
+        "byteLength": 4760388
       },
       {
         "pointer": "/images/0",
@@ -275,14 +275,14 @@
       }
     ],
     "animationCount": 0,
-    "materialCount": 44,
+    "materialCount": 46,
     "hasMorphTargets": false,
     "hasSkins": false,
     "hasTextures": true,
     "hasDefaultScene": true,
-    "drawCallCount": 655,
-    "totalVertexCount": 104125,
-    "totalTriangleCount": 142090,
+    "drawCallCount": 659,
+    "totalVertexCount": 126961,
+    "totalTriangleCount": 149702,
     "maxUVs": 1,
     "maxInfluences": 0,
     "maxAttributes": 4

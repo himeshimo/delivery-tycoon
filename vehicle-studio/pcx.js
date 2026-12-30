@@ -23,6 +23,7 @@ window.buildPCX=function(K){
  cover=mat('ClearPolycarbonate',0xd8edff,.29,.13,{transparent:true,opacity:.15,depthWrite:false}),
  head=K.lamp('head',0xecf8ff,2.4),daylight=K.lamp('drl',0xd8f2ff,1.75),brake=K.lamp('brake',0xff1c0a,3.2),
  tail=K.lamp('tail',0xff2620,1.45),ind=[K.lamp('left',0xff8709,2.5),K.lamp('right',0xff8709,2.5)];
+ const badge=window.pcxBadges(K);
  const rod=(g,n,a,p,q,r,d=r,b=low?10:20)=>K.rod(g,n,a,m(p),m(q),r*.001,d*.001,b);
  const tube=(g,n,a,pts,r,N=pts.length*3,S=low?5:8,closed=false)=>K.tube(g,n,a,pts.map(m),r*.001,N,S,closed);
  const line=(g,n,a,pts,r=1.4)=>tube(g,n,a,pts,r,pts.length*2,low?4:6);
@@ -240,6 +241,7 @@ window.buildPCX=function(K){
  ]);
  for(let s of [-1,1])line(shell,'CowlSplit',shadow,[[132,1011,-354],[156,1004,-330],[184,979,-294],[201,962,-288],[217,943,-286]].map(a=>flip(a,s)),1.6);
  // Inscription follows the front curvature to avoid a detached badge in profile.
+ badge(shell,'HondaNose','honda',[0,813,-712],[.765,PI,0],68,1,shell.children.filter(o=>o.name==='SmokedVisor'));
  // Segmented light pipe and Fresnel reflector cavities. Geometry sits off the crown, never a photo sticker.
  for(let s of [-1,1]){
   const ribbon=(n,a,edge,d=6)=>net(shell,n,a,edge.map(([x,y,X,Y])=>[hood(x,y,d),hood((x+X)/2,(y+Y)/2,d+1),hood(X,Y,d)]),s,3);
@@ -281,6 +283,7 @@ window.buildPCX=function(K){
   }
  }
  net(drive,'CVTCover',rim,[[[-179,210,323],[-183,276,268],[-179,378,321]],[[-169,193,456],[-187,261,489],[-171,367,481]],[[-152,182,619],[-172,255,638],[-156,337,659]]]);
+ badge(drive,'HondaDrive','honda',[-217,284,432],[0,-PI/2,0],93,1.5,drive.children.filter(o=>o.name==='CVT'||o.name==='Cover'));
  // Exhaust pipe and swept heat shield.
  tube(drive,'Header',trim,[[63,214,192],[99,167,226],[167,169,349],[194,215,483]],23);
  rod(drive,'Silencer',absBlack,[194,211,445],[191,439,875],63,75,20);
@@ -357,6 +360,7 @@ window.buildPCX=function(K){
  window.fitPlate(K,drive,'rear',[0,.5356,.92265],[-.49,0,0]);
  box(drive,'PlateTail',absBlack,[0,633,868],[157,52,62],10,[-.31,0,0]);
  box(drive,'PlateCrest',absBlack,[0,667,877],[146,25,34],6,[-.28,0,0]);
+ badge(drive,'HondaTail','honda',[0,671.7,893.5],[-.28,0,0],66,.86);
  box(drive,'Reflector',red,[0,642,901],[118,28,17],3);
  const bag=K.group(root,'DeliveryBag',root.userData.bag);
  for(let s of [-1,1]){
@@ -472,6 +476,7 @@ window.buildPCX=function(K){
  box(yoke,'WingRecess',shadow,[0,-3,17.6],[19.2,16.5,2.9],1.3);
  box(yoke,'WingBezel',alloy,[0,-3,18.7],[17.6,14.9,1.7],.78);
  box(yoke,'WingTablet',trim,[0,-3,19.4],[16.45,13.75,.7],.3);
+ badge(yoke,'HondaWing','wing',[0,-3,19.8],[0,0,0],13.65,.26);
  for(let s of [-1,1]){
   const pos=(x,y,z)=>[x*s,y,z],R=s<0?'Left':'Right';
   const p=x=>pos(x,956-(x-236)*.065,-173+(x-236)*.27);
