@@ -32,9 +32,15 @@ window.StationArt=(()=>{
    const tex=textures.get(key);
    const m=new T.MeshBasicMaterial({map:tex,alphaTest:.26,side:T.DoubleSide});
    rect(x,v-depth,z,m,'');
-   const day=key==='odBlue'?1.03:1;
-   const night=stone?.21:key==='odBlue'?1.35:key==='odYuen'?1.6:key==='jrWall'?1.22:1.12;
-   lamps.push([m,day,night]);
+   if(key==='odYuen'){
+    // South canopy only. Keep the original silhouette and avoid night brightening.
+    m.color.setHex(0x000000);
+    side=0x101010;
+   }else{
+    const day=key==='odBlue'?1.03:1;
+    const night=stone?.21:key==='odBlue'?1.35:key==='jrWall'?1.22:1.12;
+    lamps.push([m,day,night]);
+   }
    if(depth>0&&a.sides){
     const {w:sw,h:sh,loops}=a.sides;
     for(const loop of loops){

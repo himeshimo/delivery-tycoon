@@ -1,6 +1,10 @@
 # 0.2.4　Windows 検証記録
 
-検証した試遊用HTMLの SHA-256 は `32a8b8706b82584e5af6b6c36161cbb1eb3e5ed5f4e7f597234f3d73c7902b78`。Windows 11 Home、GeForce RTX 4060、Direct3D 11、Edge 159.0.4402.78、Playwright のヘッドレス起動、1440 × 900、DPR 1、詳細、外部通信を切った状態で実行した。機能と受入は別に判断する。Mac実機は未検証。
+初版の試遊用HTMLの SHA-256 は `32a8b8706b82584e5af6b6c36161cbb1eb3e5ed5f4e7f597234f3d73c7902b78`。Windows 11 Home、GeForce RTX 4060、Direct3D 11、Edge 159.0.4402.78、Playwright のヘッドレス起動、1440 × 900、DPR 1、詳細、外部通信を切った状態で実行した。機能と受入は別に判断する。Mac実機は未検証。
+
+## 南口看板修正版（SouthBlack）
+
+単体HTMLの SHA-256 は `9958a964b4fe9b3d107cfa7b47fc3d26043f30e61b4b0e7547a772e7a6439e4a`。Windows Edge 159、1600 × 900、オフラインで南口・北口の同一座標、向き、画角を昼夜とも前版と照合。例外と外部要求は0件。駅看板の埋め込みデータが同一で、南口以外の7材質の色設定が一致した。保護ファイルは station-art.js のみ新しいハッシュを適用。以下の性能測定は0.2.4初版の記録。
 
 ## 結果
 

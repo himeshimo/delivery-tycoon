@@ -1,5 +1,7 @@
 # REAL CITY 川崎版　0.2.4　Photoreal Urban Fusion
 
+南口看板修正版（SouthBlack）。起動直後に L キーを押すと向ヶ丘遊園駅南口の黒い駅名看板に移動する。Shift + L は北口。
+
 [技術比較・採否](docs/fusion24.md) ｜ [検証結果](docs/validation24.md) ｜ [共通部品の利用](docs/library24.md) ｜ [素材台帳](docs/ASSET-REGISTER.md) ｜ [引き継ぎ](HANDOFF.md)
 
 Windows / Mac 共通の試遊 ZIP を展開し、REAL-CITY-0.2.4-Play.html を WebGL 2 対応の Edge または Chrome で開く。サーバー、ダウンロード、ログインは不要。Windows 実機で検証。Mac は未検証。
