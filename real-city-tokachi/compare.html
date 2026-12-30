@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十勝の街路を比較する　REAL CITY 0.1.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;background:#0c1d23;color:#ebf0ed;--mint:#9eeaca}
+main{max-width:1536px;margin:auto;padding:19px 3vw 32px}header,.row,.tool,.set,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.tool{justify-content:space-between}header{border-bottom:1px solid #354950;padding-bottom:15px}
+.brand{letter-spacing:2.4px;font-size:13px;font-weight:800}.brand strong,small{color:var(--mint)}
+small{font:12px Consolas,monospace;letter-spacing:1px}button,select,a{font:inherit;font-weight:600;font-size:14px;color:inherit;border:1px solid #405159;background:#162c34;padding:8px 12px;border-radius:7px;cursor:pointer;text-decoration:none}button:hover,select:hover,a:hover{background:#304851}
+[aria-pressed=true],a{background:var(--mint);color:#15332f;border-color:transparent}a:hover{background:white}
+h1{font-size:clamp(20px,2.3vw,31px);line-height:1.12;margin:0 0 6px}p{font-size:13px;line-height:1.75;color:#bed1d4;margin:0}
+.row{margin:17px 0 14px}.tool{margin:12px 0 16px}.set{gap:5px}
+figure{position:relative;margin:0;width:100%;aspect-ratio:16/9;cursor:ew-resize;touch-action:pan-y;user-select:none;overflow:hidden;background:#15232a;border-radius:10px}
+figure img{display:block;width:100%;position:absolute;inset:0;pointer-events:none}
+#new{clip-path:inset(0 0 0 var(--split))}
+#cut{left:var(--split);position:absolute;top:0;bottom:0;width:2px;background:#e2fdf0;filter:drop-shadow(0 1px 4px #0417239e)}
+#cut span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#17372d;background:#defff0;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:25px}
+figcaption b{position:absolute;top:12px;left:12px;padding:6px 12px;letter-spacing:1px;font:700 14px Consolas,monospace;background:#102327de;border-radius:5px}
+#post{left:auto;right:12px;background:#b6ffdc;color:#0b3027}
+#stem{font-size:13px;padding:8px 0 0}#split{cursor:ew-resize;min-width:60px;flex:1;accent-color:var(--mint)}
+aside{padding-top:16px;border-top:1px solid #354950}nav{margin-top:12px}nav button{font-size:13px;text-align:left}
+@media(min-width:1000px){main{max-width:min(1600px,calc(141vh + 80px))}}
+@media(max-width:650px){button,select,a{font-size:12px;padding:7px 8px}.set{gap:4px}#stem{font-size:12px}.row{margin:13px 0}figcaption b{font-size:11px;top:4px;left:4px}#post{right:4px}}
+</style></head><body>
+<main>
+<header><div class="brand">REAL CITY　<strong>TOKACHI</strong>　/　0.1.2</div><a id="launch">この場所を試遊する ↗</a></header>
+<section class="row"><div><h1 id="title"></h1><small id="sub"></small></div>
+<div class="set"><button id="prev" aria-label="前の地点">←</button><select id="spot" aria-label="観察地点"></select><button id="next" aria-label="次の地点">→</button></div></section>
+<figure id="stage"><img id="old" alt="0.1.1"><img id="new" alt="0.1.2"><div id="cut"><span>↔</span></div>
+<figcaption><b id="pre">0.1.1</b><b id="post">0.1.2</b></figcaption></figure>
+<p id="stem"></p>
+<section class="tool">
+<div class="set" id="modes"><button data-v="d">地上</button><button data-v="c">運転席</button><button data-v="a">俯瞰</button></div>
+<button id="left">旧版</button><input id="split" aria-label="0.1.1の表示割合" type="range" min="0" max="100" value="46" step="0.1"><button id="right">新版</button><button id="half">左右比較</button>
+</section>
+<aside><p>画像の境界をドラッグすると、同じ位置から街並みを見比べられます。左右キーで地点を移動します。運転席は目線高1.36 mです。0.1.1は同じ高さ・画角に合わせた車内表示のない映像です。試遊するには、このファイルと試遊HTMLを同じフォルダに置いてください。</p>
+<nav id="nav"></nav></aside></main>
+<script>
+const {buttons,chosen,images,hints}=__DATA__;
+const $=k=>document.getElementById(k);
+let pos=1,mode='d';
+function cut(x){
+ let v=Math.min(100,Math.max(x,0));$('stage').style.setProperty('--split',v+'%');$('split').value=v;
+ $('pre').hidden=v<11;$('post').hidden=v>89;$('cut').hidden=v===0||v===100
+}
+function paint(){
+ const j=chosen[pos],s=buttons[j];
+ $('spot').selectedIndex=pos;
+ $('title').textContent=s[0];$('sub').textContent=String(pos+1).padStart(2,'0')+' / '+chosen.length+'　 '+s[1];
+ $('stem').textContent=hints[j];$('launch').href='REAL-CITY-TOKACHI-0.1.2.html#place='+j+'&view='+mode;
+ $('old').src=images['pre-'+j+mode];$('new').src=images['post-'+j+mode];
+ for(let b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.v===mode);
+ Array.from($('nav').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===pos))
+}
+chosen.forEach((j,i)=>{
+ let name=buttons[j][0];$('spot').add(new Option(name,i));let b=document.createElement('button');b.textContent=name;b.onclick=()=>{pos=i;paint()};$('nav').appendChild(b)
+});
+function step(d){pos=(pos+d+chosen.length)%chosen.length;paint()}
+$('spot').onchange=e=>{pos=Number(e.target.value);paint()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+for(let b of $('modes').children)b.onclick=()=>{mode=b.dataset.v;paint()};
+$('split').oninput=e=>cut(+e.target.value);$('left').onclick=()=>cut(100);$('right').onclick=()=>cut(0);$('half').onclick=()=>cut(50);
+const drag=e=>{let r=$('stage').getBoundingClientRect();cut((e.clientX-r.left)*100/r.width)};
+$('stage').onpointerdown=e=>{$('stage').setPointerCapture(e.pointerId);drag(e)};
+$('stage').onpointermove=e=>{if($('stage').hasPointerCapture(e.pointerId))drag(e)};
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+paint();cut(46)
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "browser": "159.0.4402.78",
+  "free": [
+    "road",
+    "cab",
+    "air"
+  ],
+  "tour": [
+    "road",
+    "cab",
+    "air"
+  ],
+  "errors": [],
+  "network": []
+}
