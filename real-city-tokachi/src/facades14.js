@@ -219,26 +219,28 @@ WALLS.lobby = g => {
 
 // Keep the original three independent channels. Pack the front layer into a raw
 // data texture's alpha, so the colour/depth behind railings survives filtering.
-const names=Object.keys(WALLS), cells={};
+const first=frontArt16({bar,cooler,pipe,put,sash,vent,wallFace});
+const art={...WALLS,...first}, names=Object.keys(art), cells={};
+const rows=names.length/4;
 function bake(){
-  const width=SIZE*4, rgb=canvas(width,width), info=canvas(width,width), front=canvas(width,width);
+  const width=SIZE*4,height=rows*SIZE, rgb=canvas(width,height), info=canvas(width,height), front=canvas(width,height);
   const g=rgb.getContext('2d');
   g.aux=info.getContext('2d');g.front=front.getContext('2d');
   names.forEach((key,i)=>{
-    cells[key]=32+i;
+    (i<16?cells:Front16)[key]=32+i;
     for(const p of [g,g.aux,g.front]){
       p.save();p.translate((i%4)*SIZE,Math.floor(i/4)*SIZE);
       p.scale(SIZE/128,SIZE/128);p.beginPath();p.rect(0,0,128,128);p.clip();
     }
-    WALLS[key](g);
+    art[key](g);
     for(const p of [g,g.aux,g.front])p.restore();
   });
   const albedo=new T.CanvasTexture(rgb);
   albedo.colorSpace=T.SRGBColorSpace;
-  const data=g.aux.getImageData(0,0,width,width).data;
-  const bars=g.front.getImageData(0,0,width,width).data;
+  const data=g.aux.getImageData(0,0,width,height).data;
+  const bars=g.front.getImageData(0,0,width,height).data;
   for(let i=3;i<data.length;i+=4)data[i]=bars[i];
-  const aux=new T.DataTexture(new Uint8Array(data.buffer),width,width);
+  const aux=new T.DataTexture(new Uint8Array(data.buffer),width,height);
   aux.flipY=true;
   for(const map of [albedo,aux]){
     map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter;
@@ -249,10 +251,11 @@ function bake(){
 const maps=bake();
 // Nambu CARVE に基づく短距離向けの視差探索。小窓と1m級のバルコニーで探索幅を分ける。
 const header=`
+const vec2 tile16=vec2(.25,1./${rows}.);
 uniform sampler2D facadeColour14;
 uniform sampler2D facadeMaterial14;
 vec2 place14(vec2 at, vec2 origin){
-  return (origin + clamp(at, vec2(.004), vec2(.996))) * .25;
+  return (origin + clamp(at, vec2(.004), vec2(.996))) * tile16;
 }
 float depth14(vec2 at, vec2 origin,vec2 dx,vec2 dy){
   return (1.-textureGrad(facadeMaterial14,place14(at,origin),dx,dy).r)*1.2;
@@ -274,19 +277,32 @@ vec2 carve14(vec2 at, vec2 slope, float reach,vec2 origin,vec2 dx,vec2 dy) {
 }
 `;
 const application=`
-  if(cell>=32. && cell<48.){
+  if(cell>=32. && cell<68.){
     float kind=cell-32.;
-    vec2 origin=vec2(mod(kind,4.),3.-floor(kind*.25));
-    vec2 dx=dFdx(vMapUv)*.25,dy=dFdy(vMapUv)*.25;
+    vec2 origin=vec2(mod(kind,4.),${rows-1}.-floor(kind*.25));
+    vec2 dx=dFdx(vMapUv)*tile16,dy=dFdy(vMapUv)*tile16;
     vec2 room=fract(uvRep),at=room;
     float detail=1.-smoothstep(36.,84.,dist12);
     vec3 view14=normalize(cameraPosition-geo12);
     vec3 tangent14=vec3(geomNormal.z,0.,-geomNormal.x);
     vec2 slope=-vec2(dot(view14,tangent14),view14.y)/max(.32,abs(dot(view14,geomNormal)))/vec2(3.35,3.14);
     float bars=0.;
+    if(kind>=32.){
+      // Seated eye level. Move the back wall independently of the frames
+      // and glass, with the side returns darkening at oblique angles.
+      vec2 back=room+slope*vec2(.73,.92)*detail;
+      vec2 fade=smoothstep(vec2(.0),vec2(.11),min(room,1.-room));
+      float edge=.53+.47*fade.x*fade.y;
+      vec3 roomCol=textureGrad(facadeColour14,place14(vec2(fract(back.x),back.y),origin),dx,dy).rgb;
+      float lamp=smoothstep(.72,.96,roomCol.r)*step(.68,back.y)*(1.-step(.975,back.y));
+      float warm=kind==33.||kind==34.?1.:0.;
+      diffuseColor.rgb=roomCol*mix(.27,.47,warm)*edge+vec3(.019,.025,.03);
+      totalEmissiveRadiance+=vec3(1.02,.78,.47)*lamp*edge+roomCol*mix(.068,.19,warm);
+      polish=.16;alloy=.11;refl12=.33;bump12=.001;
+    }else{
     if(detail>0.){
-      if(kind<4.)bars=textureGrad(facadeMaterial14,place14(room,origin),dx,dy).a;
-      at=carve14(room,slope*detail,kind<4.?1.2:.42,origin,dx,dy);
+      if(kind<4.||kind==20.)bars=textureGrad(facadeMaterial14,place14(room,origin),dx,dy).a;
+      at=carve14(room,slope*detail,kind<4.||kind==19.||kind==20.||kind==26.?1.2:kind>=16.?.57:.42,origin,dx,dy);
     }
     vec2 sampleUV=place14(at,origin);
     vec4 parts=textureGrad(facadeMaterial14,sampleUV,dx,dy);
@@ -309,7 +325,7 @@ const application=`
       float slat=.84+.13*sin(inner.y*263.);
       vec3 behind=mix(vec3(.015,.025,.034),vec3(.095,.113,.132),shade);
       behind+=vec3(.22,.203,.165)*curtain*(kind==14.?pleat:slat);
-      if(kind==15.){
+      if(kind==15.||(kind>=22.&&kind<=24.)){
         vec2 inset=at+slope*.94*detail;
         float light=smoothstep(.84,.93,cos(inset.y*19.8))*step(.41,at.y)*step(.36,cos(inset.x*8.));
         float slats=smoothstep(.79,.91,sin(inset.x*72.));
@@ -328,6 +344,7 @@ const application=`
     swatch*=1.-.22*smoothstep(.71,.995,room.y)*reveal;
     diffuseColor.rgb=mix(swatch,vec3(.155,.168,.169),bars);
     patina=1.+mask*.13+(.5-rough12.a)*.19;
+    }
   }else if(paintRoad){`;
 const previous=mat.onBeforeCompile,key=mat.customProgramCacheKey();
 mat.onBeforeCompile=function(shader,renderer){
@@ -336,7 +353,7 @@ mat.onBeforeCompile=function(shader,renderer){
   shader.uniforms.facadeMaterial14={value:maps.aux};
   shader.fragmentShader=header+shader.fragmentShader.replace('if(paintRoad){',application);
 };
-mat.customProgramCacheKey=()=>key+'-facades14';
+mat.customProgramCacheKey=()=>key+'-facades16';
 return cells;
 })();
 

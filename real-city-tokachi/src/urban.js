@@ -83,7 +83,22 @@ function building(g,x,z,w,d,code,f,idx,lod){
    else if(use==='office')face14=l<5?walls14.gable:[walls14.frame,walls14.office,walls14.slit,walls14.glass,walls14.ribbon,walls14.band][idx%6];
    else if(other)face14=use==='edu'?walls14.ribbon:walls14.band;
   }
-  g.face([[p,foot,v],[P,foot2,V],[P,h,V],[p,h,v]],c,face14,max(1,round(l/unit)),floors);
+  // The upper and lower storeys share the same footprint edge and plinth.
+  // Keep Hokuei's custom window and door geometry. Preserve the carport void.
+  let groundCell=-1;
+  if(!lod&&idx>=0&&!hero&&!base&&l>=2.65&&h>=2.32){
+   if(garage&&l===L&&L<8.9)groundCell=Front16.shedShutter;
+   else if(home&&l!==L)groundCell=wide?Front16.houseYard:Front16.houseBack;
+   else if(apt)groundCell=wide?Front16.apartmentYard:l<6?Front16.apartmentBack:Front16.officeHall;
+   else if(use==='shed'&&l!==L)groundCell=wide||l>6?Front16.shedBack:Front16.shedDoor;
+   else if(use==='office'&&!hotel&&l<=4)groundCell=Front16.officeBack;
+  }
+  let units=max(1,round(l/unit));
+  if(groundCell>=0){
+   let sill=use==='shed'?min(4.4,h):h/floors;
+   g.face([[p,foot,v],[P,foot2,V],[P,sill,V],[p,sill,v]],c,groundCell,garage?max(1,round(l/4.8)):units,1);
+   if(h>sill)g.face([[p,sill,v],[P,sill,V],[P,h,V],[p,h,v]],c,face14,units,max(1,floors-1))
+  }else g.face([[p,foot,v],[P,foot2,V],[P,h,V],[p,h,v]],c,face14,units,floors);
   if(base>0&&lod){g.box(p,(base+ground(p,v)-H)/2,v,.12,base+H-ground(p,v),.12,angle,metal);continue}
   if(lod)continue;
   if(base>0){g.box(p,(base+ground(p,v)-H)/2,v,.12,base+H-ground(p,v),.12,angle,metal);continue}
@@ -95,9 +110,21 @@ function building(g,x,z,w,d,code,f,idx,lod){
   if(l>6&&(hotel||use==='office'||other||shop)&&h>3.26){
    let stop=l*.474,height=hotel?3.43:3.18;
    let [i,k]=U.point(-stop,.114),[I,K]=U.point(stop,.114);
-   g.face([[i,.12,k],[I,.12,K],[I,height,K],[i,height,k]],0xe6e1da,walls14.lobby,max(2,round(l/3.52)),1);
+   const main=street14?j===street14.j:l===L;
+   // Nambu ground-floor fronts only on inferred narrow shops. No added names.
+   let lobby=walls14.lobby;
+   if(!hotel&&use==='office')lobby=(idx+j)%3?Front16.officeHall:walls14.lobby;
+   if(shop&&main&&l<17&&idx>=0)lobby=[Front16.shopRed,Front16.shopYellow,Front16.shopWhite][idx%3];
+   if(downtown14&&!main&&l>9){
+    // A single service bay and a run of windows. Keep any entrance on
+    // an existing frontage and avoid repeated doors across long walls.
+    const end=stop-min(l*.31,3.58),[C,D]=U.point(end,.114);
+    g.face([[i,.12,k],[C,.12,D],[C,height,D],[i,height,k]],0xe6e1da,lobby,max(2,round((stop+end)/3.45)),1);
+    const service=shop?Front16.shutter:idx%3?Front16.officeDoor:Front16.officeBack;
+    g.face([[C,.12,D],[I,.12,K],[I,height,K],[C,height,D]],0xe6e1da,service);
+   }else g.face([[i,.12,k],[I,.12,K],[I,height,K],[i,height,k]],0xe6e1da,lobby,max(2,round(l/3.52)),1);
    U.box(0,.164,.076,l*.961,.26,.172,0x605e58);
-   if((street14?j===street14.j:l===L)&&l>6.1&&!overRoad(...U.point(0,1.12),.31)){
+   if(main&&l>6.1&&!overRoad(...U.point(0,1.12),.31)){
     let bronze=hotel?0x6e5b4b:[0x575f62,0x6d5b51,0x87755f,0x918c83,0x49534f][abs(idx)%5];
     U.box(0,1.48,.249,3.22,2.95,.31,bronze,10);
     for(let side of [-1,1]){
@@ -166,13 +193,14 @@ function building(g,x,z,w,d,code,f,idx,lod){
    }
   }
   if(apt&&L>8){
-   F.box(-L*.28,h*.49,.6,2.81,h,1.41,0x969086,6);F.box(-L*.28,2.63,1.2,3.42,.24,2.7,coal);
+   F.box(-L*.28,h*.49,.6,2.81,h,1.41,0x969086,6);
+   glassBay16(g,F,2.81,3.19,1.319,'apartmentDoor',-L*.28,-.05);
+   F.box(-L*.28,2.63,1.2,3.42,.24,2.7,coal);
    for(let j=1;j<floors;j++)F.box(L*.105,3.35*j,.6,L*.65,.23,1.23,0xafa396)
   }
   if(use==='shed'){
    for(let u=-L*.35;u<L*.39;u+=6.4){
-    F.box(u,2.25,.04,4.62,4.5,.12,0x828889);
-    for(let j=1;j<6;j++)F.box(u,.71*j,.125,4.59,.06,.06,0x4e565c)
+    glassBay16(g,F,4.62,4.69,.102,'shedShutter',u,-.19)
    }
    F.box(0,4.91,1.07,L,.22,2.16,coal)
   }

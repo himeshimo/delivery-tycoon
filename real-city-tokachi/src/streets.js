@@ -45,7 +45,18 @@ function streets(g,area){
  for(let u of [-43,-29,-11,12,33,45]){
   let x=u+1.5;
   L.box(x+.75,.409,-8.1,1.94,.754,.56,0x98725a,13);
-  for(let j=0;j<6;j++)L.box(x+.3*j,.92,-8.1,.25,.26,.5,pick([0xf8cf57,0xd36646,0xf4e7a4]));
+  L.box(x+.75,.79,-8.1,1.82,.026,.455,0x443223);
+  for(let j=0;j<6;j++){
+   // Keep the original six colour choices per planter, with distinct stems and flowers.
+   const tone=pick([0xf8cf57,0xd36646,0xf4e7a4]);
+   const p=x+.3*j;
+   nature16.grass(g,...L.point(p,-8.1),.22,.26+.04*cos(p*19),.798);
+   for(let k=0;k<3;k++){
+    const a=p+.108*cos(k*2.1+j),b=-8.1+.11*sin(k*2.1+j),h=.97+.061*cos(j+3*k);
+    L.box(a,(.79+h)*.5,b,.012,h-.79,.012,0x506638);
+    L.box(a,h,b,.078,.043,.076,tone);
+   }
+  }
   L.box(u,1.01,-4.6,.079,2.02,.08,metal);
   for(let j=0;j<3;j++)L.box(u,1.33+j*.22,-4.6,.09,.11,.105,j%2?ivory:0xe1813e)
  }

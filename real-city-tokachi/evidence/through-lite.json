@@ -4,9 +4,9 @@
   "cab": true,
   "metres": 24772.15861471939,
   "running": false,
-  "spans": 1187,
+  "spans": 1186,
   "maxstep": 24,
-  "renders": 2375,
+  "renders": 2417,
   "missing": [],
   "sectors": [
     "駅前ロータリー",
@@ -18,8 +18,8 @@
     "降車レーン",
     "空港 到着"
   ],
-  "minFaces": 89558,
-  "peakGeometries": 379,
+  "minFaces": 90877,
+  "peakGeometries": 430,
   "contextLost": false,
   "errors": []
 }

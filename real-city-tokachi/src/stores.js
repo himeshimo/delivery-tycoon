@@ -95,7 +95,7 @@ function store(g,t){
    if(s>score){score=s;F=local(g,X,Z,angle);w=min(l,12.5)}
   }
   let W=min(w*.88,9.65);F.box(0,1.66,.11,W,2.99,.35,ivory,8);
-  entrance14(F,W,.31,tag,dine,cvs,bg);
+  entrance14(g,F,W,.31,tag,dine,cvs,bg);
   F.box(0,3.49,.32,W+.16,.94,.86,bg);
   lightRail14(F,0,3.975,.75,W);
   F.sign(0,3.48,.79,W,.91,tag,bg,fg);
@@ -120,7 +120,7 @@ function store(g,t){
 
  F.box(0,1.82,.14,w*.95,3.38,.29,0xd6e3e5,8);
  for(let i=-w*.46;i<w*.49;i+=2.45)F.box(i,1.8,.32,.08,3.45,.12,coal);
- entrance14(F,w*.95,.309,tag,dine,cvs,bg);
+ entrance14(g,F,w*.95,.309,tag,dine,cvs,bg);
  F.box(0,cvs?3.266:3.56,.52,w+.1,cvs?.106:.35,1.22,cvs?coal:bg);
  {
   let sy=y-.75,bh=cvs?1.22:min(2.88,y-3.91),W=min(w*.93,max(7,tag.length*1.49));
@@ -323,7 +323,7 @@ function driveStore12(g,t,U,F,star,bg,fg){
  g.line(...F.point(-w/2,star?2.46:1.76),...F.point(w/2,star?2.46:1.76),star?5.04:3.73,.174,0xbfb7ab,12);
  const windows=(L,width)=>{
   L.box(0,1.9,.135,width-.16,3.3,.27,star?0x36403e:0x495351,15);
-  display13(L,width-.24,2.86,.282,star?'喫茶席':'店内席');
+  glassBay16(g,L,width-.24,2.86,.282,star?'coffeeRoom':'dinerRoom');
   L.box(0,.46,.32,width-.1,.5,.25,frame);
   for(let y of [1.02,2.81,3.54])L.box(0,y,.318,width-.14,.061,.089,frame);
   let n=Math.ceil(width/1.48);
@@ -397,11 +397,11 @@ function driveStore12(g,t,U,F,star,bg,fg){
      }
     }
     F.box(u,.46,4.25,5.62,.63,.66,0x865b43,13);
-    F.box(u,.91,4.25,5.52,.44,.6,0x497045);
+    F.box(u,.803,4.25,5.48,.169,.59,0x38402d);
     for(let i=-6;i<=6;i++){
      let [x,z]=F.point(u+i*.395,4.26+.05*cos(i*3));
-     g.pole(x,z,1.04,.18+.083*sin(i*7),.242,i%3?0x527439:0x648549,6);
-     g.disc(x,z,1.22+.083*sin(i*7),.242,i%3?0x618847:0x759451,6)
+     if(typeof nature16!=='undefined'&&nature16.grass)nature16.grass(g,x,z,.325,.563+.097*cos(i*4),.854);
+     else g.pole(x,z,.845,.44+.09*sin(i*7),.239,i%3?0x527439:0x648549,6);
     }
   }
   F.box(-1.58,.81,2.96,.69,1.31,.37,0x94643e);F.sign(-1.58,.84,3.16,.61,1.08,'焙煎',frame);

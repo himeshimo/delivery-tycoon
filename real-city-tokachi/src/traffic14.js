@@ -63,9 +63,16 @@ const traffic14=(()=>{
  }
  function atlas(){
   const c=canvas(W*4,H*2),ctx=c.getContext('2d');
-  placement.forEach((_,i)=>{ctx.save();ctx.translate(W*(i%4),H*(i>>2));guide(ctx,i);ctx.restore()});
+  placement.forEach((_,i)=>{ctx.save();ctx.translate(W*(i%4),H*(i>>2));guide(ctx,i);
+   for(let y=128;y<H;y+=128){
+    ctx.fillStyle='#05193655';ctx.fillRect(0,y-1,W,1);
+    ctx.fillStyle='#f5ffff39';ctx.fillRect(0,y,W,1)
+   }
+   ctx.restore()});
   const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
-  return new THREE.MeshBasicMaterial({map})
+  // Retroreflective film. A low emissive floor preserves readability in shadow.
+  return new THREE.MeshStandardMaterial({map,roughness:.51,color:0xbcbcbc,
+   emissive:0xb4b4b4,emissiveMap:map})
  }
  function locate(){
   const ways=new Map(OSM.roads.filter(r=>placement.some(s=>s[0]===r[0])).map(r=>[r[0],r]));
@@ -119,7 +126,9 @@ const traffic14=(()=>{
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
-  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));group.add(new THREE.Mesh(geometry,material))
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geometry.computeVertexNormals();
+  const panel=new THREE.Mesh(geometry,material);panel.receiveShadow=true;group.add(panel)
  }
  // Locality identifiers rather than an assertion of official junction names.
  const areas=[

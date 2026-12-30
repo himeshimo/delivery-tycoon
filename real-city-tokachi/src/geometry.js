@@ -40,6 +40,8 @@ const weather12=surfaceField12();
 const mat=materials(),signs=new Map(),signPages14=[];
 // Append-only pages keep previously built chunks valid. Only dirty pages upload.
 // Portrait projecting signs use the full 512 px axis for their vertical text.
+const labelPatch16=new T.CanvasTexture(canvas(512,128)),labelOrigin16=new T.Vector2();
+labelPatch16.colorSpace=T.SRGBColorSpace;
 function signPage14(page){
  if(signPages14[page])return signPages14[page];
  const sheet=canvas(2048,2048),ink=sheet.getContext('2d'),labelMap=new T.CanvasTexture(sheet);
@@ -54,7 +56,27 @@ function signPage14(page){
   `)
  };
  const luminous=new T.MeshBasicMaterial({map:labelMap,alphaTest:.32});
- return signPages14[page]={ink,labelMap,material,luminous}
+ // Keep the complete sheet as the source for initial upload and context restore.
+ // Thereafter the next visible draw of either material flushes one dirty rectangle.
+ let last=0,uploaded=0;
+ labelMap.onUpdate=()=>{uploaded=last};
+ material.onBeforeRender=luminous.onBeforeRender=renderer=>{
+  if(!uploaded||uploaded===last)return;
+  const firstRow=uploaded>>2,endRow=(last-1)>>2,single=firstRow===endRow;
+  const x=single?(uploaded%4)*512:0,y=firstRow*128;
+  const w=single?(last-uploaded)*512:2048,h=(1+endRow-firstRow)*128;
+  if(h>=1024){labelMap.needsUpdate=true;return}
+  const patch=labelPatch16.image;
+  if(patch.width!==w)patch.width=w;
+  if(patch.height!==h)patch.height=h;
+  const pen=patch.getContext('2d');
+  pen.globalCompositeOperation='copy';
+  pen.drawImage(sheet,x,y,w,h,0,0,w,h);
+  // r160 copies the flipped source, then rebuilds the destination mip chain.
+  renderer.copyTextureToTexture(labelOrigin16.set(x,labelMap.flipY?sheet.height-y-h:y),labelPatch16,labelMap);
+  uploaded=last
+ };
+ return signPages14[page]={ink,labelMap,material,luminous,append:i=>{last=(i&63)+1}}
 }
 const signmat=signPage14(0).material;
 const interiorInk15=new Set(['窓辺A','窓辺B','窓辺C','食品売場','電器売場','野外売場','喫茶席','店内席']);
@@ -64,19 +86,20 @@ function label(txt,bg,fg,ratio){
  const bucket=interiorInk15.has(txt)?0:round(ratio*16);
  const key=[txt,bg,fg,bucket,ratio<.75].join('|');
  if(signs.has(key))return signs.get(key);
- const i=signs.size,{ink,labelMap}=signPage14(i>>6);
+ const i=signs.size,{ink,append}=signPage14(i>>6);
+ append(i);
  signs.set(key,i);
  ink.save();ink.translate((i%4)*512,(i>>2&15)*128);
  ink.beginPath();ink.rect(0,0,512,128);ink.clip();
  if(ratio<.75){ink.translate(512,0);ink.rotate(Math.PI/2);ink.scale(.25,4)}
  ink.fillStyle=css(bg);ink.fillRect(0,0,512,128);
  if(typeof txt==='string'&&txt.startsWith('@street14')){
-  streetArt14(ink,txt.endsWith('A'));ink.restore();labelMap.needsUpdate=true;return i
+  streetArt14(ink,txt.endsWith('A'));ink.restore();return i
  }
- if(typeof avenueInk15==='function'&&avenueInk15(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
- if(typeof stationInk15==='function'&&stationInk15(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
- if(typeof trafficInk14==='function'&&trafficInk14(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
- if(typeof drinkInk14==='function'&&drinkInk14(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
+ if(typeof avenueInk15==='function'&&avenueInk15(ink,txt)){ink.restore();return i}
+ if(typeof stationInk15==='function'&&stationInk15(ink,txt)){ink.restore();return i}
+ if(typeof trafficInk14==='function'&&trafficInk14(ink,txt)){ink.restore();return i}
+ if(typeof drinkInk14==='function'&&drinkInk14(ink,txt)){ink.restore();return i}
  ink.fillStyle=css(fg);ink.textAlign='center';ink.textBaseline='middle';
  let lines=String(txt).split('\n');
  lines.forEach((line,j)=>{
@@ -85,10 +108,10 @@ function label(txt,bg,fg,ratio){
   ink.fillText(line,0,0,ratio*116);ink.restore()
  });
  if(['@walk13','@stop13','@lens13'].includes(txt)){
-  junction13.draw(ink,txt,fg);ink.restore();labelMap.needsUpdate=true;return i
+  junction13.draw(ink,txt,fg);ink.restore();return i
  }
  const icon=mappedSign(txt,ratio);if(icon)ink.drawImage(icon,0,0,512,128);else if(typeof brandArt==="function")brandArt(ink,txt,ratio,bg,fg);
- ink.restore();labelMap.needsUpdate=true;return i
+ ink.restore();return i
 }
 const coal=0x3c464e,metal=0x9babb0,ivory=0xf6f3e8,asphalt=0x6c7179,glass=0x36596b;
 // A chunk writes directly to reusable typed scratch space. GPU buffers own
@@ -218,6 +241,7 @@ class Batch{
   mesh(this.p,this.n,this.c,this.uv,this.idx,mat);
   if(this.work15&&scratch15.length<2&&this.p.buf.length<=2097152)scratch15.push(this.work15);
   this.boards14.forEach(({p,uv,page,lamp})=>mesh(p,null,null,uv,null,signPages14[page][lamp?'luminous':'material']));
+  if(this.grove16)nature16.attach(group,this.grove16,cast);
   if(this.leaves){
    let {p,c,n,uv,idx}=this.leaves;mesh(p,n,c,uv,idx,leafMat12||(leafMat12=leafSprays12()))
   }

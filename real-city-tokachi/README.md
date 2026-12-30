@@ -1,12 +1,18 @@
-# REAL CITY — TOKACHI 0.1.5
+# REAL CITY — TOKACHI 0.1.6
 
-配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.5.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
+配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.6.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
 
-**景観比較.html** では0.1.4と0.1.5の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
+**景観比較.html** では0.1.5と0.1.6の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
 
 ## 今回の見どころ
 
-まず **50 十勝大橋・帯広側** で C を押し、W で音更側へ渡る。駅構内は **56 帯広駅 東西自由通路・改札** を選び、地上で右ドラッグすると両側の改札を見渡せる。N で次の地点へ進む。俯瞰は V。駅構内やホームでも運転席の画角を確認できるが、車両の進入経路を示すものではない。
+**45 柏林台・国道38号案内** を選んで C で運転席に入る。午後の光が当たる舗装、電線、案内板の支柱と影を確認できる。**2 札内北栄町** は街路樹と電柱、**13 稲田・バーガーキング** はガラス越しの店舗、**56 帯広駅 東西自由通路・改札** は天井照明と明暗の変化を比較しやすい。
+
+[エンジン移行](engine16/README.md) ／ [店舗の奥行き](front16/README.md) ／ [植栽](nature16/README.md) ／ [街路設備](street16/README.md) ／ [実測と判断](検証0.1.6.md)
+
+ジャンプ先は近景から描画し、遠景が順に現れる。全域を見比べる場合は数秒待つ。初回は起動中に大型施設と描画プログラムを準備する。「？」から軽量表示にすると画面全体の陰影・露出処理と分割影も省く。
+
+**50 十勝大橋・帯広側** で C を押し、W で音更側へ渡る。駅構内は **56 帯広駅 東西自由通路・改札** を選び、地上で右ドラッグすると両側の改札を見渡せる。N で次の地点へ進む。俯瞰は V。駅構内やホームでも運転席の画角を確認できるが、車両の進入経路を示すものではない。
 
 [2橋の構造と走行](bridges/README.md) ／ [駅の通路とホーム](station/INTERIOR15.md) ／ [住宅地・商業施設](sites/README.md) ／ [航空写真と参考映像](航空写真・映像15.md) ／ [共用候補](共用候補15.md)
 
@@ -40,10 +46,12 @@
 
 ## 再ビルドと試験
 
-- メッシュ生成の数値照合は `node stream15.cjs`。新規検査は `node sites/check.cjs` と、OUT にモジュール直下の単体HTML名を設定して `node station/interior15.cjs`、`node bridges/test.cjs` を実行。橋の長押し走行は BRIDGE_DRIVE=1 を追加。新旧の比較には[0.1.4のソース](https://github.com/himeshimo/delivery-tycoon/tree/adc743b7285c7c1d54587c0457d5cafde48a42ac/real-city-tokachi)からも旧版をビルドできる。
+新しい検査はモジュール直下で final ビルド後、PowerShell で `$env:OUT='REAL-CITY-TOKACHI-0.1.6.html'` を指定して行う。`node engine16/atlas.cjs`、`node front16/check.cjs`、`node nature16/check.cjs $env:OUT`、`node street16/check.cjs $env:OUT`。`node engine16/check.cjs` は旧版 before.html を使い、初回と完成時間を測る。復元後に現行版だけを検査する場合は `$env:CURRENT_ONLY='1'` を指定する。再ビルドの前に `Remove-Item Env:OUT -ErrorAction SilentlyContinue` で出力先の指定を解除しておく。
+
+- メッシュ生成の数値照合は `node stream15.cjs`。新規検査は `node sites/check.cjs` と、OUT にモジュール直下の単体HTML名を設定して `node station/interior15.cjs`、`node bridges/test.cjs` を実行。橋の長押し走行は BRIDGE_DRIVE=1 を追加。新旧の比較には[0.1.5のソース](https://github.com/himeshimo/delivery-tycoon/tree/50fcb2760f6755bdb7f315af70265e3bb0c236c9/real-city-tokachi)からも旧版をビルドできる。
 
 - Git からは real-city-tokachi で Python 3.9 以上の標準ライブラリを使い、環境変数 OUT を外して `python assemble.py final` → `python verify.py`。MANIFEST.sha256 は src と assemble.py を対象とし、配布HTMLも別に検査する。
 - Windows 版 Edge と Node.js を使用。テスト用コピーで `npm install --no-save --no-package-lock playwright sharp`、`python assemble.py` を実行して test.html を用意する。
 - `node quality14.cjs`、`node traffic/test.cjs test.html`、`node station/layout13.cjs`、`node rail/check.cjs`、`node viaduct/audit12.cjs`、`node mouse.cjs`、`node check.cjs`、`node through.cjs`、`node bench.cjs`、`node motion.cjs`、`node routeperf.cjs`、`node station/validate.cjs`、`node shops/review.cjs`（この試験だけ OUT は shops からの相対位置を指定。既定は ../test.html）、`node airport/validate.cjs`。軽量通走は LITE=1。試験は記録ファイルを更新する。
-- 比較を再撮影する場合は保全した0.1.4 HTMLを before.html として配置し、`node captures.cjs` → `python gallery.py` → `node contact.cjs` → `node gallerytest.cjs`。比較HTMLの試遊リンクには同じフォルダに final 版が必要。
-- [出典・素材台帳](ASSETS.md)、[駅北口](station/駅前.md)、[空港](airport/空港.md)、[住宅・店舗](shops/店舗近景.md)、[検証結果](検証0.1.5.md) を参照。地理原典の再処理には保全した0.1.2 ZIPの osm と dem が必要。地理データは加工済みの同一JSONを継承。
+- 比較を再撮影する場合は保全した0.1.5 HTMLを before.html として配置し、`node captures.cjs` → `python gallery.py` → `node contact.cjs` → `node gallerytest.cjs`。比較HTMLの試遊リンクには同じフォルダに final 版が必要。
+- [出典・素材台帳](ASSETS.md)、[駅北口](station/駅前.md)、[空港](airport/空港.md)、[住宅・店舗](shops/店舗近景.md)、[検証結果](検証0.1.6.md) を参照。地理原典の再処理には保全した0.1.2 ZIPの osm と dem が必要。地理データは加工済みの同一JSONを継承。

@@ -41,8 +41,33 @@ function cellMesh(cell,lod,partial=false){
 }
 function dispose(a){scene.remove(a);a.traverse(m=>{if(m.isInstancedMesh)m.dispose();if(m.geometry&&!m.geometry.userData.shared13)m.geometry.dispose()})}
 let lastPos=null,staticAreas=[],queue=[];
-function stream(x,z,force=false){
- if(!force&&lastPos&&hypot(lastPos[0]-x,lastPos[1]-z)<43){drain(1);return}
+// Bounded reuse of fully built chunks only. Keys include the exact detail level.
+// Count unique geometry buffers and each instance transform, excluding shared assets.
+const recent16=new Map(),cache16={bytes:0,hits:0,evictions:0,limit:96*1024*1024};
+function park16(k,{mesh,lod}){
+ if(lod===2){dispose(mesh);return}
+ scene.remove(mesh);
+ let bytes=0;
+ mesh.traverse(o=>{
+  if(o.geometry&&!o.geometry.userData.shared13){
+   for(const a of Object.values(o.geometry.attributes))bytes+=a.array.byteLength;
+   bytes+=o.geometry.index?.array.byteLength||0
+  }
+  if(o.isInstancedMesh)bytes+=o.instanceMatrix.array.byteLength+(o.instanceColor?.array.byteLength||0)
+ });
+ const id=k*3+lod;
+ recent16.set(id,{mesh,bytes});cache16.bytes+=bytes;
+ while(cache16.bytes>cache16.limit||recent16.size>48){
+  const [key,old]=recent16.entries().next().value;
+  recent16.delete(key);cache16.bytes-=old.bytes;dispose(old.mesh);cache16.evictions++
+ }
+}
+function buildArea16(area){
+ const group=new Batch();seed=17;area.fn(group);
+ area.mesh=group.finish();area.mesh.visible=false;scene.add(area.mesh)
+}
+function stream(x,z,force=false,progressive=false){
+ if(!force&&lastPos&&hypot(lastPos[0]-x,lastPos[1]-z)<43){drain(10);return}
  parkingDirty13=true;lastPos=[x,z];let desired=new Set(),jobs=[];
  let range=low?810:1390;
  for(let i=floor((x-range)/TILE);i<=floor((x+range)/TILE);i++)
@@ -60,22 +85,33 @@ function stream(x,z,force=false){
    else jobs.push({k,c,lod,dist})
   }
  }
- for(let [k,a] of active)if(!desired.has(k)){dispose(a.mesh);active.delete(k)}
+ for(let [k,a] of active)if(!desired.has(k)){park16(k,a);active.delete(k)}
  for(let l of staticAreas){
   let show=hypot(x-l.x,z-l.z)<l.r;
-  if(show&&!l.mesh){let g=new Batch();seed=17;l.fn(g);l.mesh=g.finish();scene.add(l.mesh)}
+  if(show&&!l.mesh)buildArea16(l);
   if(l.mesh)l.mesh.visible=show
  }
  for(const q of queue)if(q.group&&!jobs.includes(q))dispose(q.group);
- queue=jobs.sort((a,b)=>a.dist-b.dist);drain(force?999:1)
+ queue=jobs.sort((a,b)=>a.dist-b.dist);
+ // Guarantee a fully modelled landing area, then refine outwards. Full snapshots
+ // and initial boot remain synchronous. Fast tours keep nearby replacements first.
+ if(force){
+  const ring=S.air?clamp(S.h*1.9,305,720):232;
+  drain(999,progressive?ring:Infinity)
+ }else drain(10)
 }
 // Near buildings can have many small parts. During real-time movement build
 // the replacement group in slices, retaining the entire old tile until ready.
-function drain(n){
- let immediate=n>2||S.drive&&S.rate>=4,deadline=performance.now()+2.5;
+function drain(n,ring=null){
+ const sync=ring!==null,fast=S.drive&&S.run&&S.rate>=4;
+ const deadline=performance.now()+(fast?5:2.45);
  while(n--&&queue.length){
   let job=queue[0],{k,c,lod}=job,mesh;
-  if(job.group||!immediate&&lod<2&&c.b.length>12){
+  if(sync&&job.dist>ring)break;
+  const id=k*3+lod,cached=recent16.get(id),immediate=sync||fast&&job.dist<285;
+  if(cached){
+   recent16.delete(id);cache16.bytes-=cached.bytes;cache16.hits++;mesh=cached.mesh
+  }else if(job.group||!immediate&&lod<2&&c.b.length>12){
    if(!job.group){job.group=new T.Group();job.i=0;job.batch=cellMesh(c,lod,true)}
    while(job.i<c.b.length){
     let b=c.b[job.i++];seed=(b[0]*5017+b[1]*14969)|0;building(job.batch,...b,lod);
@@ -86,9 +122,10 @@ function drain(n){
    }
    job.group.add(job.batch.finish(lod===0));mesh=job.group
   }else mesh=cellMesh(c,lod);
-  queue.shift();if(active.has(k))dispose(active.get(k).mesh);
+  queue.shift();if(active.has(k))park16(k,active.get(k));
   active.set(k,{mesh,lod});scene.add(mesh);dirty=true;
-  if(!lod)fullRender=true
+  if(!lod){fullRender=true;parkingDirty13=true}
+  if(!sync&&performance.now()>=deadline)break
  }
 }
 let route,links=[],pathLength=0;
@@ -152,7 +189,7 @@ function landscape(g,t,f,level){
 const greens=[0x648c45,0x80a049,0x447445,0x649450,0x416f40,0x8daa52,0x58823d];
 function tree(g,x,z,h=6,lod=0,conifer=false){
  if(blocksTrack(x,z,h,min(3,h*.29))||overRoad(x,z,conifer?2.5:.21))return;let green=pick(greens),r=h*(conifer?.144:.31),N=lod?4:8;
- if(!lod&&!conifer){canopy12(g,x,z,h,green);return}
+ if(!conifer){canopy12(g,x,z,h,green,lod);return}
  if(!lod||conifer)g.pole(x,z,0,h*.54,h*.021,0x735746,5);
  let rings=lod?(conifer?[.77,1,.62,.04]:[1,.01]):[.46,.94,1,.72,.19],p;
  for(let j=0;j<rings.length;j++){
@@ -175,7 +212,7 @@ function road(g,a,b,r,lod){
  if(!k){if(lod<2)L.line(0,0,d,0,w,.055,id?0xbbbbaf:0xb09e7a);return}
  let c=k===1?0x86898e:main?0x626972:0x777b80;
  const central14=abs(x-192)<489&&z> -565&&z<464;
- if(lod<2&&!bridge&&k>=2)g.line(...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk&&central14?12:-1);
+ if(lod<2&&!bridge&&k>=2)g.line(...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1);
  g.line(x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1);
  if(lod<2){
   if(!junc(a))g.disc(x,z,.076,half,c,10);
@@ -203,7 +240,7 @@ function road(g,a,b,r,lod){
      for(let k=-3;k<=3;k++)L.line(t+7.664,-.81+k*.052,t+7.94,-.81+k*.052,.02,.13,0x4b4d4b)
     }
    }
-   if(main||bridge)L.line(t,s*(half-.3),U,s*(half-.3),.145,.102,ivory);
+   if(main||bridge)street16.mark(g,L,t,s*(half-.3),U,s*(half-.3),.145,.102,ivory);
    if(!lod&&!suburb&&U-t>2&&walk){
     L.box((t+U)/2,.13,s*(half+.13),U-t,.145,.25,0xbbb8b0,11);
     if(!bridge&&central14){
@@ -222,8 +259,8 @@ function road(g,a,b,r,lod){
   }
   if(main)for(let j=1;j<n;j++){
    let o=w*(j/n-.5);
-   if(!one&&abs(o)<.1)L.line(t,o,U,o,.165,.104,suburb?0xf3ae40:0xf3eee1);
-   else for(let k=t+1;k<U-.1;k+=10)L.line(k,o,min(U,k+4.6),o,.155,.104,0xfdfcf4)
+   if(!one&&abs(o)<.1)street16.mark(g,L,t,o,U,o,.165,.104,suburb?0xf3ae40:0xf3eee1);
+   else for(let k=t+1;k<U-.1;k+=10)street16.mark(g,L,k,o,min(U,k+4.6),o,.155,.104,0xfdfcf4)
   }
  }
  if(lod)return;
@@ -231,8 +268,7 @@ function road(g,a,b,r,lod){
  if(main&&d>13&&!bridge)for(let h of [0,1]){
   if(!light(h?b:a)||d<21&&light(a)&&light(b))continue;
   let p=h?d-8.2:8.2,s=h?-1:1;
-  for(let j=-half+.6;j<half-.2;j+=.91)L.line(p-1.7,j,p+1.7,j,.47,.11,ivory);
-  if(h||!one)L.line(p+2.9*s,one?-half+.25:0,p+2.9*s,half-.25,.38,.11,ivory);
+  street16.crossing(g,L,p,s,half,one,walk);
   let o=(half+1.35)*s;
   if((!one||h)&&!overRoad(...L.point(p,o),.2))junction13.place(g,...L.point(p,o),A+s*pi/2,abs(u)>abs(v))
  }
@@ -248,6 +284,7 @@ function road(g,a,b,r,lod){
   if(k>=3||hok||d>60)for(let j=max(11,t+3);j<d-7;j+=space){
    let s=one?-1:1,o=s*(half+(walk?1.0:.88)),h=hok?8.7:9;
    if(main&&(light(a)&&j<14||light(b)&&d-j<14))continue;
+   if(hok&&!main){street16.utility(g,L,j,d-7,o,A,space,id);continue}
    const [px,pz]=L.point(j,o);
    g.pole(px,pz,0,h,.104,main?0x788288:0x8d8a82,8);
    if(!suburb){

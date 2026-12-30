@@ -7,17 +7,17 @@ function notify(s){
 function hideUI(h,caption=true){
  $('hud').hidden=h;$('caption').style.display=h&&caption?'block':'none';hud(true)
 }
-function selectSpot(i,air=S.air){freeMoved=false;$('places').hidden=true;jump(i,air);fullRender=true}
+function selectSpot(i,air=S.air){freeMoved=false;$('places').hidden=true;jump(i,air,true);fullRender=true}
 function resetTourView(){
  S.look=S.tilt=S.slide=S.forward=0
 }
 function changeMode(air){
- if(S.drive){resetTourView();S.air=air;setTourPose();refresh(true);return}
+ if(S.drive){resetTourView();S.air=air;setTourPose();refresh(true,true);return}
  if(!freeMoved){selectSpot(S.area,air);return}
  let [x,z]=focus();S.air=air;S.v=0;S.look=0;
  if(air){S.h=125;S.pitch=-.81;S.x=x-119*cos(S.yaw);S.z=z-119*sin(S.yaw)}
  else{let near=closest(x,z);if(near)[S.x,S.z]=near;S.h=1.92;S.pitch=.02}
- refresh(true)
+ refresh(true,true)
 }
 function sampleRoute(s){
  s=clamp(s,0,pathLength);let i=1;while(i<route.length-1&&route[i][2]<s)i++;
@@ -35,7 +35,7 @@ function setTourPose(){
 function beginTour(s=0,play=true,air=false){
  resetTourView();
  Object.assign(S,{drive:true,run:play,air,s:clamp(s,0,pathLength),v:0,look:0});
- setTourPose();fullRender=true;refresh(true)
+ setTourPose();fullRender=true;refresh(true,true)
 }
 function leaveTour(){
  S.run=S.drive=false;S.v=0;resetTourView();dirty=true;freeMoved=true;S.area=nearArea(...focus());sync()
@@ -70,7 +70,7 @@ function mapMove(e,id,at){
  if(!p||dst([x,z],p)>1200){$('atlas').close();notify('この位置は走行範囲の外です');return}
  $('atlas').close();freeMoved=true;S.area=nearArea(...p);S.drive=S.run=false;S.v=0;S.look=0;
  let d=S.air?max(50,min(320,S.h)):0;S.yaw=S.air?-pi/2:p[2];S.pitch=S.air?-.785:.025;
- S.x=p[0];S.z=p[1]+d;S.h=S.air?d:1.92;refresh(true)
+ S.x=p[0];S.z=p[1]+d;S.h=S.air?d:1.92;refresh(true,true)
 }
 function paintMap(el,cx,cz,scale,large=false){
  const p=el.getContext('2d'),w=el.width,h=el.height;
@@ -137,10 +137,9 @@ function hud(force=false){
  $('speed').hidden=S.air||(!S.drive&&abs(S.v)<.1);$('speed').textContent=(S.drive?(S.run?speedAt(S.s):0):round(S.v*3.6))+' km/h';
  if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / 24.77 km';$('roadName').textContent=travelName()}
  mapAt=[x,z,S.air?.48:.82];paintMap($('map'),...mapAt);
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.5</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.6</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
-function frame(t){
- let dt=min(.09,max(0,(t-frame.last)/1000||0));frame.last=t;
+function frame(dt){
  if(!modal()){
   if(S.drive&&S.run){
    S.s=min(pathLength,S.s+dt*S.rate*speedAt(S.s)/3.6);setTourPose();
@@ -159,7 +158,7 @@ function frame(t){
   }
   if(dirty||queue.length){stream(...focus());draw();hud()}
  }
- requestAnimationFrame(frame)
+
 }
 function controls(){
  stops.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s[0];b.dataset.index=i;b.onclick=()=>selectSpot(i);$('places').appendChild(b)});
@@ -177,8 +176,8 @@ function controls(){
  $on('go',()=>{if(S.drive)pause();else beginTour()});$on('exit',leaveTour);
  $on('rate',()=>{S.rate=({1:2,2:4,4:8,8:16,16:1})[S.rate];sync()});
  $('seek').oninput=()=>{S.s=+$('seek').value;if(S.s>=24772)S.s=pathLength;S.run=false;resetTourView();setTourPose();refresh(false);sync()};
- $('seek').onchange=()=>{fullRender=true;refresh(true);$('seek').blur()};
- $on('quality',()=>{low=!low;renderer.shadowMap.enabled=!low;mat.needsUpdate=true;resize();refresh(true);$('quality').textContent=low?'標準表示に切替':'軽量表示に切替';$('guide').close()});
+ $('seek').onchange=()=>{fullRender=true;refresh(true,true);$('seek').blur()};
+ $on('quality',()=>{low=!low;renderer.shadowMap.enabled=!low;mat.needsUpdate=true;resize();refresh(true,true);$('quality').textContent=low?'標準表示に切替':'軽量表示に切替';$('guide').close()});
  window.onblur=()=>{keys.clear();S.v=0;endDrag();dirty=true};
  window.addEventListener('keydown',e=>{
   if(modal())return;
@@ -240,8 +239,12 @@ function controls(){
   let [a,b]=focus();S.x+=x-a;S.z+=z-b;dirty=true
  }
 }
-Promise.all(decoded).then(()=>{start();controls();setupFinder();
+Promise.all(decoded).then(start).then(()=>{controls();setupFinder();
  const query=new URLSearchParams(location.hash.slice(1)),place=Number(query.get('place'));
  if(query.has('place')&&Number.isInteger(place)&&place>=0&&place<overviewCount12){
    S.cab=query.get('view')==='c';selectSpot(place,query.get('view')==='a');draw()
- }$('loading').hidden=true;requestAnimationFrame(frame)}).catch(e=>{console.error(e);throw e});
+ }$('loading').hidden=true;engine16.run(frame);window.ready=true
+}).catch(e=>{
+ $('loadtext').textContent='描画を開始できませんでした。ブラウザのハードウェア アクセラレーションをご確認ください。';
+ console.error(e);throw e
+});

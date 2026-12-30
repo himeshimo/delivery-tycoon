@@ -168,12 +168,12 @@
     "name": "Tokachi Bridge mesh",
     "count": 132,
     "maxDelta": 0.0058053538958241085,
-    "buildMS": 30.69999998807907
+    "buildMS": 73
   },
   {
     "name": "Satsunai Bridge mesh",
     "count": 132,
     "maxDelta": 0.0006733423229128982,
-    "buildMS": 36.5
+    "buildMS": 28
   }
 ]

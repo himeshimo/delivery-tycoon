@@ -1,3 +1,12 @@
+# REAL CITY 十勝版　0.1.6 引き継ぎ
+
+正本は [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の `real-city-tokachi/`。0.1.6の技術検証までで作業を停止。正式受入待ち。通常開発のルールは [AGENTS.md](AGENTS.md)。main統合、タグ、PR、公開設定の変更は行わない。
+
+- 0.1.5 の起点 `50fcb2760f6755bdb7f315af70265e3bb0c236c9`。旧配布ZIPのSHA-256は `3b35936712a870c87f5d043c2f3f6bc3d84c7d5de049f28a173d5530b4e43c8f`、旧単体HTMLは `8337c606142afc4ca7a774af9fba269d1332427213dd1965d7baabf9d24d61ee`。両版をローカルの outputs 以下で版ごとに分離。旧コミットのアーカイブも検証用に保管。
+- [ビルド](README.md)と `verify.py` で編集原本・単体HTMLを照合する。地理の再処理は不要。比較HTMLは保全HTMLと新規ビルドから再撮影する。ZIP、HTML、比較写真は生成物としてGit管理外。証跡は [検証結果](検証0.1.6.md) と evidence 配下。
+- [移行記録](engine16/README.md)の入口は `src/engine16/main.js`。描画材質の追加時は既存 onBeforeCompile とプログラムキーを保持し、影の登録と二重照明を検査する。植栽は区画間で共有する形状を個別解放しない。ジャンプ先の最終配置は `node engine16/check.cjs` で同期生成と比較する。
+- [台帳](ASSETS.md)と[未解決項目](BACKLOG.md)を参照。過去の報告で参照される evidence の各版の値は当該コミットを使う。
+
 # REAL CITY 十勝版　0.1.5 引き継ぎ
 
 正本は [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の `real-city-tokachi/`。ユーザー受入待ち。通常開発は [AGENTS.md](AGENTS.md) に従い、他室・main・承認タグ・公開設定には触れない。

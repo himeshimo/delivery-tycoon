@@ -42,45 +42,10 @@ for(const setup of [window.bridgeStops15,window.interiorStops15,window.districtS
  if(setup)stops.push(...setup())
 }
 const overviewCount12=stops.length;
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.2,8500),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
+const engine16=createEngine16(),{scene,camera,renderer,sky}=engine16;
 const dom=renderer.domElement;
 dom.id='world';document.body.prepend(dom);
-let dirty=true,low=false,shadowX=0,shadowZ=0,shadowR=0,fullRender=true;
-const sun=new T.DirectionalLight(0xfff1db,3.42);
-const hemi=new T.HemisphereLight(0xd9eaff,0xcabeb4,1.44);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-sun.shadow.bias=-.00018;sun.shadow.normalBias=.013;sun.shadow.radius=2;
-scene.add(sun,sun.target,hemi);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
-scene.fog=new T.FogExp2(0xdcebf3,.00123);
-function skyDome(){
- const sky=new T.Mesh(new T.SphereGeometry(6100,40,26),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,
-  vertexShader:'varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 vPos;
-  float hash(vec2 p){return fract(sin(dot(mod(p,1000.),vec2(127.1,311.7)))*43758.545);}
-  float ns(vec2 p){vec2 i=floor(p),a=fract(p);a=a*a*(3.-2.*a);return mix(mix(hash(i),hash(i+vec2(1.,0.)),a.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),a.x),a.y);}
-  float fb(vec2 p){return .5*ns(p)+.25*ns(p*2.08)+.125*ns(p*4.13)+.0625*ns(p*8.26)+.03125*ns(p*16.53);}
-  void main(){vec3 p=normalize(vPos);
-  float y=max(0.,p.y);
-  vec3 col=mix(vec3(.74,.84,.93),vec3(.052,.223,.531),pow(smoothstep(0.,.88,y),.44));
-  float c=fb(p.xz/(y+.014)*2.3+vec2(8.,2.));
-  col=mix(col,vec3(.98,.965,.93),smoothstep(.5,.755,c)*smoothstep(.02,.16,y)*.88);
-  // Layered distant silhouettes, strongest toward the Hidaka range.
-  float west=smoothstep(-.3,.94,-p.x);
-  float mount=(.05+.073*west)*fb(8.*p.xz)+.013*ns(74.*p.xz);
-  float ridge=.023*fb(21.*p.xz)+.019*west+.006*ns(116.*p.xz);
-  float sun13=max(0.,dot(p,normalize(vec3(-427.,580.,295.))));
-  col+=vec3(.23,.18,.13)*pow(sun13,13.)+vec3(.97,.84,.75)*pow(sun13,640.);
-  col=mix(col,vec3(.415,.54,.675)+.09*ns(61.*p.xz),1.-smoothstep(mount-.001,mount+.001,p.y));
-  col=mix(col,vec3(.257,.397,.498)+.084*ns(112.*p.xz),1.-smoothstep(ridge-.001,ridge+.001,p.y));
-  col=mix(vec3(.51,.633,.71),col,smoothstep(-.025,.015,p.y));
-  gl_FragColor=vec4(col,1.);
-  #include <colorspace_fragment>
-  }`
- }));
- sky.renderOrder=-100;scene.add(sky);return sky
-}
-const sky=skyDome();
+let dirty=true,low=false,fullRender=true;
 function base(){
  let g=new Batch();
  terrain();
@@ -96,29 +61,27 @@ function base(){
 let state={area:0,air:false,cab:false,x:0,z:0,h:0,yaw:0,pitch:0,drive:false,run:false,s:0,v:0,rate:4,look:0,tilt:0,slide:0,forward:0};
 const S=state;
 function resize(){
- renderer.setPixelRatio(low?.8:min(devicePixelRatio,1.55));renderer.setSize(innerWidth,innerHeight);
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true
+ engine16.resize(innerWidth,innerHeight,low);dirty=true
 }
 function pose(x,y,z,X,Y,Z){
  Object.assign(S,{x,z,h:y,yaw:atan2(Z-z,X-x),pitch:atan2(Y-y,hypot(X-x,Z-z)),look:0,v:0});
  dirty=true
 }
-function jump(area,air=S.air){
- Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);refresh(true)
+function jump(area,air=S.air,progressive=false){
+ Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);refresh(true,progressive)
 }
 function focus(){
  let d=S.air?S.h/max(.13,-Math.tan(S.pitch)):0;
  return [S.x+cos(S.yaw)*d,S.z+sin(S.yaw)*d]
 }
-function refresh(force=false){
- let [x,z]=focus();stream(x,z,force);dirty=true;
+function refresh(force=false,progressive=false){
+ if(force){engine16.snap();fullRender=true}
+ let [x,z]=focus();stream(x,z,force,progressive);dirty=true;
  if(typeof sync==='function')sync()
 }
 function draw(){
  reflectionQuality14.value=!low;
- let [x,z]=focus(),r=S.air?clamp(S.h*1.72,145,530):99;
- camera.near=max(.17,S.h*.038);camera.fov=S.air?50:S.cab?64:61;
- camera.updateProjectionMatrix();updateTerrain(x,z);
+ let [x,z]=focus();updateTerrain(x,z);
  let elevation=S.air?ground(x,z):roadElevation(S.x,S.z)+(window.stationRamp12?.(S.x,S.z)||0);
  const platform15=S.h>9.4&&S.h<12.1&&S.x>100&&S.x<280&&S.z>165&&S.z<295;
  let eye=S.cab&&!S.air?1.36+(platform15?9.4:0):S.h;
@@ -136,19 +99,26 @@ function draw(){
  }
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
- sky.position.copy(camera.position);parking13();
- scene.fog.density=(low?.00165:.00099)/max(1,S.h/410);
- if(abs(r-shadowR)>8||hypot(x-shadowX,z-shadowZ)>r*.21||fullRender){
-  shadowX=x;shadowZ=z;shadowR=r;
-  sun.position.set(x-427,580+elevation,z+295);sun.target.position.set(x,elevation,z);
-  Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:80,far:1620});
-  sun.shadow.camera.updateProjectionMatrix();
-  renderer.shadowMap.needsUpdate=true;fullRender=false
- }
- renderer.info.autoReset=false;renderer.info.reset();renderer.render(scene,camera);
+ parking13();
+ engine16.render(S.h,S.air?50:S.cab?64:61,fullRender);fullRender=false;
  if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
  dirty=false
 }
-function start(){
- resize();indexWorld();setSpecial();base();jump(0,false);draw();window.addEventListener('resize',resize);window.ready=true
+async function start(){
+ const {stage,gradually}=loading16;
+ resize();
+ await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial()});
+ await stage(.32,'標高と地表を準備しています',base);
+ await stage(.46,'帯広駅周辺を組み立てています',()=>jump(0,false));
+ // Assemble expensive single-use landmark meshes in bounded batches. Spatial
+ // activation still follows the exact 0.1.5 distances, including both bridges.
+ const heavy=staticAreas.filter(l=>!l.mesh&&l.r>=1250&&!l.warm);
+ await gradually(.60,.76,'駅・商業施設・空港を準備しています',heavy.length||1,()=>{
+  const area=heavy.shift();if(area)buildArea16(area);
+  return heavy.length!==0
+ });
+ await stage(.81,'ガラス・樹木・光と影を準備しています',engine16.prepare);
+ await stage(.93,'帯広駅北口を描画しています',draw);
+ await stage(1,'準備ができました');
+ window.addEventListener('resize',resize);
 }

@@ -128,6 +128,11 @@ function signal(green){
   tube([0,5.6,0],[-1.25,6.36,0],.023,ZINC),
   box(.2,.32,.13,0,1.55,.16,"#aeb4b3"),box(.17,.29,.01,0,1.55,.229,"#b9bfbe"),
   tube([.05,1.7,.13],[.05,6.33,.1],.014,"#8b9191",6)];
+ // Curbside anchor plate, bolt heads, handhole and cable gland.
+ parts.push(box(.39,.124,.39,0,.084,0,"#87877e"),box(.302,.018,.302,0,.155,0,ZINC),
+  box(.106,.258,.027,0,.665,-.087,"#868985"),box(.086,.225,.013,0,.665,-.104,METAL),
+  tube([0,1.32,.16],[0,1.41,.16],.033,"#545959",8));
+ for(const x of [-.116,.116])for(const z of [-.116,.116])parts.push(tube([x,.16,z],[x,.204,z],.022,"#616a6f",6));
  for(const h of [1.45,1.66,5.6,6.36])parts.push(tube([0,h-.025,0],[0,h+.025,0],.109,ZINC,10));
  // Back plate, side clips, weather seal and service access box.
  parts.push(slab(.541,1.328,.027,.065,.004,X,Y,-.006,'#40464a',false),
@@ -176,6 +181,7 @@ function merge(list){
  g.userData.shared13=true;return g
 }
 function attach(group,instances){
+ if(instances.utility16)street16.attach(group,instances.utility16);
  if(instances.guides14)traffic14.attach(group,instances.guides14);
  for(const [green,matrices] of instances){
   if(!models.has(green)){
@@ -230,7 +236,7 @@ function draw(ctx,key,c){
  }
  ctx.restore()
 }
-return {place,attach,draw}
+return {place,attach,draw,merge}
 })();
 
 // Adapted from the support rails and clamps of app/roadsigns.js board().

@@ -49,7 +49,7 @@ function showroom14(F,w,h,tag){
  const key=apparel?'@clothes14':/ツルハ|Seria|Seicomart/.test(tag)?'食品売場':'店内席';
  display13(F,w*.956,min(2.83,h-.72),.369,key)
 }
-function entrance14(F,w,depth,tag,dine,cvs,bg){
+function entrance14(g,F,w,depth,tag,dine,cvs,bg){
  // Interiors behind detachable mullions. A setback within the window reveal
  // keeps the door frame and poster cases clear of the atlas quads.
  // Glazed shopfront. Fit a two-depth reveal, door rail and projecting
@@ -70,7 +70,8 @@ function entrance14(F,w,depth,tag,dine,cvs,bg){
   }
  }
  const W=min(w*.48,2.87),frame=dine?0x3e3630:0x474c4e;
- display13(F,w-.11,2.32,depth,dine?'店内席':cvs?'食品売場':/家電|パソコン/.test(tag)?'電器売場':'野外売場');
+ if(dine||cvs)glassBay16(g,F,w-.11,2.32,depth,dine?'dinerRoom':'storeRoom');
+ else display13(F,w-.11,2.32,depth,/家電|パソコン/.test(tag)?'電器売場':'野外売場');
  F.box(0,.415,depth+.033,w,.43,.084,frame);
  F.box(0,2.73,depth+.041,w,.078,.103,frame);
  F.box(0,1.242,depth+.05,w,.051,.089,frame);
@@ -100,7 +101,7 @@ function retailSides14(g,U,w,d,h,a,dine,cvs,bg,tag){
   // The outermost shop windows turn the corner. Leave the rear service wall solid.
   let u=-s*d*.24,W=d*.38;
   L.box(u,1.96,.048,W,2.21,.14,edge);
-  L.sign(u,1.96,.132,W-.13,2.02,cvs?'食品売場':'店内席',coal);
+  glassBay16(g,L,W-.13,2.02,.132,cvs?'goodsRoom':'dinerRoom',u,.95);
   for(let i=-1;i<=1;i++)L.box(u+i*W*.246,1.96,.167,.055,2.1,.074,edge);
   L.box(u,1.32,.161,W,.068,.098,edge);
   L.box(u,3.15,.24,W+.29,.125,.72,edge);

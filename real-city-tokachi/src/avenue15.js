@@ -107,8 +107,8 @@ function avenue15(g,L,A,t,U,d,half,one,x,z,stop,from){
  if(one&&stop&&room>21){
   for(const v of [-half*.5,half*.5]){
    const u=d-18.54;
-   L.line(u-2.6,v,u+1.87,v,.199,.125,ivory);
-   for(let s of [-1,1])L.line(u+1.9,v,u+.31,v+.398*s,.201,.127,ivory)
+   street16.mark(g,L,u-2.6,v,u+1.87,v,.199,.125,ivory);
+   for(let s of [-1,1])street16.mark(g,L,u+1.9,v,u+.31,v+.398*s,.201,.127,ivory)
   }
  }
  seed=shade

@@ -1,4 +1,17 @@
-# 十勝 0.1.5　収録物と出典
+# 十勝 0.1.6　収録物と出典
+
+## 追加・変更した描画基盤と景観
+
+| 対象 | 編集先と使用範囲 | 由来・利用条件 |
+|---|---|---|
+| 描画と起動 | [エンジン台帳](engine16/README.md) の main、loading、light、post。範囲と原典のハッシュを記載 | [南武線シミュレーター](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187)。申告済みの制作者許諾に基づき、プロジェクト内で流用・改変 |
+| 建物・自然・街路設備 | [一階外装と室内](front16/README.md)、[樹木と草株](nature16/README.md)、[電柱・標示](street16/README.md) | 同許諾。形状、テクスチャ生成とシェーダーを適用。川崎の道路・店舗・樹木座標は移していない |
+| Three.js補助ライブラリ | [展開済みの部品](src/vendor/addons160.js)。[Pass](https://github.com/mrdoob/three.js/blob/r160/examples/jsm/postprocessing/Pass.js)、[CSM一式](https://github.com/mrdoob/three.js/tree/r160/examples/jsm/csm)からHelperを除外。名前空間と軽量分岐を調整 | three@0.160.0、[MIT](src/vendor/LICENSE-three.txt)。単体HTMLにライセンス全文を内包 |
+| 比較画面 | 0.1.5と0.1.6で自作シーンを同じ位置から撮影。地図の帰属を保持 | 版別の配布物に同梱。実写資料・動画・ストリートビューを直接収録していない |
+
+原典は下記の従来版の条件を引き継ぐ。許諾を第三者への再許諾や一般公開の承認と解釈しない。新規の外部画像・音声・地理ファイルの追加はない。改変したJSを編集原本とし、テクスチャは実行時に生成する。
+
+## 十勝 0.1.5　収録物と出典
 
 - 依頼者が取得した制作者許諾に基づき、[南武線シミュレーター](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187) の指定版を利用した。原作者のモデル・表現のプロジェクト内流用と改変が対象。第三者の画像、動画、ライブラリ、企業ロゴは別管理。素材単体の再配布や将来のPublic化に際しては、許諾文書と収録範囲の最終確認が必要。
 - `app/textures/` の下記4点を原本とバイト照合し `src/materials15/` に直接収録。`scripts/bake_textures.py` で手続き生成する2.5 m四方の材質。`app/surface.js` の反復を目立ちにくくする描画を参考に、十勝では近景の砕石・コンクリートを2方向の実寸座標で合成し、色・法線に別の強度を適用。軽量表示は詳細層を省く。ファイルに含まれるデータはビルド時にHTMLへ埋め込む。

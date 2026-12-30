@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>REAL CITY — TOKACHI 0.1.5</title>
+<title>REAL CITY — TOKACHI 0.1.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dcebf0;color:#f9faf6;font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;user-select:none;--a:#9ff1c5;--panel:rgba(15,34,43,.92)}
 #world{position:fixed;inset:0;touch-action:none;cursor:grab}#world:active{cursor:grabbing}
@@ -43,6 +43,9 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 .close{float:right;border:1px solid #ffffff2e;padding:5px 9px}table{width:100%;font-size:13px;border-collapse:collapse}td{border-bottom:1px solid #ffffff1f;padding:8px 0}td:first-child{color:var(--a);width:43%}
 #atlas{width:min(780px,95vw)}#atlas canvas{width:100%;max-height:65vh;object-fit:contain;cursor:crosshair;border-radius:10px}#atlas .group{justify-content:center}
 #loading{position:fixed;inset:0;background:#102c37;display:grid;place-content:center;z-index:6;letter-spacing:4px;text-align:center;font-weight:bold}
+#loading output{font-size:12px;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+#loading .loadbar{width:min(325px,85vw);height:3px;background:#395562;margin:7px auto 14px}
+.loadbar::before{display:block;content:"";height:100%;width:100%;background:var(--a);transform-origin:left;transform:scaleX(var(--done,.02));transition:transform .15s}
 #loading p{font-weight:500;font-size:12px;letter-spacing:1px;color:var(--a);line-height:2}
 [hidden]{display:none!important}
 @media(max-width:840px){#hint{display:none}#mapCard{width:170px}#travel{min-width:195px}#latlon{display:none}#tools button{padding:8px 10px}#placeBox{width:236px}#current{font-size:17px}}
@@ -69,7 +72,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 </head><body>
 <div id="hud">
 <section id="placeBox" class="panel">
-<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.5</i></div>
+<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.6</i></div>
 <button id="place" aria-label="地区を選ぶ"><div><b id="current"></b><span id="english"></span></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></section>
 <div id="places" class="panel" hidden></div>
 <div id="tools">
@@ -94,10 +97,10 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 <button id="quality" style="border:1px solid #ffffff42;margin-top:12px">軽量表示に切替</button>
 <h3>地理資料と推定範囲</h3><p>道路・鉄道・公園・空港は <a href="https://download.geofabrik.de/asia/japan/hokkaido.html" target="_blank">Geofabrik 北海道</a> 収録の <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL 1.0</a>）。市街地の建物外形・水域等は <a href="https://github.com/gsi-cyberjapan/optimal_bvmap" target="_blank">国土地理院最適化ベクトルタイル</a>を加工。北栄町の範囲は <a href="https://geoshape.ex.nii.ac.jp/ka/resource/01/016430260.html" target="_blank">CODH 国勢調査町丁・字等別境界データセット</a>（令和2年国勢調査、e-Stat、<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>）を加工。</p>
 <p>建物の階数・屋根・店舗正面・看板、道路幅と路面標示、植栽・駐車区画・車両は推定を含みます。国土地理院の標高タイルを10m格子に補間し、駅前や空港の整地と橋・高架の高さは推定しました。道路の線形を優先した技術試作です。市街地外は空港への沿道を中心に簡略化しています。</p>
-<p>南武線シミュレーターの壁面と窓の視差描画、店舗帯、信号機、標識、車両表示、建物小物、駅設備を許可の下で改変。砕石とコンクリートの色・法線も使用。駅の発車表示は静止例です。案内板の文言・設置位置と店舗の内外装には推定を含みます。駐車車両の原形は Mint（CC0）。信号は景観用の固定表示です。駅北地下駐車場はスロープまで、空港は供用済み施設を基にした概略再現です。</p>
+<p>南武線シミュレーターの描画基盤、空と環境光、露出と陰影、樹木、電柱、歩道、店舗内装、壁面と窓の視差描画、店舗帯、信号機、標識、車両表示、建物小物、駅設備を許可の下で改変。砕石とコンクリートの色・法線も使用。駅の発車表示は静止例です。案内板の文言・設置位置と店舗の内外装には推定を含みます。駐車車両の原形は Mint（CC0）。信号は景観用の固定表示です。駅北地下駐車場はスロープまで、空港は供用済み施設を基にした概略再現です。</p>
 <button id="data" style="border:1px solid #ffffff42">OSM 加工データを保存</button></dialog>
 <dialog id="atlas"><button class="close">閉じる</button><h2>十勝広域地図</h2><div class="group"><button id="city">市街地</button><button id="corridor">空港ルート</button></div><canvas id="big" width="1300" height="840"></canvas><p>橙の線は空港ルート。地図をクリックして近くの道路へ移動できます。</p></dialog>
-<div id="loading">REAL CITY　 TOKACHI<p id="loadtext">地図を読み込んでいます</p></div>
+<div id="loading" role="progressbar" aria-label="十勝の準備" aria-valuemin="0" aria-valuemax="100">REAL CITY　 TOKACHI<p id="loadtext">地図を読み込んでいます</p><div class="loadbar"></div><output>0%</output></div>
 <script>window.addEventListener('error',e=>{let t=document.getElementById('loadtext');if(t)t.textContent='起動に失敗しました。WebGL 2 対応の Edge / Chrome で開いてください。 '+e.message})</script>
 <!--scripts-->
 </body></html>

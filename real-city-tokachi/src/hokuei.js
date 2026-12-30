@@ -38,6 +38,9 @@ function windowBay12(g,U,l,h,floors,idx,entrance,roof,wall){
    if(entrance||(!k&&l>4))U.sign(x,y,z+.069,w-.033,H-.037,furnishing,coal);
    if(w>1)U.box(x+(idx%3-1)*w*.09,y,z+.081,.052,H,.053,edge);
    if(entrance&&whole){
+    // Deep reveal, drip flashing and a shadow gap at the top of the sash.
+    for(let s of [-1,1])U.box(x+s*(w/2+.039),y,z+.073,.073,H+.124,.166,edge);
+    U.box(x,y+H/2-.036,z+.059,w,.044,.131,0x333b3b);
     U.box(x,y+.52,z+.081,w,.046,.052,edge);
     U.box(x,y+H*.5+.019,z+.061,w+.15,.068,.163,edge)
    }
