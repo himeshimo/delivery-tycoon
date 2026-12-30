@@ -1,0 +1,21 @@
+{
+  "wayCount": 24,
+  "slabs": 1009,
+  "slabBuildErrors": 0,
+  "railSamples": 7596,
+  "offDeck": 0,
+  "edgeUnder1p8m": 0,
+  "minLateralInSection": 2.2172224776318785,
+  "piers": 340,
+  "roadConflicts": 0,
+  "towers": 2,
+  "towerConflicts": 0,
+  "aboveRoad": 22397,
+  "headroom": 4.864999999999995,
+  "lower": [
+    26.262912820493526,
+    -3.535,
+    118.82781630722427
+  ],
+  "issues": 0
+}

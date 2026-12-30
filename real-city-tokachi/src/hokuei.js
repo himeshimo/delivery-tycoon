@@ -1,0 +1,133 @@
+// Find an exterior wall facing a neighbourhood street. Keep the measured
+// polygon as the reference, even on corner plots and stepped house plans.
+function frontage12(q,dir){
+ let best=Infinity,res=null;
+ for(let j=0;j<q.length;j++){
+  let [x,z]=q[j],[X,Z]=q[(j+1)%q.length],len=hypot(X-x,Z-z);
+  if(len<4.15)continue;
+  let u=(x+X)/2,v=(z+Z)/2,dx=dir*(Z-z)/len,dz=dir*(x-X)/len;
+  if(inside(u+dx*1.3,v+dz*1.3,q))continue;
+  let A=floor(u/TILE),B=floor(v/TILE);
+  for(let i=A-1;i<=A+1;i++)for(let k=B-1;k<=B+1;k++){
+   let c=cells.get(i*2000+k);if(!c)continue;
+   for(let [p,r,way] of c.r){
+    if(way[1]<2)continue;
+    let ox=r[0]-p[0],oz=r[1]-p[1],sq=ox*ox+oz*oz;if(!sq)continue;
+    let t=clamp(((u-p[0])*ox+(v-p[1])*oz)/sq,0,1),a=p[0]+ox*t-u,b=p[1]+oz*t-v;
+    let d=hypot(a,b),alignment=(a*dx+b*dz)/d;
+    if(alignment<.89||d>26||d<way[2]*.5+1.36)continue;
+    let score=d+8*(1-alignment)-min(len,11)*.35;
+    if(score<best){res={j,len,margin:d-way[2]*.5,F:null,u,v,a:atan2(Z-z,X-x)+(dir>0?pi:0)};best=score}
+   }
+  }
+ }
+ return res
+}
+function windowBay12(g,U,l,h,floors,idx,entrance,roof,wall){
+ let n=clamp(round(l/(idx%3===0?3.15:3.8)),1,6),dx=l/n,edge=idx%2?0x373d41:0xd2d0c8;
+ for(let k=0;k<floors;k++){
+  for(let r=0;r<n;r++){
+   let x=(r+.5)*dx-l/2;if(!k&&entrance&&abs(x+l*.21)<1.5)continue;
+   if(!entrance&&((idx+k*3+r*7)%8===1||l<3))continue;
+   let whole=entrance&&!k&&l>6.8,narrow=(idx+k*3+2*r)%4===0;
+   let z=whole?.135:.051,y=h/floors*(k+.55),w=min(dx*.76,whole?2.22:narrow?.79:1.66),H=whole?1.8:narrow?1.09:1.43;
+   U.box(x,y,z*.5,w+.19,H+.19,z+.06,edge);
+   U.box(x,y,z+.042,w,H,.04,(idx+r*3+k)%3?0x456172:0x636b6e,15);
+   U.box(x,y-H*.5-.064,z+.059,w+.25,.092,.138,edge);
+   if(w>1)U.box(x+(idx%3-1)*w*.09,y,z+.081,.052,H,.053,edge);
+   if(idx%3===2&&k===0)U.box(x,y+H*.5+.21,z+.08,w+.48,.11,.4,roof)
+  }
+ }
+ if(l>5.8&&h>5.6){
+  if(idx%4===0)U.box(0,3.17,.13,l,.15,.26,roof);
+  if(idx%3!==1)U.box(-l/2+.095,h*.5,.052,.193,h,.142,idx%3?roof:0xd9d9d7);
+ }
+ if(l>5.3){
+  U.box(l/2-.132,h*.49,.04,.103,h*.986,.13,idx%2?0x464d51:0xaaaca4);
+  U.box(0,h-.245,.114,l,.087,.215,0xd2d3c9);
+  if(idx%2)U.box(0,h-.1,.19,l+.25,.157,.31,roof)
+ }
+}
+function threshold12(g,F,len,idx,margin,roof,H){
+ let u=-len*.21;
+ // Storm vestibule, glass side light, timber door and porch light.
+ let brown=[0x8d6546,0x3b393a,0x62402d,0x4f4841][idx%4];
+ F.box(u,1.49,.193,2.1,2.98,.461,idx%2?0x7a6759:0xafab9c,13);
+ F.box(u,1.496,.48,1.57,2.34,.16,coal);
+ F.box(u+.224,1.5,.585,.94,2.24,.09,brown);
+ F.box(u-.536,1.57,.61,.351,1.98,.094,0x495761,15);
+ F.box(u-.103,1.34,.674,.037,.571,.076,ivory);
+ F.box(u+.939,2.36,.516,.14,.305,.19,ivory);
+ F.box(u,2.963,.67,2.46,.143,1.5,roof,14);
+ F.box(u,.139,.837,2.4,.415,1.15,0x93948c,11);
+ F.box(u,.071,1.49,2.53,.213,.35,0xb7b0a5);
+ if(len<6.25||margin<2.6)return;
+ let tank=len*.31;
+ if(idx%3!==1){
+  // Folded steel tank with two support hoops, level tube, fill cap and pipe.
+  F.box(tank,1.105,.723,1.386,1.057,.56,0xe9e7da);
+  F.box(tank,1.672,.723,1.3,.092,.498,0xe8e6de);
+  F.box(tank,1.098,.722,1.43,.078,.615,0xc1c2bb);
+  for(let d of [-.52,.52]){
+   F.box(tank+d,.37,.723,.08,.63,.36,0x5b5957);
+   F.box(tank+d,.073,.723,.274,.18,.578,0xa2a096);
+   F.box(tank+d,1.786,.704,.106,.163,.113,d>0?coal:0x955343)
+  }
+  F.box(tank+.669,.36,.539,.032,.73,.033,0x8c694a);
+  F.box(tank+.672,.716,.967,.055,.6,.053,ivory)
+ }else{
+  F.box(tank,.484,.485,.97,.73,.459,0xe7e4d8);
+  for(let i=0;i<8;i++)F.box(tank,.26+.063*i,.735,.73,.034,.036,0x63696d)
+ }
+}
+function yard12(g,F,len,idx,margin){
+ let d=min(margin-.42,5.44),u=-len*.21;
+ if(d<1.87)return;
+ g.line(...F.point(u,1.23),...F.point(u,d+.3),1.94,.061,0xb3b3ab,12);
+ if(d>2.42){
+  let v=d-.26;
+  F.box(u+1.36,.586,v,.21,1.14,.18,0x4e4d49);
+  F.box(u+1.36,1.05,v,.399,.319,.276,idx%3?0x464b4f:0x974536);
+  F.box(u+1.36,1.1,v+.141,.274,.034,.013,0x151f27);
+  let L=len*.48;
+  if(L>2.4&&idx%3!==1){
+   F.box(len*.249,.217,v,L,.35,.48,0x898882,11);
+   hedge12(g,F,len*.249,v,L-.16,.77+.14*(idx%4))
+  }else if(L>2){
+   F.box(len*.249,.205,v,L,.31,.36,0x989690,11);
+   for(let i=0;i<4;i++)F.box(len*.249,.418+.128*i,v,L,.093,.096,idx%3?0x70564a:0x41484d);
+   for(let i of [-1,1])F.box(len*.249+i*L*.45,.53,v,.111,1.04,.148,coal)
+  }
+  if(margin>4.1&&len>6.3)tree(g,...F.point(len*.156,d-1.52),2.62+idx%3*.65);
+  if(len>7.6&&idx%2)for(let k=0;k<5;k++){
+   let p=F.point(-len*.47+.21*k,d-.5);g.pole(...p,.06,.264,.1,0x526a35,5);g.disc(...p,.333,.14,[0xf4d295,0xf8ecdf,0xb04b57][(idx+k)%3],6)
+  }
+ }
+}
+function civic12(g,U,l,h,n,id,level){
+ let nik=id===74510,rich=id===74454,span=l/round(l/(rich?2.87:3.23)),ratio=rich?.44:.55;
+ let dh=h/n;
+ if(l<3.4||!isFinite(span))return;
+ for(let j=1;j<n;j++){
+  let y=dh*(j+.52);
+  if(!level&&(!rich||j<4))U.box(0,dh*j+.14,.022,l,.17,.13,nik?0xbd946f:0xd7d6cc);
+  for(let u=span/2;u<l-.01;u+=span){
+   if(nik&&l<4.6&&j>2)continue;
+   let x=u-l/2;
+   if(!level)U.box(x,y,.051,span*ratio+.19,dh*.535,.16,nik?0x633f35:0x8c9191);
+   U.box(x,y,.149,span*ratio,dh*.481,.076,(j+round(u*4))%5?0x2f495c:0x5e7282,15);
+   if(!level&&nik)U.box(x,y,.194,.061,dh*.47,.061,0xb69574)
+  }
+ }
+ if(!level&&l>13){
+  U.box(0,3.56,.204,l,.51,.592,nik?0x784c38:coal);
+  for(let i=-l/2+.214;i<l/2;i+=span*2)U.box(i,1.727,.38,.46,3.41,.52,nik?0x865145:0x96948b,nik?13:11);
+  if(rich&&l>30)U.sign(0,h-1.03,.258,15,1.42,'Richmond Hotel',0xe9e6da,0x364448);
+  if(nik&&l>29)U.sign(0,5.32,.278,19,1.475,'ホテル日航ノースランド帯広',0x80503f,ivory)
+ }
+}
+function hokueiView12(){
+ return [
+ ['北栄町・公園南の住宅','HOKUEI · SOUTH BLOCK',[3049,40,319,3034,0,367],[3014.44,1.72,351.97,3028,2.13,363.05]],
+ ['北栄町・生活道路','HOKUEI · LOCAL STREET',[3063,77,396,3019,1,408],[3021.7,1.78,443.5,3015,2.54,378]]]
+}
