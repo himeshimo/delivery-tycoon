@@ -1,0 +1,18 @@
+# Private reference material and generated artifacts remain outside Git/LFS.
+outputs/
+dist/
+screens/
+reference-private/
+references-private/
+preservation/
+backups/
+work/
+*.blend1
+*.blend2
+*.tmp
+# Root ignores images; narrow exceptions for the reviewed texture directory only.
+# An exception is NOT clearance: stage inventoried, rights-cleared paths explicitly.
+!assets/textures/**/*.png
+!assets/textures/**/*.jpg
+!assets/textures/**/*.jpeg
+!assets/textures/**/*.webp
