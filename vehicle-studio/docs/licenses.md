@@ -51,3 +51,14 @@
 | GYRO CANOPYデカール | 提供写真の黒CANOPY・橙GYROと原本のデカール生成器を照合。[CommonsのHonda Gyro分類](https://commons.wikimedia.org/wiki/Category:Honda_Gyro)には車体写真がある。該当デカール自体の利用条件は特定できず | 左右デカールは保留 |
 
 復元した形状の直接の出典は提供資料から描き起こした承認版 badges-pcx.js。WikiのSVGは図案と掲載条件の照合に使用した。提供画像の取得元URL・バイト単位の同一性は未確認。PD-textlogoは掲載者の著作権上の分類。商標の注記は引き続き適用される。Privateプロジェクト内の実車識別に使用。
+
+## PCX専用ロゴ・GYRO CANOPYデカールの再配布調査
+
+**判断：保留。** ユーザーの指定により、両図案はローカルの個人試遊用の承認原本に保全する。GitHub版での復元は、同じ図案をモデルに組み込み、GLB・Blender原稿・試遊用HTMLとして第三者に配布できる条件を確認できた時点で再検討する。保管先は共通作業フォルダー内の `outputs/VEHICLE-STUDIO-0.3-Approval/original/`。
+
+| 対象 | Commons以外で確認した出典と利用条件 |
+|---|---|
+| PCX専用ロゴ | 2025年型PCX125の部品資料にエンブレムの掲載がある。VectorSeekのロゴ配布ページは個人・編集・識別目的を掲げている。掲載データと提供資料03の輪郭の同一性、および車両モデルに組み込んで再配布できる条件は未確認。[2025年型の部品資料](https://www.hondastore.fr/en/eclates/pcx-125-2025/marque-embleme-f-48.html) ／ [VectorSeekの配布条件](https://vectorseek.com/vector_logo/honda-pcx-logo-vector/) |
+| GYRO CANOPYデカール | Honda公式カタログはGYRO CANOPYを本田技研工業の登録商標と記載している。Webikeにはゼネラルステッカー製の同名ステッカーがHonda公式ライセンス商品として掲載されている。掲載資料で確認できた許諾範囲は現物商品に関するもの。提供画像の黒・橙の図案をデジタルモデルに組み込んで再配布する条件は未確認。[Honda公式カタログ8頁](https://www.honda.co.jp/GYRO/cq_img/gyro_canopy_catalog.pdf#page=8) ／ [商品掲載情報](https://www.webike.net/md/6274/tab/parts/bm/1105/br/2820/) |
+
+Hondaの国内窓口は、ゲームへの車両・製品の登場を商品化ライセンスの相談例としている。今回確認した公開資料の範囲では、本プロジェクトに両図案の再配布を認める記載は確認できなかった。[Honda ブランド・デザイン活用](https://www.honda.co.jp/license/brands/)
