@@ -306,7 +306,7 @@ window.Stations=(()=>{
    g.setAttribute('position',new T.Float32BufferAttribute(verts,3));
    g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));g.setIndex(idx);
    const wash=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
-   wash.name='向ヶ丘遊園駅 北口 / 壁面照明';wash.visible=false;wash.material.opacity=.31;
+   wash.name='向ヶ丘遊園駅 北口 / 壁面照明';wash.visible=false;
    washLights.push(wash);site.near.add(wash);
    // Ticket-area fare chart, wall lanterns and dark casing of the entrance.
    box(f,-.09,.162,1.823,2.213,.156,1.078,0x463d3b,1);

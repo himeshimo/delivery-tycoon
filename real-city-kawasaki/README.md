@@ -1,6 +1,6 @@
 # REAL CITY 川崎版　0.2.4　Photoreal Urban Fusion
 
-北口発光版（NorthLight）。Shift + L で向ヶ丘遊園駅北口へ移動し、夜景に切り替えると文字が点灯する。
+南口発光版（SouthLight）。起動直後に L で南口、Shift + L で北口。夜景では南口の和文・英文のみ暖白色に点灯する。北口は従来の壁面照明に戻した。
 
 南口看板修正版（SouthBlack）。起動直後に L キーを押すと向ヶ丘遊園駅南口の黒い駅名看板に移動する。Shift + L は北口。
 
