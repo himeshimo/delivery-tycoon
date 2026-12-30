@@ -1,3 +1,29 @@
+# 十勝 0.1.3　収録物と出典
+
+## 提供資料
+
+REAL-CITY-TOKACHI-0.1.2-Reference-Images.zip は提供元で保管。01は完成イメージ、02は過去の南口、03は北口、04は滑走路側。配置・形状の参考に限定し、画像データを配布物・Gitに収録していない。現況確認と推定は [帯広駅](station/駅前.md) と [空港](airport/空港.md) に記載。地理入力と既存の権利表示は0.1.2を継承する。
+
+## 南武線シミュレーター
+
+[Himeyama/nambu-simulator f55cace443171e3b6fa390d719c99397c9f08187](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187) のモデリング・実装を、依頼者が制作者から取得した直接流用許可に基づいて本試作内で利用。プロジェクト外への再許諾、Public 化は別途確認する。
+
+| 出典 | 組込先・変更 |
+|---|---|
+| app/lamps.js | src/junction.js に灯器、庇、環、歩行者表示とLED粒の描画を移植。北海道の縦型向けに組み替え、近傍区画で形状を共有。OSM信号点と道路方位から配置・灯色を推定。信号制御は行わない。 |
+| app/roadsigns.js、app/smalls.js | 同ファイルに標識支持具と住宅室外機の寸法・造形を移植。国道番号の図案と雪対策の架台は独自。標準図のトレースデータ、外部写真は不使用。 |
+| app/fleet.js、app/data/cars.bin、app/textures/cars*.jpg | src/fleet.js に復元・材質処理と距離による描き分けを移植。圧縮形状と材質3枚を src/fleet に保存し、ビルド時にHTMLへ埋め込む。自動車は静止配置。川崎の交通、電化設備、E233系、駅固有モデルは収録しない。 |
+
+### 車両の原典
+
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) の Mint 配布モデル8点。南武線の scripts/slim_cars.py と scripts/pack_cars.py による減面・材質統合・ナンバー描画・タクシーから一般セダンへの派生を含む9形式3段階のデータを保持。形状に付いた番号は作成した図案。通常の停車配置に箱型トラックは使わない。
+
+[japanese-kei-car](https://mint.gg/free-3d-models/japanese-kei-car)、[japanese-kei-truck](https://mint.gg/free-3d-models/japanese-kei-truck)、[hybrid-hatchback-car](https://mint.gg/free-3d-models/hybrid-hatchback-car)、[compact-cargo-van](https://mint.gg/free-3d-models/compact-cargo-van)、[minivan](https://mint.gg/free-3d-models/minivan)、[compact-suv](https://mint.gg/free-3d-models/compact-suv)、[white-taxi-sedan](https://mint.gg/free-3d-models/white-taxi-sedan)、[white-box-truck](https://mint.gg/free-3d-models/white-box-truck)
+
+[検証記録](検証0.1.3.md) と MANIFEST.sha256 に照合手順・識別値を記載。各入力は通常Git管理。ローカルで保管する成果は生成済みHTML、配布ZIP、比較画像、外部参考原典。
+
+---
+
 # 十勝 0.1.2　収録物と出典
 
 [詳細な改変箇所と出典](資料・推定・流用.md) と [地理資料の表示](Geo/base/footprints/credits.md) を併読する。対象はプロジェクト内の開発用コピー。公開許諾の一括付与は行わない。

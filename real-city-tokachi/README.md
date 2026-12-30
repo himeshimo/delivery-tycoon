@@ -1,33 +1,33 @@
-# REAL CITY — TOKACHI 0.1.2
+# REAL CITY — TOKACHI 0.1.3
 
-このディレクトリで Python 3.9 以上を使い、`python assemble.py final`、`python verify.py` の順に実行します。標準ライブラリだけで生成できます。[素材台帳](ASSETS.md) に過去版の保管方法を記載しました。
+配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.3.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
 
-Windows で **REAL-CITY-TOKACHI-0.1.2.html** を Edge または Chrome で開いてください。ZIP は先にすべて展開します。WebGL 2 が有効なら、インストールやサーバー、通信は不要です。外部の出典を開く場合は通信が必要です。
+**景観比較.html** では0.1.2と0.1.3の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
 
-## 見ていただきたい場所
+## 今回の見どころ
 
-帯広駅北口の地上から始まります。**N** を押すたびに西通り北口、東通り南口、西通り南口、北口の地下駐車場入口、西3条通の順で移動します。駐車場入口で **V** を押すと、上から車路とタクシー待機列の位置関係を確認できます。**C** で運転席に切り替えられます。
+左上の地名から44地点を選べる。番号は画面表示に対応する。
 
-- 1 は帯広駅、2 は札内北栄町、3 は柏林台、4 はフレスポ帯広稲田、5 は空港です。左上の地名を押すと全39地点から選べます。N では新しい14地点を巡回します。
-- 北栄町では「公園南の住宅」と「生活道路」で窓、玄関、給油タンク、庭と側溝を、柏林台では「柏林台駅 駅前」と「高架下」で駅と国道の距離感を確認できます。稲田では「受渡しレーン」「レジャーフィールド館」や2つの飲食店を比較してください。
+| 地点 | 見方 |
+|---|---|
+| 29 帯広駅北 地下駐車場 | V で提供画像03に近い俯瞰。駅舎、車路と乗り場の距離を確認 |
+| 43 タクシー待機場、44 地下車路 | 車列、歩道、植栽や柵を地上から確認。C で坂路の運転席へ |
+| 38 北栄町・公園南の住宅 | 木塀・灯油タンクとカーポート、窓越しのカーテン |
+| 42 柏林台 国道38号交差点、23 柏林台駅 駅前 | 縦型信号、駐車車両、駅前の緑地と歩道 |
+| 13・14 稲田 | 店頭から見える客席や外構、受渡し口は37 |
+| 40 空港 滑走路側、41 空港 立体駐車場 | 赤い英字と搭乗橋、屋根付き駐車場と車寄せ |
+
+- 1〜5 で帯広駅・札内北栄町・柏林台・フレスポ帯広稲田・空港。N で19の見どころを順送り。
 - **右ドラッグで視点を回転、左ドラッグで平行移動**。俯瞰・地上・運転席で共通です。WASD または矢印で前後進と操舵。V は俯瞰と直前の道路視点、C は運転席と地上です。俯瞰ではホイールで高さを調整できます。
 - R で地点の初期位置、M で地図、H で操作表示を切り替えます。店舗検索では館内テナントを含む168件の施設情報を参照できます。「？」から軽量表示を選べます。
 - 「空港へ自動走行」で駅北口から約24.77 kmを走ります。倍率は1、2、4、8、16倍。Space で一時停止と再開、バーで途中に移動、Esc で自由移動に戻ります。自動走行中は経路を保ったままカメラだけを操作できます。停止・再開で視点を戻します。速度計は再生倍率適用前の車速を示します。
 
-ローカル配布ZIP限定の **景観比較.html** は左右をドラッグして比較できる24地点の画像集です。「この場所を試遊する」は隣の試遊HTMLを開きます。運転席の旧版は比較撮影のため目線高と画角を合わせています。0.1.1に車内表示はありません。
+信号表示は固定。自由移動に物理衝突や交通規制はない。駅北は地下車路の開口まで、空港立体駐車場は外観を主に再現した。将来の完成形や地下の区画は含めていない。施設の利用案内やナビゲーションには使えない。
 
-## 再現範囲
+## 再ビルドと試験
 
-晴天昼間の単独技術試作です。地理データを保ち、重点4地区と沿線の近景を優先しました。実物と推定の境界は「資料・推定・流用.md」と station、viaduct、shops に記録しました。地下駐車場は進入部までです。自由移動に物理衝突、交通規制、自動経路探索はありません。現地の運転や施設の営業確認には使えません。
-
-## ソースと検証
-
-以下は real-city-tokachi/で行います。手順と計測値の詳細は「開発・検証報告.md」を参照してください。
-
-1. Python 3 で `python verify.py` を実行するとビルド入力と生成HTMLを確認できます。Windows で `python assemble.py final` を実行すると同名の試遊版を再生成します。必要なのは src と assemble.py だけです。変更前に検証用のコピーを取ってください。
-2. `python assemble.py` は test.html を生成します。Node.js、Playwright と Windows 版 Edge があれば `node mouse.cjs`、`node check.cjs`、`node through.cjs`、`node bench.cjs`、`node motion.cjs`、`node routeperf.cjs`、`node station/validate.cjs`、`node shops/review.cjs` を実行できます。軽量での通走は環境変数 LITE を 1 にして through.cjs を実行します。テストは環境変数 OUT を未指定の状態から始めます。
-3. `node rail/check.cjs` と `node viaduct/audit12.cjs` で橋や高架を検査できます。比較を撮り直すときだけ、保管済みの0.1.1のHTMLを before.html として置き、`node captures.cjs`、`python gallery.py`、`node gallerytest.cjs` を実行します。集約画像を作る場合は sharp を用意し `node contact.cjs` を実行します。配布版の比較画像は再撮影せずに参照できます。
-4. 地理原典の再処理には別保管の同版ZIPから osm/ と dem/ の原典を作業コピーに展開してください。地理原典を再処理する場合は NumPy、Pillow、Shapely 2、NetworkX が必要です。収録した0.1由来の gsi.json、osm.json を固定し、dem.py、encode.py、zones.py osm、river.py、hosts.py、rail/compile.py の順に Python で実行します。入力や依存版の違いが派生データに影響します。欠けた標高タイルの再取得には通信が必要です。
-5. 0.1.1の再現手順・資料の該当部分は基準時点の記録として保持しています。ローカルZIP内の配布物の確認には0.1.2の MANIFEST.sha256、差分の確認には changes を使ってください。
-
-検証用の Node.js 依存は npm install --no-save --no-package-lock playwright sharp で準備できます。検査は記録ファイルを更新するため別コピーで行います。Git版の MANIFEST.sha256 は assemble.py と src/ のみが対象です。
+- Git からは real-city-tokachi で Python 3.9 以上の標準ライブラリを使い、環境変数 OUT を外して `python assemble.py final` → `python verify.py`。MANIFEST.sha256 は src と assemble.py を対象とし、配布HTMLも別に検査する。
+- Windows 版 Edge と Node.js を使用。テスト用コピーで `npm install --no-save --no-package-lock playwright sharp`、`python assemble.py` を実行して test.html を用意する。
+- `node mouse.cjs`、`node check.cjs`、`node through.cjs`、`node bench.cjs`、`node motion.cjs`、`node routeperf.cjs`、`node station/layout13.cjs`、`node station/validate.cjs`、`node shops/review.cjs`、`node airport/validate.cjs`。軽量通走は LITE=1。試験は記録ファイルを更新する。
+- 比較を再撮影する場合は保全した0.1.2 HTMLを before.html として配置し、`node captures.cjs` → `python gallery.py` → `node contact.cjs` → `node gallerytest.cjs`。比較HTMLの試遊リンクには同じフォルダに final 版が必要。
+- [出典・素材台帳](ASSETS.md)、[駅北口](station/駅前.md)、[空港](airport/空港.md)、[住宅・店舗](shops/店舗近景.md)、[検証結果](検証0.1.3.md) を参照。地理原典の再処理には保全した0.1.2 ZIPの osm と dem が必要。地理データは加工済みの同一JSONを継承。

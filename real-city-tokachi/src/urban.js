@@ -72,6 +72,7 @@ function building(g,x,z,w,d,code,f,idx,lod){
   U.box(0,h-.105,0,l+.13,.24,.25,roof);
   if(hero&&l>2.9)windowBay12(g,U,l,h,floors,idx,j===front?.j,roof,c);
   if(hotel&&l>3.2)civic12(g,U,l,h,floors,idx,lod);
+  if(l>6&&home&&idx%3!==0&&j!==front?.j&&l===L&&!overRoad(...U.point(l*.5-.91,.45),.28))condenser13(U,l);
   if(l>4&&home)U.box(0,.27,0,l,.55,.12,0x95918b);
   if(l>4&&(use==='office'||shop||other)){
    U.box(0,1.67,.065,l*.94,3.03,.2,0xe8edf0,shop?8:6);
@@ -100,7 +101,7 @@ function building(g,x,z,w,d,code,f,idx,lod){
    g.box(x,h+.48,z,min(w*.25,home?1.05:5),.97,min(d*.3,home?.89:3.2),angle,home?0x74716b:0xa39c90);
    if(!home&&area>155)for(let k=-1;k<=1;k++)g.box(x+k*2.3,h+.63,z+3.1,1.9,1.26,1.45,angle,0xc6cbca)
   }
-  if(hotel){
+  if(hotel&&idx!==74516){
    for(let f of [0,pi]){let t=local(g,x,z,angle+f);t.box(0,h+1.82,0,14,3.62,2,0xedebdb);t.sign(0,h+1.87,1.02,13.9,3.5,hotel[3],0x24556e)}
   }
   if(front)threshold12(g,front.F,front.len,idx,front.margin,roof,H);

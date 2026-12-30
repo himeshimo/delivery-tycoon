@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十勝の街路を比較する　REAL CITY 0.1.2</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十勝の街路を比較する　REAL CITY 0.1.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;background:#0c1d23;color:#ebf0ed;--mint:#9eeaca}
 main{max-width:1536px;margin:auto;padding:19px 3vw 32px}header,.row,.tool,.set,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -22,17 +22,17 @@ aside{padding-top:16px;border-top:1px solid #354950}nav{margin-top:12px}nav butt
 @media(max-width:650px){button,select,a{font-size:12px;padding:7px 8px}.set{gap:4px}#stem{font-size:12px}.row{margin:13px 0}figcaption b{font-size:11px;top:4px;left:4px}#post{right:4px}}
 </style></head><body>
 <main>
-<header><div class="brand">REAL CITY　<strong>TOKACHI</strong>　/　0.1.2</div><a id="launch">この場所を試遊する ↗</a></header>
+<header><div class="brand">REAL CITY　<strong>TOKACHI</strong>　/　0.1.3</div><a id="launch">この場所を試遊する ↗</a></header>
 <section class="row"><div><h1 id="title"></h1><small id="sub"></small></div>
 <div class="set"><button id="prev" aria-label="前の地点">←</button><select id="spot" aria-label="観察地点"></select><button id="next" aria-label="次の地点">→</button></div></section>
-<figure id="stage"><img id="old" alt="0.1.1"><img id="new" alt="0.1.2"><div id="cut"><span>↔</span></div>
-<figcaption><b id="pre">0.1.1</b><b id="post">0.1.2</b></figcaption></figure>
+<figure id="stage"><img id="old" alt="0.1.2"><img id="new" alt="0.1.3"><div id="cut"><span>↔</span></div>
+<figcaption><b id="pre">0.1.2</b><b id="post">0.1.3</b></figcaption></figure>
 <p id="stem"></p>
 <section class="tool">
 <div class="set" id="modes"><button data-v="d">地上</button><button data-v="c">運転席</button><button data-v="a">俯瞰</button></div>
-<button id="left">旧版</button><input id="split" aria-label="0.1.1の表示割合" type="range" min="0" max="100" value="46" step="0.1"><button id="right">新版</button><button id="half">左右比較</button>
+<button id="left">旧版</button><input id="split" aria-label="0.1.2の表示割合" type="range" min="0" max="100" value="46" step="0.1"><button id="right">新版</button><button id="half">左右比較</button>
 </section>
-<aside><p>画像の境界をドラッグすると、同じ位置から街並みを見比べられます。左右キーで地点を移動します。運転席は目線高1.36 mです。0.1.1は同じ高さ・画角に合わせた車内表示のない映像です。試遊するには、このファイルと試遊HTMLを同じフォルダに置いてください。</p>
+<aside><p>画像の境界をドラッグすると、同じ位置から街並みを見比べられます。左右キーで地点を移動します。運転席は目線高1.36 mです。両版とも同じカメラ位置と画角で撮影しました。試遊するには、このファイルと試遊HTMLを同じフォルダに置いてください。</p>
 <nav id="nav"></nav></aside></main>
 <script>
 const {buttons,chosen,images,hints}=__DATA__;
@@ -46,7 +46,7 @@ function paint(){
  const j=chosen[pos],s=buttons[j];
  $('spot').selectedIndex=pos;
  $('title').textContent=s[0];$('sub').textContent=String(pos+1).padStart(2,'0')+' / '+chosen.length+'　 '+s[1];
- $('stem').textContent=hints[j];$('launch').href='REAL-CITY-TOKACHI-0.1.2.html#place='+j+'&view='+mode;
+ $('stem').textContent=hints[j];$('launch').href='REAL-CITY-TOKACHI-0.1.3.html#place='+j+'&view='+mode;
  $('old').src=images['pre-'+j+mode];$('new').src=images['post-'+j+mode];
  for(let b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.v===mode);
  Array.from($('nav').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===pos))

@@ -27,13 +27,17 @@ const stops=[
  ['帯広・駅前通り','OBIHIRO DOWNTOWN',[297,112,-335,201,2,-58],[187,1.9,-108,205,3.8,55]]
 ];
 for(let more of [window.stationStops12,window.railStops12,window.districtStops12,hokueiView12])if(more)stops.push(...more());
+stops.push(...window.airportStops13());
+stops.push(['柏林台 国道38号交差点','R38 · R241',[-2930,56,-971,-2986,3,-1014],[-2954,1.84,-1012.1,-2987,4.15,-1009.6]]);
+stops.push(['帯広駅北 タクシー待機場','OBIHIRO · TAXI',[204,40,106,176,1,164],[183.3,1.9,135,177,1.4,162]],
+ ['帯広駅北 地下車路','OBIHIRO · RAMP',[224,24,199,201,0,158],[198.8,1.8,171,203,1.1,150]]);
 const overviewCount12=stops.length;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.2,8500),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
 const dom=renderer.domElement;
 dom.id='world';document.body.prepend(dom);
 let dirty=true,low=false,shadowX=0,shadowZ=0,shadowR=0,fullRender=true;
-const sun=new T.DirectionalLight(0xfff2db,3.14);
-const hemi=new T.HemisphereLight(0xdcecff,0xccbfb3,1.57);
+const sun=new T.DirectionalLight(0xfff1db,3.42);
+const hemi=new T.HemisphereLight(0xd9eaff,0xcabeb4,1.44);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 sun.shadow.bias=-.00018;sun.shadow.normalBias=.013;sun.shadow.radius=2;
 scene.add(sun,sun.target,hemi);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -48,11 +52,18 @@ function skyDome(){
   float fb(vec2 p){return .5*ns(p)+.25*ns(p*2.08)+.125*ns(p*4.13)+.0625*ns(p*8.26)+.03125*ns(p*16.53);}
   void main(){vec3 p=normalize(vPos);
   float y=max(0.,p.y);
-  vec3 col=mix(vec3(.74,.84,.93),vec3(.075,.32,.63),pow(smoothstep(0.,.88,y),.44));
+  vec3 col=mix(vec3(.74,.84,.93),vec3(.052,.223,.531),pow(smoothstep(0.,.88,y),.44));
   float c=fb(p.xz/(y+.014)*2.3+vec2(8.,2.));
   col=mix(col,vec3(.98,.965,.93),smoothstep(.5,.755,c)*smoothstep(.02,.16,y)*.88);
-  float mount=.015+.13*fb(8.*p.xz)-.032;
-  if(p.y<mount)col=mix(col,vec3(.47,.61,.71),smoothstep(mount+.002,mount-.002,p.y)*smoothstep(-.09,.006,p.y));
+  // Layered distant silhouettes, strongest toward the Hidaka range.
+  float west=smoothstep(-.3,.94,-p.x);
+  float mount=(.05+.073*west)*fb(8.*p.xz)+.013*ns(74.*p.xz);
+  float ridge=.023*fb(21.*p.xz)+.019*west+.006*ns(116.*p.xz);
+  float sun13=max(0.,dot(p,normalize(vec3(-427.,580.,295.))));
+  col+=vec3(.23,.18,.13)*pow(sun13,13.)+vec3(.97,.84,.75)*pow(sun13,640.);
+  col=mix(col,vec3(.415,.54,.675)+.09*ns(61.*p.xz),1.-smoothstep(mount-.001,mount+.001,p.y));
+  col=mix(col,vec3(.257,.397,.498)+.084*ns(112.*p.xz),1.-smoothstep(ridge-.001,ridge+.001,p.y));
+  col=mix(vec3(.51,.633,.71),col,smoothstep(-.025,.015,p.y));
   gl_FragColor=vec4(col,1.);
   #include <colorspace_fragment>
   }`
@@ -113,7 +124,7 @@ function draw(){
  }
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
- sky.position.copy(camera.position);
+ sky.position.copy(camera.position);parking13();
  scene.fog.density=(low?.00165:.00099)/max(1,S.h/410);
  if(abs(r-shadowR)>8||hypot(x-shadowX,z-shadowZ)>r*.21||fullRender){
   shadowX=x;shadowZ=z;shadowR=r;

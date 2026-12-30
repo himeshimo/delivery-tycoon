@@ -94,5 +94,7 @@
   "residual": 0,
   "cars": 277,
   "hits": [],
-  "obstruction": []
+  "obstruction": [],
+  "cornerCars": 1,
+  "cornerRoadHits": []
 }

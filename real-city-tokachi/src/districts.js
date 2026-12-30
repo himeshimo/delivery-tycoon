@@ -55,6 +55,13 @@ function mall(g,m){
  g.line(...L.point(-w*.5,1.69),...L.point(w*.5,1.69),3.43,.175,0xd7d5ca,12);
  for(let s of [-1,1])L.box(s*(w/4+1.3),.115,3.33,w/2-2.53,.214,.19,0xc7cac5,11);
  L.box(0,sill/2+.15,.18,w*.965,sill-.14,.36,electric?0x485969:square?0x454648:0x364d53,15);
+ if(electric||name==='フクハラ'||name==='DCM'||name==='ニトリ'||fresh||name==='ダイイチ'){
+  display13(L,w*.956,min(2.83,sill-.72),.369,electric?'電器売場':(name==='DCM'||name==='ニトリ')?'野外売場':'食品売場');
+  for(let j=-w*.5+2;j<w*.5-1.5;j+=5.8){
+   L.box(j,H-.096,1.65,1.66,.071,.184,0xfff6d8);
+   L.box(j,H-.055,1.65,1.78,.066,.26,0x444b4b);
+  }
+ }
  L.box(0,.38,.38,w*.976,.51,.22,0x555e62);
  for(let j=-w/2+.65;j<w/2;j+=1.84)L.box(j,1.86,.41,.064,3.28,.075,0x383e43);
  for(let k of [1.26,2.81])L.box(0,k,.41,w*.966,.071,.091,0x535b5f);
@@ -69,7 +76,17 @@ function mall(g,m){
    L.box(j,H-.084,1.48,.36,.147,1.27,0xe3e5dd)
  }
  const doors=fresh?[-27,27]:name==='DCM'&&w>105?[-w*.34,0,w*.34]:name==='フクハラ'?[-20,16]:[0];
- for(let u of doors)shopDoor12(g,local(g,...L.point(u,fresh?4.13:.36),a),a,min(5.9,w*.43),min(3.7,sill),bg,square||name==='ニトリ');
+ for(let u of doors){
+  let vestibule=local(g,...L.point(u,fresh?4.13:.36),a),W=min(5.9,w*.43),H=min(3.7,sill);
+  shopDoor12(g,vestibule,a,W,H,bg,square||name==='ニトリ');
+  if(W>5.4){
+   display13(vestibule,W-.26,H-1.02,1.326,electric?'電器売場':name==='フクハラ'?'食品売場':'野外売場');
+   for(let s of [-1,1]){
+    vestibule.box(s*W*.361,1.69,1.445,.408,.638,.038,0xe2e0d8);
+    vestibule.sign(s*W*.361,1.69,1.474,.39,.62,'商品案内',bg,fg)
+   }
+  }
+ }
  if(w>=21&&!fresh){
    for(let s of [-1,1]){
      let u=s*w*.346;
@@ -217,6 +234,55 @@ function frespo(g){
  board(g,-83,3419,a,8,8,'フレスポ  稲田',0x328256);
  board(g,-174,3570,a-pi/2,3,5.5,'UNIQLO',0xd61c27);
 }
+function hakurindaiApproach13(g,F){
+ // Approach apron, joints and guard rails stop at the crossing.
+ for(let s of [-1,1]){
+  let left=s<0?-51:-7.96,right=s<0?-16.33:49;
+  g.line(...F.point(left,-4.97),...F.point(right,-4.97),4.18,.205,0xbcb9ab,12);
+  let n=Math.ceil((right-left)/1.14),w=(right-left)/n;
+  for(let j=0;j<n;j++)F.box(left+(j+.5)*w,.177,-7.033,w-.012,.18,.211,0x9d9e97,11);
+  for(let j=left+.5;j<right-3.24;j+=7.8){
+   if(abs(j+4)<6)continue;
+   for(let k of [0,3.2])F.box(j+k,.64,-6.82,.085,.92,.088,0x656966);
+   for(let k of [.53,1.09])F.box(j+1.6,k,-6.82,3.23,.071,.076,0x666c6c)
+  }
+  let x=s===1?2:-20;
+  for(let z of [-4.4,-5.01,-5.62])F.box(x,.46,z,2.49,.078,.52,0x845939);
+  for(let k of [-.94,.94])F.box(x+k,.336,-5,.118,.273,1.72,0x4f5656);
+  for(let i=0;i<3;i++)F.box(x,.643+i*.151,-4.37,2.51,.119,.092,0x765440);
+  for(let k of [-.94,.94])F.box(x+k,.764,-4.32,.11,.751,.092,0x484a47)
+ }
+ // Separate aggregate from road asphalt, tactile warning bars and a curb cut.
+ for(let j=-55;j<53;j+=6){
+  g.line(...F.point(j,-10.03),...F.point(j+6,-10.03),5.71,.152,0x777b7b,0);
+  if(j<-16||j>1)F.line(j,-12.37,j+5.82,-12.37,.091,.166,0xefe9dd)
+ }
+ for(let j=-15;j<-8;j+=.91)F.line(j,-12.82,j,-7.32,.424,.181,ivory);
+ for(let j=-12;j<-9;j+=.275)F.box(j,.29,-6.78,.249,.043,.454,0xdba42f);
+ for(let j of [-16.5,5,17]){
+  for(let k of [-1,1]){
+   let x=j+k*1.19;
+   F.box(x,6.56,-2.21,.09,2.11,.11,0x666f73);
+   F.box(x,5.62,-2.27,.124,.273,.131,0x7b8182)
+  }
+  F.box(j,5.62,-2.31,2.39,.083,.104,0x647278);
+  F.box(j,5.53,-2.27,1.97,.093,.13,0xf7edcd)
+ }
+ for(let j=-18;j<=18;j+=3.17){
+  F.box(j,11.15,-2.516,.067,1.23,.079,0x586268);
+  F.box(j,11.55,-2.515,3.16,.037,.095,0xc9c7bf)
+ }
+ for(let i of [-35,-18.42,23,41]){
+  let p=F.point(i,-14.2);
+  g.pole(...p,.1,6.34,.077,0x515e68);
+  F.box(i,6.38,-13.44,.094,.09,1.71,0x5a6365);
+  F.box(i,6.34,-12.69,.439,.153,.764,0x535c61);
+  F.box(i,6.245,-12.69,.404,.054,.733,0xf3f0d7)
+ }
+ for(let u of [-46,-29,-22,18,27,36,47]){
+  hedge12(g,F,u,-14,4.63,1.18)
+ }
+}
 function kashi(g){
  for(let m of malls.slice(15,20))mall(g,m);
  const a=-.097,F=local(g,-2899,-986,a);
@@ -238,10 +304,15 @@ function kashi(g){
   F.sign(0,8.56,v+s*.205,10,.64,'HAKURINDAI STATION',0xeff1ed,0x32423e,s<0)
  }
  hakurindaiDetails(g,F);parkingRow(g,-2801,-1025,1.48,6,.41);
+ hakurindaiApproach13(g,F);
  F.box(-9,.14,-3.2,41,.26,5,0xb6b5b2);
- F.box(2,.085,-9.61,113,.056,17.9,0xb5b4ae);F.box(0,.085,-20.4,123,.046,5.3,0xa4ad82);
+ for(let j=-56;j<56;j+=7){
+  g.line(...F.point(j,-9.61),...F.point(j+7,-9.61),17.9,.083,0xb5b4ae,11);
+  g.line(...F.point(j,-20.4),...F.point(j+7,-20.4),5.3,.089,0xa4ad82)
+ }
  for(let j=-53;j<56;j+=12)if(abs(j)>13){
-   F.box(j,.3,-14.2,9,.46,2.4,0x94958f);F.box(j,.87,-14.2,8.97,.72,2.37,0x56793e)
+   F.box(j,.3,-14.2,9,.46,2.4,0x94958f);F.box(j,.64,-14.2,8.97,.41,2.37,0x516a38);
+   for(let v of [-14.98,-14.18,-13.4])hedge12(g,F,j,v,8.6,1.19)
  }
  for(let j=-15;j<-8;j+=.91)F.line(j,-16.8,j,-12.9,.43,.137,ivory);
  for(let i=0;i<3;i++)g.car(-3040+i*8,-1014.3-i*.74,-pi/2-.09);
@@ -270,6 +341,7 @@ function kashi(g){
 }
 function hokuei(g){
  for(let m of malls.slice(20))mall(g,m);
+ cornerGarden13(g);
  parkDetails(g);streets(g,1);additionalLots(g);
  let P=local(g,3025,288,-.096),sand=0xd2b785,green=0x366952;
  for(let j=0;j<54;j++){

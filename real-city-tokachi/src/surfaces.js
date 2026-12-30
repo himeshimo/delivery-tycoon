@@ -37,7 +37,17 @@ function installSurface12(m){
      vec3 city=mix(vec3(.078,.093,.085),vec3(.28,.31,.35),b);
      city*=1.-.42*step(.68,fract(e*52.))*step(.4,fract(t*3.5));
      city=mix(vec3(.13,.14,.145),city,smoothstep(-.045,0.,e));
-     return mix(city,bg,smoothstep(roof-.009,roof+.009,e));
+     // Directional horizon, tree line, sky and breaks in the cloud layer.
+     vec2 sunward=normalize(vec2(-427.,295.));
+     float glare=max(0.,dot(dir.xz,sunward));
+     float clouds=texture2D(grainTex,dir.xz/(.25+max(e,0.))*.39).b;
+     bg=mix(bg,vec3(.96,.95,.92),.55*smoothstep(.51,.8,clouds)+.23*pow(glare,8.));
+     vec2 crown=vec2(t*.041,e*1.45);
+     float leaves=texture2D(grainTex,crown).b;
+     float skyline=.08+.26*(leaves-.5);
+     if(abs(geo12.z)>5000. || geo12.x>2400.)roof*=.38;
+     vec3 street=mix(city,bg,smoothstep(roof-.004,roof+.004,e));
+     return mix(street,vec3(.044,.076,.033)*(.7+leaves),smoothstep(-.067,.0,e)*(1.-smoothstep(skyline,skyline+.012,e)));
    }
   `+s.fragmentShader.replace('#include <map_fragment>',`
     float cell=floor((vMapUv.x+.001)/512.);
@@ -50,13 +60,29 @@ function installSurface12(m){
     float mask=texture2D(grainTex,uv12*.069).b-.5;
     float bump12=.026, refl12=0.,polish=.92,alloy=0.;
     float patina=1.+(rough12.a-.5)*.13+mask*.14;
-    bool paintRoad=cell==0.||(!vertical&&cell<0.&&max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b)-min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b)<.079&&diffuseColor.r>.083&&diffuseColor.r<.39);
+    bool paintRoad=cell>=17.||cell==0.||(!vertical&&cell<0.&&max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b)-min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b)<.079&&diffuseColor.r>.083&&diffuseColor.r<.39);
     if(paintRoad){
       float coarse=texture2D(grainTex,uv12*.018).b-.5;
       float repairs=smoothstep(.23,.253,coarse+mask*.27);
       patina=1.+(rough12.a-.5)*.83+(rough12.b-.5)*.27+mask*.29+coarse*.18-repairs*.14;
       diffuseColor.rgb*=vec3(.84,.827,.812)*(cell==0.?.88:1.);
       polish=.84;bump12=.21;
+      // World-space aggregate, repair seams and lane-relative tyre polishing.
+      float detail13=1.-smoothstep(25.,81.,dist12);
+      vec4 patch13=texture2D(grainTex,uv12*.092);
+      float crack13=joint12(patch13.b*1.98+.068*rough12.b,.009);
+      float scar13=smoothstep(.18,.4,rough12.b);
+      patina+=detail13*((patch13.a-.5)*.33-.16*crack13*scar13*smoothstep(.46,.71,rough12.b));
+      if(cell>=17.){
+       float across=uvRep.y;
+       float lane13=fract(across*(cell-16.));
+       float shoulder13=1.-smoothstep(0.,.085,min(across,1.-across));
+       float track13=1.-smoothstep(.013,.164,abs(abs(lane13-.5)-.238)+.053*mask);
+       float dust13=texture2D(grainTex,uv12*.024).b;
+       patina*=.884+shoulder13*(.06+.21*dust13)-track13*(.054+.079*dust13)+.138*mask;
+       polish-=track13*.118;
+       bump12*=1.-track13*.34;
+      }
     }else if(cell>=3.&&cell<10.){
       vec2 st=(vec2(mod(cell,4.),3.-floor(cell/4.))+fract(uvRep)*.986+.007)*.25;
       vec3 tex=textureGrad(map,st,dFdx(vMapUv)*.247,dFdy(vMapUv)*.247).rgb;
@@ -92,10 +118,16 @@ function installSurface12(m){
     }else if(cell==14.){
       patina-=joint12(uvRep.x,.012)*.48;refl12=.065;polish=.55;alloy=.26;
     }else if(cell==15.){
-      polish=.17;refl12=.337;alloy=.15;bump12=.002;
+      polish=.145;refl12=.46;alloy=.19;bump12=.004;
+      float mineral13=texture2D(grainTex,uv12*vec2(.56,.028)).b;
+      patina=.85+.18*mineral13;
     }else if(cell==1.||cell==2.){
       patina=1.+mask*.19+(rough12.a-.5)*.39;bump12=.09;
       if(vertical)patina-=joint12(uv12.y/.178,.012)*.31+joint12(uv12.x/3.46,.002)*.15;
+    }
+    if(!vertical && diffuseColor.g>diffuseColor.r*1.15 && diffuseColor.g>diffuseColor.b*1.2){
+      patina*=.89+(rough12.a-.5)*.87+mask*.29+(rough12.b-.5)*.39;
+      bump12=.35;
     }
     diffuseColor.rgb*=patina;
   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=polish;').replace('#include <metalnessmap_fragment>','float metalnessFactor=alloy;')
@@ -106,7 +138,7 @@ function installSurface12(m){
       if(refl12>0.){
         vec3 sight=normalize(geo12-cameraPosition);
         float f=1.-abs(dot(geomNormal,sight));
-        outgoingLight=mix(outgoingLight,ambient12(reflect(sight,geomNormal))*.84,refl12*(.84+f*f*.49));
+        outgoingLight=mix(outgoingLight,ambient12(reflect(sight,normalize(geomNormal+vec3(.008*mask,.014*(rough12.b-.5),.011*mask))))*.8,refl12*(.84+f*f*.49));
       }
       #include <opaque_fragment>
    `)

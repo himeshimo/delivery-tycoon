@@ -1,4 +1,9 @@
-// Obihiro's station forecourts, 0.1.2. x/z in metres, north = -z.
+// Obihiro's station forecourts, 0.1.3. x/z in metres, north = -z.
+// Historical GSI outlines are immutable. Exclude the old Nagasakiya volume
+// and its attached roofs from the live city, including the far LOD.
+function stationRetired13(i){
+  return i===75195||i===75196||i===75201||i===75204;
+}
 // OSM ways 327016567 & 327364008. Centre of the paired ramps, dimensioned
 // from both road centrelines. The approaches fan apart at the south end.
 function stationRampAxis12(z){
@@ -13,7 +18,7 @@ function stationStops12(){
     ['帯広駅 西通り北口','OBIHIRO WEST · NORTH',[182,39,119,149,4,188],[162,1.97,161,149,7.6,187]],
     ['帯広駅 東通り南口','OBIHIRO EAST · SOUTH',[124,49,343,194,4,257],[152.6,1.97,293.4,194.3,7.6,257]],
     ['帯広駅 西通り南口','OBIHIRO WEST · SOUTH',[61,42,293,131,4,218],[125.64,1.97,244,129,6.4,218]],
-    ['帯広駅北 地下駐車場','NORTH ROTARY',[191,87,159,191,0,158],[188.6,1.96,183.9,200.1,1.9,158]]
+    ['帯広駅北 地下駐車場','NORTH ROTARY',[202,35,94,190,1,164],[188.6,1.96,183.9,200.1,1.9,158]]
   ]
 }
 
@@ -37,6 +42,48 @@ function obihiro(g){
   };
   const paver=0xb6b4ad, darkPaver=0x928e85;
   const axis=.553889;
+
+  // Former south-side department store. Only the development site is
+  // represented; the hotel project is not modelled as a completed building.
+  const site=[[-85,129],[-138,191],[-150,204],[-146,249],[-60,323],[19,231],[-49,153]];
+  g.poly(site,.052,0xa79c87,1);
+  for(let i=0;i<site.length;i++){
+    const [x,z]=site[i],[X,Z]=site[(i+1)%site.length];
+    const L=hypot(X-x,Z-z),a=atan2(Z-z,X-x),F=local(g,x,z,a);
+    const n=Math.ceil(L/3.6),w=L/n;
+    for(let j=0;j<n;j++){
+      if(i===4&&j>=7&&j<10)continue;
+      F.box((j+.5)*w,1.04,0,w-.028,2.12,.117,j%5?0xd3dadb:0xc9d2d4,14);
+      F.box((j+.5)*w,.41,0,w,.19,.124,0x436883);
+    }
+  }
+
+  // Brick end walls and deep vertical fins facing the north square. Keep
+  // the GSI corner, office datum and number of storeys of outline 74516.
+  const bankShell=GSI.b[74516][1],bankShape=unpack(bankShell);
+  const [bankX,bankZ]=bounds(bankShell);
+  const [bankH]=window.plinth(bankX,bankZ,bankShape);
+  const previousOffset=g.offset;
+  g.offset=()=>bankH;
+  const B=local(g,230.6,230.6,atan2(-38.2,23.5)),len=hypot(38.2,23.5);
+  const brick=0x865f50;
+  B.box(len/2,8.67,-.326,len,10.37,.341,brick,13);
+  for(let u of [1.7,len-1.7])B.box(u,6.93,-.634,3.47,13.92,.673,brick,13);
+  for(let i=0;i<17;i++){
+    const span=(len-7)/17,u=3.5+(i+.5)*span;
+    B.box(u,8.72,-.508,span-.28,9.55,.165,0x58747d,15);
+    for(let y of [6.91,10.18])B.box(u,y,-.65,span-.25,.63,.14,0x473b36,14);
+    B.box(u-span*.5,8.67,-.759,.37,9.69,.853,0x8e7664,13);
+    if(i%2===0)B.box(u-span*.5,1.8,-.96,.471,3.68,.48,0x715a4d,13);
+  }
+  B.box(len/2,3.68,-1.09,len-6,.32,1.56,0xb1b0a3,14);
+  B.box(len/2,13.87,-.29,len+.56,.22,1.97,0xc4c8bf,14);
+  B.box(len-4.66,3.8,-1.68,.37,4.29,1.26,0x105386);
+  for(let side of [-1,1]){
+    const point=B.point(len-4.66+side*.199,-1.68);
+    g.sign(point[0],3.77,point[1],.93,4.13,atan2(-38.2,23.5)+side*PI/2,'北\n洋\n銀\n行',0x105386,white);
+  }
+  g.offset=previousOffset;
 
   // Two island platforms, mapped edges, tactile strips and shallow continuous
   // barrel canopies. Kept clear of all four independently drawn track centres.
@@ -401,6 +448,18 @@ if(!pass){
   plinth([[140.1,116.4],[194.5,113],[195.5,123.7],[161,126.4],[155,133.9],[157.9,167.8],[171,182.8],[196,196.2],[208,196.3],[218.8,191],[225.1,177.8],[217.5,113.9],[234.8,110.3],[245.6,191],[225.3,233.7],[144.1,187.8]],paver);
   plinth([[98,199],[211,265],[183,294],[179,283],[181,271],[177.3,262.3],[148,241.47],[138,243.9],[131.8,252.6],[129.8,263],[117.6,259.3],[93,251],[119.1,216.1]],0xc4bfb3);
   // Setts, guide tiles and a short pair of restored rails on the north side.
+  // Bands normal to the north wall line up with its structural bays.
+  for(let u=6;u<73;u+=12.2){
+    for(let off of [-.55,.55])S.line(u+off,-1.12,u+off,-15.15,.56,.164,0x55595b);
+    if(u<16||u>68)continue;
+    const [x,z]=S.point(u-5.5,-5.2);
+    const grate=local(g,x,z,axis);
+    grate.box(0,.162,0,1.89,.048,1.89,0x6a6a65,14);
+    for(let j=-4;j<=4;j++)grate.line(j*.19,-.86,j*.19,.86,.068,.194,0x313b39);
+    canopy12(g,x,z,5.67+.6*sin(u),0x71864e);
+    for(let k of [-1,1])grate.box(k*1.15,.381,.38,.132,.44,.46,iron);
+    for(let j=0;j<4;j++)grate.box(0,.614,.19+j*.13,3,.078,.105,0x8e694e);
+  }
   for(let i=0;i<9;i++){
     S.line(-2,-3-i*1.52,79,-3-i*1.52,.065,.154,darkPaver);
     S.line(-12,36+i*1.3,75,36+i*1.3,.055,.155,darkPaver);
@@ -416,6 +475,12 @@ if(!pass){
   }
   path([[154,180],[148,124],[196,120]],.42,.176,gold);
   path([[217.5,219.1],[232,191],[256,166]],.42,.176,gold);
+  path([[232,191],[238,173],[234,122],[218.8,113.6]],.43,.176,gold);
+  path([[151,152],[154.2,152],[155.2,164.6],[163,176.86],[176.2,185],[175.1,186.4]],.46,.178,gold);
+  for(let [x,z] of [[154.2,152],[155.2,164.6],[163,176.86],[176.2,185],[232,191],[238,173],[234,122]]){
+    g.box(x,.175,z,.72,.03,.72,0,gold);
+    for(let j=-2;j<=2;j++)g.line(x-.32,z+j*.147,x+.32,z+j*.147,.039,.199,0xe4a436);
+  }
   path([[125,219],[90.6,262.1]],.42,.176,gold);
 
   // Granite bands run past all four lobbies. Stop at the taxi curbs.
@@ -462,7 +527,8 @@ if(!pass){
         rampQuad(proj(x,z,.019),proj(x,Z,.019),proj(x+.1,Z,.019),proj(x+.1,z,.019),i<4?0xb2b7b6:ivory);
       }
       const rise=(z)=>Math.min(.79,.15+Math.max(0,(171-z)*.026));
-      for(let [x,W] of [[4.9*s,s*.48],[.62*s,-s*.62]]){
+      {
+        const x=4.9*s,W=s*.48;
         const top=s=>flat(x,s,rise(s)),outer=s=>flat(x+W,s,rise(s));
         rampQuad(proj(x,z,-.08),proj(x,Z,-.08),top(Z),top(z),i<5?0x989ba0:0xd7d6cd,11,(Z-z)/2,1.12);
         rampQuad(top(z),top(Z),outer(Z),outer(z),i<7?0x9ea29f:0xc0c2bc);
@@ -477,13 +543,55 @@ if(!pass){
           rampQuad([x-.042,h+k+.052,z],[X-.042,H+k+.052,Z],[X+.037,H+k+.052,Z],[x+.037,h+k+.052,z],frame);
         }
       }
+      // Drainage channels run at grade along both retaining walls.
+      rampQuad(proj(s*4.65,z,.013),proj(s*4.65,Z,.013),proj(s*4.85,Z,.013),proj(s*4.85,z,.013),0x494e51);
+      rampQuad(proj(s*.39,z),proj(s*.39,Z),proj(s*.39,Z,.21),proj(s*.39,z,.21),0x919795,11);
+      if(i%3===1&&z>=146&&z<163){
+        const B=local(g,a+4.83*s,z,-.044);
+        B.box(0,above(z)+1.16,0,.128,.26,.51,gun);
+        B.box(-s*.074,above(z)+1.16,0,.03,.155,.36,0xffdf95);
+      }
     }
+    // The divider follows the sloping pavement. The original full-height
+    // median would have hidden the opposite carriageway from a driver's eye.
+    rampQuad(proj(-.39,z,.211),proj(-.39,Z,.211),proj(.39,Z,.211),proj(.39,z,.211),0xadaeab,11);
+    rampQuad(proj(-.03,z,.853),proj(-.03,Z,.853),proj(.03,Z,.853),proj(.03,z,.853),alloy);
+    rampQuad(proj(0,z,.797),proj(0,Z,.797),proj(0,Z,.858),proj(0,z,.858),iron);
+    if(z<161||i%2)g.pole(a,z,above(z)+.18,.68,.048,iron);
+  }
+  g.pole(axisX(175.8),175.8,.11,.2,.38,concrete,12);
+  g.disc(axisX(175.8),175.8,.313,.38,concrete,12);
+  for(let side of [-1,1]){
+    const lane=side*2.79,tip=side>0?151:159,paint=0xe1dfd4;
+    const M=(x,z)=>proj(lane+x,tip+z*side,.034);
+    g.face([M(0,0),M(-.71,1.64),M(.71,1.64)],paint);
+    rampQuad(M(-.19,1.48),M(.19,1.48),M(.19,3.72),M(-.19,3.72),paint);
+    // Painted 入口 and 出口 follow the slope instead of floating sign plates.
+    const stroke=(x,z,u,v)=>{
+      const w=.102/hypot(u-x,v-z),dx=(v-z)*w,dz=(x-u)*w;
+      const F=(a,b)=>M(a*side,b+4.6);
+      rampQuad(F(x-dx,z-dz),F(u-dx,v-dz),F(u+dx,v+dz),F(x+dx,z+dz),paint);
+    };
+    if(side>0){
+      stroke(-.3,.12,0,.12);stroke(0,.12,.68,1.83);stroke(.1,.68,-.67,1.83);
+    }else{
+      stroke(0,.1,0,1.82);
+      for(const y of [.77,1.79]){
+        stroke(-.63,y,.63,y);
+        for(let x of [-.63,.63])stroke(x,y,x,y-.62);
+      }
+    }
+    for(let x of [-.59,.59])stroke(x,2.63,x,4.2);
+    for(let z of [2.66,4.16])stroke(-.68,z,.68,z);
   }
   // Underground portal, textured retaining walls, wall caps and approach.
   g.box(200,-2.02,137.74,10.43,4.56,.23,0,0x22272b);
   g.box(200,-.125,140.53,10.57,.577,5.77,0,concrete,11);
   g.box(200.12,.338,142.91,10.66,.65,.94,0,0xbfb9ad,11);
   g.box(200.12,.646,142.91,10.75,.083,1.05,0,0xd2d5d4);
+  for(let j=-5;j<=5;j++)g.pole(200.12+j,142.9,.68,.89,.042,iron);
+  for(let j=0;j<4;j++)g.box(200.12,.9+j*.22,142.9,10.1,.038,.035,0,iron);
+  g.box(200,.247,140.09,10.35,.16,4.43,0,0x718556,2);
   for(let s of [-1,1]){
     g.box(200.06+s*2.57,-1.19,138,2.31,.21,.08,0,0xcdd4c9);
     for(let i=0;i<12;i++){
@@ -492,12 +600,18 @@ if(!pass){
     }
     const B=local(g,200.51+s*7.69,153.34,-.043);
     B.box(0,.29,0,4.1,.51,10.94,concrete,11);
-    B.box(0,1.01,0,3.63,1.06,10.53,0x50626a,15);
-    B.box(0,1.57,0,3.91,.155,10.73,iron);
-    B.box(0,1.671,0,3.72,.052,10.49,0x40525f,14);
+    B.box(0,1.18,0,3.63,1.33,10.53,0x374e57,15);
+    B.box(0,1.89,0,3.91,.155,10.73,iron);
+    B.box(0,1.986,0,3.72,.052,10.49,0x40525f,14);
     for(let k of [-1,1]){
-      for(let j=-5;j<=5;j++)B.box(1.865*k,1.12,j,.087,1.143,.056,iron);
-      B.box(0,1.042,k*5.27,3.59,.09,.072,alloy);
+      B.box(1.85*k,2.023,0,.11,.158,10.55,alloy);
+      B.box(0,2.02,k*5.25,3.78,.15,.12,alloy);
+      for(let j=-5;j<=5;j++)B.box(1.865*k,1.18,j,.087,1.34,.056,iron);
+      for(let j=-1;j<=1;j++)B.box(.86*j,1.21,k*5.31,.084,1.29,.091,alloy);
+      for(let j=0;j<7;j++){
+        B.box(1.88*k,.67+j*.174,0,.146,.076,10.61,0x9b9f96);
+        for(let r of [-1,1])B.box(1.58*r,.67+j*.174,k*5.33,.67,.077,.158,0xb4b5aa);
+      }
     }
   }
   // Outgoing lane west, incoming east. 2.3 m is the posted height limit.
@@ -539,7 +653,27 @@ if(!pass){
   island([[163.7,138.3],[164,137.6],[164.76,137.3],[165.41,137.8],[165.84,139.1],[167.16,165],[166.67,166.16],[165.68,166.37],[164.82,165.64]]);
   island([[187.36,136.64],[188.39,134.56],[190.69,133.86],[207.68,132.58],[211.7,133.23],[212.94,135.71],[215.31,159],[215.51,170.22],[214.66,177.73],[212.44,181.21],[209.08,183.42],[204.75,184.19],[201.64,183.71],[198.2,182.24],[197.29,180.78],[206.91,160.38],[205.79,137.2],[194.41,137.2],[195.18,160.04],[187.25,174.21],[184.71,174.02],[182.56,172.42],[186.98,166.79],[188.61,162.53]],0x81915b);
   island([[191.36,179.62],[192.32,177.14],[193.01,176.41],[194.23,176.71],[194.36,177.46],[193.12,180.02],[192.47,180.36],[191.77,180.18]]);
-  tree(g,206.8,174.5,11.61);
+  // Kerbed green, gravel paths, and the crown in front of the ramp entrance.
+  g.poly([[198.3,180.5],[201.3,174.1],[204,177.5],[208.3,179.4],[205.5,183.1],[201.7,182.8]],.239,0xc1b49b,1);
+  g.poly([[204.5,168.3],[207.78,160.98],[214.8,159.61],[215,164.06]],.239,0xb7ad99,1);
+  g.poly([[187.5,169.4],[190.16,160.41],[194.1,160.1],[191.24,165.4]],.24,0xc6baa4,1);
+  g.poly([[188.4,140.2],[191.1,134.5],[194.5,134.5],[198.5,137],[193.8,144.5],[193.8,147],[188.4,147]],.24,0xb8aa92,1);
+  g.disc(206.8,174.5,.249,1.41,0x685a45,20);
+  canopy12(g,206.8,174.5,12.86,0x625536);
+  for(let i=0;i<9;i++){
+    let t=i*2*PI/9,k=(i+1)*2*PI/9;
+    g.pole(206.8+3*cos(t),174.5+3*sin(t),.23,.43,.035,iron);
+    g.box(206.8+2.82*cos((k+t)/2),.62,174.5+2.82*sin((k+t)/2),2.07,.028,.023,(k+t+PI)/2,alloy);
+  }
+  const parkingBlue=0x256397;
+  g.pole(211.6,145,.21,3.32,.082,iron);
+  const entryMarker=local(g,211.6,145,-.22);
+  entryMarker.box(0,3.4,0,1.25,1.27,.111,pearl);
+  for(let s of [-1,1])entryMarker.sign(0,3.4,.061*s,1.14,1.16,'P',parkingBlue,white,s<0);
+  const northMarker=local(g,206.15,136.32,PI-.07);
+  for(let s of [-1,1])northMarker.box(1.71*s,.81,0,.082,1.38,.088,iron);
+  northMarker.box(0,1.21,0,3.86,1.14,.115,alloy);
+  northMarker.sign(0,1.21,.061,3.79,1.06,'帯広駅北地下駐車場\n最初の30分無料',parkingBlue,white);
   function shrubs(x,z,X,Z,h=.46){
     const L=hypot(X-x,Z-z),n=Math.ceil(L/.44);
     for(let i=0;i<n;i++){
@@ -569,25 +703,32 @@ if(!pass){
     }
   }
   function taxi(x,z,a,body){
-    g.car(x,z,a,body);
-    const p=local(g,x,z,a);
-    const type=Math.abs(Math.round(x*1071-z*311))%6;
-    const y=type%3===0?1.84:type===5?1.61:1.49;
-    p.box(0,y+.087,.04,.374,.189,.175,0xe8f0eb);
-    p.box(0,y+.174,.04,.288,.08,.143,0x519973);
-    for(let s of [-1,1])p.box(s*(type===5?.726:.852),.81,.28,.038,.094,1.95,0x428168);
+    registerCar13(g,x,z,a,body,true);
   }
-  const rank=local(g,167.16,139.64,-.0615);
-  for(let i=0;i<=8;i++){
-    let x=i*2.43;
-    rank.line(x,0,x,25.2,.127,.121,white);
-    if(i===8)continue;
-    rank.line(x+1.213,.17,x+1.213,.69,.288,.12,white);
-    for(let k=0;k<[0,0,0,1,1,2,3,2][i];k++){
-      const [u,v]=rank.point(x+1.22,22.26-k*5.43);
-      taxi(u,v,-.0615,(i+k)%5?white:0x25333c);
+  // A separate feeder aisle adjoins six numbered taxi queues. Number stencils
+  // are drawn on the pavement and remain visible in the balcony view.
+  const rank=local(g,167.16,139.64,-.0615),step=2.72;
+  const digits=['1101111','1101011','0111010','1011011','1011101','0010010'];
+  const bars=[[-.2,-.49,.2,-.49],[-.2,-.49,-.2,0],[.2,-.49,.2,0],[-.2,0,.2,0],[-.2,0,-.2,.49],[.2,0,.2,.49],[-.2,.49,.2,.49]];
+  for(let i=0;i<=7;i++){
+    const x=i*step;
+    rank.line(x,0,x,25.2,.102,.127,0xd9d9cd);
+    if(i===7)continue;
+    const mid=x+step*.5;
+    for(let q of [-1,1])rank.line(mid+.614*q,1.84,mid+.614*q,24.84,.236,.12,0x787b7e);
+    if(i>0)bars.forEach(([u,v,U,V],j)=>{
+      if(digits[i-1][j]==='1')rank.line(mid-u,1.61-v,mid-U,1.61-V,.097,.133,0xece7dd);
+    });
+    for(let k=0;k<[0,0,1,3,4,2,2][i];k++){
+      const [u,v]=rank.point(mid,22.26-k*5.43);
+      taxi(u,v,-.0615,(i+k)%6?white:0x25333c);
     }
   }
+  // Ready taxis queue beside the narrow island. Keep the continuous
+  // airport path through x=159..161 free of static vehicles.
+  for(let k=0;k<4;k++)taxi(162.03+.33*k,141.02+5.68*k,PI-.057,k===1?0x303638:white);
+  for(const [x,z] of [[160.8,167.74],[163.7,169.91]])g.disc(x,z,.127,.274,gun,14);
+  for(let i=0;i<7;i++)g.line(213.1+i*.82,130.2-i*.92,215.7+i*.51,130-i*.92,.33,.127,ivory);
   path([[155.86,142.27],[157.17,164.01],[159.14,168.94],[168.29,177.28],[179.22,183.91],[196.39,193.55],[206.31,193.7],[216.77,188.4],[223.26,177.18],[217.09,126.48]],.124,.127,ivory);
   path([[163.74,131.12],[198.65,127.82],[201.64,125.42],[200.9,117.83]],.117,.129,ivory);
   for(let s of [-1,1]){

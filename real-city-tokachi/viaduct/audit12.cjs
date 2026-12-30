@@ -3,7 +3,7 @@
 const fs=require('node:fs'),read=n=>fs.readFileSync('src/'+n+'.js','utf8');
 const load=n=>JSON.parse(fs.readFileSync('src/'+n+'.json','utf8'));
 const OSM=load('osm'),GSI=load('gsi'),DEM=load('dem'),INFRA=load('infra');
-const js=read('geometry').split('const paintcache')[0].replace('T=THREE','T={}')+'\n'+read('terrain').split('const landscapes')[0]+'\n'+read('world')+'\n'
+const js=read('geometry').split('const paintcache')[0].replace('T=THREE','T={}')+'\n'+read('terrain').split('const landscapes')[0]+'\n'+read('obihiro')+'\n'+read('world')+'\n'
 +read('rail011').replace('return {railDeck,shadeMap}','return {railDeck,deck,uv,point,slice,railIds,W,E,East,Tower}').replace('strip(g,L,lod,span);','strip(g,L,lod,span);span.count=(span.count||0)+1;')
 +'\n'+read('geometry').slice(read('geometry').indexOf('function local(g,'))+'\n'+`
 const BANKS=[],metal=1,ivory=3; function registerTrack(){}function skip(){return false}function extraSkip(){return true}

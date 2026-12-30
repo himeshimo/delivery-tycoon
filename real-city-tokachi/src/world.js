@@ -38,11 +38,11 @@ function cellMesh(cell,lod,partial=false){
  for(let b of cell.b){seed=(b[0]*5017+b[1]*14969)|0;building(g,...b,lod)}
  return g.finish(lod===0)
 }
-function dispose(a){scene.remove(a);a.traverse(m=>{if(m.geometry)m.geometry.dispose()})}
+function dispose(a){scene.remove(a);a.traverse(m=>{if(m.isInstancedMesh)m.dispose();if(m.geometry&&!m.geometry.userData.shared13)m.geometry.dispose()})}
 let lastPos=null,staticAreas=[],queue=[];
 function stream(x,z,force=false){
  if(!force&&lastPos&&hypot(lastPos[0]-x,lastPos[1]-z)<43){drain(1);return}
- lastPos=[x,z];let desired=new Set(),jobs=[];
+ parkingDirty13=true;lastPos=[x,z];let desired=new Set(),jobs=[];
  let range=low?810:1390;
  for(let i=floor((x-range)/TILE);i<=floor((x+range)/TILE);i++)
  for(let j=floor((z-range)/TILE);j<=floor((z+range)/TILE);j++){
@@ -109,7 +109,7 @@ function indexWorld(){
  for(let f of GSI.water)add(...bounds(f).slice(0,2),'l',[6,f]);
  for(let b of BANKS)add(b[0],b[1],'bank',b);
  for(let [idx,[code,f]] of GSI.b.entries()){
-  let [x,z,w,h]=bounds(f);if(extraSkip(x,z,idx)||skip(x,z,w,h))continue;add(x,z,'b',[x,z,w,h,code,f,idx])
+  let [x,z,w,h]=bounds(f);if(stationRetired13(idx)||extraSkip(x,z,idx)||skip(x,z,w,h))continue;add(x,z,'b',[x,z,w,h,code,f,idx])
  }
  for(let f of OSM.farms){let [x,z,w,h]=bounds(f);if(w>1&&h>1)add(x,z,'b',[x,z,w,h,3101,f,-1])}
  route=unpack(OSM.tour.points);
@@ -167,7 +167,7 @@ function road(g,a,b,r,lod){
  if(!k){if(lod<2)L.line(0,0,d,0,w,.055,id?0xbbbbaf:0xb09e7a);return}
  let c=k===1?0x86898e:main?0x626972:0x777b80;
  if(lod<2&&!bridge&&k>=2)L.line(-.12,0,d+.12,0,w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9);
- g.line(x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0?0:-1);
+ g.line(x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1);
  if(lod<2){
   if(!junc(a))g.disc(x,z,.076,half,c,10);
   if(!junc(b))g.disc(X,Z,.076,half,c,10)
@@ -208,31 +208,45 @@ function road(g,a,b,r,lod){
   }
  }
  if(lod)return;
- if(main&&d>18)for(let h of [0,1]){
-  if(!light(h?b:a))continue;
+ if(main&&d>13&&!bridge)for(let h of [0,1]){
+  if(!light(h?b:a)||d<21&&light(a)&&light(b))continue;
   let p=h?d-8.2:8.2,s=h?-1:1;
   for(let j=-half+.6;j<half-.2;j+=.91)L.line(p-1.7,j,p+1.7,j,.47,.11,ivory);
   if(h||!one)L.line(p+2.9*s,one?-half+.25:0,p+2.9*s,half-.25,.38,.11,ivory);
   let o=(half+1.35)*s;
-  L.box(p,.5*6.2,o,.23,6.2,.23,0x697982);
-  L.box(p,5.85,o-s*2,.16,.16,4.25,metal);
-  L.box(p,5.17,o-s*4,.34,1.58,.63,0x34454e);
-  for(let j=0;j<3;j++)L.box(p+s*.2,5.65-j*.47,o-s*4,.12,.325,.34,j===2?0x51fbc7:0x222e32)
+  if((!one||h)&&!overRoad(...L.point(p,o),.2))junction13.place(g,...L.point(p,o),A+s*pi/2,abs(u)>abs(v))
+ }
+ if(!bridge&&d>47&&['38','241','236'].includes(ref)&&
+     (light(b)||(!one&&light(a))||d>90&&id%3===0)){
+  let side=one||!light(a)?-1:1;
+  shield13(g,L,side<0?d-32:32,side*(half+1.32),A-side*pi/2,ref)
  }
  if(!bridge&&d>16&&k>=2&&!skip((x+X)/2,(z+Z)/2,0,0)){
   let hok=x>2520&&x<3360&&z>55&&z<650;
   const space=hok?32:suburb?85:48;
   if(k>=3||hok||d>60)for(let j=max(11,t+3);j<d-7;j+=space){
    let s=one?-1:1,o=s*(half+(walk?1.0:.88)),h=hok?8.7:9;
-   L.box(j,h/2,o,.19,h,.19,0x777977);
-   if(main){L.box(j,h-.42,o-s*1.12,.115,.125,2.3,0x8b969d);L.box(j,h-.55,o-s*2.28,.45,.16,.91,0xe5e5dc)}
+   if(main&&(light(a)&&j<14||light(b)&&d-j<14))continue;
+   const [px,pz]=L.point(j,o);
+   g.pole(px,pz,0,h,.104,main?0x788288:0x8d8a82,8);
+   if(!suburb){
+    g.pole(px,pz,.05,.35,.153,0x8d8b84,8);
+    for(let y of [1.06,1.83])g.pole(px,pz,y,.04,.118,0x63666a,8)
+   }
+   if(main){
+    L.box(j,h-.42,o-s*1.12,.115,.125,2.3,0x8b969d);
+    L.box(j,h-.51,o-s*2.28,.41,.154,.91,0x778085);
+    L.box(j,h-.6,o-s*2.43,.34,.046,.55,0xf8f4e9);
+    for(let t=0;t<5;t++)L.box(j,h-.42,o-s*(1.92+t*.059),.34,.036,.025,metal)
+   }
    else {
     L.box(j,h-.95,o,.12,.125,2.1,coal);L.box(j,h-2.1,o-.28,.47,.84,.45,metal);
     for(let m of [-.86,0,.86])L.box(j,h-.835,o+m,.127,.21,.13,0x394043)
    }
    if(!main||suburb)for(let m of [-.86,.86]){
-    let from=j===max(11,t+3)?j:j,to=j+space<d-7?j+space:j+.1;
-    L.box((from+to)/2,h-.73,o+m,to-from,.027,.031,0x293538)
+    if(j+space>=d-7)continue;
+    const cable=(k,t)=>{let f=k/8,[a,b]=L.point(j+space*f,o+m);return [a,h-.73-1.68*f*(1-f)+t,b]};
+    for(let i=0;i<8;i++)g.face([cable(i,0),cable(i+1,0),cable(i+1,.029),cable(i,.029)],0x28282c)
    }
    if(walk&&!one&&z<5700&&d>40)tree(g,...L.point(j+4,-s*(half+1.57)),4.5+rnd()*3)
    if(main&&suburb&&z<19000&&d>28&&j+18<d&&rnd()<.72)for(let l=0;l<8;l++)tree(g,...L.point(j+l*3.45,-(half+14)),9+rnd()*5,1,true)

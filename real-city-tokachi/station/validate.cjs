@@ -45,9 +45,22 @@ const {chromium}=require('playwright'), path=require('path');
      testRamp.push({offset,h,side,collisions:collisions.slice(0,8)})
     }
    }
-   return {triangles:g.idx.length/3,clippedTriangles:pieces.length,testTour,testRamp}
+   // Cars are GPU instances. Independently check their local footprints.
+   const carHits=[];
+   for(const car of g.cars13){
+    const [w,,d]=fleet13.kinds[car.kind].size;
+    const inverse=car.transform.clone().invert();
+    for(let i=0;i<293;i++){
+     S.s=i*.5;setTourPose();
+     for(let offset of [0,.77,-.77]){
+      const p=new T.Vector3(S.x+sin(S.yaw)*offset,ground(S.x,S.z),S.z-cos(S.yaw)*offset).applyMatrix4(inverse);
+      if(abs(p.x)<w/2&&abs(p.z)<d/2)carHits.push([car.x,car.z,S.s])
+     }
+    }
+   }
+   return {triangles:g.idx.length/3,clippedTriangles:pieces.length,testTour,testRamp,cars:g.cars13.length,carHits}
   });
   console.log(b.version(),JSON.stringify(result));
-  if(result.testTour.concat(result.testRamp).some(v=>v.collisions.length))process.exitCode=1;
+  if(result.carHits.length||result.testTour.concat(result.testRamp).some(v=>v.collisions.length))process.exitCode=1;
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

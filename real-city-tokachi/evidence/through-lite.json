@@ -1,5 +1,6 @@
 {
   "low": true,
+  "carHits": [],
   "cab": true,
   "metres": 24772.15861471939,
   "running": false,
@@ -17,8 +18,8 @@
     "降車レーン",
     "空港 到着"
   ],
-  "minFaces": 88814,
-  "peakGeometries": 338,
+  "minFaces": 89494,
+  "peakGeometries": 358,
   "contextLost": false,
   "errors": []
 }

@@ -4,3 +4,6 @@
 /景観比較.html
 /osm/
 /*.json
+!/src/fleet/cars.jpg
+!/src/fleet/cars-look.jpg
+!/src/fleet/cars-shade.jpg

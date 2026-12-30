@@ -137,8 +137,80 @@ function store(g,t){
  if(kids.length)tenantBoard(g,...F.point(-w*.25,1.49),a,t.name,6.3)
 }
 
+// Small shared atlas inserts behind the physical mullions. Keep every insert
+// clipped to its cell even for projected shelf edges and reflections.
+function interior13(p,style){
+ p.save();p.beginPath();p.rect(0,0,512,128);p.clip();
+ const rect=(x,y,w,h,color)=>{p.fillStyle=color;p.fillRect(x,y,w,h)};
+ const poly=(pts,c)=>{p.fillStyle=c;p.beginPath();for(let [x,y] of pts)p.lineTo(x,y);p.closePath();p.fill()};
+ const gradient=(top,bottom)=>{
+  let v=p.createLinearGradient(0,0,0,128);v.addColorStop(0,top);v.addColorStop(1,bottom);return v
+ };
+ let home=style.startsWith('窓辺'),dine=style==='喫茶席'||style==='店内席';
+ rect(0,0,512,128,gradient('#172731','#786859'));
+ if(home){
+  let warm=style==='窓辺B',gap=style==='窓辺C'?0:warm?132:91;
+  for(let i=0;i<512;i+=9){
+   if(Math.abs(i-256)<gap)continue;
+   let c=107+18*cos(i*.23)+7*sin(i*.09);
+   rect(i,0,9,128,'rgb('+(c+7)+','+c+','+(c-(warm?12:1))+')')
+  }
+  if(style==='窓辺C')for(let y=0;y<128;y+=5)rect(0,y,512,1.1,'#313c42');
+  rect(0,0,512,128,gradient('#0d1d29c4','#4a566320'));
+ }else{
+  let warm=dine||style==='野外売場';
+  rect(0,0,512,58,gradient(warm?'#292727':'#35434b','#9a8a70'));
+  for(let i=-3;i<=3;i++){
+   let x=256+i*86;
+   poly([[x,0],[x+6,0],[256+i*24+1,56],[256+i*24,56]],'#201f2080');
+   if(!warm)for(let y of [12,32,46])rect(x,y,54-y*.67,3,'#fffae2')
+  }
+  let palette=style==='電器売場'?['#131d2a','#76939b','#4d6192','#306477']:warm?['#6f5646','#bb8852','#383d3e','#e5cd9f']:['#9d3021','#deb683','#c49746','#ded8c0','#557b56'];
+  for(let i=0;i<6;i++){
+   let x=i*90-20;
+   rect(x,53,82,50,'#24272a');
+   for(let j=0;j<3;j++){
+    let y=56+j*14;
+    for(let k=0;k<10;k++){
+     let h=6+(i*3+j+k*5)%7;
+     rect(x+1+k*8,y+12-h,7,h,palette[(k*k+i*5+j*7)%palette.length])
+    }
+    rect(x,y+12,82,1.6,'#c4b296')
+   }
+  }
+  if(warm)for(let x of [72,230,392]){
+   rect(x,0,2,35,'#201a17');
+   poly([[x-7,31],[x+8,31],[x+15,43],[x-14,43]],'#231e19');
+   rect(x-13,42,27,3,'#ffdc94')
+  }
+  if(dine){
+   rect(0,66,512,62,'#4a3930');
+   for(let k=0;k<4;k++){
+    let x=35+134*k;
+    rect(x,84,98,6,'#ad7950');rect(x+44,90,7,38,'#211d1a');
+    for(let i of [-6,82]){
+     rect(x+i,78,22,30,'#261f1d');rect(x+i,107,28,18,'#2f2622')
+    }
+   }
+  }
+ }
+ // Diffuse sky and a low line of reflected trees, in restrained midday tones.
+ rect(0,0,512,128,gradient('#6992ae7c','#344f615e'));
+ for(let i=0;i<512;i+=5)rect(i,79+4*cos(i*.2)+11*sin(i*.049),5,79,'#23374461');
+ for(let x of [24,252,350])poly([[x,0],[x+64,0],[x+6,128],[x-47,128]],'#cfe5f213');
+ rect(0,0,512,128,gradient('#17283060','#0f20272e'));p.restore()
+}
+function display13(L,width,height,depth,style,x=0){
+ let bays=max(1,round(width/6.2)),w=width/bays;
+ for(let i=0;i<bays;i++){
+  L.sign(x-width*.5+w*(i+.5),.65+height*.5,depth,w-.012,height,style,coal)
+ }
+}
 // Painted graphics produced locally for the retail model. No photo or logo textures.
 function shopArtwork12(p,name,bg,fg){
+ if(['窓辺A','窓辺B','窓辺C','食品売場','電器売場','野外売場','喫茶席','店内席'].includes(name)){
+  interior13(p,name);return true
+ }
  const w=512,h=128;
  const styles=['野外風景','店内案内','商品案内','テイクアウト','メニューボード','焙煎','コーヒー看板','バーガー看板'];
  if(!styles.includes(name))return false;
@@ -209,6 +281,10 @@ function leisureField12(g,t,U,F){
  F.sign(1.4,h-1.77,.37,21.5,1.92,'レジャーフィールド',0x5b4235,ivory);
  F.sign(10.41,2.98,.21,16.64,3.4,'野外風景',0x5b4235,ivory);
  F.box(-5,2.05,.28,12.61,3.86,.46,0x44514e,15);
+ display13(F,12.42,3.17,.52,'野外売場',-5);
+ for(let i of [-10,-5,0])F.box(i,4.18,1.79,1.92,.075,.28,0xffecc5);
+ F.box(-9.45,.71,2.41,1.09,1.15,.58,0x523c2a);
+ F.sign(-9.45,.76,2.72,1.01,.99,'野外風景',0x5b4235);
  for(let k=0;k<8;k++)F.box(-11.24+k*1.78,2,.565,.082,3.85,.076,0x342920);
  F.box(-5,4.35,1.7,14,.29,3.68,0x322c26);
  for(let u of [-11.51,1.48])F.box(u,2.21,3.12,.21,4.29,.22,0x524937);
@@ -238,6 +314,7 @@ function driveStore12(g,t,U,F,star,bg,fg){
  g.line(...F.point(-w/2,star?2.46:1.76),...F.point(w/2,star?2.46:1.76),star?5.04:3.73,.174,0xbfb7ab,12);
  const windows=(L,width)=>{
   L.box(0,1.9,.135,width-.16,3.3,.27,star?0x36403e:0x495351,15);
+  display13(L,width-.24,2.86,.282,star?'喫茶席':'店内席');
   L.box(0,.46,.32,width-.1,.5,.25,frame);
   for(let y of [1.02,2.81,3.54])L.box(0,y,.318,width-.14,.061,.089,frame);
   let n=Math.ceil(width/1.48);
@@ -289,7 +366,12 @@ function driveStore12(g,t,U,F,star,bg,fg){
      }
     }
     F.box(u,.46,4.25,5.62,.63,.66,0x865b43,13);
-    F.box(u,.91,4.25,5.52,.44,.6,0x497045)
+    F.box(u,.91,4.25,5.52,.44,.6,0x497045);
+    for(let i=-6;i<=6;i++){
+     let [x,z]=F.point(u+i*.395,4.26+.05*cos(i*3));
+     g.pole(x,z,1.04,.18+.083*sin(i*7),.242,i%3?0x527439:0x648549,6);
+     g.disc(x,z,1.22+.083*sin(i*7),.242,i%3?0x618847:0x759451,6)
+    }
   }
   F.box(-1.58,.81,2.96,.69,1.31,.37,0x94643e);F.sign(-1.58,.84,3.16,.61,1.08,'焙煎',frame);
  }else{
@@ -342,6 +424,11 @@ function driveLane12(g,U,F,t,star,brand,kiosk){
  order.sign(0,1.69,.17,1.19,2.16,'メニューボード',0x242623);
  order.box(0,2.87,0,1.63,.13,.77,kiosk);
  order.box(0,.29,0,1.43,.47,.64,0x737679);
+ // Pedestal, speaker grille and protective hoop by the order point.
+ order.box(-.83,.88,.03,.31,1.53,.33,0x3c4143);
+ order.box(-.83,1.57,.066,.4,.63,.39,kiosk);
+ for(let j=0;j<6;j++)order.box(-.83,1.49+j*.044,.27,.28,.021,.033,0x171f24);
+ order.box(0,.96,.46,1.55,.096,.112,0xdca832);
  for(let s of [-1,1])order.box(.71*s,.52,.46,.12,.92,.12,0xdaa32e);
  const sign=star?[-20.3,3165.5]:[158,3034.65],l=local(g,...sign,a);
  if(!overRoad(...sign,.48)){

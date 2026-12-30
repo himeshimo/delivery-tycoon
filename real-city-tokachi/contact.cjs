@@ -11,6 +11,6 @@ async function make(files,w,cols,to){
  for(let i of [0,8,16]){
   await make(chosen.slice(i,i+8).flatMap(n=>['pre-'+n+'d','post-'+n+'d','post-'+n+'c','post-'+n+'a']),272,4,'scan'+i+'.jpg')
  }
- await make(['post-25d','post-26d','post-27d','post-29c','post-28d','post-28a'],1000,2,'駅と高架.jpg');
- await make([0,38,22,12].flatMap(n=>['pre-'+n+'d','post-'+n+'d']),820,2,'重点4地区.jpg');
+ await make(['post-28a','post-43c','post-42d','post-39d','post-40a','post-4c'],1000,2,'駅と空港.jpg');
+ await make([42,37,41,13].flatMap(n=>['pre-'+n+'d','post-'+n+'d']),820,2,'重点4地区.jpg');
 })().catch(e=>{console.error(e);process.exitCode=1})

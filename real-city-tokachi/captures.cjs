@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
 const out=process.env.OUT||'test.html';
-const chosen=[0,25,26,27,28,29,30,32,1,37,38,2,22,31,33,34,3,12,13,35,36,4,14,15];
+const chosen=[28,42,43,0,27,29,1,37,38,2,41,22,33,34,3,12,13,35,36,4,20,39,40,11];
 (async()=>{
  fs.mkdirSync('views',{recursive:true});
  let b=await chromium.launch({channel:'msedge',headless:true});
@@ -16,13 +16,7 @@ const chosen=[0,25,26,27,28,29,30,32,1,37,38,2,22,31,33,34,3,12,13,35,36,4,14,15
   buttons=await p.evaluate(()=>stops);
   await p.screenshot({path:'views/start.jpg',quality:94})
  }
- await p.evaluate(tag=>{
-  hideUI(true,false);
-  if(tag==='pre'){
-   const update=camera.updateProjectionMatrix.bind(camera);
-   camera.updateProjectionMatrix=()=>{if(window.mimicEye12)camera.fov=64;return update()}
-  }
- },tag);
+ await p.evaluate(()=>hideUI(true,false));
  for(const idx of chosen){
   for(const mode of ['a','d','c']){
    let name=tag+'-'+idx+mode,pose=buttons[idx][mode==='a'?2:3];
@@ -30,7 +24,6 @@ const chosen=[0,25,26,27,28,29,30,32,1,37,38,2,22,31,33,34,3,12,13,35,36,4,14,15
     let air=mode==='a';S.cab=mode==='c';
     Object.assign(S,{air,area:tag==='post'?idx:0,drive:false,run:false});
     pose(...point);
-    if(tag==='pre'&&S.cab){S.h=1.36;window.mimicEye12=true}else window.mimicEye12=false;
     fullRender=true;refresh(true);draw();
     const eye=camera.position.toArray(),target=camera.getWorldDirection(new T.Vector3()).toArray();
     return {eye,target,fov:camera.fov,gl:renderer.getContext().getError(),triangles:renderer.info.render.triangles}

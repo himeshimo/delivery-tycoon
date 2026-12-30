@@ -53,6 +53,9 @@ function label(txt,bg,fg,ratio){
   ink.scale(4/ratio,1);ink.font='900 '+(97/lines.length)+'px "Yu Gothic","Meiryo",sans-serif';
   ink.fillText(line,0,0,ratio*116);ink.restore()
  });
+ if(['@walk13','@stop13','@lens13'].includes(txt)){
+  junction13.draw(ink,txt,fg);ink.restore();labelMap.needsUpdate=true;return i
+ }
  const icon=mappedSign(txt,ratio);if(icon)ink.drawImage(icon,0,0,512,128);else if(typeof brandArt==="function")brandArt(ink,txt,ratio,bg,fg);
  ink.restore();labelMap.needsUpdate=true;return i
 }
@@ -104,7 +107,7 @@ class Batch{
    for(let k=0;k<n;k++){let o=(2*k+1)/n-1;this.line(x+i*o,z+j*o,X+i*o,Z+j*o,w/n,y,c,tex)}
    return
   }
-  this.face([[x+i,y,z+j],[X+i,y,Z+j],[X-i,y,Z-j],[x-i,y,z-j]],c,tex,min(500,d/6),w/6)
+  this.face([[x+i,y,z+j],[X+i,y,Z+j],[X-i,y,Z-j],[x-i,y,z-j]],c,tex,min(500,d/6),tex>=17?1:w/6)
  }
  disc(x,z,y,r,c,N=14){for(let i=0;i<N;i++){let a=i*tau/N,b=(i+1)*tau/N;this.face([[x,y,z],[x+cos(b)*r,y,z+sin(b)*r],[x+cos(a)*r,y,z+sin(a)*r]],c)}}
  pole(x,z,y,h,r,c,N=7){for(let i=0;i<N;i++){let a=i*tau/N,b=(i+1)*tau/N,X=x+r*cos(a),Z=z+r*sin(a),U=x+r*cos(b),V=z+r*sin(b);this.face([[X,y,Z],[U,y,V],[U,y+h,V],[X,y+h,Z]],c)}}
@@ -117,7 +120,7 @@ class Batch{
   }
  }
  car(x,z,a,body=pick([0xf8f9f4,0xe3e8eb,0x404853,0xecece5,0xbdc5c9,0x668699,0x972f31,0x2f445d,0xf8f7f2])){
-  parked12(this,x,z,a,body)
+  registerCar13(this,x,z,a,body)
  }
   finish(cast=true){
   let group=new T.Group();
@@ -131,6 +134,8 @@ class Batch{
   if(this.leaves){
    let {p,c,n,uv,idx}=this.leaves;mesh(p,n,c,uv,idx,leafMat12||(leafMat12=leafSprays12()))
   }
+  if(this.cars13){group.userData.cars13=this.cars13;parkingDirty13=true}
+  if(this.signals13)junction13.attach(group,this.signals13);
   if(this.pad12)contactMesh12(group,this.pad12);
   return group
  }
