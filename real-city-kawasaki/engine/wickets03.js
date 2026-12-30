@@ -4,19 +4,32 @@
 // See docs/wickets03.md for the scope, modifications and remaining estimates.
 'use strict';
 window.Wickets03 = function Wickets03(THREE) {
+const source = window.NambuRail;
+if (source && (!source.wickets || !source.sellers || !source.Builder || !source.Turnstiles))
+  throw Error('改札機・券売機の原本が未接続です。');
 const MATERIALS = {
   brushed: new THREE.MeshStandardMaterial({vertexColors:true, roughness:.34, metalness:.34}),
   enamel: new THREE.MeshStandardMaterial({vertexColors:true, roughness:.56, side:THREE.DoubleSide}),
   paper: new THREE.MeshStandardMaterial({color:0xf3d7b7, roughness:.8})
 };
 const products = new Set();
-let ctx, disposed = false;
+let ctx, gateSound, disposed = false;
 async function unlock() {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (disposed || !Audio) return false;
   try {
     ctx ??= new Audio();
     if (ctx.state === 'suspended') await ctx.resume();
+    if (source && !gateSound) {
+      const gate = ctx.createGain();
+      gate.connect(ctx.destination);
+      const noise = ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+      // Use the original door movement and denial sounds. The separately
+      // licensed IC sample is not packaged. Never request it from the web.
+      gateSound = Object.assign(new source.Sound(),{ctx,on:true,noise,bus:{gate},touch:Promise.resolve(null)});
+    }
     return ctx.state === 'running';
   } catch { return false; }
 }
@@ -25,6 +38,11 @@ async function unlock() {
 function beep(kind, volume) {
   if (ctx?.state !== 'running' || !(volume > 0)) return;
   const at = ctx.currentTime, level = Math.min(volume,1);
+  if (gateSound && (kind==='accepted'||kind==='denied')) {
+    gateSound.setLevel('gate',level);
+    gateSound.tap(kind==='accepted');
+    if (kind==='denied') return;
+  }
   const tones = kind === 'denied' ? [[0,.5,392]] :
     kind === 'accepted' ? [[0,.048,1318],[.069,.05,1318]] :
     kind === 'ticket' ? [[0,.065,880],[.36,.12,1175]] : [[0,.09,880],[.34,.1,1047],[.46,.12,1318]];
@@ -246,7 +264,15 @@ function draw(g, lit) {
 const sheet = (lit) => {
   const canvas = document.createElement("canvas");
   [canvas.width, canvas.height] = ATLAS;
-  draw(canvas.getContext("2d"), lit);
+  const g=canvas.getContext("2d");
+  draw(g, lit);
+  if (source) {
+    // Retain the extra lane numbers and the two status cells in unused
+    // regions. All original operator artwork comes from the source canvas.
+    const atlas=source.MATERIALS.wicket[lit?'emissiveMap':'map'].image;
+    for (const [x,y,w,h] of [[0,0,2048,750],[690,750,1358,125],[1820,875,228,149]])
+      g.drawImage(atlas,x,y,w,h,x,y,w,h);
+  }
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 8;
@@ -537,10 +563,34 @@ function gate({operator='jr',wide=true,number=1,direction=0,cards=false}={}) {
   if (![-1,0,1].includes(direction)) throw new RangeError('gate direction');
   initWicket();
   const inside = wide ? BROAD : LANE, half = inside/2+WIDTH, end = LENGTH/2;
-  const group = new THREE.Group(), b = builder(group);
-  wickets(b,{along:'z',from:end,dir:-1,across:[-half,half],y:0,guide:0,lanes:1,
-    opening:inside,steel:operator==='odakyu',cards,direction,plateNo:number});
-  b.finish();
+  const group = new THREE.Group(), b = source ? new source.Builder() : builder(group);
+  const options={along:'z',from:end,dir:-1,across:[-half,half],y:0,guide:0,lanes:1,
+    opening:inside,steel:operator==='odakyu',cards,direction,plateNo:number};
+  if (source) {
+    b.readers = new Map();
+    b.realCityLane={opening:inside,direction,readers:b.readers,plate:flip=>plateCell((number-1)%12,flip)};
+    source.wickets(b,options);
+    const made=b.build();
+    if (b.readers.size!==2) throw Error('Missing REAL CITY gate connection');
+    for (const mesh of made.children) {
+      if (mesh.material===source.MATERIALS.wicket) {mesh.name='wicket';mesh.material=MATERIALS.wicket}
+      if (mesh.material===source.MATERIALS.flap) {
+        mesh.name='flap';
+        // The isolated local origin would otherwise generate separate lane
+        // identifiers for "-0.0" and "0.0" in passage.js. Align marker
+        // triangles only. All visible door vertices retain source positions.
+        const pos=mesh.geometry.attributes.position;
+        for (let start=0;start<pos.count;start+=source.LEAF) {
+          pos.setX(start+1,0);
+          pos.setX(start+2,0);
+        }
+      }
+    }
+    group.add(made);
+  } else {
+    wickets(b,options);
+    b.finish();
+  }
   let event = null, volume = 0, accepted = 0, denied = 0, passed = 0, approach = 0;
   // Change only this reader's UV patch. Every lane shares a single atlas.
   const readers = b.readers, uv = group.getObjectByName('wicket').geometry.attributes.uv;
@@ -563,7 +613,8 @@ function gate({operator='jr',wide=true,number=1,direction=0,cards=false}={}) {
     uv.needsUpdate = true;
   }
   let previous = null, blocked = false;
-  const motor = new Turnstiles(group,ok=>{
+  const Motor = source ? source.Turnstiles : Turnstiles;
+  const motor = new Motor(group,ok=>{
     if (ok) { event='accepted'; accepted++; }
     else { event='denied'; denied++; }
     beep(event,volume);
@@ -609,7 +660,11 @@ function gate({operator='jr',wide=true,number=1,direction=0,cards=false}={}) {
         ((lane.open && speed*previous.z<0) || (Math.abs(previous.z)>end+.4 && speed*previous.z<0))) {
       lane.open=lane.used=false;
     }
-    motor.update(seconds,at,{x:0,z:speed},valid);
+    // Temporary credential restrictions belong to this visitor only.
+    const permission=lane.pass;
+    if (source&&!valid) lane.pass=[false,false];
+    try { motor.update(seconds,at,{x:0,z:speed},valid); }
+    finally { lane.pass=permission; }
     if (event) readout(entry,event);
     if (event==='accepted') approach=entry;
     if (!lane.used) approach=0;
@@ -637,7 +692,7 @@ function machine({operator='jr',kind='ticket'}={}) {
   if (disposed) throw new Error('Disposed Wickets03 kit');
   const odakyu = operator==='odakyu', fare = kind==='fare';
   const sellerKey = 'seller-'+operator+'-'+kind;
-  const group = new THREE.Group(), body = new THREE.Group(), b = builder(body);
+  const group = new THREE.Group(), body = new THREE.Group(), b = source ? new source.Builder() : builder(body);
   group.add(body);
   body.rotation.y = -Math.PI/2;
 
@@ -779,7 +834,8 @@ const sheet = (lit) => {
   map.anisotropy = 8;
   return map;
 };
-MATERIALS[sellerKey] ??= new THREE.MeshStandardMaterial({ map: sheet(false), emissiveMap: sheet(true), emissive: "#ffffff", emissiveIntensity: 0.9, vertexColors: true, roughness: 0.45 });
+if (!source||odakyu||fare)
+  MATERIALS[sellerKey] ??= new THREE.MeshStandardMaterial({ map: sheet(false), emissiveMap: sheet(true), emissive: "#ffffff", emissiveIntensity: 0.9, vertexColors: true, roughness: 0.45 });
 function one(b, x, out, y, z) {
   /** 写真の (px, py) に当たる、正面の上の点。inward は、面から奥へ引っ込める量。 */
   const spot = (px, py, inward = 0) => {
@@ -823,8 +879,18 @@ function one(b, x, out, y, z) {
   b.box(lip[0] + out * 0.004, lip[1], lip[2], 0.02, 0.03, 326 * UNIT, "#77787b", "enamel");
 }
 
-  one(b,-.18,1,0,0);
-  b.finish();
+  if (source) {
+    source.sellers(b,{x:-.18,out:1,y:0,z:0,count:1,back:null});
+    const made=b.build();
+    for (const mesh of made.children) if (mesh.material===source.MATERIALS.seller) {
+      mesh.name=sellerKey;
+      if (odakyu||fare) mesh.material=MATERIALS[sellerKey];
+    }
+    body.add(made);
+  } else {
+    one(b,-.18,1,0,0);
+    b.finish();
+  }
 
   // A temporary slip emerges from the recessed tray, modelled separately
   // so one nearby machine never changes a neighbour's emissive texture.
@@ -854,5 +920,5 @@ function one(b, x, out, y, z) {
   return product(sellerKey,[.72,1.87,.36],group,{use,stats,update});
 }
 
-return {gate,machine,unlock,dispose};
+return {gate,machine,unlock,beep,dispose};
 };

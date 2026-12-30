@@ -19,7 +19,8 @@ window.StationSystems03=function({T,scene,rail,station,passage}){
   const line=id==='south'||id==='north'?'yuen':id,operator=['jr','shuku'].includes(line)?'jr':'odakyu';
   return {...sites[id],id,operator,line,f,...basis(f),devices:[],bank:[]}
  });
- const order=['jr','shuku','od','south','north','esc','jrUp','jrDown',...Object.keys(stations).map(k=>'track-'+k)];
+ const interiors=station.tours;
+ const order=['jr','shuku','od','south','north','esc','jrUp','jrDown',...Object.keys(stations).map(k=>'track-'+k),...Object.keys(interiors?.labels??{})];
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  function basis(f){
   const [x,y,z]=f(0,0),p=f(1,0),theta=Math.atan2(p[1]-y,p[0]-x);
@@ -32,7 +33,7 @@ window.StationSystems03=function({T,scene,rail,station,passage}){
  }
  const tracks=station.displays.map(d=>{
   const a={...d,...basis(d.f)};
-  place(a,kit.make('display',{station:stations[d.id],hang:d.clear-3.02,double:true,reverse:d.reverse}).group,0,0,2.68);
+  if(!d.native)place(a,kit.make('display',{station:stations[d.id],hang:d.clear-3.02,double:true,reverse:d.reverse}).group,0,0,2.68);
   return a
  });
  function build(h){
@@ -148,7 +149,8 @@ window.StationSystems03=function({T,scene,rail,station,passage}){
   const h=hallFor(id);
   if(!order.includes(id))return null;
   let pose;
-  if(h){
+  if(interiors?.labels[id])pose=interiors.visit(id);
+  else if(h){
    build(h);
    const [u,v]=h.lane;
    const paid=active===id&&inside;
@@ -188,6 +190,7 @@ window.StationSystems03=function({T,scene,rail,station,passage}){
   esc.update(dt,{x,y,enabled});
   const rider=free&&enabled?esc.ride(x,y,alt,dt):esc.ride(NaN,NaN,NaN,0);
   if(!free||!enabled)return null;
+  if(interiors?.labels[active])return interiors.step(dt,x,y,kind=>kit.beep(kind,gain));
   if(prev&&prev.v>.18){
    const h=prev.h,[l,r,end]=h.bounds,[u,v]=h.uv(x,y);
    if(Math.hypot(u-prev.u,v-prev.v)<.8)
@@ -256,7 +259,8 @@ window.StationSystems03=function({T,scene,rail,station,passage}){
   return null
  }
  function update(dt,{cam,phase,night,enabled,rails,full}){
-  root.visible=enabled;
+  const indoor=interiors?.show(active,cam);
+  root.visible=enabled&&!indoor;
   for(const h of halls){
    const distance=Math.hypot(cam.position.x-h.x,cam.position.z+h.y);
    const show=enabled&&distance<(full?69:36);
@@ -279,21 +283,22 @@ window.StationSystems03=function({T,scene,rail,station,passage}){
  function label(id){
   if(id==='jrUp'||id==='jrDown')return '登戸駅 広場　'+(id==='jrUp'?'上り':'下り');
   if(id==='esc')return '小田急登戸駅　上り';
-  return hallFor(id)?.name||stations[id.slice(6)]+'　ホーム'
+  return interiors?.labels[id]||hallFor(id)?.name||stations[id.slice(6)]+'　ホーム'
  }
  function ui(){
   const id=active||walk?.h.id;
   if(!id)return null;
   const paid=!!inside,device=near?.kind,bank=!!hallFor(id);
   return {id,label:label(id),bank,paid,device,pass:{ic:'IC オン',none:'IC オフ',ticket:'乗車券',settled:'精算済'}[access],
-   message:ttl>0?note:device?'E  '+(device==='ticket'?'きっぷを買う':'精算する'):bank?'W で進む　S で戻る　ドラッグで見回す':
+   message:interiors?.labels[id]?'W で改札を通過　ドラッグで見回す　Esc で終了':ttl>0?note:device?'E  '+(device==='ticket'?'きっぷを買う':'精算する'):bank?'W で進む　S で戻る　ドラッグで見回す':
      !id.startsWith('track-')?(esc.stats().riding?'移動中　キーを離してお待ちください':'W で乗り、キーを離す'):'列車に合わせて更新　／　ゲーム内時刻'}
  }
  function stats(){
-  return {active,access,inside,device:near?.kind,ui:ui(),walk:walk&&[walk.u,walk.v],led:kit.led.stats(),esc:esc.stats(),
+  return {active,access,inside,interior:interiors?.stats(),device:near?.kind,ui:ui(),walk:walk&&[walk.u,walk.v],led:kit.led.stats(),esc:esc.stats(),
    platforms:tracks.map(t=>[t.id,t.reverse,t.x,t.y,t.z]),halls:halls.map(h=>({
     id:h.id,visible:h.group.visible,gates:h.bank.map(g=>g.g.stats()),machines:h.devices.map(d=>d.unit.stats())
    }))}
  }
- return {step,update,visit,stats,ui,toggle,interact,leave,order,label,unlock:kit.unlock,slow:()=>!!(active||walk)}
+ return {step,update,visit,stats,ui,toggle,interact,leave,order,label,service:kit.led.service,clock:()=>kit.led.clock?.()??kit.led.stats().clock,
+  unlock:kit.unlock,slow:()=>!!(active||walk)}
 };

@@ -109,10 +109,12 @@ function makeTrain(spec,ways,H){
     station:null,cycles:0}
 }
 function resetTrain(t,d,v=t.spec.speed){
+ if(t.journey)return t.journey.seek(d);
  t.d=d;t.v=v;t.wait=0;t.station=null;t.next=t.stops.filter(s=>s.d<=d).length
 }
 const braking=1.12,accel=.94;
 function runTrain(t,dt){
+ if(t.journey)return t.journey.advance(dt);
  if(t.wait>0){
   t.wait=max(0,t.wait-dt);if(!t.wait)t.station=null;
   return
@@ -202,6 +204,7 @@ function boxes(T){
 }
 function infrastructure(ctx){
  const {T,H,osm,trains,crossings,group,cube,lambert,nearby,w,buildings}=ctx;
+ const track=ctx.directTrack;
  const base=boxes(T),steel=boxes(T),deck=boxes(T),detail=new Map();
  function cell(p){
   const i=Math.floor(p.x/512),j=Math.floor(p.y/512),key=i+':'+j;
@@ -232,22 +235,23 @@ function infrastructure(ctx){
   const path=pathOf(r.p,(x,y)=>railHeight(r,x,y,H),6);
   const lowBridge=r.bridge&&r.layer!==3&&r.p[1]<720;
   const high=odakyu(r)&&r.p[1]>300&&r.bridge;
+  track?.addPath(path,odakyu(r),r.id);
   for(let i=1;i<path.v.length;i++){
    const a=path.v[i-1],b=path.v[i],mid=path.at((a.d+b.d)*.5),atGate=inCrossing(mid,1.9);
-   if(!atGate)base.beam(a,b,3.46,.27,-.277,high?0x777775:0x71665b,0,.12);
-   for(const side of [-1,1]){
+   if(!track&&!atGate)base.beam(a,b,3.46,.27,-.277,high?0x777775:0x71665b,0,.12);
+   if(!track)for(const side of [-1,1]){
     // 1,067 mm inside gauge, with the metal railhead at h.
     steel.beam(a,b,.078,.129,-.0645,0xa8a8a2,side*.5725,.03);
     if(atGate)steel.beam(a,b,.072,.111,-.063,0x524a48,side*.377,.01)
    }
-   if(!r.tunnel)cell(mid).beam(a,b,.022,.025,5.03,0x484b4c);
+   if(!track&&!r.tunnel)cell(mid).beam(a,b,.022,.025,5.03,0x484b4c);
    if(lowBridge)deck.beam(a,b,3.7,.75,-.69,0x647675);
    if(!high&&!lowBridge){
     const rise=mid.h-H(mid.x,mid.y);
     if(rise>.34)deck.beam(a,b,3.84,rise+.25,-(rise+.25)/2-.26,0x908c84,0,.28)
    }
   }
-  for(let d=.35;d<path.distance;d+=.69){
+  if(!track)for(let d=.35;d<path.distance;d+=.69){
    const a=path.at(d);
    if(!inCrossing(a,.25))cell(a).box(a.x,a.y,a.h-.147,2.21,.076,.222,0xa69c8c,a.yaw)
   }
@@ -294,6 +298,7 @@ function infrastructure(ctx){
    if(station(d)||inCrossing(s,4)||(!line&&x>853&&x<1112))continue;
    const feet=[s.edge(-1),s.edge(1)];
    if(d<elevated&&feet.some(f=>overRoad(f.x,f.y,.12)))continue;
+   if(track){track.addMasts(feet);continue}
    for(const v of feet){
     base.box(v.x,v.y,v.h+3.02,.235,6.66,.235,0x787d78,yaw);
     cell(s).box(v.x,v.y,v.h+.35,.34,1.12,.34,0x93928c,yaw)
@@ -337,6 +342,7 @@ function infrastructure(ctx){
    }
   }
  }
+ track?.build();
  // The two Shukugawara platforms and bridges are now built in Stations.
  base.build(group,cube,lambert);steel.build(group,cube,lambert);deck.build(group,cube,lambert,true);
  for(const {x,y,b} of detail.values())nearby.push({x,y,m:b.build(group,cube,lambert)});
@@ -476,13 +482,17 @@ function rollingStock(ctx,t,privateLine){
   if(n)trucks.instanceMatrix.needsUpdate=wheels.instanceMatrix.needsUpdate=true
  }
 }
-function crossingModels(ctx){
+function crossingModels(ctx,direct){
  const {T,H,cube,group,crossings,lambert,paint,osm,w}=ctx;
  const black=0x302f2e,yellow=0xffcb29,amber=0xf1a620;
- const stat=boxes(T),red=new T.MeshBasicMaterial({color:0xff2411}),dim=new T.MeshLambertMaterial({color:0x561e19});
- const lens=new T.CylinderGeometry(.133,.133,.08,14);lens.rotateX(PI/2);
- const mount=new T.CylinderGeometry(.184,.195,.27,14);mount.rotateX(PI/2);
- const hat=new T.MeshLambertMaterial({color:black});
+ const stat=boxes(T);
+ let red,dim,lens,mount,hat;
+ if(!direct){
+  red=new T.MeshBasicMaterial({color:0xff2411});dim=new T.MeshLambertMaterial({color:0x561e19});
+  lens=new T.CylinderGeometry(.133,.133,.08,14);lens.rotateX(PI/2);
+  mount=new T.CylinderGeometry(.184,.195,.27,14);mount.rotateX(PI/2);
+  hat=new T.MeshLambertMaterial({color:black})
+ }
  const labels=[];
  for(const c of crossings){
   const {width,half}=c;
@@ -492,7 +502,7 @@ function crossingModels(ctx){
   for(const r of [...osm.roads,...osm.rails]){
    const track=r.kind==='rail';
    if(!track&&(r.tunnel||r.bridge||r!==c.road&&!/^(trunk|primary|secondary|tertiary|residential|living_street|road|unclassified)$/.test(r.kind)))continue;
-   const p=r.p,offset=track?1.63:w(r)*.5;
+   const p=r.p,offset=track?1.63:(direct&&r===c.road?Math.max(width,w(r)):w(r))*.5;
    for(let i=2;i<p.length;i+=2){
     const x=p[i-2],y=p[i-1],u=p[i]-x,v=p[i+1]-y;
     if(c.x+26<min(x,p[i])||c.x-26>max(x,p[i])||c.y+26<min(y,p[i+1])||c.y-26>max(y,p[i+1]))continue;
@@ -500,10 +510,12 @@ function crossingModels(ctx){
    }
   }
   c.fittings=occupied;
+  if(direct)direct.fit(c,segments);
   // In each direction equipment is to the entering road user's right.
   for(const side of [-1,1]){
    const yaw=c.yaw+(side>0?0:PI),u=sin(yaw),v=cos(yaw);
    const basis=(r,d)=>[c.x+v*r-u*d,c.y-u*r-v*d];
+   if(!direct){
    function site(type,lateral,along,radius){
     let best,score=Infinity;
     for(let j=0;j<=50;j++){
@@ -567,6 +579,7 @@ function crossingModels(ctx){
     const [a,b]=basis(guard,guardAt+.155);
     board.position.set(a,z+.731,-b);board.rotation.y=-yaw;group.add(board);labels.push({c,m:board})
    }
+   }
    const [a,b]=basis(0,half+1.61);
    stat.box(a,b,H(a,b)+.036,width-.15,.019,.288,0xf6f1d6,yaw);
    for(const k of [-1,1]){
@@ -589,6 +602,7 @@ function crossingModels(ctx){
   }
  }
  stat.build(group,cube,lambert);
+ if(direct)return ()=>{};
  return (cam,seconds)=>{
   for(const c of crossings){
    const visible=!cam||hypot(cam.position.x-c.x,cam.position.z+c.y)<325;
@@ -645,15 +659,21 @@ function create({T,scene,osm,H,w,buildings}){
    status:()=>({train:false,signal:false,closed:false,waiting:false,state:'対象外',trains:[],crossings:[],stations:[],seconds:0,gate:0})}
  }
  const trains=lines.map(s=>makeTrain(s,ways,H)),crossings=locateSites(osm,trains,w);
+ if(root.JourneyDirect)for(const t of trains)t.journey=root.JourneyDirect(t);
  const group=new T.Group(),cube=new T.BoxGeometry(),nearby=[];
  group.name='鉄道・踏切';scene.add(group);
  const paint=new T.MeshLambertMaterial({vertexColors:true}),lambert=new T.MeshLambertMaterial();
  const glass=new T.MeshLambertMaterial({color:0x264351,emissive:0x11202b});
  const headlight=new T.MeshBasicMaterial({color:0xfff7ce}),taillight=new T.MeshBasicMaterial({color:0xd82b19});
  const ctx={T,osm,H,w,buildings,group,cube,paint,lambert,glass,headlight,taillight,trains,crossings,nearby};
+ const track=ctx.directTrack=root.NambuTrackDirect?.(ctx);
  const columns=infrastructure(ctx);
- trains.forEach((t,i)=>rollingStock(ctx,t,i===1));
- const paintCrossings=crossingModels(ctx),sound=alarm();
+ // The linked GLBs own all of their carriages, bogies and lights.
+ if(root.StockDirect03){
+  for(const t of trains)t.place=()=>{t.front=t.path.at(t.d-10)};
+ }else trains.forEach((t,i)=>rollingStock(ctx,t,i===1));
+ const direct=root.NambuSignalsDirect?.({...ctx,railHeight});
+ const paintCrossings=crossingModels(ctx,direct),sound=direct?.sound??alarm();
  const primary=crossings.find(c=>c.id===mainSite);
  const crossingRoute={p:primary.route.p,distance:primary.route.distance,stop:primary.d-primary.half-4.05,
    center:primary.d,half:primary.half,road:primary.road.id,ids:new Array(primary.route.p.length/2-1).fill(osm.roads.indexOf(primary.road))};
@@ -669,19 +689,21 @@ function create({T,scene,osm,H,w,buildings}){
    m.visible=!cam||hypot(x-cam.position.x,y+cam.position.z,cam.position.y-22)<(full?707:419)
   }
   for(const t of trains)t.place(cam,full);
+  track?.update(cam,full);
   paintCrossings(cam,seconds)
  }
  function cue(kind){
   seconds=0;waiting=false;
   const jr=trains[0],od=trains[1];
-  const arrive=(t,i)=>resetTrain(t,t.stops[i].d-.5*braking*4.4*4.4,braking*4.4);
+  const arrive=(t,i)=>t.journey?t.journey.approach(i,4.4):resetTrain(t,t.stops[i].d-.5*braking*4.4*4.4,braking*4.4);
   if(kind==='crossing')resetTrain(jr,primary.railD-10.5*jr.spec.speed);
   if(kind==='station')arrive(jr,1);
   if(kind==='shuku')arrive(jr,0);
   if(kind==='odakyu')arrive(od,1);
   if(kind==='yuen')arrive(od,0);
   if(kind==='bridge')resetTrain(od,od.path.project(166,733).d);
-  for(const c of crossings)crossingStep(c,0,true);
+  if(direct)direct.update(null,0,true,kind==='crossing'?primary:null);
+  else for(const c of crossings)crossingStep(c,0,true);
   display(null,true,false)
  }
  function update(dt,cam,{enabled=true,full=false,night=false,volume=0}={}){
@@ -689,8 +711,10 @@ function create({T,scene,osm,H,w,buildings}){
   for(let remaining=dt;remaining>1e-8;remaining-=.05){
    const s=min(remaining,.05);
    for(const t of trains)runTrain(t,s);
-   for(const c of crossings)crossingStep(c,s)
+   if(direct)direct.update(cam,s);
+   else for(const c of crossings)crossingStep(c,s)
   }
+  if(direct&&!dt)direct.update(cam,0);
   group.visible=enabled;
   display(cam,full,night);
   if(!primary.closed)waiting=false;
@@ -698,25 +722,27 @@ function create({T,scene,osm,H,w,buildings}){
   if(cam&&enabled&&volume>0&&dt>0&&!root.document?.hidden){
    for(const c of crossings)if(c.signal){
     const d=hypot(c.x-cam.position.x,c.y+cam.position.z,H(c.x,c.y)+2-cam.position.y);
-    audible=max(audible,clamp((119-d)/97)**2*volume)
+    audible=max(audible,(direct?(d<160?.24/(1+(d/24)**2):0):clamp((119-d)/97)**2)*volume)
    }
   }
-  sound.update(audible)
+  if(direct)sound.update(cam,dt,audible>0?volume:0);
+  else sound.update(audible)
  }
  const report=c=>({name:c.name,state:c.state,gate:c.gate,signal:c.signal,closed:c.closed,
    train:c.train,x:c.x,y:c.y,remaining:c.remaining});
  function status(){
-  return {...report(primary),waiting,seconds,audible,audio:sound.active(),stations:trains.map(t=>t.station).filter(Boolean),
-   crossings:crossings.map(report),trains:trains.map(t=>{
-    const p=t.front,q=t.cars[0].m.position;
+  return {...report(primary),waiting,seconds,audible,audio:sound.active(),directSignals:direct?.stats(),stations:trains.map(t=>t.station).filter(Boolean),
+   directTrack:track?.stats(),crossings:crossings.map(report),trains:trains.map(t=>{
+    const p=t.front,q=t.headNode?.position??t.cars?.[0].m.position;
     return {line:t.spec.name,head:t.d,kmh:t.v*3.6,station:t.station,stopSeconds:t.wait,
-     x:p.x,y:p.y,h:p.h,yaw:p.yaw,cars:t.carCount,offset:hypot(q.x-p.x,q.z+p.y)}
+     motion:t.journey?'Journey':'legacy',doorSide:t.doors?.side??0,doorOpen:t.doors?.open??0,
+     x:p.x,y:p.y,h:p.h,yaw:p.yaw,cars:t.carCount,offset:q?hypot(q.x-p.x,q.z+p.y):null}
    })}
  }
  resetTrain(trains[0],trains[0].stops[1].d-176);
  resetTrain(trains[1],trains[1].stops[0].d-211);
  cue('overview');
- return {update,cue,driveLimit,unlockAudio:sound.unlockAudio,crossingRoute,status,trains,crossings,columns,group}
+ return {update,cue,driveLimit,unlockAudio:sound.unlockAudio,crossingRoute,status,trains,crossings,columns,group,seconds:()=>seconds,directSignals:direct}
 }
 root.Railway={create,railHeight};
 if(typeof module!=='undefined')module.exports=root.Railway

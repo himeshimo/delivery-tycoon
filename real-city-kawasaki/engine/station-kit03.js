@@ -22,7 +22,7 @@
     default:throw new RangeError('Unknown station asset '+id)
    }
   }
-  return {make,led,unlock:kit.unlock,dispose(){
+  return {make,led,beep:kit.beep,unlock:kit.unlock,dispose(){
    for(const u of units)u.dispose();units.clear();kit.dispose();led.dispose()
   }}
  }

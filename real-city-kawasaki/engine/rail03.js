@@ -153,7 +153,9 @@ globalThis.Rail03=(()=>{
   }
   return {update,dispose,stats:()=>({name,count,interiors,detailBogies:running&&detail})}
  }
- function attach(T,rail,data=globalThis.Rail03Data){
+ function attach(T,rail,data=globalThis.Rail03Data,renderer){
+  if(globalThis.NambuRail||globalThis.StockDirect03)
+   return globalThis.StockDirect03.attach(T,rail,renderer);
   if(!data||!rail?.trains?.length)return null;
   const group=new T.Group();group.name='Rail03';rail.group.add(group);
   const sets=rail.trains.map((t,i)=>stock(T,t,i,group,data));

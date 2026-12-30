@@ -180,6 +180,7 @@ window.Stations=(()=>{
    }
   }
   function platform(left,right,axis,start,end,mode){
+   if(window.NambuRail)return;
    const A=trace(left,axis),R=right&&trace(right,axis);
    const section=t=>{
     const nearest=(tr,side)=>tr(t)+side*1.99*hypot(1,(tr(t+.15)-tr(t-.15))/.30);
@@ -1063,6 +1064,7 @@ window.Stations=(()=>{
      const a=pts[j-1],b=pts[j];return a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]||1)}
    };
    const spur=lineV([396041332]);
+   if(!window.NambuRail){
    for(const side of [-1,1]){
     const up=side>0,line=lineV(up?[256442612]:[24398924,46152140]),start=up?-70.7:-5.9,end=up?69.9:128.3;
     const width=(u,v)=>up?min(3.62,spur(u)-v-1.74):3.12;
@@ -1124,6 +1126,7 @@ window.Stations=(()=>{
     beam(g(29.15,y,bridgeZ+2.69),g(16.3,y,4.99),2.28,0x8b918b,0,.21);
     for(let j of [29.5,32.9])box(g,j,y,-.16,.26,.31,bridgeZ,0x577674);
    }
+   }
    // OSM w46149574 carries the public path independently of the paid bridge.
    const A=[1020.41,-85.48,base+7.21],C=[1035.62,-57.06,base+7.21];
    entryStairs(A,[1014.96,-96.18,H(1014.96,-96.18)+.05],2.23);
@@ -1148,7 +1151,7 @@ window.Stations=(()=>{
     s.near.visible=hypot(a.x-s.x,-a.z-s.y,a.y-25)<(full?610:290)
    }
   }
-  return {update,views:art.views,halls,displays}
+  return {update,views:art.views,halls,displays,groups}
  }
  return {ids,create}
 })();

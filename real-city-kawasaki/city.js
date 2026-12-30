@@ -69,13 +69,14 @@ function createCity(bundle, demo, startTime, buildings, network) {
  const streets=Streets.setup({scene,osm,land,w,bundle});
  const lampTexture=streets.illumination();
  const rail=real?Railway.create({T,scene,osm,H,w,buildings}):null;
- const railDetail=rail&&Rail03.attach(T,rail);
+ const railDetail=rail&&Rail03.attach(T,rail,undefined,renderer);
  const stores=real?Storefronts.create({T,scene,osm,H,w,buildings,land}):null;
  const plaza=real?PlazaRoad.create({T,scene,osm,H,w,buildings}):null;
  const plazaShops=real?PlazaShops.create({T,scene,osm,H,w,buildings,land}):null;
  const garden=real?PlazaGarden.create({T,scene,road:plaza,H}):null;
  const passage=real?window.NoboritoPassage:null;
  const station=real?Stations.create({T,scene,osm,H,w,rail,buildings}):null;
+ const platforms=station&&window.NambuRail&&PlatformDirect03({T,rail,station,H});
  const equipment=station&&window.StationSystems03?.({T,scene,rail,station,passage});
  // Precompute 2D extents once. The close-up canvas is only 144 m across.
  const bounds=new WeakMap;
@@ -621,7 +622,8 @@ function createCity(bundle, demo, startTime, buildings, network) {
   rail?.update(dt,cam,{enabled:$('rails').checked,full,night,volume:muted?0:$('volume').value/100});
   equipment?.update(dt,{cam,phase:sky.current(),night,enabled:$('buildings').checked,rails:$('rails').checked,full});
   refreshEquipment();
-  railDetail?.update(cam,{enabled:$('rails').checked,full,night});
+  platforms?.update(cam,dt,equipment);
+  railDetail?.update(cam,{enabled:$('rails').checked,full,night,clock:equipment?.clock?.()});
   sky.update(cam,x,y,full,dt);
   const life={night,full,enabled:$('life').checked&&$('roads').checked,railEnabled:$('rails').checked,driverPosition:mode===2?[x,y]:null};
   people?.update(dt,cam,life);traffic?.update(dt,cam,life);
@@ -757,7 +759,7 @@ function createCity(bundle, demo, startTime, buildings, network) {
   if(m!==2)free.textContent=p.name+' 周辺'
  }
  const wide=district?Atlas03({R:Region03,edge,district,move:enterArea,position:()=>{down.clear();return {x,y}}}):null;
- window.CityDemo={wide,light,equipment:equipment&&{visit:visitEquipment,stats:equipment.stats,leave:leaveEquipment},fusion:()=>({tracks:track03?.stats(),boards:panels?.stats(),district:district?.stats(),core:core03.stats(),trains:railDetail?.stats(),time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
+ window.CityDemo={wide,light,equipment:equipment&&{visit:visitEquipment,stats:equipment.stats,leave:leaveEquipment},fusion:()=>({platforms:platforms?.stats(),tracks:track03?.stats(),boards:panels?.stats(),district:district?.stats(),core:core03.stats(),trains:railDetail?.stats(),time:sky.current(),traffic:traffic?.stats(),people:people?.stats(),blocks:blocks?.stats(),resident:[...built.keys()],textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries,paint:localPaintTimes.slice(-3)}),scene:scenic,noborito:goNob,
   noboritoInfo:()=>({nob,fov:cam.fov,sight:cam.getWorldDirection(new V()).toArray(),walkPos,walkLength:walkDist.at(-1),walking,walkPause,night,views:nobViews,route:plaza?.route,busRoute:plaza?.busRoute,posts:garden?.posts,trees:garden?.trees,edges:garden?.edges,bays:garden?.bays,walk:walkPoints,eye:[cam.position.x,-cam.position.z,cam.position.y],yaw,pitch,steps:steps.at(-1),triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls}),grade:land.grade,status:()=>({speedKmh,headingRad:yaw,eastTrip,driver,lamps:streets.lights.length,rail:rail?.status(),x,y,mode,choice,dist,paused,cross,grade:outside()?slope03():land.grade(x,y,yaw),integrity:integrity.stats})};
  if(real)window.RealCity=Object.freeze({...CityLink03.create({osm,network,region:Region03,status:()=>CityDemo.status(),time:()=>sky.current(),rail,surface:surface03,w}),stationAssets:window.StationKit03?.list,stationStatus:equipment?.stats});
  const phases=['軽量・静止','詳細・全景','旋回・移動','地上','追従'];

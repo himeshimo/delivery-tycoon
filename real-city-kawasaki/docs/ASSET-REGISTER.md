@@ -1,3 +1,12 @@
+## 0.3 Rail Direct 追加台帳
+
+原本の接続範囲と改変は [技術記録](rail-direct.md)、個々のファイルは [Git blob と画像ハッシュ](../verification/rail-direct/source.json) に記載。以下は直接版だけに適用する。
+
+- Himeyama 氏 [南武線シミュレーター](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187)。制作者の許可を受けた旨の依頼者申告に基づく開発・個人試遊。原本の GLB 2点、室内・線路・車両等の焼き込み、駅内の描画処理、運行と設備、地形と線路データはローカルで使用。発車標の字形は原版 led.js に埋め込まれた同作者の [nambu](https://github.com/Himeyama/nambu) 由来。一般配布前に許可範囲を再確認。元のアプリ本体や結合ファイルは登録しない。
+- 広域データの PLATEAU、OpenStreetMap、国土地理院の条件は従来の台帳を継承。原本データを再配布する前に ODbL に基づく派生 DB の提供範囲と原本の提供条件を確認。原版の第三者ロゴ取得は切り離し、画像・地図サービス画面や音源ファイルは追加していない。
+- [Poly Haven](https://polyhaven.com/license) の表面12種、1Kの色・法線・ARM 各1点は CC0 1.0。原本の photos.js と photo-worker.js で利用する。[ファイル台帳](../tools/rail/surfaces.json) と [取得手順](../tools/rail_setup.py) を登録。写真は Git 対象外。
+- Three.js 0.160.0 と GLTFLoader・BufferGeometryUtils は MIT、既存の vendor/LICENSE-three.txt を試遊版に同梱。ビルド用 esbuild 0.25.0 は MIT。バージョンと依存の整合値は tools/rail/package-lock.json。非公開の開発用途を越える前に、すべての素材とクレジットを再点検する。
+
 # 川崎版素材台帳　0.3
 
 共通の改変元は Himeyama 氏 [nambu-simulator](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187)。制作者から開発支援のため流用・改変の許可を取得した旨の依頼者申告に基づく。第三者への頒布・Public化は別途確認。固定版、対象ファイル、改変、第三者の利用条件は下記の台帳に分けた。

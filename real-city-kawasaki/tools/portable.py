@@ -1,11 +1,13 @@
 from pathlib import Path
-import re, html, zipfile, json
+import re, html, zipfile, json, sys
+direct='--rail' in sys.argv
 root=Path(__file__).resolve().parents[1]
 base=root
 def src(p):
     return (base/p).read_text(encoding='utf-8-sig')
 (root/'work'/'dist').mkdir(parents=True,exist_ok=True)
 out=root/'work'/'dist'/'REAL-CITY-0.3-Play.html'
+if direct:out=out.with_name('REAL-CITY-0.3-Rail-Play.html')
 zipout=out.with_suffix('.zip')
 notice="""REAL CITY 0.3　／　川崎広域　新百合ヶ丘・登戸・武蔵小杉・川崎
 
@@ -40,6 +42,12 @@ app/noborito.js、app/noborito-inside.js、app/plaza.js、app/shops.js、scripts
 
 Three.js r160
 """+src('vendor/LICENSE-three.txt')
+if direct:
+    notice+="""\n0.3 Rail Direct　個人試遊用。原本を含むため、第三者への配布・公開は行わないでください。
+Himeyama「南武線シミュレーター」上記固定版の駅構内、ホーム、設備、車両、軌道、運行・信号と陰影をローカルの原本から接続。
+登戸周辺の駅舎・テナント、運転区間と停車位置、改札の位置などは川崎版に合わせて調整。
+表面素材は Poly Haven 提供、CC0 1.0。https://polyhaven.com/license
+"""
 readme="""URBAN DIORAMA　／　REAL CITY 0.3　試遊版
 
 ZIPを展開し、REAL-CITY-0.3-Play.html を Windows は Edge または Chrome、Mac は Chrome で開いてください。
@@ -99,14 +107,21 @@ init().catch(e=>{note(e.message);busy(false)});
 app=app.replace('data={}',"data=JSON.parse(document.getElementById('local-data').textContent)")
 def inline(match):
     name=match.group(1)
+    if direct and name=='engine/rail03-data.js':return ''
     if name in ['tools/osm.js','tools/plateau.js','tools/elevation.js']:return ''
     code=src(name) if name!='app.js' else app
     assert '</script' not in code.lower()
     return ('<script type="application/json" id="local-data">'+payload+'</script>' if name=='app.js' else '')+'<script>\n'+code+'\n</script>'
+if direct:
+    readme=readme.replace('REAL-CITY-0.3-Play.html',out.name).replace('0.3　試遊版','0.3 Rail Direct　個人試遊版')
+    readme=readme.replace('G で駅設備へ。','G で駅設備へ。駅名をクリックして「ホーム」または「内観」「駅構内」を選択。内観は改札前後のみ歩行可。\n')
+    add=['work/direct/bundle.js','engine/journey-direct.js','engine/signals-direct.js','engine/stock-direct.js','engine/inside-direct.js','engine/platform-direct.js','engine/track-direct.js','engine/wide-direct.js']
+    s=s.replace('<script src="railway.js">','<script>window.RailRequired=true;</script>'+''.join(f'<script src="{n}"></script>' for n in add)+'<script src="railway.js">')
+    s=s.replace('REAL CITY 0.3 —','REAL CITY 0.3 Rail Direct —').replace('0.3 S</span>','0.3 R</span>')
 s=re.sub(r'<script src="([^"]+)"></script>',inline,s)
 assert (':\\Users\\' not in s) and 'start.html' not in s
 out.write_bytes(s.encode())
-(root/out.name).write_bytes(out.read_bytes())
+if not direct:(root/out.name).write_bytes(out.read_bytes())
 with zipfile.ZipFile(zipout,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as f:
     f.write(out,out.name)
     f.writestr('README.txt',readme.replace('\n','\r\n').encode('utf-8-sig'))

@@ -1,3 +1,9 @@
+# 川崎 0.3 Rail Direct　個人試遊・受入待ち
+
+[原本接続の操作・ビルド手順](docs/rail-direct.md) ｜ [検証結果](verification/rail-direct/results.json) ｜ [入力台帳](verification/rail-direct/source.json)
+
+試遊ファイルは REAL-CITY-0.3-Rail-Play.html。左上の版表示は 0.3 R。G を押して駅名を開く。ホームは約8秒待ってドラッグで車両を確認し、内観では W で改札を通過する。通常の改札画面で発券と精算も試せる。個人用試遊ファイルと南武原本は Git 管理外。直接版は許諾済みの固定版を指定し、tools/portable.py --rail で生成する。以降の無指定の起動・配布手順は旧版用。
+
 # REAL CITY 川崎　0.3 Stations
 
 **G で改札・駅設備へ**。W で改札を通過。画面下の「券売機へ」から E で発券、「改札へ」で戻る。改札内は「精算機へ」。駅名からホームとエスカレーターを選べる。踏段に乗ったらキーを離す。P で画面表示を切り替え、Esc で終了。

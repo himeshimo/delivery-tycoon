@@ -719,11 +719,13 @@ window.Track03=({T,R,scene,level,within})=>{
   g.boundingSphere=g.boundingBox.getBoundingSphere(new T.Sphere());
   return g
  }
+ const wide=window.NambuRail&&window.WideDirect03({T,scene,level,height,stations,obstacles,size});
  function* build({i,j,id:key}){
   const road=yield* obstacles(i,j),group=new T.Group();
   group.name='広域線路 '+key;
   const pos=[],color=[],heads=[],sleepers=[],plates=[],uv=[];
   const info={railsM:0,raisedM:0,skipM:0,signs:0,piers:0,platformM:0,names:[]};
+  const native=[],slabs=[],standard=[];
   function face(a,b,c,d,hex){
    const rgb=tint(hex);pos.push(...a,...b,...c,...d);color.push(...rgb,...rgb,...rgb,...rgb)
   }
@@ -805,9 +807,10 @@ window.Track03=({T,R,scene,level,within})=>{
     p.g=level(p.x,p.y);p.lift=height(id,p.s,p.g);p.h=p.g+max(0,p.lift)+.32
    }
    const platforms=[];
-   if(id===-2||id===84)for(let k=0;k<stations.length;k++){
+   if(!wide&&(id===-2||id===84))for(let k=0;k<stations.length;k++){
     if((id===-2)===(k<12)&&stations[k][1]+140>s0&&stations[k][1]-140<s1)platforms.push(k)
    }
+   let run;
    for(let k=1;k<points.length;k++){
     if(++n%21===0)yield;
     const p=points[k-1],q=points[k],d=q.at-p.at;
@@ -816,7 +819,7 @@ window.Track03=({T,R,scene,level,within})=>{
     // Do not allow a deck across a road unless there is room below it.
     if(high<-.78||!Number.isFinite(high)||overlapsCore(p)||overlapsCore(q)||
        (high<6.15&&road(x,y,2.1+d*.5))){
-     info.skipM+=d;continue
+     run=null;info.skipM+=d;continue
     }
     const elevated=high>3,slab=odakyu&&elevated;
     if(elevated){
@@ -827,6 +830,14 @@ window.Track03=({T,R,scene,level,within})=>{
       post(p.x,p.y,p.g-.75,p.h-1.59,.61,.61,0xb0b0a9);
       post(p.x,p.y,p.h-2,p.h-1.58,.98,.98,0x939695);info.piers++
      }
+    }
+    if(wide){
+     if(!run){
+      if(odakyu)slabs.push(native.length);
+      if(broad)standard.push(native.length);
+      native.push(run=[p.x,p.h,-p.y])
+     }
+     run.push(q.x,q.h,-q.y);info.railsM+=d;continue
     }
     along(p,q,1.72,-1.72,-.2,elevated?.08:max(.46,m+.54),slab?0xaaa9a1:0x746d66,0x706d66);
     for(const a of [gauge,-gauge]){
@@ -846,6 +857,7 @@ window.Track03=({T,R,scene,level,within})=>{
    }
   }
   yield;
+  if(native.length)yield* window.NambuRail.bindTrack(group,native,slabs,[],{at:(x,z)=>level(x,-z)},{broad:standard});
   if(pos.length)group.add(new T.Mesh(yield* geometry(pos,color),deck));
   yield;
   if(heads.length)group.add(new T.Mesh(yield* geometry(heads),steel));
@@ -872,6 +884,7 @@ window.Track03=({T,R,scene,level,within})=>{
   show(g,{near}){if(g.userData.ties)g.userData.ties.visible=near}
  });
  function update({x,y,mode,enabled=true,full=true,night=false,dt=0}){
+  wide?.update({x,y,enabled,full,dt});
   if(labels)labels.color.setScalar(night?1.38:1);
   return stream.update({x,y,enabled,full,radius:mode===0?(full?870:630):(full?760:580),dt})
  }
@@ -883,8 +896,8 @@ window.Track03=({T,R,scene,level,within})=>{
    for(const k of ['railsM','raisedM','skipM','platformM','signs','piers'])result[k]+=info[k];
    info.names.forEach(n=>names.add(n))
   }
-  return {...result,stations:[...names]}
+  return {...result,stations:[...names],...wide?.stats()}
  }
- function dispose(){stream.dispose();labels?.map.dispose();labels?.dispose();ties.dispose();deck.dispose();steel.dispose()}
+ function dispose(){wide?.dispose();stream.dispose();labels?.map.dispose();labels?.dispose();ties.dispose();deck.dispose();steel.dispose()}
  return {update,stats,dispose}
 };

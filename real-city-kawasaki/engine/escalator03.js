@@ -5,15 +5,97 @@
 (function () {
 'use strict';
 
+// In the direct build, the private bundle owns geometry, material maps,
+// movement, rider contact detection, and the single shared shader clock.
+function nativeFlight(options) {
+  const {escalator, Escalators, Builder, MATERIALS, moved} = window.NambuRail;
+  if (!escalator || !Escalators || !Builder || !MATERIALS?.tread || !moved)
+    throw new Error('エスカレーター原本と依存モジュールを読み込めません。');
+  const {rise,run,wide,body,up,glass,under,clockOwner}=options;
+  const length=run+2.6, builder=new Builder();
+  escalator(builder,{at:d=>[0,-d],out:[1,0],long:length,y0:0,y1:rise,wide,body,up,glass,under});
+  const group=builder.build();
+  const names=Object.keys(builder.parts);
+  group.name='Escalator03';
+  group.children.forEach((mesh,i)=>{ mesh.name=names[i]; });
+  const tread=group.getObjectByName('tread');
+  tread.geometry.computeBoundingSphere();
+  tread.geometry.boundingSphere.radius+=.4;
+  // The original MOVING shader chunks are installed by escalators.js. Bind
+  // their native uniform on this station too, outside the source town bake.
+  const material=tread.material;
+  if(!material.userData.realCityClock){
+    const compile=material.onBeforeCompile;
+    material.onBeforeCompile=function(shader,renderer) {
+      compile.call(this,shader,renderer);
+      shader.uniforms.moved=moved;
+    };
+    material.userData.realCityClock=true;
+    material.needsUpdate=true;
+  }
+  const motion=new Escalators(group);
+  motion.update(0);
+  const steps=motion.runs.get(tread.geometry);
+  if(!steps?.length)throw new Error('エスカレーターの踏段がありません。');
+  const count=steps.length;
+  let turns=0, prior=moved.value, disposed=false;
+  // Remember the same physical step across a phase wrap. The original
+  // under() reports height and velocity, but not the index needed by the
+  // REAL CITY free-walk camera to avoid slipping between adjacent treads.
+  const point=i=>{
+    const step=steps[i];
+    if(!step)return null;
+    const {at,go}=step;
+    return {index:i,turns,d:-at.z-go.z*moved.value,y:at.y+go.y*moved.value,
+      x:go.x*.5/.4,z:go.z*.5/.4};
+  };
+  return {
+    group,length,native:true,
+    update(dt){
+      if(disposed||!Number.isFinite(dt)||dt<0)return;
+      if(clockOwner)motion.update(dt);
+      turns+=Math.round(prior+dt*.5/.4-moved.value);
+      prior=moved.value;
+    },
+    under(p){
+      if(disposed||![p.x,p.y,p.z].every(Number.isFinite)||p.z>-.77||p.z<.67-length)return null;
+      // Sample just inside the moving steps at the ends of the comb plates.
+      const at={...p,z:Math.min(-1.04,Math.max(.96-length,p.z))};
+      const hit=motion.under(at);
+      if(!hit)return null;
+      let best=null, gap=Infinity;
+      for(let i=0;i<count;i++){
+        const q=point(i),delta=Math.abs(q.d+at.z);
+        if(Math.abs(q.y-hit.y)<1e-6&&delta<gap){best=q;gap=delta}
+      }
+      return best?{...best,...hit}:null;
+    },
+    follow(last){
+      if(disposed||!last)return null;
+      return point(last.index+(up?1:-1)*(turns-last.turns));
+    },
+    stats:()=>({source:'Escalators',steps:count,rise,run,length,wide,body,up,speed:.5,phase:moved.value,disposed}),
+    dispose(){
+      if(disposed)return;
+      disposed=true;
+      group.removeFromParent();
+      // The original materials and textures are shared with the other runs.
+      for(const mesh of group.children)mesh.geometry.dispose();
+      group.clear();
+    }
+  };
+}
+
 // All dimensions in metres, +Y up, -Z from the lower entrance to the upper exit.
 // Factory-local materials and animation keep each run independent of every other scene.
 function create(THREE, {
   rise = 3.5, run = rise * Math.sqrt(3), wide = 1, body = wide + .5,
-  up = true, glass = false, under = .395
+  up = true, glass = false, under = .395, clockOwner = true
 } = {}) {
   if (![rise, run, wide, body, under].every(Number.isFinite) ||
       rise <= 0 || run < 1 || rise / run > .59 || wide < .5 || body < wide + .32 || under < 0)
     throw new RangeError('Escalator dimensions out of range');
+  if (window.NambuRail) return nativeFlight({rise,run,wide,body,up,glass,under,clockOwner});
   const moved = {value: 0};
   let turns = 0;
   const pbr = (roughness, metalness) => new THREE.MeshStandardMaterial({vertexColors:true, roughness, metalness});
@@ -331,7 +413,7 @@ function create(THREE, {
 // the same lower endpoint and horizontal azimuth as the station shell it joins.
 function flight(T, scene, {id, base, dir, floor, run, wide, body, up = true}) {
   const rise = 27.30 - floor, eye = floor + 1.64, sign = up ? 1 : -1;
-  const unit = create(T, {rise, run, wide, body, up, under:.31});
+  const unit = create(T, {rise, run, wide, body, up, under:.31, clockOwner:id==='odakyu'});
   const {group, length} = unit;
   const [ax, ay] = base, [dx,dy] = dir;
   const mx = ax + dx * length / 2, my = ay + dy * length / 2;
@@ -354,7 +436,8 @@ function flight(T, scene, {id, base, dir, floor, run, wide, body, up = true}) {
     if (Math.abs(side) > wide / 2 - .017 || d < 0 || d > length) return leave();
     // Sample the same moving vertices as the shader. Keep the upper/lower decks
     // disjoint even where a street or the underground shop walk crosses the flight.
-    const lower = d < .778, upper = d > length - .672;
+    const lower = d < (unit.native && !up ? 1.055 : .778);
+    const upper = d > length - (unit.native && up ? .98 : .672);
     const discharging = up ? upper : lower;
     if ((lower || upper) && (!discharging || !riding || Math.abs(h - (up ? rise : 0)) > .45)) return leave();
     const same = last && Math.abs(d - last.end) < .001 && Math.abs(h - last.tread.y) < .1;

@@ -4,12 +4,13 @@ const assert=require('node:assert/strict');
 const b=await chromium.launch({channel:'msedge',headless:true});
 try{
  const p=await b.newPage({offline:true,viewport:{width:1366,height:850}});
- const errors=[],http=[],dir='work/fittings/';
+ const direct=process.argv.includes('--rail');
+ const errors=[],http=[],dir=direct?'work/direct/check/':'work/fittings/';
  fs.mkdirSync(dir,{recursive:true});
  p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack.slice(0,500))});
  p.on('request',r=>{if(/^https?:/.test(r.url()))http.push(r.url())});
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,150))});
- await p.goto(pathToFileURL(path.resolve('work/portable-check/REAL-CITY-0.3-Play.html')).href,{waitUntil:'load',timeout:70000});
+ await p.goto(pathToFileURL(path.resolve(direct?'work/portable-check/REAL-CITY-0.3-Rail-Play.html':'work/portable-check/REAL-CITY-0.3-Play.html')).href,{waitUntil:'load',timeout:70000});
  await p.waitForFunction(()=>window.CityDemo?.equipment&&document.querySelector('#map').dataset.ready==='true',null,{timeout:44000});
  const wait=n=>p.evaluate(n=>new Promise(done=>{function step(){if(--n<=0)done();else requestAnimationFrame(step)}requestAnimationFrame(step)}),n);
  const stats=()=>p.evaluate(()=>CityDemo.equipment.stats());
@@ -68,7 +69,8 @@ try{
  const night=await stats();
  assert.equal(night.led.phase,'night');assert.match(night.led.clock,/^20:/);
  console.log(night.led.boards,'boards');
- assert.equal(night.led.boards,13);
+ assert.equal(night.led.boards,direct?5:13);
+ if(direct)assert.equal(await p.evaluate(()=>CityDemo.fusion().platforms.reduce((n,b)=>n+b.boards,0)),13);
  await p.evaluate(()=>CityDemo.light('day'));
  const rides=[];
  for(const [id,key] of [['esc','odakyu'],['jrUp','jrUp'],['jrDown','jrDown']]){

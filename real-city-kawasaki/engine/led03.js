@@ -123,7 +123,9 @@ function forecast(train, station, now){
   const target = stops.findIndex(s=>s.name===station);
   if(target<0) return {state:'案内'};
   const dwelling = train.station===station && wait>0;
-  const out = dwelling ? [wait] : [];
+  // The direct build reads both departures from the same Journey as the train.
+  // The independent 0.3 preview still exposes just distance and speed.
+  const out = train.journey ? train.journey.departures(target) : dwelling ? [wait] : [];
   let d=train.d, v=train.v, index=train.next, seconds=wait;
   for(let pass=0; pass<3 && out.length<2; pass++){
     for(; index<stops.length; index++){
@@ -170,12 +172,16 @@ function lcd(g, label, s, reverse){
 }
 
 function paint(g, info, s, reverse, time){
-  g.save(); g.scale(1.5,1.5);
+  g.save();
   const track=reverse?info.back:info.track;
   const way=reverse?(info.lcd?'小田原・片瀬江ノ島':'川崎'):info.way;
   const label=track+'番線　'+info.line+'　'+way+'方面';
-  if(info.lcd) lcd(g,label,s,reverse);
+  if(root.NambuRail){
+    const service=reverse||!s.departure?[]:[s.departure,s.next].map(t=>['各停',t,s.destination]);
+    root.NambuRail.drawBoard(g,label,service,FONT);
+  }else if(info.lcd){g.scale(1.5,1.5);lcd(g,label,s,reverse)}
   else {
+    g.scale(1.5,1.5);
     const guide=reverse?['武蔵溝ノ口','武蔵小杉・川崎']:!s.departure?['府中本町','立川方面']:null;
     const first=guide?[]:[s.departure,s.next].map(t=>['各停',t,s.destination]);
     drawBoard(g,label,first,FONT,guide);
@@ -267,7 +273,7 @@ function Led03(T, rail){
     for(const x of owned) x.dispose();
     units.length=0; owned.clear(); screens.clear();
   }
-  return {create,update,stats,dispose};
+  return {create,update,stats,dispose,service,clock:()=>clock(now)};
 }
 root.Led03=Led03;
 if(typeof module!=='undefined') module.exports=Led03;

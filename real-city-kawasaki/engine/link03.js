@@ -188,7 +188,7 @@
    return gates.map(c=>{
     // Railway.remaining is signed distance to the train front, never seconds.
     const tailM=c.remaining+c.t?.len+c.span+.8;
-    const wait=c.state==='上昇'?c.gate*2.7:finite(tailM)&&c.t.v>.1?Math.max(0,tailM/c.t.v)+2.7:12;
+    const wait=c.nativeWait??(c.state==='上昇'?c.gate*2.7:finite(tailM)&&c.t.v>.1?Math.max(0,tailM/c.t.v)+2.7:12);
     return {id:c.id,x:c.x,y:c.y,name:c.name,sourceRoadId:c.road?.id??null,roadId:links.get(c.id)??null,state:c.state,gate:c.gate,
      closed:!!c.closed,signal:!!c.signal,train:!!c.train,waitEstimateSeconds:c.closed?wait:0}
    })

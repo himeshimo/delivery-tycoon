@@ -104,6 +104,8 @@ async function openMap(input,test,start){
   await new Promise(r=>requestAnimationFrame(r));
   processingStart=performance.now();
   await Promise.all([window.Signage.ready,window.StationArt.ready]);
+  if(window.RailRequired&&!window.NambuRail)throw Error("鉄道原本の読込に失敗しました。試遊版を再展開してください。");
+  if(window.NambuRail)await Promise.all([window.StockDirect03.prepare(THREE,window.NambuRail),window.PlatformDirect03.prepare()]);
   let bundle=Geo.prepare(input.osm,input.dem,input.plateau);
   if(input.plateau){
    const stats=bundle.core.stats;
