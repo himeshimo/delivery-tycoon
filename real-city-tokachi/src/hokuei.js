@@ -112,6 +112,7 @@ function threshold12(g,F,len,idx,margin,roof,H){
 function yard12(g,F,len,idx,margin){
  let d=min(margin-.42,5.44),u=-len*.21;
  if(d<1.87)return;
+ sites15.planter(g,F,len,idx,d);
  g.line(...F.point(u,1.23),...F.point(u,d+.3),1.94,.061,0xb3b3ab,12);
  if(d>2.42){
   let v=d-.26;

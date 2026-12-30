@@ -34,7 +34,7 @@ try{
  let cars=[],hits=[],columns=[],inLot=false;
  const row=parkingRow;
  parkingRow=(...args)=>{inLot=true;try{return row(...args)}finally{inLot=false}};
- for(let i of [kashi,frespo,...retail.filter(t=>[53,54,139].includes(t.j)).map(t=>g=>store(g,t))]){
+ for(let i of [kashi,frespo,hokuei,...retail.filter(t=>[53,54,139].includes(t.j)).map(t=>g=>store(g,t))]){
    let batch=new Batch();
    const park=batch.car.bind(batch),pole=batch.pole.bind(batch),box=batch.box.bind(batch);
    batch.car=(x,z,a)=>{if(inLot){cars.push([x,z,a]);if(overRoad(x,z,.75))hits.push([x,z])}park(x,z,a)};

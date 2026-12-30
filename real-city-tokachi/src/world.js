@@ -29,7 +29,7 @@ function split(q,cb){
 const roofs=[0x586571,0x655552,0x744d47,0x59676c,0x8e9ca8,0x6f8585,0x484e58,0x96574a,0x495963,0x384958],walls=[0xe6e2d8,0xf3eee2,0xdac6ac,0xe4d5c5,0xe7e4da,0xb0b3b3,0xf7f3df,0xd5dbd3,0xb9b5ae,0x88949a,0xaf9181];
 const hotels=[[216,314,11,'HOTEL NIKKO'],[169,88,13,'Richmond'],[110,83,10,'HOTEL ROUTE INN'],[373,129,10,'APA HOTEL'],[251,75,9,'十勝ガーデンズホテル'],[374,245,10,'Comfort Hotel'],[290,233,5,'P'],[-17,53,12,'東横INN'],[257,229,3,'北洋銀行'],[314,69,9,'ふく井ホテル'],[418,112,10,'ホテルパコ'],[358,-7,11,'グランテラス帯広']];
 function cellMesh(cell,lod,partial=false){
- let g=new Batch(),{x,z}=cell;seed=(x*39+z*157)|0;
+ let g=new Batch(true),{x,z}=cell;seed=(x*39+z*157)|0;
  if(lod<2)traffic14.fill(g,cell);
  for(let bank of cell.bank)riverDetail(g,...bank,lod);
  for(let l of cell.l)landscape(g,...l,lod);
@@ -50,7 +50,11 @@ function stream(x,z,force=false){
   let k=i*2000+j,c=cells.get(k);if(!c)continue;
   let dist=hypot(c.x-x,c.z-z);if(dist>range)continue;
   desired.add(k);let lod=dist<(low?250:395)?0:dist<(low?660:955)?1:2;
-  if(active.get(k)?.lod!==lod){
+  // Avoid swapping a freshly built near tile back out when the view
+  // oscillates at a boundary. Force loads still produce the exact requested LOD.
+  const prior=active.get(k)?.lod;
+  if(!force&&prior<lod&&dist<(prior===0?(low?250:395):(low?660:955))+29)lod=prior;
+  if(prior!==lod){
    let pending=queue.find(t=>t.k===k&&t.lod===lod);
    if(pending){pending.dist=dist;jobs.push(pending)}
    else jobs.push({k,c,lod,dist})
@@ -71,12 +75,12 @@ function drain(n){
  let immediate=n>2||S.drive&&S.rate>=4,deadline=performance.now()+2.5;
  while(n--&&queue.length){
   let job=queue[0],{k,c,lod}=job,mesh;
-  if(job.group||!immediate&&lod<2&&c.b.length>12&&active.has(k)){
+  if(job.group||!immediate&&lod<2&&c.b.length>12){
    if(!job.group){job.group=new T.Group();job.i=0;job.batch=cellMesh(c,lod,true)}
    while(job.i<c.b.length){
     let b=c.b[job.i++];seed=(b[0]*5017+b[1]*14969)|0;building(job.batch,...b,lod);
     if(job.batch.p.length>100000&&job.i<c.b.length){
-     job.group.add(job.batch.finish(lod===0));job.batch=new Batch()
+     job.group.add(job.batch.finish(lod===0));job.batch=new Batch(true)
     }
     if(!immediate&&performance.now()>deadline)return
    }
@@ -124,8 +128,11 @@ function overRoad(x,z,margin=1,rank=1){
  const u=floor(x/TILE),v=floor(z/TILE);
  for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
   let cell=cells.get(i*2000+j);if(!cell)continue;
-  for(let [a,b,r] of cell.r){
-   if(r[1]<rank)continue;
+  for(let k=0;k<cell.r.length;k++){
+   const piece=cell.r[k],r=piece[2];if(r[1]<rank)continue;
+   const a=piece[0],b=piece[1],reach=margin+r[2]*.5;
+   if(x<min(a[0],b[0])-reach||x>max(a[0],b[0])+reach||
+      z<min(a[1],b[1])-reach||z>max(a[1],b[1])+reach)continue;
    let dx=b[0]-a[0],dz=b[1]-a[1],s=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);
    if((x-a[0]-dx*s)**2+(z-a[1]-dz*s)**2<(margin+r[2]/2)**2)return true
   }
@@ -220,6 +227,7 @@ function road(g,a,b,r,lod){
   }
  }
  if(lod)return;
+ if(main&&!bridge&&!suburb&&(ref==='38'||ref==='38;242'))avenue15(g,L,A,t,U,d,half,one,x,z,light(b),light(a));
  if(main&&d>13&&!bridge)for(let h of [0,1]){
   if(!light(h?b:a)||d<21&&light(a)&&light(b))continue;
   let p=h?d-8.2:8.2,s=h?-1:1;

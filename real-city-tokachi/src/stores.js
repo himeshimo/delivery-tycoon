@@ -45,7 +45,7 @@ function palette(m){
 }
 function shopData(){
  for(let [j,m] of SHOPS.entries()){
-  let [id,x,z,w,d,a]=HOSTS[j],tag=legend(m),ma=malls.find(t=>t[6]&&hypot(t[0]-m.x,t[1]-m.z)<2.2);
+  let [id,x,z,w,d,a]=HOSTS[j],tag=legend(m),ma=mallMatch15(m);
   let station=m.name==='エスタ帯広',existing=station||m.kind==='ホテル'||m.name.startsWith('北洋銀行');
   let compact=m.area.includes('帯広駅')||m.area.includes('北栄町');
   if(m.host){storeLog.push([j,'館内・同一棟','館内店舗案内','施設に準拠',m.x,m.z]);continue}
@@ -347,12 +347,34 @@ function driveStore12(g,t,U,F,star,bg,fg){
    L.sign(0,4.62,.31,min(12,d*.81),1.17,star?'コーヒー看板':'BURGER KING',frame,fg);
    if(!star)for(let i=0;i<3;i++)L.box(0,3.68+i*.14,.27,d,.125,.19,[0xcc3d1e,0xe97620,0xeeaf39][i])
  }
+ // Perimeter roof flashing, rainwater leaders, snow guards, ventilated
+ // cowl and recessed luminaires. All placed in the existing shop frame.
+ for(let s of [-1,1]){
+  U.box(0,h+.249,s*(d/2+.18),w+.46,.115,.127,0x72726d,10);
+  U.box(s*(w/2+.16),h+.253,0,.141,.108,d+.32,0x848480,10);
+  U.box(s*(w/2+.082),h*.49,-d*.46,.126,h,.133,frame);
+  for(let y of [1.21,3.1,4.97])U.box(s*(w/2+.082),y,-d*.46,.153,.043,.194,metal);
+  for(let j=0;j<6;j++)U.box(0,h+.292+j*.092,-d*.32+s*.849,4.296,.035,.048,0x4b5355);
+  for(let j=1;j<=3;j++){
+   const u=s*j*w/7;
+   F.box(u,3.655,1.36,.46,.088,.33,0x333633);
+   F.box(u,3.603,1.36,.38,.042,.266,0xfff2ce)
+  }
+ }
  let door=star?.36:2.86;
  F.box(0,3.79,.93,w+.34,.23,1.96,frame);
  F.box(door,3.48,1.59,5.06,.39,2.46,star?frame:0xb52f21);
  for(let j of [-1,1])F.box(door+j*2.31,1.81,1.61,.146,3.53,.15,frame);
  shopDoor12(g,local(g,...F.point(door,.37),a),a,3.96,3.12,frame);
  F.sign(door-3.32,1.75,.452,1.07,1.64,poster,frame);
+ // Glazed menu case, kick plate and fine anti-slip ribs at the entrance.
+ for(let s of [-1,1]){
+  F.box(door-3.32+s*.564,1.75,.46,.045,1.74,.092,metal);
+  F.box(door-3.32,1.75+s*.841,.46,1.13,.057,.091,frame);
+  F.box(door+s*1.31,.337,.63,1.04,.218,.058,0x8a8e86,10)
+ }
+ F.box(door,.198,1.386,3.58,.039,1.034,0x414643);
+ for(let j=-6;j<=6;j++)F.box(door,.223,1.386+.076*j,3.55,.013,.018,0x73756c);
  if(star){
   for(let k=0;k<50;k++)F.box(-9+k*.36,4.67,.271,.179,1.64,.32,k%2?0x92613c:0x875e3e);
   F.sign(-.97,4.53,.46,10.47,1.09,'コーヒー看板',frame);

@@ -57,8 +57,12 @@ function signPage14(page){
  return signPages14[page]={ink,labelMap,material,luminous}
 }
 const signmat=signPage14(0).material;
+const interiorInk15=new Set(['窓辺A','窓辺B','窓辺C','食品売場','電器売場','野外売場','喫茶席','店内席']);
 function label(txt,bg,fg,ratio){
- const key=[txt,bg,fg,round(ratio*16),ratio<.75].join('|');
+ // These painted scenes cover the whole page slot and have no typesetting.
+ // Share them across window widths, but keep the orientation in the key.
+ const bucket=interiorInk15.has(txt)?0:round(ratio*16);
+ const key=[txt,bg,fg,bucket,ratio<.75].join('|');
  if(signs.has(key))return signs.get(key);
  const i=signs.size,{ink,labelMap}=signPage14(i>>6);
  signs.set(key,i);
@@ -69,6 +73,8 @@ function label(txt,bg,fg,ratio){
  if(typeof txt==='string'&&txt.startsWith('@street14')){
   streetArt14(ink,txt.endsWith('A'));ink.restore();labelMap.needsUpdate=true;return i
  }
+ if(typeof avenueInk15==='function'&&avenueInk15(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
+ if(typeof stationInk15==='function'&&stationInk15(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
  if(typeof trafficInk14==='function'&&trafficInk14(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
  if(typeof drinkInk14==='function'&&drinkInk14(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
  ink.fillStyle=css(fg);ink.textAlign='center';ink.textBaseline='middle';
@@ -85,12 +91,36 @@ function label(txt,bg,fg,ratio){
  ink.restore();labelMap.needsUpdate=true;return i
 }
 const coal=0x3c464e,metal=0x9babb0,ivory=0xf6f3e8,asphalt=0x6c7179,glass=0x36596b;
+// A chunk writes directly to reusable typed scratch space. GPU buffers own
+// exact copies, never views into the next tile. Keep at most two work sets.
+const scratch15=[];
+class Stream15{
+ constructor(Type){this.buf=new Type(4096);this.length=0}
+ push(x,y,z){
+  const n=this.length,count=arguments.length;
+  if(n+count>this.buf.length){
+   let next=new this.buf.constructor(this.buf.length*2);next.set(this.buf);this.buf=next
+  }
+  this.buf[n]=x;
+  if(count>1)this.buf[n+1]=y;
+  if(count>2)this.buf[n+2]=z;
+  this.length=n+count
+ }
+ take(){return this.buf.slice(0,this.length)}
+}
 class Batch{
- constructor(){this.level12=[];this.p=[];this.c=[];this.n=[];this.uv=[];this.idx=[];this.boards14=[]}
- face(a,c,tex=-1,u=1,v=1){
+ constructor(stream=false){
+  this.boards14=[];
+  if(stream){
+   const work=this.work15=scratch15.pop()||Array.from({length:6},(_,i)=>new Stream15(i===5?Uint32Array:Float32Array));
+   for(let item of work)item.length=0;
+   [this.level12,this.p,this.c,this.n,this.uv,this.idx]=work
+  }else{this.level12=[];this.p=[];this.c=[];this.n=[];this.uv=[];this.idx=[]}
+ }
+ face(a,c,tex=-1,u=1,v=1,preSampled=false){
   let [A,B,C]=a,k=this.p.length/3,X=B[0]-A[0],Y=B[1]-A[1],Z=B[2]-A[2],x=C[0]-A[0],y=C[1]-A[1],z=C[2]-A[2],nx=Y*z-Z*y,ny=Z*x-X*z,nz=X*y-Y*x,r=sqrt(nx*nx+ny*ny+nz*nz)||1;
   const t=paint(c);for(let j=0;j<a.length;j++){
-   let p=a[j];this.level12.push(p[1]);this.p.push(p[0],p[1]+(this.offset||ground)(p[0],p[2]),p[2]);this.c.push(t.r,t.g,t.b);this.n.push(nx/r,ny/r,nz/r);
+   let p=a[j];this.level12.push(p[1]);this.p.push(p[0],p[1]+(preSampled?p[3]:(this.offset||ground)(p[0],p[2])),p[2]);this.c.push(t.r,t.g,t.b);this.n.push(nx/r,ny/r,nz/r);
    this.uv.push(tex<0?-1:512*tex+(j===1||j===2?u:0),j>1?v:0)
   }
   this.idx.push(k,k+1,k+2);if(a.length===4)this.idx.push(k,k+2,k+3)
@@ -100,6 +130,31 @@ class Batch{
    let n=Math.ceil(w/10);for(let k=0;k<n;k++){let s=w*((k+.5)/n-.5);this.box(x+s*cos(a),y,z+s*sin(a),w/n,h,d,a,c,tex)}return
   }
   let i=cos(a)*w*.5,j=sin(a)*w*.5,l=-sin(a)*d*.5,m=cos(a)*d*.5;
+  if(this.work15){
+   // The six faces of a box share four verticals. Sample DEM/structure
+   // height once per vertical and reuse the same corner arrays each time.
+   const corners=this.corners15??=Array.from({length:8},()=>[0,0,0,0]);
+   const quad=this.quad15??=new Array(4),base=this.offset||ground;
+   for(let k=0;k<4;k++){
+    const a=corners[k],b=corners[k+4],side=k===1||k===2;
+    const X=(side?x+i:x-i)+(k<2?-l:l),Z=(side?z+j:z-j)+(k<2?-m:m);
+    a[0]=b[0]=X;a[2]=b[2]=Z;a[1]=y-h/2;b[1]=a[1]+h;
+    a[3]=b[3]=base(X,Z)
+   }
+   const vh=max(1,round(h/3.45));
+   for(let k=0;k<4;k++){
+    let r=(k+1)%4;
+    quad[0]=corners[r];quad[1]=corners[k];quad[2]=corners[4+k];quad[3]=corners[4+r];
+    this.face(quad,c,tex,max(1,round((k%2?d:w)/3.3)),vh,true)
+   }
+   for(let k=0;k<4;k++)quad[k]=corners[7-k];
+   this.face(quad,c,tex>=10||tex===0?tex:-1,w/.38,d/.38,true);
+   if(y>h*.5+.15){
+    for(let k=0;k<4;k++)quad[k]=corners[k];
+    this.face(quad,c,-1,1,1,true)
+   }
+   return
+  }
   let p=[[x-i-l,y-h/2,z-j-m],[x+i-l,y-h/2,z+j-m],[x+i+l,y-h/2,z+j+m],[x-i+l,y-h/2,z-j+m]],q=p.map(([x,b,z])=>[x,b+h,z]);
   for(let k=0;k<4;k++){let r=(k+1)%4;this.face([p[r],p[k],q[k],q[r]],c,tex,max(1,round((k%2?d:w)/3.3)),max(1,round(h/3.45)))}
   this.face(q.reverse(),c,tex>=10||tex===0?tex:-1,w/.38,d/.38);if(y>h*.5+.15)this.face(p,c)
@@ -155,12 +210,13 @@ class Batch{
   let group=new T.Group();
   const mesh=(p,n,c,uv,idx,m)=>{
    if(!p.length)return;
-   const g=new T.BufferGeometry(),put=(k,v,s=3)=>g.setAttribute(k,new T.Float32BufferAttribute(v,s));
-   put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);if(n){put('normal',n);put('color',c);g.setIndex(idx)}
+   const g=new T.BufferGeometry(),put=(k,v,s=3)=>g.setAttribute(k,v instanceof Stream15?new T.BufferAttribute(v.take(),s):new T.Float32BufferAttribute(v,s));
+   put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);if(n){put('normal',n);put('color',c);g.setIndex(idx instanceof Stream15?new T.BufferAttribute(this.p.length<196608?new Uint16Array(idx.buf.subarray(0,idx.length)):idx.take(),1):idx)}
    if(!n&&m.isMeshStandardMaterial)g.computeVertexNormals();
    let a=new T.Mesh(g,m);a.castShadow=cast&&!!n;a.receiveShadow=!!n||m.isMeshStandardMaterial;group.add(a)
   }
   mesh(this.p,this.n,this.c,this.uv,this.idx,mat);
+  if(this.work15&&scratch15.length<2&&this.p.buf.length<=2097152)scratch15.push(this.work15);
   this.boards14.forEach(({p,uv,page,lamp})=>mesh(p,null,null,uv,null,signPages14[page][lamp?'luminous':'material']));
   if(this.leaves){
    let {p,c,n,uv,idx}=this.leaves;mesh(p,n,c,uv,idx,leafMat12||(leafMat12=leafSprays12()))

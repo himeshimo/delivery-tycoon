@@ -1,3 +1,12 @@
+# REAL CITY 十勝版　0.1.5 引き継ぎ
+
+正本は [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の `real-city-tokachi/`。ユーザー受入待ち。通常開発は [AGENTS.md](AGENTS.md) に従い、他室・main・承認タグ・公開設定には触れない。
+
+- 前版0.1.4は `adc743b7285c7c1d54587c0457d5cafde48a42ac`。ローカルの版別ZIPと単体HTMLを維持。比較の `before.html` は旧HTMLと同一。SHA-256 は順に `953ee3189b0020593605625b7b8815d0843bb436c452df25914ef4ed7745bd33`、`586565d1d2957f48ee97c3914bfd6bef4be4b09d44f33d347a6f6725f1a2db51`。
+- [ビルド](README.md)・[実測と回帰](検証0.1.5.md)・[素材台帳](ASSETS.md)。従来ID 0〜48に続き、49〜53が橋、54〜58が駅、59〜61が住宅と商業、62・63が国道。画面の番号はID＋1。駅のホーム高さは `view.js` の近接カメラと同時に確認する。
+- 測地入力は旧版のまま。`sites15.js` の既存道路の表示補正と店舗名照合、`bridges15.js` の専用桁と高さ、`concourse15.js` の駅軸と開口、`avenue15.js` の道路端・札内の駐車列を個別に管理。素材番号11と12のコンクリート、24の砕石が追加画像を使う。`geometry.js` の作業バッファは確定時に専用配列へコピーし、以後同じバッチを編集しない。
+- 旧版の試験値は当時のコミットを参照。画像・動画・個人ファイル・検証用ブラウザは登録しない。[次の確認](BACKLOG.md) を参照。
+
 # REAL CITY 十勝版　0.1.4 引き継ぎ
 
 正本は `dev/tokachi` の `real-city-tokachi/`。受入確認待ち。共通管理手順は [AGENTS.md](AGENTS.md)。0.1.3は `24bb424e95d53be219c50f2d93c0fc389a38851b`、版別ZIPと単体HTMLを保全。未承認版をmainに統合しない。

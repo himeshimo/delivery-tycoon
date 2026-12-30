@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
 const out=process.env.OUT||'test.html';
-const chosen=[46,24,44,45,47,48,41,23,2,34,33,22,3,12,13,35,21,6,1,37,38,0,42,28];
+const chosen=[49,50,51,52,53,54,55,56,57,58,0,28,59,37,60,44,45,47,61,3,12,13,62,63];
 (async()=>{
  fs.mkdirSync('views',{recursive:true});
  let b=await chromium.launch({channel:'msedge',headless:true});
@@ -20,14 +20,23 @@ const chosen=[46,24,44,45,47,48,41,23,2,34,33,22,3,12,13,35,21,6,1,37,38,0,42,28
  for(const idx of chosen){
   for(const mode of ['a','d','c']){
    let name=tag+'-'+idx+mode,pose=buttons[idx][mode==='a'?2:3];
-   let rec=await p.evaluate(({tag,mode,point,idx})=>{
+   const match=tag==='pre'?list.find(v=>v.idx===idx&&v.mode===mode).eye:null;
+   let rec=await p.evaluate(({tag,mode,point,idx,match})=>{
     let air=mode==='a';S.cab=mode==='c';
     Object.assign(S,{air,area:tag==='post'?idx:0,drive:false,run:false});
     pose(...point);
     fullRender=true;refresh(true);draw();
+    // Hold the same world-space eye even where the new deck or the
+    // platform changes its height. Never modify the archived build.
+    const surfaceDelta=match?camera.position.y-match[1]:0;
+    if(Math.abs(surfaceDelta)>1e-7){
+     camera.position.y=match[1];sky.position.copy(camera.position);
+     renderer.render(scene,camera);
+     if(S.cab)(drawCab12||(drawCab12=driverRig12()))()
+    }
     const eye=camera.position.toArray(),target=camera.getWorldDirection(new T.Vector3()).toArray();
-    return {eye,target,fov:camera.fov,gl:renderer.getContext().getError(),triangles:renderer.info.render.triangles}
-   },{tag,mode,point:pose,idx});
+    return {eye,surfaceDelta,target,fov:camera.fov,gl:renderer.getContext().getError(),triangles:renderer.info.render.triangles}
+   },{tag,mode,point:pose,idx,match});
    if(tag==='pre'){
     let post=list.find(x=>x.mode===mode&&x.idx===idx&&x.tag==='post');
     assert.deepEqual(post.eye,rec.eye);assert.deepEqual(post.target,rec.target);assert.equal(post.fov,rec.fov)

@@ -25,6 +25,7 @@ function plinth(x,z,q){
  return [max(mid,high-.14),low,high]
 }
 function building(g,x,z,w,d,code,f,idx,lod){
+ if(idx===98202||idx===52670)return; // dedicated gazebo and covered pedestrian link
  if(lod===2&&(w*d<145||code>=3111)||lod===1&&w*d<25)return;
  let q=unpack(f),N=q.length,area=0,L=0,A,B;
  if(N<3)return;
@@ -52,6 +53,8 @@ function building(g,x,z,w,d,code,f,idx,lod){
  let street14=downtown14?frontage12(q,dir):null;
  if(front)front.F=local(g,front.u,front.v,front.a);
  if(hero&&idx%6===2)c=0x63737b;
+ const custom15=hok&&!garage&&home&&idx>=0&&area>40;
+ if(custom15)roof=sites15.style(idx)[0];
  if(hotel){c=idx===74510?0xb17e62:idx===74454?0xf2eee3:c;tex=idx===74510?13:-1}
  const rigid=()=>H;
  if(lod===2){g.offset=rigid;g.box(x,(h+lo-H-.29)/2,z,L,h+H-lo+.29,area/L,angle,c);g.offset=null;return}
@@ -121,8 +124,9 @@ function building(g,x,z,w,d,code,f,idx,lod){
    if(use==='edu')for(let k=1;k<floors;k++)U.box(0,k*3.42+.36,.1,l,.56,.25,0xb18364)
   }
  }
- g.poly(q,h,roof);
- let pitched=home&&N<=6&&area>40&&L>6&&abs(area/L-hypot(x-(A[0]+B[0])/2,z-(A[1]+B[1])/2)*2)<1.8&&rnd()<.62;
+ const cap15=custom15&&sites15.shed(g,q,h,angle,c,idx,lod);
+ if(!cap15)g.poly(q,h,roof);
+ let pitched=!cap15&&home&&N<=6&&area>40&&L>6&&abs(area/L-hypot(x-(A[0]+B[0])/2,z-(A[1]+B[1])/2)*2)<1.8&&rnd()<.62;
  if(pitched){
   let half=area/L*.5,mid=local(g,x,z,angle),ht=1.08+half*.19,skew=pick([0,0,-.47,.38]);
   let at=(a,b,H)=>{let [u,v]=mid.point(a,b);return [u,H,v]};
@@ -134,7 +138,7 @@ function building(g,x,z,w,d,code,f,idx,lod){
   }
  }
  if(!lod){
-  if(!garage&&!pitched){
+  if(!garage&&!pitched&&!cap15){
    g.box(x,h+.48,z,min(w*.25,home?1.05:5),.97,min(d*.3,home?.89:3.2),angle,home?0x74716b:0xa39c90);
    if(!home&&area>155)for(let k=-1;k<=1;k++)g.box(x+k*2.3,h+.63,z+3.1,1.9,1.26,1.45,angle,0xc6cbca)
   }

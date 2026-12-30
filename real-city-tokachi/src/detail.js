@@ -1,11 +1,12 @@
 function mallDetails(g,F,m){
  let [x,z,w,d,h,a,n,bg,fg]=m,v=d*.5,L=local(g,...F.point(0,v),a);
  if(n.startsWith('フレスポ')){
-  L.box(0,10,.1,w,7.5,.58,0xe6dec9);
-  for(let j=-77;j<=77;j+=8){
+  L.box(26.9,10,.1,95.2,7.5,.58,0xe6dec9);
+  for(let j=-18;j<=70;j+=7.78){
    L.box(j,9.8,.4,4.7,5.4,.24,0x965f45);L.box(j,9,.56,4.13,2.9,.16,0xc8dcdf,7)
   }
   for(let s of [-1,1]){
+   if(s<0)L.box(-27,7.4,-1.31,13,14.8,3.55,0x3a645c);
    L.box(s*27,7.4,1.39,13,14.8,4.73,0x3a645c);
    L.box(s*27,6.46,3.87,10.4,11.9,.42,ivory,6);
    L.box(s*27,4.36,5.1,15,.53,4.91,ivory);
@@ -62,21 +63,69 @@ function mallDetails(g,F,m){
  for(let j of [-1,1])L.box(j*4,.23,2.56,1.1,.45,.45,0x70834e)
 }
 function parkDetails(g){
- let P=local(g,3025,288,-.096);
- for(let i of [-1,1]){
-  for(let k=-6;k<=6;k++)if(abs(k)>1){
-   let u=k*6.85;
-   P.box(u,.41,i*50,5.96,.76,1.4,0x6a8b44);
-   if(k%2===0)tree(g,...P.point(u+1,i*46),6+2*rnd(),0,true)
+ // Satsunai Nishi park. The open centre sits east of the play area.
+ // The surveyed OSM loop and five links match the GSI image. Surface only
+ // these paths. A second rounded loop cuts through the park building.
+ const pathIds=new Set([558039192,558039193,558039194,558039200,558039203,558039209]);
+ for(const road of OSM.roads){
+  if(!pathIds.has(road[0]))continue;
+  const points=unpack(road[7]);
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i];
+   g.line(...a,...b,road[2]+.24,.078,0x897e61);
+   g.line(...a,...b,road[2],.088,0xbfa983);
+   g.disc(...a,.088,road[2]/2,0xbfa983,10)
   }
  }
- for(let u of [-35,-12,23,38]){
-  P.box(u,2.45,52,.105,4.9,.12,coal);P.box(u,5,52,.45,.39,.45,ivory);
-  P.box(u+3,.43,48,2.21,.2,.65,0x825941);P.box(u+3,.85,47.7,2.21,.55,.11,0x905f40)
+ g.line(3056,252.1,3064.1,242.9,2.2,.085,0xbfa983);
+ g.poly([[2974,270],[2991,268],[2984,294],[2978,299]],.056,0xc7b488);
+ g.poly([[2973,244],[3015,240],[3005,255],[2975,259]],.056,0xd2b890);
+ g.disc(2983,339,.081,5.8,0xcdad79,23);
+ const arbor=local(g,3064.1,242.9,.647);
+ const eaves=(u,v)=>{let [x,z]=arbor.point(u,v);return [x,2.82,z]};
+ const base=[[-2.61,-2.61],[-2.61,2.61],[2.61,2.61],[2.61,-2.61]];
+ g.disc(3064.1,242.9,.137,3.83,0xc2bfaf,16);
+ for(let i=0;i<4;i++){
+  let [u,v]=base[i];
+  g.face([eaves(u,v),eaves(...base[(i+1)%4]),[3064.1,4.31,242.9]],i%2?0x384c53:0x405958,14);
+  arbor.box(u*.763,1.424,v*.763,.215,2.847,.214,0x5b4230);
+  arbor.box(u*.59,.41,v*.49,.15,.57,.16,0x373a35);
  }
- for(let k=-2;k<=2;k++){
-  let u=k*2;
-  P.line(u,43,u,49,.7,.068,0xe7c88e)
+ for(let i of [-1,1]){
+  arbor.box(0,.682,1.29*i,3.52,.16,.56,0x805438);
+  arbor.box(0,2.73,i*2.54,5.21,.22,.14,0x41362f);
+  arbor.box(i*2.54,2.73,0,.16,.22,5.21,0x41362f)
+ }
+ let P=local(g,3025,288,-.096);
+ for(let u=-45;u<=47;u+=6){
+  if(u<0||u>16)tree(g,...P.point(u,-49),4+rnd()*3.7);
+  if(abs(u+5)>4&&u>-21)tree(g,...P.point(50,u),5+rnd()*4.4);
+  if(u>-13&&u<42)tree(g,...P.point(-47,u),6+rnd()*4.5);
+  if(u>4&&u<46)hedge12(g,P,u,50.1,5.5,.92);
+  if(u>10&&u<45)tree(g,...P.point(u,47.9),5.1+rnd()*3.2)
+ }
+ for(let u of [-34,-14,15,39]){
+  P.box(u,2.45,52,.105,4.9,.12,coal);P.box(u,5,52,.45,.39,.45,ivory);
+  P.box(u+3,.43,45,2.21,.2,.65,0x825941);P.box(u+3,.85,44.7,2.21,.55,.11,0x905f40)
+ }
+ let south=local(g,3024,351.7,-.097);
+ const front=local(g,3046.8,355.86,-.097);
+ g.line(...front.point(-3.65,0),...front.point(3.36,0),4.16,.067,0xafafac,11);
+ front.line(0,-1.97,0,1.97,.032,.078,0x686a63);
+ for(let s of [-1,1]){
+  front.box(3.4,.132,1.02*s,.19,.153,.71,0xa2a6a3);
+  front.box(-3.31,.113,1.91*s,.29,.139,.27,0x66685b)
+ }
+ for(let j=-50;j<50;j+=2){
+  for(let side of [-1,1]){
+   const k=side*3.15;
+   if(overRoad(...south.point(j,k),-.25))continue;
+   south.line(j,k,j+1.98,k,.315,.079,0xa4a29a);
+   if(j%10===0){
+    south.line(j+.04,k,j+.8,k,.274,.086,0x384042);
+    for(let f=0;f<=7;f++)south.line(j+.073+f*.095,k-.131,j+.073+f*.095,k+.131,.034,.089,0x909793)
+   }else south.line(j,k,j+.025,k,.31,.084,0x535655)
+  }
  }
 }
 // Northern stair access below Hakurindai station, and a single side platform.

@@ -1,31 +1,42 @@
 const airportOutline=unpack(OSM.airport);
 const malls=[
  // x z frontage depth height azimuth storefront brand colours
- [-217,3499,71,43,10,-1.666,'EDION',0x17487d,0xff932e],
+ [-220.5,3498.7,72,44.5,10,-1.6698,'EDION',0x17487d,0xff932e],
  [-207,3550,24,36,7.9,-1.666,'ツルハドラッグ',0xd62932,ivory],
  [-204,3579,27,38,8.3,-1.666,'UNI\nQLO',0xd91622,0xffffff],
  [-197,3608,23,33,7,-1.666,'SHOE PLAZA',0xb72b33,ivory],
  [-153,3660,39.7,84,9,pi-.096,'2nd STREET',0x263746,0xf4f4ed],
- [-109,3654,43,85,11,pi-.096,'ニトリ',0x049d91,ivory],
- [-16,3648,134,94,9.3,pi-.096,'DCM',0xe7602b,ivory],
- [8,3473,43,43,8.3,-.096,'GU',0x2255a8,0xffe548],
+ [-108.3,3653.3,45.4,87,11,pi-.099,'ニトリ',0x049d91,ivory],
+ [-16.4,3645.6,134.9,94.3,9.3,pi-.1,'DCM',0xe7602b,ivory],
+ [9.3,3471.5,42.6,45.3,8.3,-.099,'GU',0x2255a8,0xffe548],
  [-59,3454,26,15,6,-.096,'パソコン工房',0x314969,ivory],
  [-98,3456,17,13,5,-.096,'プラージュ',0xe5883e,ivory],
- [-158,3347,161,128,13,-1.645,'フレスポ スズランプラザ',0x418e56,ivory],
- [-13,3280,99,54,10,pi/2-.096,'SPORTS DEPO',0x1d589b,ivory],
+ [-155.38,3345.29,149,116,13,-1.6698,'フレスポ スズランプラザ',0x418e56,ivory],
+ [-13.5,3278.9,101.7,55.9,10,pi/2-.099,'SPORTS DEPO',0x1d589b,ivory],
  [72,3244,78,73,6,-.096,'',0x808584,ivory],
  [205,3598,104,77,10,-1.662,'ヤマダデンキ',0x214594,ivory],
  [-287,3315,71,66,10,-.08,'スズランボウル',0x993035,ivory],
- [-3125,-1083,64,58,8.7,-.088,'フクハラ',0x008b56,ivory],
- [-3082,-1097,29,39,7,-.088,'ツルハドラッグ',0xdd2831,ivory],
- [-3051,-1102,27,39,7.8,-.088,'UNI\nQLO',0xd91622,0xffffff],
+ [-3129.6,-1093.2,61.9,39,8.7,-.105,'フクハラ',0x008b56,ivory],
+ [-3082.9,-1098.1,31.9,39,7,-.105,'ツルハドラッグ',0xdd2831,ivory],
+ [-3052,-1101.4,29.9,39,7.8,-.105,'UNI\nQLO',0xd91622,0xffffff],
  [-3073,-900,70,78,10.5,-1.669,'ケーズデンキ',0xd5272e,ivory],
- [-3030,-1040,15,9,4,-.09,'Seicomart',0xdf721c,ivory],
+ [-3030.7,-1036.1,25.6,11.5,4,-.097,'Seicomart',0xdf721c,ivory],
  [3540,260,29,39,7,pi-.092,'Seria',0x77a530,ivory],
  [3407,177,82,58,9.5,pi-.092,'DCM',0xe56e28,ivory],
  [3497,275,51,56,9,pi-.092,'ダイイチ',0xd72f2b,ivory],
  [3436,218,33,34,7,-1.666,'ツルハドラッグ',0xd62932,ivory]
 ];
+// Surveyed centroids differ from the original shop-directory point. Keep
+// matching exact for unrelated POIs and restrict the larger offsets by name.
+const parcel15=new Map([
+ ['エディオン 帯広本店',0],['DCM 稲田店',6],['フレスポスズランプラザ',10],
+ ['ぴあざフクハラ 西18条店',15],['セイコーマート 柏林台駅前店',19]
+]);
+function mallMatch15(m){
+ let lot=malls[parcel15.get(m.name)];
+ if(lot&&hypot(lot[0]-m.x,lot[1]-m.z)<12.6)return lot;
+ return malls.find(t=>t[6]&&hypot(t[0]-m.x,t[1]-m.z)<2.2)
+}
 function skip(x,z,w,d){
  if(hypot(x-4491.95,z-754.7)<2||hypot(x-4525.65,z-735.05)<2||hypot(x-4536.8,z-751.5)<5||hypot(x+6066,z+409.4)<6||hypot(x+6059.1,z+406.7)<3)return true;
  if(z>18000&&inside(x,z,airportOutline))return true;
@@ -42,13 +53,21 @@ function mall(g,m){
  if(!name){t.line(-w/2,0,w/2,0,d,.026,0xbab4a9);return}
  const red=name.startsWith('UNI'),square=red||name==='GU',fresh=name.startsWith('フレスポ'),electric=/ケーズデンキ|エディオン|EDION|ヤマダ/.test(name);
  const c=square?0xf2f0ed:fresh?0xe7ddca:name==='ニトリ'?0xe0e4de:electric?0xf1e8e3:pick([0xe8e5d9,0xdcdcd7,0xf1efe7,0xc9c7bd]);
- t.box(0,h*.5-.55,0,w,h+1.1,d,c,square?10:14);t.box(0,h+.12,0,w+.45,.32,d+.45,0x899195);
- t.box(0,h-.2,0,w+.22,.42,d+.22,c);
- for(let j=-w/2+2;j<w/2;j+=4.1)t.box(j,h/2,y+.035,.085,h,.08,0x999d9a);
- for(let j=-w/2+5;j<w/2-1;j+=9.5){
-   t.box(j,h+.72,-d*.28,3.7,1.17,2.85,0x8e989c);
-   t.box(j,h+1.34,-d*.28,3.74,.08,2.93,0xbac3c6);
-   for(let s of [-1,1])t.box(j+s*1.2,h+.71,-d*.28+1.46,.87,.87,.08,0x485259);
+ if(fresh)sites15.deck(g,c);
+ else{
+  t.box(0,h*.5-.55,0,w,h+1.1,d,c,square?10:14);t.box(0,h+.12,0,w+.45,.32,d+.45,0x899195);
+  t.box(0,h-.2,0,w+.22,.42,d+.22,c);
+  for(let j=-w/2+2;j<w/2;j+=4.1)t.box(j,h/2,y+.035,.085,h,.08,0x999d9a);
+  for(let j=-w/2+5;j<w/2-1;j+=9.5){
+    t.box(j,h+.72,-d*.28,3.7,1.17,2.85,0x8e989c);
+    t.box(j,h+1.34,-d*.28,3.74,.08,2.93,0xbac3c6);
+    for(let s of [-1,1])t.box(j+s*1.2,h+.71,-d*.28+1.46,.87,.87,.08,0x485259);
+  }
+ }
+ if(name==='EDION'){
+  t.box(0,5.9,y+3.5,23.6,3.1,7,0x1e4e7d,10);
+  for(const side of [-1,1])t.box(side*11.2,2.28,y+6.62,.57,4.56,.57,0xf1e8e3);
+  t.sign(0,5.94,y+7.03,11.1,2.51,name,bg,fg)
  }
  let H=min(4.5,h*.49),sill=H-.13;
  const L=local(g,...t.point(0,y),a);
@@ -109,9 +128,10 @@ function mall(g,m){
   t.sign(35,7.18,y+.53,31,3.26,'ホームセンター',0x344c41);
   t.sign(-34,7.18,y+.53,23,3.26,'資材館',0x4e554f)
  }
- if(w>135){t.sign(-47,8.7,y+.72,24,4,'ダイイチ',0xe35131);t.sign(48,8.7,y+.72,26,4,'SUZURAN PLAZA',0x25726a)}
+ if(w>135){t.sign(-47,5.62,y+.72,21,1.67,'ダイイチ',0xe35131);t.sign(48,8.7,y+.72,26,4,'SUZURAN PLAZA',0x25726a)}
  for(let s of [-1,1]){
   let l=local(g,...t.point(s*w*.5,0),a-s*pi/2);
+  if(fresh&&s<0)continue;
   l.box(0,h*.52,.09,d,.52,.18,bg);
   l.box(0,h*.75,.1,min(d*.7,bw)+.17,bh*.74+.16,.191,coal);
   l.sign(0,h*.75,.221,min(d*.7,bw),bh*.74,name,bg,fg)
@@ -126,7 +146,7 @@ const shopFurniture12=[
  ...inadaBorders12,
  ...kashiLighting12.map(([u,v])=>local(null,-3073,-1000,-.097).point(u,v)),
  [158,3034.65],[160.7,3033],[189,3060],[-20.3,3165.5],[-48,3172],[-8,3176],
- [-3022,-955],[-3033,-1029],[-178.5,3464],[38,3522],[-83,3419],[-174,3570]
+ [-3022,-955],[-3033,-1024.8],[-178.5,3464],[38,3522],[-83,3419],[-174,3570]
 ];
 function parkingRow(g,x,z,a,n,occ=.45){
  const L=local(g,x,z,a),p=2.61;
@@ -228,8 +248,8 @@ function frespo(g){
   lot.box(i,1.08,48.91,.092,2.17,.089,metal);lot.box(i,1.99,48.91,1.07,1.04,.142,0x15658b);
   lot.sign(i,2,48.82,1.04,1.01,'P',0x15658b,ivory,true)
  }
- let north=local(g,-81,3348,a);
- for(let i=0;i<3;i++)parkingRow(g,...north.point(0,12+i*16),a,32,.53);
+ sites15.walkway(g);
+
  for(let j=0;j<2;j++)parkingRow(g,-242+j*17,3689,a-pi/2,18,.25);
  board(g,-178.5,3464,a+pi,8,7,'フレスポ 帯広稲田',0x267849);
  board(g,38,3522,a-pi/2,7,8,'Frespo  P',0x29795b);
@@ -259,7 +279,7 @@ function hakurindaiApproach13(g,F){
   g.line(...F.point(j,-10.03),...F.point(j+6,-10.03),5.71,.152,0x777b7b,0);
   if(j<-16||j>1)F.line(j,-12.37,j+5.82,-12.37,.091,.166,0xefe9dd)
  }
- for(let j=-15;j<-8;j+=.91)F.line(j,-12.82,j,-7.32,.424,.181,ivory);
+ for(let j=-10.7;j<-3.4;j+=.91)F.line(j,-12.82,j,-7.32,.424,.181,ivory);
  for(let j=-12;j<-9;j+=.275)F.box(j,.29,-6.78,.249,.043,.454,0xdba42f);
  for(let j of [-16.5,5,17]){
   for(let k of [-1,1]){
@@ -305,6 +325,7 @@ function kashi(g){
   F.sign(0,9.76,v+s*.205,12.9,1.76,'JR   柏 林 台 駅',0xeef0ed,0x006536,s<0);
   F.sign(0,8.56,v+s*.205,10,.64,'HAKURINDAI STATION',0xeff1ed,0x32423e,s<0)
  }
+ sites15.kashi(g,F);
  hakurindaiDetails(g,F);parkingRow(g,-2801,-1025,1.48,6,.41);
  hakurindaiApproach13(g,F);
  F.box(-9,.14,-3.2,41,.26,5,0xb6b5b2);
@@ -312,11 +333,11 @@ function kashi(g){
   g.line(...F.point(j,-9.61),...F.point(j+7,-9.61),17.9,.083,0xb5b4ae,11);
   g.line(...F.point(j,-20.4),...F.point(j+7,-20.4),5.3,.089,0xa4ad82)
  }
- for(let j=-53;j<56;j+=12)if(abs(j)>13){
+ for(let j=-53;j<56;j+=12)if(abs(j)>15.5){
    F.box(j,.3,-14.2,9,.46,2.4,0x94958f);F.box(j,.64,-14.2,8.97,.41,2.37,0x516a38);
    for(let v of [-14.98,-14.18,-13.4])hedge12(g,F,j,v,8.6,1.19)
  }
- for(let j=-15;j<-8;j+=.91)F.line(j,-16.8,j,-12.9,.43,.137,ivory);
+ for(let j=-10.7;j<-3.4;j+=.91)F.line(j,-16.8,j,-12.9,.43,.137,ivory);
  for(let i=0;i<3;i++)g.car(-3040+i*8,-1014.3-i*.74,-pi/2-.09);
  g.car(-2890,-1027.7,-pi/2-.09);g.car(-2938,-1023.6,-pi/2-.09);
  F.box(9,2.55,-2.12,12,.24,3.66,0x658086,14);
@@ -336,30 +357,14 @@ function kashi(g){
  // The K's lot opens off the east access road, not directly onto National Route 38.
  for(let s of [-1,1])parkingRow(g,...lot.point(45.1,s>0?62:116.81),a+s*pi*.5,21,.43);
  for(let j=0;j<5;j++)lot.box(51+j*4.7,.41,42.7,4.53,.65,.36,0xbab9b1,11);
- board(g,-3033,-1029,-.09,5,8,'ぴあざ フクハラ',0x008b56);
+ board(g,-3033,-1024.8,-.09,5,8,'ぴあざ フクハラ',0x008b56);
  for(let j=0;j<6;j++){let [x,z]=F.point(31+j*5,-11);tree(g,x,z,4+rnd()*2)}
 }
 function hokuei(g){
  for(let m of malls.slice(20))mall(g,m);
  cornerGarden13(g);
  parkDetails(g);streets(g,1);additionalLots(g);
- let P=local(g,3025,288,-.096),sand=0xd2b785,green=0x366952;
- for(let j=0;j<54;j++){
-  let a=j*tau/54,b=a+tau/54;
-  P.line(42*cos(a),43*sin(a),42*cos(b),43*sin(b),2.5,.058,0xcbb592);
-  if(j%3===0)tree(g,...P.point(48*cos(a),49*sin(a)),6+rnd()*5)
- }
- for(let j of [-1,1]){
-  P.line(j*55,0,j*41,0,2.6,.058,sand);P.line(0,j*51,0,j*42,2.6,.058,sand);
-  for(let v=-50;v<=49;v+=6){
-   if(abs(v)>6)tree(g,...P.point(v,j*51),4+rnd()*4);
-   if(abs(v)>6&&v<39)tree(g,...P.point(j*51,v),5+rnd()*5)
-  }
- }
- for(let i=-53;i<53;i+=2.5){
-  if(abs(i)>6)P.box(i,.53,54,.13,1.1,.13,0x53645c)
- }
- for(let i of [-1,1])for(let y of [.34,.87])P.box(30*i,y,54,47,.085,.088,green);
+ let sand=0xd2b785,green=0x366952;
  function play(x,z,s){
   let T=local(g,x,z,-.096);g.disc(x,z,.061,s*5.9,sand,22);
   for(let j of [-1,1])for(let k of [-1,1])T.box(j*s,.97,k*s,.145,2,.145,0x972f24);
@@ -369,23 +374,18 @@ function hokuei(g){
   T.box(0,2.58,-4,2.9,.15,.16,0x27949b);
   for(let i of [-.6,.6]){T.box(i,.53,-4,.66,.1,.36,0xf4b62a);for(let j of [-.29,.29])T.box(i+j,1.55,-4,.04,2.1,.035,metal)}
  }
- play(3055,319,1);play(2815,466,.86);
- for(let [x,z] of [[2993,313],[2809,479]]){
+ play(2982,278,1);play(2815,466,.86);
+ for(let [x,z] of [[2809,479]]){
   g.box(x,2.9,z,5.5,.37,5.46,-.095,green);for(let u of [-1,1])for(let v of [-1,1])g.pole(x+2*u,z+2*v,.1,2.8,.14,0x775743);
   g.box(x,.51,z,3.2,.36,.58,-.096,0x905e3b)
  }
- for(let [x,z,t] of [[3021,342,'札内西公園'],[2818,486,'北栄せせらぎ公園'],[2951,341,'札内さかえ保育所']]){
+ for(let [x,z,t] of [[3012,343,'札内西公園'],[2818,486,'北栄せせらぎ公園'],[2951,341,'札内さかえ保育所']]){
   let T=local(g,x,z,-.096);for(let j of [-1,1])T.box(j*1.69,.88,0,.16,1.79,.22,coal);
   T.box(0,1.54,0,3.82,1.11,.3,green);T.sign(0,1.54,.165,3.77,1.06,t,green)
  }
  for(let [x,z] of [[2973,356],[3013,353],[3052,349],[3093,345],[3080,223],[2997,231]]){
   let F=local(g,x,z,-.096);for(let j=-2;j<=2;j++)F.line(3.7,j*.92,6.25,j*.92,.38,.116,ivory);
   F.box(-4.1,1.5,3.64,.1,3,.11,metal);F.box(-4.1,2.38,3.64,.68,.6,.12,0xa73128);F.sign(-4.1,2.38,3.72,.67,.59,'止まれ',0xb5362c)
- }
- let verge=local(g,3024,351.7,-.097);
- for(let j=-49;j<51;j+=8){
-   if(abs(j+3)<6)continue;
-   hedge12(g,verge,j,-8.1,5.7,.89)
  }
  let utilities=local(g,3025,351.6,-.096);
  let anchors=[-63,-33,-5,29,54];
@@ -406,7 +406,7 @@ function hokuei(g){
    for(let i=0;i<9;i++)g.face([pt(i/9,7.43),pt((i+1)/9,7.43),pt((i+1)/9,7.466),pt(i/9,7.466)],0x262b30)
   }
  }
- for(let j=0;j<4;j++)parkingRow(g,3370+16*j,68,pi/2-.095,24,.45);
+ satMall15(g);
  board(g,3441,89,pi+.59,6,7,'札内ショッピングモール',0x2c7665);
 }
 function stationExtra(g){

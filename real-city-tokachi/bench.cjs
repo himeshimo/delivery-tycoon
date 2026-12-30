@@ -87,7 +87,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
   let poses=[];for(let i of [0,1,2,3,4,7,8,11,12,13,14,15,16,18,19,20,21,22])poses.push(stops[i]);
   return {l,poses,total:signs.size,labels:Array.from(signs.keys(),s=>s.split('|')[0])}
  });
- assert.equal(results.stops.l.length,49);
+ assert.equal(results.stops.l.length,64);
  assert(results.reports.every(r=>r.gl===0&&r.triangles>0)&&!errors.length&&!net.length);
  fs.writeFileSync('bench.json',JSON.stringify(results,null,2));console.log('gpu',results.stats.gpu,'errors',errors,net,results.stops.total);
  }finally{await b.close()}

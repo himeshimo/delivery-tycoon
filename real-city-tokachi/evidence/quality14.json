@@ -2,84 +2,84 @@
   "views": [
     {
       "n": 46,
-      "panels": 6,
-      "screens": 2,
-      "labels": 363,
+      "panels": 7,
+      "screens": 1,
+      "labels": 390,
       "error": 0
     },
     {
       "n": 24,
-      "panels": 6,
-      "screens": 2,
-      "labels": 363,
+      "panels": 7,
+      "screens": 1,
+      "labels": 390,
       "error": 0
     },
     {
       "n": 47,
       "panels": 3,
-      "screens": 2,
-      "labels": 437,
+      "screens": 1,
+      "labels": 457,
       "error": 0
     },
     {
       "n": 45,
       "panels": 3,
-      "screens": 2,
-      "labels": 438,
+      "screens": 1,
+      "labels": 458,
       "error": 0
     },
     {
       "n": 48,
-      "panels": 5,
-      "screens": 2,
-      "labels": 522,
+      "panels": 4,
+      "screens": 1,
+      "labels": 526,
       "error": 0
     },
     {
       "n": 44,
       "panels": 3,
-      "screens": 2,
-      "labels": 522,
+      "screens": 1,
+      "labels": 526,
       "error": 0
     },
     {
       "n": 1,
-      "panels": 5,
+      "panels": 4,
       "screens": 0,
-      "labels": 522,
+      "labels": 526,
       "error": 0
     },
     {
       "n": 37,
-      "panels": 5,
+      "panels": 4,
       "screens": 0,
-      "labels": 522,
+      "labels": 526,
       "error": 0
     },
     {
       "n": 3,
-      "panels": 7,
+      "panels": 6,
       "screens": 1,
-      "labels": 691,
+      "labels": 680,
       "error": 0
     },
     {
       "n": 0,
-      "panels": 5,
-      "screens": 2,
-      "labels": 691,
+      "panels": 6,
+      "screens": 1,
+      "labels": 680,
       "error": 0
     },
     {
       "n": 46,
-      "panels": 6,
-      "screens": 2,
-      "labels": 691,
+      "panels": 7,
+      "screens": 1,
+      "labels": 680,
       "error": 0
     }
   ],
   "missing": [],
-  "count": 691,
+  "count": 680,
   "stable": true,
   "materials": [
     "apartment",
@@ -104,7 +104,7 @@
     1536,
     1536
   ],
-  "afterStress": 826,
+  "afterStress": 815,
   "pages": 13,
   "unchangedIndex": true,
   "lite": true,

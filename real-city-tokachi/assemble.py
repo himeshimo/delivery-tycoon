@@ -14,11 +14,14 @@ def encoded(name):
  return base64.b64encode((src/'fleet'/name).read_bytes()).decode('ascii')
 fleet={'body':encoded('cars.bin'),'maps':[encoded(name) for name in ('cars.jpg','cars-look.jpg','cars-shade.jpg')]}
 js+=inline('const FLEET_DATA='+json.dumps(fleet)+';')
-for s in ['contact','surfaces','objects','geometry','junction','traffic14','terrain','fleet','world','rail011','districts','stations011','clearance','streets','hokuei','facades14','urban','detail','retail14','stores','obihiro','airport','cabin','view','finder','ui']:
+stone=[base64.b64encode((src/'materials15'/(name+'.jpg')).read_bytes()).decode('ascii')
+       for name in ('concrete','concrete-normal','ballast','ballast-normal')]
+js+=inline('const STONE15='+json.dumps(stone)+';')
+for s in ['contact','surfaces','objects','geometry','junction','traffic14','avenue15','terrain','fleet','world','rail011','bridges15','sites15','districts','stations011','clearance','streets','hokuei','facades14','urban','detail','retail14','stores','obihiro','concourse15','airport','cabin','view','finder','ui']:
  if (src/(s+'.js')).exists():js+=inline(read(s+'.js'))
  elif 'final' in sys.argv:raise ValueError(s)
  elif s=='rail011':js+=inline('const rail011=()=>{},bridge011=()=>false,roadElevation=ground;')
  elif s=='stores':js+=inline('const extraSkip=()=>false')
-out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.1.4.html' if 'final'in sys.argv else 'test.html'))
+out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.1.5.html' if 'final'in sys.argv else 'test.html'))
 out.write_bytes(html.replace('<!--scripts-->',js).replace('\n','\r\n').encode('utf8'))
 print(out,out.stat().st_size)

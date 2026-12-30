@@ -331,7 +331,7 @@ const structure011=(()=>{
             }
           }
         }else if(h>.5) L.box(m,-.34-h*.5,0,len+.05,h+.23,3.52,0x938f7e);
-        L.box(m,-.362,0,len+.063,.32,3.23,mainBridge?0x5c676d:yard?0x716a60:0x746d64);
+          L.box(m,-.362,0,len+.063,.32,3.23,mainBridge?0x5c676d:yard?0x716a60:0x746d64,24);
         for(const s of [-1,1]){
           if(!lod)L.box(m,-.074,s*.5335,len+.092,.139,.083,0x774f38);
           L.box(m,-.019,s*.5335,len+.092,.045,.093,0xc2c3bd);
@@ -390,13 +390,21 @@ const structure011=(()=>{
 })();
 function rail011(g,a,b,e,id,lod){return structure011.rail(g,a,b,e,id,lod)}
 function bridge011(g,a,b,r,lod){
+  // The two full-span models share a single cross-section between carriageways.
+  if(typeof bridges15!=='undefined'&&bridges15.ids.has(r[0]))return true;
   if(r[0]===1371948639||r[0]===1371948640){
     if(r[0]===1371948640&&abs(a[0]-77)<.001&&abs(a[1]-117.3)<.001)nishi3Street12(g,lod);
     return true;
   }
   return structure011.elevatedRoad(g,a,b,r,lod)
 }
-function roadElevation(x,z,id){return structure011.roadH(x,z,id)}
+function roadElevation(x,z,id){
+  if(z< -290&&typeof bridges15!=='undefined'){
+    const h=bridges15.elevation(x,z,id);
+    if(h!==undefined)return h
+  }
+  return structure011.roadH(x,z,id)
+}
 function railElevation(x,z,id){return structure011.railH(x,z,id)}
 
 // 0.1.2. One continuous deck under the actual adjacent track centrelines.

@@ -140,6 +140,17 @@ function signal(green){
  parts.push(
    tube([-.01,6.31,.07],[X*.54,6.215,.07],.012,'#454846',6),
    tube([X*.54,6.215,.07],[X,6.31,.07],.012,'#454846',6));
+ // Retaining bands, rear hinges and a service loop at the vertical socket.
+ for(let s of [-1,1]){
+  parts.push(tube([X+s*.17,5.05,.08],[X+s*.17,5.69,.08],.017,ZINC,6));
+  for(let y of [4.98,5.38,5.78])parts.push(box(.067,.111,.089,X+s*.207,y,.038,"#838885"))
+ }
+ for(let [a,b] of [[[X,6.23,.036],[X-.11,6.15,.144]],[[X-.11,6.15,.144],[X-.13,5.86,.17]],[[X-.13,5.86,.17],[X,5.52,.096]]]){
+  parts.push(tube(a,b,.016,"#3d4549",6))
+ }
+ parts.push(box(.32,.51,.184,0,2.05,.186,"#8d979c"),box(.293,.483,.023,0,2.05,.287,"#b1b8b9"),
+  box(.025,.074,.017,.104,2.03,.309,"#4b535c"));
+ for(let i=0;i<4;i++)parts.push(box(.129,.013,.018,-.027,2.163+.022*i,.302,"#535b61"));
  const face=[],lens=.15,body="#aeb8be";
  // Separate curved visors stay horizontal on all three modules.
  for(let k=0;k<3;k++){
@@ -206,7 +217,18 @@ function draw(ctx,key,c){
   ctx.beginPath();ctx.ellipse(256,64,254,63,0,0,Math.PI*2);ctx.clip()
  }
  ctx.drawImage(img,0,0,512,128);ctx.globalCompositeOperation='multiply';
- ctx.fillStyle=css(c);ctx.fillRect(0,0,512,128);ctx.restore()
+ ctx.fillStyle=css(c);ctx.fillRect(0,0,512,128);
+ if(key==='@lens13'){
+  ctx.globalCompositeOperation='screen';ctx.scale(4,1);
+  const lit=c===0x21ffbd||c===0xff351a;
+  const gleam=ctx.createRadialGradient(64,62,9,64,62,64);
+  gleam.addColorStop(0,lit?(c===0x21ffbd?'#0af7b4c9':'#ff2700d9'):'#d7e4ef18');
+  gleam.addColorStop(.77,lit?(c===0x21ffbd?'#08d8aa9c':'#dc2304a4'):'#1e304515');
+  gleam.addColorStop(1,'#00000000');ctx.fillStyle=gleam;ctx.fillRect(0,0,128,128);
+  ctx.strokeStyle='#d2d7cf49';ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.arc(64,64,57,.18,1.61);ctx.stroke()
+ }
+ ctx.restore()
 }
 return {place,attach,draw}
 })();

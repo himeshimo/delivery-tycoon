@@ -38,6 +38,9 @@ stops.push(
  ['柏林台・ラーメン光林坊','HAKURINDAI · RAMEN',[-2852,41,-1002,-2831,2,-1052],[-2840,1.74,-1026,-2830,3.1,-1046]],
  ['札内・国道38号案内','ROUTE 38 · EAST',[3554,62,223,3617,3,184],[3587,1.68,162,3620,6.4,186]]
 );
+for(const setup of [window.bridgeStops15,window.interiorStops15,window.districtStops15,window.avenueStops15]){
+ if(setup)stops.push(...setup())
+}
 const overviewCount12=stops.length;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.2,8500),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
 const dom=renderer.domElement;
@@ -117,7 +120,8 @@ function draw(){
  camera.near=max(.17,S.h*.038);camera.fov=S.air?50:S.cab?64:61;
  camera.updateProjectionMatrix();updateTerrain(x,z);
  let elevation=S.air?ground(x,z):roadElevation(S.x,S.z)+(window.stationRamp12?.(S.x,S.z)||0);
- let eye=S.cab&&!S.air?1.36:S.h;
+ const platform15=S.h>9.4&&S.h<12.1&&S.x>100&&S.x<280&&S.z>165&&S.z<295;
+ let eye=S.cab&&!S.air?1.36+(platform15?9.4:0):S.h;
  // During a guided drive the route pose stays independent of camera drags.
  let cx=S.x,cz=S.z,yaw=S.yaw+S.look,pitch=S.pitch;
  if(S.drive){

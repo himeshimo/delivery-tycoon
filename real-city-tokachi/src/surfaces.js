@@ -46,14 +46,25 @@ function heightField14(){
  tex.generateMipmaps=false;tex.magFilter=tex.minFilter=T.NearestFilter;
  return tex
 }
+// Procedural Nambu surfaces (2.5 m). Keep colour and tangent data separate.
+// No imagery is fetched. Resolving these before first render avoids late uploads.
+const stone15=[];
+const stonesReady15=Promise.all(STONE15.map(async (src,i)=>{
+ const tex=await new THREE.TextureLoader().loadAsync('data:image/jpeg;base64,'+src);
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;
+ if(!(i%2))tex.colorSpace=THREE.SRGBColorSpace;
+ stone15[i]=tex
+}));
 function installSurface12(m){
  m.onBeforeCompile=s=>{
+  stone15.forEach((tex,i)=>s.uniforms['rock15_'+i]={value:tex});
   s.uniforms.grainTex={value:weather12};
   s.uniforms.roofs14={value:roofs14||(roofs14=heightField14())};
   s.uniforms.quality14=reflectionQuality14;
   s.vertexShader='varying vec3 geo12; varying vec3 geoN12;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n geo12=position;geoN12=normal;');
   s.fragmentShader=`varying vec3 geo12; varying vec3 geoN12;
    uniform sampler2D grainTex;
+   uniform sampler2D rock15_0,rock15_1,rock15_2,rock15_3;
    uniform sampler2D roofs14;
    uniform bool quality14;
    float joint12(float u,float w){float f=fwidth(u);return (1.-smoothstep(w,w+max(.0002,f),abs(fract(u+.5)-.5)))*(1.-smoothstep(.075,.47,f));}
@@ -120,7 +131,8 @@ function installSurface12(m){
     float mask=texture2D(grainTex,uv12*.069).b-.5;
     float bump12=.026, refl12=0.,polish=.92,alloy=0.;
     float patina=1.+(rough12.a-.5)*.13+mask*.14;
-    bool paintRoad=cell>=17.||cell==0.||(!vertical&&cell<0.&&max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b)-min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b)<.079&&diffuseColor.r>.083&&diffuseColor.r<.39);
+    vec2 relief15=vec2(0.);
+    bool paintRoad=(cell>=17.&&cell<23.)||cell==0.||(!vertical&&cell<0.&&max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b)-min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b)<.079&&diffuseColor.r>.083&&diffuseColor.r<.39);
     if(paintRoad){
       float coarse=texture2D(grainTex,uv12*.018).b-.5;
       float repairs=smoothstep(.23,.253,coarse+mask*.27);
@@ -192,6 +204,26 @@ function installSurface12(m){
       patina=1.+mask*.19+(rough12.a-.5)*.39;bump12=.09;
       if(vertical)patina-=joint12(uv12.y/.178,.012)*.31+joint12(uv12.x/3.46,.002)*.15;
     }
+    // Blend two differently oriented repeats on long structures (Nambu surface.js).
+    if((cell==11.||cell==12.||cell==24.)&&dist12<88.&&quality14){
+      vec2 a=uv12*.4,b=mat2(.8,.6,-.6,.8)*uv12/2.9;
+      vec2 da=dFdx(a),ea=dFdy(a),db=dFdx(b),eb=dFdy(b);
+      float blend=smoothstep(-.09,.09,mask),fade=1.-smoothstep(47.,88.,dist12);
+      vec3 tint;
+      vec2 na,nb;
+      if(cell==24.){
+       tint=mix(textureGrad(rock15_2,a,da,ea).rgb,textureGrad(rock15_2,b,db,eb).rgb,blend)*6.4;
+       na=textureGrad(rock15_3,a,da,ea).rg;
+       nb=textureGrad(rock15_3,b,db,eb).rg;
+      }else{
+       tint=mix(textureGrad(rock15_0,a,da,ea).rgb,textureGrad(rock15_0,b,db,eb).rgb,blend)*2.47;
+       na=textureGrad(rock15_1,a,da,ea).rg;
+       nb=textureGrad(rock15_1,b,db,eb).rg;
+       fade*=cell==12.?.48:.86;
+      }
+      diffuseColor.rgb*=mix(vec3(1.),clamp(tint,vec3(.18),vec3(2.)),fade);
+      relief15=mix(na-.5,mat2(.8,-.6,.6,.8)*(nb-.5),blend)*fade*(cell==24.?.91:.38);
+    }
     if(!vertical && diffuseColor.g>diffuseColor.r*1.15 && diffuseColor.g>diffuseColor.b*1.2){
       patina*=.89+(rough12.a-.5)*.87+mask*.29+(rough12.b-.5)*.39;
       bump12=.35;
@@ -207,7 +239,7 @@ function installSurface12(m){
     diffuseColor.rgb*=patina;
   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=polish;').replace('#include <metalnessmap_fragment>','float metalnessFactor=alloy;')
    .replace('#include <normal_fragment_maps>',`
-      vec2 nd=(rough12.rg-.5)*bump12;
+      vec2 nd=(rough12.rg-.5)*bump12+relief15;
       normal=normalize(normal+mat3(viewMatrix)*(vertical?vec3(nd.x,nd.y,nd.x):vec3(nd.x,0.,nd.y)));
    `).replace('#include <opaque_fragment>',`
       if(refl12>0.){

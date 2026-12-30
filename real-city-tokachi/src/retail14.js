@@ -52,6 +52,23 @@ function showroom14(F,w,h,tag){
 function entrance14(F,w,depth,tag,dine,cvs,bg){
  // Interiors behind detachable mullions. A setback within the window reveal
  // keeps the door frame and poster cases clear of the atlas quads.
+ // Glazed shopfront. Fit a two-depth reveal, door rail and projecting
+ // soffit with downlights into the metre span of this individual shop.
+ if(w>6){
+  const count=clamp(round(w/2.85),3,10),h=cvs?3.177:3.07;
+  F.box(0,h,depth+.375,w*.98,.084,.654,0x52504c);
+  for(let i=0;i<count;i++){
+   let x=w*((i+.5)/count-.5);
+   F.box(x,h-.054,depth+.553,.567,.032,.148,0xe9eee8);
+   if(abs(x)<2.6)continue;
+   F.box(x,.76,depth+.183,1.26,.19,.365,0x5c5041);
+   for(let j=0;j<6;j++){
+    const high=(j*5+i*7)%7*.023;
+    F.box(x-.52+j*.209,.938+high,depth+.162,.157,.194+2*high,.194,
+     dine?[0x547036,0x567a52,0x735438][j%3]:[0x97837a,0x426076,0xaf6f3f,0xa99371][(i+j)%4])
+   }
+  }
+ }
  const W=min(w*.48,2.87),frame=dine?0x3e3630:0x474c4e;
  display13(F,w-.11,2.32,depth,dine?'店内席':cvs?'食品売場':/家電|パソコン/.test(tag)?'電器売場':'野外売場');
  F.box(0,.415,depth+.033,w,.43,.084,frame);

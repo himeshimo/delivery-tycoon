@@ -18,7 +18,7 @@ function ground(x,z){
  return s+t<=1?h[n]+(p-h[n])*s+(q-h[n])*t:h[n+nx+1]*(s+t-1)+q*(1-s)+p*(1-t)
 }
 const landscapes=[],groundTiles=[];
-const artwork={},decoded=[];
+const artwork={},decoded=[stonesReady15];
 function prepareImage(data){
  const im=new Image;im.src='data:image/png;base64,'+data;decoded.push(im.decode());return im
 }

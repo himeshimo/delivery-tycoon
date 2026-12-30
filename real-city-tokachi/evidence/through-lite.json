@@ -18,8 +18,8 @@
     "降車レーン",
     "空港 到着"
   ],
-  "minFaces": 89670,
-  "peakGeometries": 373,
+  "minFaces": 89558,
+  "peakGeometries": 379,
   "contextLost": false,
   "errors": []
 }

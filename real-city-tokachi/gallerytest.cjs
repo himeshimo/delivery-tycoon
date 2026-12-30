@@ -24,7 +24,7 @@ const fs=require('fs'),url=require('url'),path=require('path'),assert=require('n
  await p.screenshot({path:'preview/controls.jpg',quality:91});
  await p.click('#launch');
  await p.waitForFunction(()=>window.ready,null,{timeout:50000});
- let loc=await p.evaluate(()=>[S.area,S.cab,S.air,stops[S.area][0],document.title]);assert.deepEqual(loc.slice(0,3),[48,true,false]);
+ let loc=await p.evaluate(()=>[S.area,S.cab,S.air,stops[S.area][0],document.title]);assert.deepEqual(loc.slice(0,3),[54,true,false]);
  const r={images,loc,errors,net};console.log(r);fs.writeFileSync('gallerytest.json',JSON.stringify(r));assert(!errors.length&&!net.length)
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -93,7 +93,7 @@ function obihiro(g){
   ];
   for(let k=0;k<2;k++){
     const p=platforms[k],v=k?10.1:24.3;
-    g.poly(p,9.4,concrete);
+    stationDeck15(g,S,p,v);
     for(let j=0;j<p.length;j++){
       const [x,z]=p[j],[X,Z]=p[(j+1)%p.length];
       g.face([[x,7.7,z],[X,7.7,Z],[X,9.4,Z],[x,9.4,z]],0x8e9498);
@@ -101,24 +101,33 @@ function obihiro(g){
       g.line(x+dx,z+dz,X+dx,Z+dz,.28,9.415,gold);
     }
     for(let j=-49;j<135;j+=9){
+      if(j>=13&&j<=61)continue;
       S.box(j,11.53,v,.23,4.26,.23,iron);
       S.box(j,13.49,v,.19,.24,7.9,iron);
       S.box(j,9.63,v,.48,.48,.48,concrete);
     }
-    for(let j=-33;j<117;j+=33){
+    for(let j of [-33,0,67,124]){
       S.box(j,11.68,v,3.4,1.05,.12,gun);
       S.sign(j,11.68,v+.071,3.35,.98,'お び ひ ろ',white,gun);
       S.sign(j,11.68,v-.071,3.35,.98,'お び ひ ろ',white,gun,true);
       S.box(j,11.32,v,3.35,.15,.16,jade);
-      S.box(j-5.4,9.98,v,3.6,.44,1.1,0x547e91);
+      for(let k=-2;k<=2;k++){
+        const x=j+4.55+k*.596;
+        S.box(x,9.863,v,.562,.135,1.08,0x547e91);
+        S.box(x,10.15,v,.548,.59,.132,0x638896);
+        S.box(x,9.609,v,.092,.438,.92,iron);
+      }
     }
+    // GSI ortho at 25 m grid spacing. Roof ends differ slightly between islands.
+    const west=k?-62:-65,east=k?139:131;
     for(let j=-5;j<5;j++){
       const a=j*.975,b=a+.975,ha=14.81-.045*a*a,hb=14.81-.045*b*b;
-      g.face([pos(-55,ha,v+a),pos(-55,hb,v+b),pos(134,hb,v+b),pos(134,ha,v+a)],j%2?alloy:0x9caeb4);
-      for(let u of [-55,134])g.face([pos(u,13.49,v+a),pos(u,13.49,v+b),pos(u,hb,v+b),pos(u,ha,v+a)],iron);
+      g.face([pos(west,ha,v+a),pos(west,hb,v+b),pos(east,hb,v+b),pos(east,ha,v+a)],j%2?0x81a69d:0x8aac9e);
+      for(let u of [west,east])g.face([pos(u,13.49,v+a),pos(u,13.49,v+b),pos(u,hb,v+b),pos(u,ha,v+a)],white);
+      for(let u=west+1.3;u<east;u+=2.52)g.face([pos(u,ha+.033,v+a),pos(u,hb+.033,v+b),pos(u+.067,hb+.033,v+b),pos(u+.067,ha+.033,v+a)],0x4c7872);
     }
-    for(let d of [-4.85,4.85])S.box(39.5,13.64,v+d,189,.27,.14,iron);
-    for(let u of [-13,43,103]){
+    for(let d of [-4.85,4.85])S.box((east+west)/2,13.64,v+d,east-west,.27,.14,pearl);
+    for(let u of [-13,103]){
       S.box(u,10.55,v,10,2.32,3.5,0xffffff,6);
       S.box(u,11.78,v,10.38,.24,3.8,alloy);
     }
@@ -129,20 +138,10 @@ function obihiro(g){
   // pedestrian's right on either forecourt and +d projects toward the viewer.
   const titanium=0xa1acb7, joint=0x55616c, mirror=0x324855, frame=0x8e9ca5,
         slab=0x666365, rail=0xa0a8ac, blade=0xd0d5d5;
-  for(let [a,b] of [[-51,-8.15],[8.15,66.25],[82.55,165.1]]){
+  for(const [a,b] of [[-51,-8.15],[82.55,165.1]]){
     S.box((a+b)*.5,3.82,17.25,b-a,7.64,34.5,0xd4dbd9,8);
   }
-  S.box(57.05,7.76,17.25,216.1,.62,34.94,concrete);
-  for(let c of [0,74.4]){
-    S.box(c,.08,17.25,16.4,.16,37.5,paver);
-    S.box(c,6.35,17.25,16.38,2.2,34.5,slab);
-    for(let v=4;v<32;v+=5){
-      for(let r of [-7,-3,3,7]){
-        S.box(c+r,5.19,v,.18,.1,2.13,0xffedc8);
-        if(Math.abs(r)>6)S.box(c+r,2.71,v,.58,5.42,.64,concrete);
-      }
-    }
-  }
+  concourse15(g,S);
   const facade=(side,center)=>{
     const v=side<0?0:34.5;
     const U=x=>center+side*x,D=d=>v+side*d;
@@ -292,10 +291,31 @@ if(!pass){
       B(0,4.71,.21,bay*2,.104,3.61,0x37302a);
     }
     // Two layers of glazing and contrasting metal reveals at the wind lobby.
-    B(0,2.59,-2.18,bay*2,5.1,.19,0x22333a);
+    // Leave a clear centre slit through both leaves of each wind lobby.
+    const opening=2*(bay-.46)/(main?12:8);
+    for(let s of [-1,1])B((bay+opening)*.5*s,2.59,-2.18,bay-opening,5.1,.19,0x22333a);
+    B(0,3.926,-2.18,2*opening,2.428,.19,0x22333a);
+    // Inward face of the vestibule, including the passage-name lightbox.
+    const inner=(x,y,w,h,c)=>B(x,y,-2.313,w,h,.058,c);
+    for(const s of [-1,1]){
+      const x=(bay+opening)*.5*s;
+      inner(x,1.484,bay-opening,2.57,0x597079);
+      inner(x,1.234,bay-opening,.116,pearl);
+      inner(x,3.606,bay-opening,1.52,0x41545d);
+      for(let p=opening;p<bay;p+=opening)B(p*s,2.34,-2.37,.105,4.26,.085,rail);
+    }
+    inner(0,2.76,bay*2,.132,iron);
+    B(0,3.48,-2.48,2.95,.777,.24,gun);
+    S.sign(center,3.48,D(-2.609),2.872,.684,main?'東通り出口':'西通り出口',gold,gun,side>0);
     const count=main?12:8, width=2*(bay-.46)/count;
     for(let i=0;i<count;i++){
       const x=(i-count/2)*width,X=x+width,d=i%3===1?-1.78:-1.85;
+      if(i===count/2-1||i===count/2){
+        sheet(x,2.74,X,4.74,d,0x394e58,15);
+        B(i<count/2?x:X,2.49,d+.082,.069,4.79,.15,rail);
+        if(i===count/2)B(0,3.69,d+.082,.069,2.01,.15,rail);
+        continue
+      }
       sheet(x,.17,X,2.59,d,i%3?0x263747:0x0f1d25,i%4===1?-1:15);
       sheet(x,.35,X,1.01,d+.03,0x627176,15);
       sheet(x,.26,X,.36,d+.04,alloy);
@@ -811,7 +831,7 @@ if(!pass){
   south.box(40.7,1.72,-6.61,.13,3.4,.14,iron);
   south.box(40.7,3.04,-6.61,1.43,1.24,.15,iron);
   south.sign(40.7,3.04,-6.516,1.38,1.21,'P',0x20649a,white);
-  for(let [x,z] of [[141.72,170.47],[228.3,186.8],[239.1,178.1],[225.6,126.7],[229.4,148.2],[234.5,165.3],[111.6,231.4],[118.2,238.6],[240,153.4],[242.1,138.9],[249.3,113.3],[261,112.7],[275,111.5],[287,110],[190.8,209.1],[196.4,215.2]]){
+  for(let [x,z] of [[141.72,170.47],[228.3,186.8],[239.1,178.1],[111.6,231.4],[118.2,238.6],[249.3,113.3],[261,112.7],[275,111.5],[287,110],[190.8,209.1],[196.4,215.2]]){
     g.disc(x,z,.186,1.71,0x9d9989);
     g.disc(x,z,.19,1.34,0x819456);
     tree(g,x,z,5.6+sin(x)*1.22);
@@ -882,13 +902,20 @@ if(!pass){
   const [tx,tz]=S.point(52,-11.9);
   g.pole(tx,tz,.14,.31,2.82,concrete,20);g.disc(tx,tz,.46,2.84,0x918775,20);
   g.disc(tx,tz,.48,2.55,0x879a62,20);tree(g,tx,tz,9.7);
+  // Three rows of canopies along the north plaza. Tree centres estimated
+  // from local ortho. The station-side path runs clear of the last row.
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){
+    const x=229.5+8.06*i+.78*j,z=122.7+8.03*j-.65*i;
+    g.disc(x,z,.186,1.77,0x87867b);g.disc(x,z,.193,1.46,0x74844d);
+    tree(g,x,z,5.72+sin(i*j+.41)*1.22)
+  }
   // North plaza fountain. Tile colour and cascade are based on published
   // photographs. Position and miniature bronze deer are interpretive.
   for(let i=0;i<4;i++){
-    const r=4.9-i*1.16,h=.14+i*.297;
-    g.pole(247.2,185.1,h,.28,r,0x478c80,24);
-    g.disc(247.2,185.1,h+.282,r,0xb6ccbe,24);
-    g.disc(247.2,185.1,h+.295,r-.18,0x68aebb,24);
+    const r=6.93-i*1.59,h=.14+i*.297;
+    g.pole(240.94,165.59,h,.28,r,0x478c80,24);
+    g.disc(240.94,165.59,h+.282,r,0xb6ccbe,24);
+    g.disc(240.94,165.59,h+.295,r-.18,0x68aebb,24);
   }
   for(let [x,z,a,s] of [[235.3,183.1,-.57,.99],[239.4,192.7,2.25,.81]]){
     let D=local(g,x,z,a),bronze=0x645b47;
