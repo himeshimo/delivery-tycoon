@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>REAL CITY ｜ 地形の取得</title>
+<style>body{font:16px system-ui;background:#f4f6f8;color:#143035;margin:6%}button,a{font:inherit;border:0;padding:12px;background:#143035;color:white;cursor:pointer}pre{white-space:pre-wrap;line-height:1.6}</style>
+<h1>登戸・向ヶ丘遊園　地形データ</h1>
+<p>国土地理院 <a style="padding:0;background:none;color:teal" href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル（標高タイル）</a> を加工して作成。2,048 m 四方を 8 m 間隔で標本化します。</p>
+<button id="get">標高を取得</button> <a hidden download="realcity-dem.json" id="out">標高を保存</a>
+<pre id="info"></pre><script src="elevation.js"></script>
+<script>
+get.onclick=async()=>{get.disabled=true;info.textContent='';try{
+const d=await elevation(s=>info.textContent+=s+'\n');out.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));out.hidden=false
+}catch(e){info.textContent+=e}finally{get.disabled=false}}
+</script>

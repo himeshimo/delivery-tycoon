@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 810
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Meiryo,27,&H00FFFFFF,&H00FFFFFF,&H322B1D10,&H502B1D10,-1,0,0,0,100,100,0.7,0,3,12,0,7,39,39,32,1
+Style: Credit,Meiryo,15,&H00FFFFFF,&H00FFFFFF,&H502B1D10,&H502B1D10,0,0,0,0,100,100,0,0,3,5,0,3,22,22,18,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:08.40,Credit,,0,0,0,,REAL CITY 0.2.3　© OpenStreetMap contributors ｜ 川崎市・PLATEAU・国土地理院 ｜ Himeyama 南武線シミュレーター 改変
+Dialogue: 0,0:00:00.00,0:00:02.97,Title,,0,0,0,,登戸駅　／　ペデストリアンデッキ
+Dialogue: 0,0:00:02.97,0:00:05.07,Title,,0,0,0,,生田緑地口　／　のぼりっとガーデン
+Dialogue: 0,0:00:05.07,0:00:09.40,Title,,0,0,0,,一般車　／　駅前広場に進入
+Dialogue: 0,0:00:16.70,0:00:21.50,Title,,0,0,0,,タクシー　／　専用ロータリーへ
+Dialogue: 0,0:00:25.74,0:00:27.84,Title,,0,0,0,,小田急登戸駅　／　踏切側の入口
+Dialogue: 0,0:00:27.84,0:00:32.00,Title,,0,0,0,,高架下を歩く　／　吉野家とスターバックス
+Dialogue: 0,0:00:42.00,0:00:46.00,Title,,0,0,0,,連絡通路　／　生田緑地口方面
+Dialogue: 0,0:01:04.57,0:01:08.40,Title,,0,0,0,,夜の高架下　／　店舗と案内灯
+
+

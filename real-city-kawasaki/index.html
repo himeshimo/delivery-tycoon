@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>REAL CITY — 3D Diorama ｜ 登戸・向ヶ丘遊園・宿河原</title><link rel="stylesheet" href="screen.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="m5 14 2-5 5-1 4 5h4m-8-4-2 6 5 2 1 5M10 15l-4 7"/></symbol>
+<symbol id="i-van" viewBox="0 0 24 24"><path d="M3 17h-1V5h13v12H8m7-8h4l3 5v3h-1m-6 0h1"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="m6 21 3-3m9 3-3-3M5 12h14m-11 3h.4m7.2 0h.4M10 6h4"/></symbol>
+<symbol id="i-north" viewBox="0 0 24 24"><path fill="#ef5b35" stroke="none" d="M12 1 18.6 22 12 17 5.4 22Z"/><path fill="#aa3826" stroke="none" d="M12 1v16l6.6 5Z"/></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M1 13h6l3-9 5 16 3-7h5"/></symbol></defs></svg>
+<main id="map"></main><div id="tags"></div>
+<header class="glass"><b class="logo"><i></i><i></i><i></i></b><div><strong>REAL CITY</strong><small>NOBORITO <span>0.2.3 D1</span></small></div></header>
+<div id="controls" hidden>
+<section id="nobBar" class="glass" hidden aria-label="登戸駅ツアー">
+ <div class="n-head"><b><i></i> 登戸駅</b><span>NOBORITO</span></div>
+ <div id="nobPlaces"></div>
+ <button id="nobClose" aria-label="ツアーを閉じる" title="ツアー終了（Esc）">×</button>
+</section>
+<section id="tour" class="glass">
+<button id="tourToggle" aria-expanded="true"><svg class="icon"><use href="#i-pin"/></svg>街を巡る <span>⌄</span></button>
+<div id="scenes"><button id="nobTour" title="N で次の地点、Shift + N で逆順"><kbd>N</kbd>登戸駅と交通広場</button><button id="plateTour" title="写真順に6地点を表示。Shift＋L で逆順、最初は向ヶ丘遊園駅北口"><kbd>L</kbd>駅看板を巡る <small id="plateCount">6地点</small></button><button data-scene="K"><kbd>K</kbd>駅前商店会を走行</button><button data-scene="I"><kbd>9</kbd>宿河原駅</button><button data-scene="J"><kbd>0</kbd>宿河原へ走行</button><button data-scene="A"><kbd>1</kbd>登戸駅</button><button data-scene="B"><kbd>2</kbd>向ヶ丘遊園駅</button><button data-scene="C"><kbd>3</kbd>住宅街と坂道</button><button data-scene="D"><kbd>4</kbd>高架下</button><button data-scene="E"><kbd>5</kbd>電車の停車</button><button data-scene="F"><kbd>6</kbd>船島踏切</button><button data-scene="G"><kbd>7</kbd>車両追従</button><button data-scene="H"><kbd>8</kbd>描画切替<small id="qualityLabel">詳細</small></button></div></section>
+<div id="live" class="glass" hidden><i></i><span></span></div>
+<section id="sound" class="glass"><button id="mute" title="踏切の音をオン・オフ" aria-pressed="false"><svg class="icon"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button><input type="range" aria-label="踏切の音量" id="volume" min="0" max="100" value="32"></section>
+<nav class="glass" id="modes"><button data-mode="0" class="on"><svg aria-hidden="true" class="icon map"><use href="#i-map"/></svg>俯瞰</button><button data-mode="1"><svg aria-hidden="true" class="icon person"><use href="#i-person"/></svg>地上</button><button data-mode="2"><svg aria-hidden="true" class="icon van"><use href="#i-van"/></svg>追従</button></nav>
+<section id="tools" class="glass"><button id="visit" hidden title="店舗の視点を順に巡る"><svg class="icon"><use href="#i-pin"/></svg><span>店舗巡り</span></button><button id="day" title="昼夜を切り替え"><svg aria-hidden="true" class="icon moon"><use href="#i-moon"/></svg><svg aria-hidden="true" class="icon sun"><use href="#i-sun"/></svg><span>夜景</span></button><button id="layers"><svg aria-hidden="true" class="icon layers"><use href="#i-layers"/></svg>レイヤー</button><button id="info"><svg aria-hidden="true" class="icon info"><use href="#i-info"/></svg>情報</button></section>
+<aside id="layerPanel" class="glass" hidden><h3>表示設定</h3>
+<label><input id="enhance" type="checkbox" checked>詳細描画・影</label>
+<label><input id="buildings" type="checkbox" checked>建物</label>
+<label><input id="roads" type="checkbox" checked>道路</label>
+<label><input id="rails" type="checkbox" checked>線路・踏切</label>
+<label><input id="stations" type="checkbox" checked>駅名・地名</label>
+<label><input id="food" type="checkbox">飲食店</label>
+<label><input id="relief" type="checkbox">標高の色分け</label>
+<label><input id="grid" type="checkbox">512 m 区画</label>
+<div id="legend" hidden><div></div><small id="legendRange"></small></div>
+</aside>
+<section class="glass" id="dest"><svg aria-hidden="true" class="icon pin"><use href="#i-pin"/></svg><div><span id="region">川崎市 多摩区</span><select id="location" aria-label="移動する場所"></select></div></section>
+<section class="glass" id="zoom"><button id="north" title="北を上に戻す"><span id="needle"><small>N</small><svg aria-hidden="true" class="icon north"><use href="#i-north"/></svg></span></button><button id="reset" title="初期位置に戻る"><svg aria-hidden="true" class="icon reset"><use href="#i-reset"/></svg></button><button id="plus" aria-label="拡大" title="拡大">＋</button><button id="minus" aria-label="縮小" title="縮小">−</button></section>
+<section id="hud" class="glass"><canvas id="mini" width="360" height="360" title="クリックして移動"></canvas><div id="coords"></div></section>
+<div class="glass" id="drive" hidden><button id="cab" title="運転席と追従を切り替え（V）" aria-pressed="false">運転席</button><button id="pause" title="停止・再開（スペース）">Ⅱ</button><div><div id="trip"></div><input type="range" value="0" step="0.1" min="0" id="progress" aria-label="走行位置"></div></div><section class="glass" id="inspection" hidden><button id="dismiss" aria-label="閉じる">×</button><small>PLATEAU　/　建物情報</small><b id="usage"></b><div id="facts"></div></section>
+<div class="glass" id="hint"></div><button id="meter" class="glass" title="性能測定"><svg aria-hidden="true" class="icon pulse"><use href="#i-pulse"/></svg><span id="fps">計測中</span></button>
+</div>
+<div id="setup"><article>
+<div class="kicker">KAWASAKI　／　TAMA</div><h1>登戸・向ヶ丘遊園・宿河原</h1>
+<p>駅前から多摩川、丘陵のふもとまで。<br>3駅を結ぶ街並みを、3つの視点で探索します。</p>
+<div class="row">標高 <span id="status-dem">確認中</span></div>
+<div class="row">道路・鉄道・飲食店 <span id="status-osm">確認中</span></div>
+<div class="row">建物 <span id="status-plateau">確認中</span></div>
+<p id="message" role="status">保存済みの地理データを確認しています。</p>
+<button class="action" id="launch" disabled>地理データを取得して開く</button>
+<button id="sample">架空のテスト区画で描画を確認</button>
+<details><summary>取得ログ・手動読み込み</summary><pre id="log"></pre><input type="file" id="import" accept=".json" multiple><p>取得ツールの JSON を選択してください。<br><a href="start.html" target="_blank">個別の取得ツールを開く</a></p></details>
+</article></div>
+<dialog id="panel"><button id="close" aria-label="閉じる">×</button><h2>地図情報</h2><p id="summary"></p>
+<div class="line"><button id="bench">性能測定を開始</button><button id="capture">地図をPNG保存</button><button id="export">地理データ保存</button></div>
+<p id="report"></p>
+<h3>操作方法</h3><p>左ドラッグで移動、右ドラッグで旋回・傾斜、ホイールでズーム。地上ではドラッグで見回し、WASDで移動。追従中はスペースで一時停止。俯瞰では建物をクリックすると用途と高さを確認できます。ミニマップで任意の場所に移動できます。</p>
+<p>薄青色の建物は高さ不明のため仮に 6 m。道路幅の欠損は道路種別から推定し、橋と高架には描画用の仮高さを使用します。窓・色・樹木・車両は演出です。用途コード461は不明として扱います。実際の交通・経路案内には利用できません。</p>
+<p><a href="docs/licenses.md" target="_blank">出典とライセンス</a> ・ <a href="vendor/LICENSE-three.txt" target="_blank">Three.js r160 MIT</a><br>OSM 由来データは <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL 1.0</a> で提供します。PLATEAU 建物は <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>。出典データを抽出・加工しています。</p>
+<button id="back">開始画面へ戻る</button></dialog>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors (ODbL)</a> ・ <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 標高タイル加工</a> ・ <a href="https://www.mlit.go.jp/plateau/open-data/" target="_blank" id="credit">国土交通省 PLATEAU 川崎市 加工 (CC BY 4.0)</a></footer>
+<script src="vendor/three.min.js"></script><script src="tools/osm.js"></script><script src="tools/elevation.js"></script><script src="tools/plateau.js"></script><script src="tools/prepare.js"></script><script src="tools/roads-route.js"></script><script src="scenery.js"></script><script src="integrity.js"></script><script src="landscape.js"></script><script src="architecture.js"></script><script src="road-atlas.js"></script><script src="pavement.js"></script><script src="streets.js"></script><script src="railway.js"></script><script src="signage.js"></script><script src="storefronts.js"></script><script src="station-art.js"></script><script src="underpass-light.js"></script><script src="passage.js"></script><script src="stations.js"></script><script src="plaza-road.js"></script><script src="plaza-garden.js"></script><script src="plaza-vehicles.js"></script><script src="plaza-shops.js"></script><script src="city.js"></script><script src="app.js"></script>
+</body></html>

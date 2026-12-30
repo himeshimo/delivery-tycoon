@@ -1,0 +1,18 @@
+Station triangles 154082
+rails samples 3254 hits 0
+roads samples 522 hits 0
+walk 576 0
+Left/right from station and crossing verified
+yoshinoya 98 0
+yoshiSide 96 0
+hidakaya 123 0
+starbucks 134 0
+starbucksPlaza 133 0
+passage 233 0
+exitRight 113 0
+exitLeft 243 0
+cafeConnection 65 0
+restaurantSteps 37 0
+stairs 258 0
+escalator 249 0
+Local geometry and elevation tests finished

@@ -1,0 +1,29 @@
+{
+  "triangles": 7185,
+  "terrainErrorM": 9.279585974839022e-7,
+  "nearbyBuildingCount": 57,
+  "route": {
+    "points": 430,
+    "lengthM": 177.84373789526052,
+    "maxGrade": 0.01688111324360381,
+    "minRadiusM": 6.089883376785157,
+    "minKerbM": 1.943960758619697,
+    "minBuildingM": 6.408958505395735,
+    "minSupportAxisM": 7.029503809254709,
+    "minParkedClearanceM": 16.187102019521465,
+    "minFixtureAxisM": 4.54888584847832,
+    "minTreeAxisM": 3.4356872829640035
+  },
+  "busRoute": {
+    "points": 591,
+    "lengthM": 245.1892264054284,
+    "maxGrade": 0.022597075561855067,
+    "minRadiusM": 6.743331914641,
+    "minKerbM": 1.9439823492242254,
+    "minBuildingM": 6.409131119569672,
+    "minSupportAxisM": 7.203456936378262,
+    "minParkedClearanceM": 2.1778979948154533,
+    "minFixtureAxisM": 3.5258393285203646,
+    "minTreeAxisM": 4.61206102160305
+  }
+}
