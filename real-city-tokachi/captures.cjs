@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
 const out=process.env.OUT||'test.html';
-const chosen=[28,42,43,0,27,29,1,37,38,2,41,22,33,34,3,12,13,35,36,4,20,39,40,11];
+const chosen=[46,24,44,45,47,48,41,23,2,34,33,22,3,12,13,35,21,6,1,37,38,0,42,28];
 (async()=>{
  fs.mkdirSync('views',{recursive:true});
  let b=await chromium.launch({channel:'msedge',headless:true});

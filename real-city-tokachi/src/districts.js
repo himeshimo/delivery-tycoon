@@ -61,7 +61,7 @@ function mall(g,m){
    L.box(j,H-.096,1.65,1.66,.071,.184,0xfff6d8);
    L.box(j,H-.055,1.65,1.78,.066,.26,0x444b4b);
   }
- }
+ }else showroom14(L,w,sill,name);
  L.box(0,.38,.38,w*.976,.51,.22,0x555e62);
  for(let j=-w/2+.65;j<w/2;j+=1.84)L.box(j,1.86,.41,.064,3.28,.075,0x383e43);
  for(let k of [1.26,2.81])L.box(0,k,.41,w*.966,.071,.091,0x535b5f);
@@ -101,6 +101,8 @@ function mall(g,m){
  if(name==='DCM'&&w>105){bw=15;bh=6;sy=h-1}
  let offset=red?w*.27:0;
  t.box(offset,sy,y+.56,bw+.23,bh+.29,1.18,bg);
+ lightRail14(L,offset,sy+bh*.5+.14,1.15,bw);
+ if(red)lightRail14(L,-offset,sy+bh*.5+.09,1.04,bw);
  t.sign(offset,sy,y+1.16,bw,bh,name,bg,fg);
  if(red){t.box(-offset,sy,y+.5,bw+.15,bh+.15,1.04,bg);t.sign(-offset,sy,y+1.05,bw,bh,'ユニ\nクロ',bg,fg)}
  if(name==='DCM'&&w>105){
@@ -111,12 +113,12 @@ function mall(g,m){
  for(let s of [-1,1]){
   let l=local(g,...t.point(s*w*.5,0),a-s*pi/2);
   l.box(0,h*.52,.09,d,.52,.18,bg);
-  l.sign(0,h*.75,.2,min(d*.7,bw),bh*.74,name,bg,fg)
+  l.box(0,h*.75,.1,min(d*.7,bw)+.17,bh*.74+.16,.191,coal);
+  l.sign(0,h*.75,.221,min(d*.7,bw),bh*.74,name,bg,fg)
  }
 }
 function board(g,x,z,a,w,h,t,bg,fg=ivory){
- let F=local(g,x,z,a);
- F.box(0,h/2,0,.33,h,.28,metal);F.box(0,h,0,w,2.33,.35,coal);F.sign(0,h,.19,w-.12,2.21,t,bg,fg);F.sign(0,h,-.19,w-.12,2.21,t,bg,fg,true)
+ pylon14(local(g,x,z,a),w,h,t,bg,fg)
 }
 const inadaBorders12=[[-169,3591],[-133,3586],[-94,3582],[-46,3577],[18,3571]];
 const kashiLighting12=[[-46,-40],[20,-57],[45,-57],[64,79]];
@@ -335,8 +337,6 @@ function kashi(g){
  for(let s of [-1,1])parkingRow(g,...lot.point(45.1,s>0?62:116.81),a+s*pi*.5,21,.43);
  for(let j=0;j<5;j++)lot.box(51+j*4.7,.41,42.7,4.53,.65,.36,0xbab9b1,11);
  board(g,-3033,-1029,-.09,5,8,'ぴあざ フクハラ',0x008b56);
- board(g,-2960,-1029,pi/2-.09,5.7,6,'←  38   札内',0x205999);
- board(g,-2930,-1002,pi-.09,6,3.45,'←  柏林台駅',0x245978);
  for(let j=0;j<6;j++){let [x,z]=F.point(31+j*5,-11);tree(g,x,z,4+rnd()*2)}
 }
 function hokuei(g){
@@ -423,8 +423,34 @@ function stationExtra(g){
  for(let j of [-1,1])for(let k=0;k<10;k++){
   let z=80-k*32,x=201+(z-80)*.087+j*6.55;
   let F=local(g,x,z,-.087);F.box(0,3.2,0,.13,6.4,.13,coal);F.box(0,6,0,1.7,.13,.17,coal);
-  F.box(0,4.32,.03,1.08,2.27,.15,0x006252);F.sign(0,4.32,.13,1.04,2.22,'帯\n広',0x006252)
+  F.box(0,4.32,0,1.03,2.17,.164,0x24454c);
+  F.box(0,.35,0,.245,.64,.245,coal);
+  for(let s of [-1,1]){
+   F.box(s*.4,5.668,0,.034,.596,.033,metal);
+   F.box(0,4.32+s*1.089,0,1.13,.041,.211,metal);
+   F.sign(0,4.32,s*.09,1.024,2.149,k%2?'@street14A':'@street14B',0x006252,ivory,s<0)
+  }
  }
+}
+// Original two-sided wayfinding pennants. Decorative interpretation only.
+function streetArt14(p,blue){
+ p.save();p.scale(2,.25);
+ const tint=blue?'#154768':'#16554e';
+ const gradient=p.createLinearGradient(0,0,256,512);
+ gradient.addColorStop(0,tint);gradient.addColorStop(1,blue?'#3e7f9a':'#3c7e60');
+ p.fillStyle=gradient;p.fillRect(0,0,256,512);
+ p.fillStyle='#ffcd7c';p.beginPath();p.arc(185,387,40,0,tau);p.fill();
+ for(let i=0;i<3;i++){
+  p.fillStyle=[blue?'#bde1ee':'#b3d2c4',blue?'#7ba3b9':'#83b0a0',tint][i];
+  p.beginPath();p.moveTo(0,512);
+  for(let x=0;x<=256;x+=4)p.lineTo(x,414+i*25+sin(x*.039+i*3)*20+cos(x*.147)*5);
+  p.lineTo(256,512);p.fill()
+ }
+ p.fillStyle='#fcf7ea';p.textAlign='center';p.textBaseline='middle';
+ p.font='bold 116px "Yu Gothic",sans-serif';p.fillText('帯',128,120);p.fillText('広',128,245);
+ p.font='bold 32px Arial';p.fillText('O B I H I R O',128,337);
+ for(let y of [14,497])p.fillRect(16,y,224,3);
+ p.restore()
 }
 function setSpecial(){
  initShops();

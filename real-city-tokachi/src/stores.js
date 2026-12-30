@@ -3,6 +3,7 @@
 const customHosts=new Set(),storeLog=[],retail=[];
 function extraSkip(x,z,i){return customHosts.has(i)||hypot(x+29.2,z-3180.8)<1||hypot(x-3456,z-216)<3}
 function brandArt(p,name,ratio,bg,fg){
+ if(artwork14(p,name,ratio,bg,fg))return;
  if(shopArtwork12(p,name,bg,fg))return;
  if(name!=='BURGER KING'&&name!=='COFFEE CLUB'&&name!=='STARBUCKS COFFEE'&&name!=='BK'&&name!=='COFFEE')return;
  let king=name==='BK'||name==='BURGER KING',square=ratio<=3;
@@ -74,6 +75,7 @@ function tenantBoard(g,x,z,a,host,width){
  let F=local(g,x,z,a),cols=tenants.length>8?4:1,rows=Math.ceil(tenants.length/cols),dw=width/cols,dh=min(1.25,dw*.235),h=dh*rows;
  F.box(0,.7+h/2,0,width+.35,h+.36,.31,coal);
  F.box(0,.38,0,width*.8,.76,.28,metal);
+ lightRail14(F,0,h+.89,.16,width);
  for(let [j,t] of tenants.entries()){
   let [bg,fg]=palette(t),u=dw*(j%cols+.5)-width/2,y=.7+h-(floor(j/cols)+.5)*dh;
   F.sign(u,y,.17,dw-.06,dh-.045,t.name.split(' フレスポ')[0],bg,fg)
@@ -93,7 +95,9 @@ function store(g,t){
    if(s>score){score=s;F=local(g,X,Z,angle);w=min(l,12.5)}
   }
   let W=min(w*.88,9.65);F.box(0,1.66,.11,W,2.99,.35,ivory,8);
+  entrance14(F,W,.31,tag,dine,cvs,bg);
   F.box(0,3.49,.32,W+.16,.94,.86,bg);
+  lightRail14(F,0,3.975,.75,W);
   F.sign(0,3.48,.79,W,.91,tag,bg,fg);
   if(w>6){F.box(-W*.41,4.96,.7,.61,2.98,.34,ivory);F.sign(-W*.41,4.96,.89,.6,2.89,[...tag].slice(0,5).join('\n'),ivory,bg)}
   return
@@ -110,17 +114,22 @@ function store(g,t){
   }
   F.sign(0,4.71,.13,min(w,10),.52,tag,bg,fg);g.offset=null;return
  }
- U.box(0,y/2-1.62,0,w,y+3.24,d,c);U.box(0,y+.05,0,w+.32,.25,d+.32,0x777e7e);
+ U.box(0,y/2-1.62,0,w,y+3.24,d,c,dine?13:10);U.box(0,y+.05,0,w+.32,.25,d+.32,0x777e7e);
  U.box(0,y+.36,-d*.27,2.69,.61,1.51,metal);
+ retailSides14(g,U,w,d,y,a,dine&&!t.drive,cvs,bg,tag);
 
  F.box(0,1.82,.14,w*.95,3.38,.29,0xd6e3e5,8);
  for(let i=-w*.46;i<w*.49;i+=2.45)F.box(i,1.8,.32,.08,3.45,.12,coal);
- F.box(0,1.61,.35,3.57,3.16,.45,coal);F.box(0,1.55,.59,3.36,2.99,.13,ivory,6);
- F.box(0,3.56,.52,w+.1,.35,1.22,bg);
+ entrance14(F,w*.95,.309,tag,dine,cvs,bg);
+ F.box(0,cvs?3.266:3.56,.52,w+.1,cvs?.106:.35,1.22,cvs?coal:bg);
  {
   let sy=y-.75,bh=cvs?1.22:min(2.88,y-3.91),W=min(w*.93,max(7,tag.length*1.49));
-  if(cvs)for(let i of [0,1,2])U.box(0,3.56+.36*i,0,w+.55,.32,d+.55,[bg,ivory,tag.startsWith('セブン')?0xec7834:bg][i]);
+  if(/ラーメン/.test(tag)){W=w*.966;bh=1.7;sy=4.66}
+  if(cvs){
+   convenience14(U,w,d,tag,bg);W=min(w*.48,5.89);sy=3.89;bh=.91
+  }else lightRail14(F,0,sy+bh*.5+.09,.79,W);
   F.box(0,sy,.54,W+.32,bh+.19,.52,bg);F.sign(0,sy,.82,W,bh,tag,bg,fg);
+  if(/ラーメン|らーめん|焼肉|鳥せい|つぼ八|すき家|丸亀/.test(tag))diner14(F,w,tag,bg);
   if(dine)for(let j of [-1,1]){F.box(j*w*.39,1.72,.51,1.07,3.46,.69,0x554036);F.box(j*w*.39,2.05,.91,.4,.96,.19,0xf9c976)}
   if(w>32)for(let j=-w/2+2;j<w/2;j+=6.8)F.box(j,1.87,1.04,.26,3.7,.32,metal)
  }
@@ -437,6 +446,7 @@ function driveLane12(g,U,F,t,star,brand,kiosk){
    l.sign(0,5.71,s*.256,2.77,2.77,brand,kiosk,ivory,s<0);
    l.sign(0,3.69,s*.257,3.18,.65,'DRIVE THRU',kiosk,ivory,s<0)
   }
+  lightRail14(l,0,7.13,.24,2.81);
   l.box(0,5.71,0,2.81,2.81,.47,kiosk);
   l.box(0,3.69,0,3.29,.71,.47,kiosk);
   l.box(0,.31,0,1.6,.57,.78,0xa3a4a1,11)

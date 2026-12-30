@@ -45,7 +45,7 @@ function mallDetails(g,F,m){
   L.sign(w*.34,h*.88,1.25,7.59,2.26,n,bg,fg);
   if(n==='2nd STREET')tenantBoard(g,...L.point(-12,2.76),a,'セカンドストリート フレスポ帯広稲田店',7.9)
  }else if(n==='Seicomart'){
-  for(let i=0;i<3;i++)F.box(0,3.37+i*.26,0,w+.54,.25,d+.54,[0xe67025,ivory,0xcf5830][i])
+  convenience14(F,w,d,n,bg,3.25,.87)
  }else{
   for(let i=-w/2+1.2;i<w/2;i+=5.2)L.box(i,1.84,.59,1.28,1.99,.085,0xdad1c6,6);
   if(n==='フクハラ'){

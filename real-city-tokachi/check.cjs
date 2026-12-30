@@ -1,5 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('assert');
 (async()=>{
+ fs.mkdirSync('preview',{recursive:true});
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader']});
  try{
  let page=await b.newPage({viewport:{width:1360,height:820},offline:true}),errors=[],p=async f=>page.evaluate(f);

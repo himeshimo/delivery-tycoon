@@ -31,6 +31,13 @@ stops.push(...window.airportStops13());
 stops.push(['柏林台 国道38号交差点','R38 · R241',[-2930,56,-971,-2986,3,-1014],[-2954,1.84,-1012.1,-2987,4.15,-1009.6]]);
 stops.push(['帯広駅北 タクシー待機場','OBIHIRO · TAXI',[204,40,106,176,1,164],[183.3,1.9,135,177,1.4,162]],
  ['帯広駅北 地下車路','OBIHIRO · RAMP',[224,24,199,201,0,158],[198.8,1.8,171,203,1.1,150]]);
+stops.push(
+ ['柏林台・国道38号案内','ROUTE 38 · WEST',[-2880,36,-962,-2954,3,-1016],[-2908,1.68,-1017,-2942,5.63,-1014]],
+ ['西17条北・信号','JUNCTION',[-2943,22,-1006,-2986,1,-1015],[-2959.7,1.63,-1013,-2989.4,5.7,-1010.2]],
+ ['駅前通り 西側歩道','DOWNTOWN · WEST',[233,49,-74,172,2,-111],[178.5,1.64,-99,171.6,2.66,-109]],
+ ['柏林台・ラーメン光林坊','HAKURINDAI · RAMEN',[-2852,41,-1002,-2831,2,-1052],[-2840,1.74,-1026,-2830,3.1,-1046]],
+ ['札内・国道38号案内','ROUTE 38 · EAST',[3554,62,223,3617,3,184],[3587,1.68,162,3620,6.4,186]]
+);
 const overviewCount12=stops.length;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.2,8500),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
 const dom=renderer.domElement;
@@ -105,6 +112,7 @@ function refresh(force=false){
  if(typeof sync==='function')sync()
 }
 function draw(){
+ reflectionQuality14.value=!low;
  let [x,z]=focus(),r=S.air?clamp(S.h*1.72,145,530):99;
  camera.near=max(.17,S.h*.038);camera.fov=S.air?50:S.cab?64:61;
  camera.updateProjectionMatrix();updateTerrain(x,z);

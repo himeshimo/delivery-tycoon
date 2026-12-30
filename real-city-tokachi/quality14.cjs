@@ -1,0 +1,55 @@
+// Offline integration test for procedural materials, sign page rollover and streaming.
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),url=require('node:url');
+(async()=>{
+ const b=await chromium.launch({channel:'msedge',headless:true});
+ try{
+  const p=await b.newPage({viewport:{width:1360,height:768},offline:true}),errors=[],net=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
+  p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url())});
+  await p.goto(url.pathToFileURL(path.resolve(process.env.OUT||'test.html')).href+'#place=46&view=d',{timeout:90000});
+  await p.waitForFunction(()=>window.ready,null,{timeout:45000});
+  assert.equal(await p.evaluate(()=>S.area),46);
+  const report=await p.evaluate(()=>{
+   const gl=renderer.getContext(),views=[];
+   const sites=[46,24,47,45,48,44,1,37,3,0,46];
+   for(const n of sites){
+    jump(n,false);draw();
+    const pixels=new Uint8Array(4);
+    gl.readPixels(10,10,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+    const screens=new Set(),panels=new Set();
+    scene.traverseVisible(obj=>{
+     if(!obj.isMesh)return;
+     for(const [i,m] of signPages14.entries()){
+      if(obj.material===m.luminous)screens.add(i);
+      if(obj.material===m.material)panels.add(i)
+     }
+    });
+    views.push({n,panels:panels.size,screens:screens.size,labels:signs.size,error:gl.getError()})
+   }
+   const keys=new Set([...signs.keys()].map(k=>k.split('|')[0]));
+   const sample=['@street14A','@street14B','@plate140','@lens13','@walk13','@drinks14-1','館 内 案 内','ラーメン光林坊','@parking14'];
+   const missing=sample.filter(k=>!keys.has(k));
+   const id=label('@street14A',0x006252,ivory,1.024/2.149),page=signPage14(id>>6);
+   const snapshot=()=>page.ink.getImageData(id%4*512,(id>>2&15)*128,512,128).data;
+   // Temporary test entries live only in this isolated browser.
+   const before=snapshot(),count=signs.size;
+   for(let i=0;i<135;i++)label('test'+i,coal,ivory,i%2?.5:3.5);
+   const after=snapshot(),stable=after.every((u,i)=>u===before[i]);
+   return {views,missing,count,stable,materials:Object.keys(Facade14),normal:reflectionQuality14.value,
+           field:[roofs14.image.width,roofs14.image.height],afterStress:signs.size,pages:signPages14.length,
+           unchangedIndex:id===label('@street14A',0x006252,ivory,1.024/2.149)}
+  });
+  await p.click('#help');await p.click('#quality');
+  report.lite=await p.evaluate(()=>{draw();return low&&!reflectionQuality14.value});
+  assert.ok(report.lite&&report.normal&&report.stable&&report.unchangedIndex);
+  assert.equal(report.materials.length,16);assert.equal(report.afterStress-report.count,135);
+  assert.deepEqual(report.field,[1536,1536]);
+  assert.ok(report.views.every(v=>v.error===0&&v.panels>0));
+  assert.ok(report.views.find(v=>v.n===45).screens>0);
+  assert.deepEqual(report.missing,[]);assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
+  fs.writeFileSync('quality14.json',JSON.stringify({...report,errors,net},null,2)+'\n');
+  console.log(report.materials.length,'facades,',report.count,'labels,',report.views.length,'stops OK')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

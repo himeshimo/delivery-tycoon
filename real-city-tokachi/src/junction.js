@@ -129,10 +129,22 @@ function signal(green){
   box(.2,.32,.13,0,1.55,.16,"#aeb4b3"),box(.17,.29,.01,0,1.55,.229,"#b9bfbe"),
   tube([.05,1.7,.13],[.05,6.33,.1],.014,"#8b9191",6)];
  for(const h of [1.45,1.66,5.6,6.36])parts.push(tube([0,h-.025,0],[0,h+.025,0],.109,ZINC,10));
+ // Back plate, side clips, weather seal and service access box.
+ parts.push(slab(.541,1.328,.027,.065,.004,X,Y,-.006,'#40464a',false),
+  slab(.505,1.285,.021,.057,.004,X,Y,-.032,'#22282c',false),
+  box(.16,.49,.09,X,Y,.064,'#7d8789'),
+  tube([X,6.16,0],[X,6.43,0],.069,ZINC,10),
+  tube([0,6.48,0],[0,6.552,0],.087,'#818687',12),
+  tube([0,.1,0],[0,.45,0],.125,'#858c8d',10));
+ for(const s of [-1,1])parts.push(box(.426,.037,.055,X,Y+s*.485,.033,ZINC));
+ parts.push(
+   tube([-.01,6.31,.07],[X*.54,6.215,.07],.012,'#454846',6),
+   tube([X*.54,6.215,.07],[X,6.31,.07],.012,'#454846',6));
  const face=[],lens=.15,body="#aeb8be";
  // Separate curved visors stay horizontal on all three modules.
  for(let k=0;k<3;k++){
   const y=.4*(1-k),lit=k===(green?2:0);
+  for(let s of [-1,1])parts.push(box(.029,.079,.063,X+s*.22,Y+y,-.11,ZINC));
   parts.push(slab(.43,.394,.1,k===1?.035:.075,.022,X,Y+y,-.11,body,false),
     slab(.30,.33,.06,.05,.023,X,Y+y,-.04,body,false),
     ring(.148,.172,X,Y+y,-.163,"#24282a",true),hood(.17,.17,X,Y+y,-.16,true));
@@ -153,6 +165,7 @@ function merge(list){
  g.userData.shared13=true;return g
 }
 function attach(group,instances){
+ if(instances.guides14)traffic14.attach(group,instances.guides14);
  for(const [green,matrices] of instances){
   if(!models.has(green)){
    const {parts,face}=signal(green);models.set(green,[merge(parts),merge(face)])
@@ -168,7 +181,9 @@ function place(g,x,z,angle,green){
  const types=g.signals13??=new Map();
  if(!types.has(green))types.set(green,[]);
  types.get(green).push(new THREE.Matrix4().makeRotationY(-angle).setPosition(x,ground(x,z),z));
- const F=local(g,x,z,angle);
+ const F=local(g,x,z,angle),base=ground(x,z),previous=g.offset;
+ g.offset=()=>base;
+ traffic14.plate(F,x,z);
  // Project LED patterns into the shared label atlas.
  const screen=(a,b,y,w,tag,c)=>g.sign(a,y,b,w,w,angle+pi/2,tag,0x111517,c);
  for(const i of [-1,1]){
@@ -177,8 +192,10 @@ function place(g,x,z,angle,green){
  }
  for(let k=0;k<3;k++){
   let [a,b]=F.point(-2.8,-.169);
-  if(k===(green?2:0))g.sign(a,5.38+.4*(1-k),b,.298,.298,angle+pi,'@lens13',0x101416,green?0x21ffbd:0xff351a)
+  let lit=k===(green?2:0);
+  g.sign(a,5.38+.4*(1-k),b,.298,.298,angle+pi,'@lens13',0x101416,lit?(green?0x21ffbd:0xff351a):[0x482a29,0x403326,0x1f3b3c][k])
  }
+ g.offset=previous
 }
 const patterns={};
 function draw(ctx,key,c){

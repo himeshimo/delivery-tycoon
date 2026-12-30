@@ -48,6 +48,8 @@ function building(g,x,z,w,d,code,f,idx,lod){
  if(hok&&area>255&&x>2900&&x<2990&&z<347){h=5.1;c=0xe4caa1;roof=0x5c828b;tex=4}
  let [H,lo,hi]=plinth(x,z,q),F=local(g,(A[0]+B[0])*.5,(A[1]+B[1])*.5,angle+(dir>0?pi:0));
  let hero=hok&&!lod&&home&&L>4.15,front=hero?frontage12(q,dir):null;
+ let downtown14=!lod&&!hotel&&idx>=0&&(shop||use==='office')&&hypot(x-217,z+82)<510;
+ let street14=downtown14?frontage12(q,dir):null;
  if(front)front.F=local(g,front.u,front.v,front.a);
  if(hero&&idx%6===2)c=0x63737b;
  if(hotel){c=idx===74510?0xb17e62:idx===74454?0xf2eee3:c;tex=idx===74510?13:-1}
@@ -63,22 +65,57 @@ function building(g,x,z,w,d,code,f,idx,lod){
   let [p,v]=q[j],[P,V]=q[(j+1)%N],l=hypot(p-P,v-V),a=atan2(V-v,P-p);
   let foot=base||-.16,foot2=foot;
   if(!base&&lo<H-.054)g.face([[p,lo-H-.35,v],[P,lo-H-.35,V],[P,foot2,V],[p,foot,v]],0x918c82);
-  g.face([[p,foot,v],[P,foot2,V],[P,h,V],[p,h,v]],c,hero?(idx%5===1?13:1):(l>2.15?tex:-1),max(1,round(l/(home?3.85:3.21))),floors);
+  // Keep the surveyed polygon, and use the longest side for the sunny facade.
+  // The building key, not chunk generation order, selects the wall family.
+  let walls14=Facade14,wide=l>=L*.72,unit=home?3.85:apt?4.21:3.21;
+  let face14=l>2.15?tex:-1;
+  if(hero)face14=idx%5===1?13:1;
+  else if(l>2.15&&!garage&&idx>=0){
+   if(hotel){
+    unit=idx===74454?2.87:3.23;
+    face14=l<3.4?tex:idx===74516?walls14.frame:walls14.guest;
+   }else if(home)face14=wide?walls14.house:walls14.houseSide;
+   else if(apt)face14=!wide?walls14.gable:l===L?[walls14.apartment,walls14.rail,walls14.screen][idx%3]:walls14.gallery;
+   else if(use==='shed')face14=l>6?walls14.shed:1;
+   else if(use==='office')face14=l<5?walls14.gable:[walls14.frame,walls14.office,walls14.slit,walls14.glass,walls14.ribbon,walls14.band][idx%6];
+   else if(other)face14=use==='edu'?walls14.ribbon:walls14.band;
+  }
+  g.face([[p,foot,v],[P,foot2,V],[P,h,V],[p,h,v]],c,face14,max(1,round(l/unit)),floors);
   if(base>0&&lod){g.box(p,(base+ground(p,v)-H)/2,v,.12,base+H-ground(p,v),.12,angle,metal);continue}
-  if(lod){if(hotel&&l>3.2)civic12(g,local(g,(p+P)/2,(v+V)/2,a+(dir>0?pi:0)),l,h,floors,idx,lod);continue}
+  if(lod)continue;
   if(base>0){g.box(p,(base+ground(p,v)-H)/2,v,.12,base+H-ground(p,v),.12,angle,metal);continue}
   if(garage||l<1.45)continue;
   let U=local(g,(p+P)/2,(v+V)/2,a+(dir>0?pi:0));
   U.box(0,h-.105,0,l+.13,.24,.25,roof);
   if(hero&&l>2.9)windowBay12(g,U,l,h,floors,idx,j===front?.j,roof,c);
-  if(hotel&&l>3.2)civic12(g,U,l,h,floors,idx,lod);
+  if(hotel&&l>3.2)civic12(g,U,l,h,floors,idx);
+  if(l>6&&(hotel||use==='office'||other||shop)&&h>3.26){
+   let stop=l*.474,height=hotel?3.43:3.18;
+   let [i,k]=U.point(-stop,.114),[I,K]=U.point(stop,.114);
+   g.face([[i,.12,k],[I,.12,K],[I,height,K],[i,height,k]],0xe6e1da,walls14.lobby,max(2,round(l/3.52)),1);
+   U.box(0,.164,.076,l*.961,.26,.172,0x605e58);
+   if((street14?j===street14.j:l===L)&&l>6.1&&!overRoad(...U.point(0,1.12),.31)){
+    let bronze=hotel?0x6e5b4b:[0x575f62,0x6d5b51,0x87755f,0x918c83,0x49534f][abs(idx)%5];
+    U.box(0,1.48,.249,3.22,2.95,.31,bronze,10);
+    for(let side of [-1,1]){
+     U.box(side*.738,1.365,.405,1.37,2.39,.09,0x283a40,15);
+     U.box(side*.137,1.21,.539,.047,.686,.095,0xd7cdbc);
+     U.box(side*1.6,1.48,.595,.18,2.88,.87,bronze,10);
+     U.box(side*.738,.4,.46,1.37,.055,.05,0xbcb9b0)
+    }
+    U.box(0,2.819,.409,2.86,.31,.095,0x465358,15);
+    U.box(0,3.065,.69,4.05,.155,1.56,bronze,10);
+    U.box(0,2.978,1.26,3.81,.034,.075,0xfcf0d8)
+    if(street14)shopFront14(g,U,a+(dir>0?pi:0),l,h,floors,idx,H,street14.margin)
+   }
+  }
   if(l>6&&home&&idx%3!==0&&j!==front?.j&&l===L&&!overRoad(...U.point(l*.5-.91,.45),.28))condenser13(U,l);
   if(l>4&&home)U.box(0,.27,0,l,.55,.12,0x95918b);
-  if(l>4&&(use==='office'||shop||other)){
-   U.box(0,1.67,.065,l*.94,3.03,.2,0xe8edf0,shop?8:6);
+  if(l>4&&!hotel&&(use==='office'||shop||other)){
+   if(l<=6||h<=3.26)U.box(0,1.67,.065,l*.94,3.03,.2,0xe8edf0,shop?8:6);
    if(shop||use==='office'&&z<110&&z> -490){
     let co=({food:0x794836,cvs:0x29807d,fast:0x9a3c29,drive:0xa44429,store:0x396475,mall:0x816444})[use]||[0x245e6f,0x3e525b,0x934b3b,0x274d3c,0x394364,0x816544][abs(round(x+z))%6];
-    U.box(0,3.44,.25,l*.98,.71,.77,co);
+    U.box(0,3.44,.25,l*.98,.71,.77,downtown14&&idx%3===0?0x887564:co);
     if(l>7&&use==='food')for(let u=-l*.4;u<l*.41;u+=1.4)U.box(u,3.06,.54,.6,.11,.99,ivory)
    }
    if(use==='edu')for(let k=1;k<floors;k++)U.box(0,k*3.42+.36,.1,l,.56,.25,0xb18364)

@@ -20,14 +20,74 @@ function surfaceField12(){
  let m=new T.DataTexture(r,N,N);m.wrapS=m.wrapT=T.RepeatWrapping;m.generateMipmaps=true;
  m.minFilter=T.LinearMipmapLinearFilter;m.magFilter=T.LinearFilter;m.anisotropy=4;m.needsUpdate=true;return m
 }
+// A local, metre-scale roof height field. Contains only active footprints.
+// Red stores roof height above grade, green/blue a stable tint and facade rhythm.
+// A break between the source wall and the first hit suppresses self-reflections.
+let roofs14;
+const reflectionQuality14={value:true};
+function heightField14(){
+ const s=768,sheet=canvas(2*s,2*s),p=sheet.getContext('2d');
+ for(const [i,[X,Z]] of [[187,70],[3020,355],[-2954,-1024],[0,3345]].entries()){
+  p.save();p.translate(i%2*s,floor(i/2)*s);p.beginPath();p.rect(0,0,s,s);p.clip();
+  p.translate(s/2-X,s/2-Z);
+  for(const [x,z,w,d,code,f,idx] of activeForAO12(X,Z,460)){
+   if(code>=3111||f.length<6)continue;
+   const info=USE[idx],hotel=hotels.find(a=>hypot(x-a[0],z-a[1])<min(17,.34*max(w,d)));
+   const floors=info?.[1]||hotel?.[2]||(w*d<52?1:hypot(x-217,z+82)<510&&w*d>270?5:2);
+   const height=info?.[2]||floors*3.27;
+   p.fillStyle='rgb('+min(255,round(height*3))+','+(72+abs(idx*41)%170)+','+(81+abs(idx*17)%156)+')';
+   p.beginPath();
+   for(let j=0;j<f.length;j+=2)p.lineTo(f[j]*.1,f[j+1]*.1);
+   p.closePath();p.fill()
+  }
+  p.restore()
+ }
+ const tex=new T.CanvasTexture(sheet);tex.flipY=false;
+ tex.generateMipmaps=false;tex.magFilter=tex.minFilter=T.NearestFilter;
+ return tex
+}
 function installSurface12(m){
  m.onBeforeCompile=s=>{
   s.uniforms.grainTex={value:weather12};
+  s.uniforms.roofs14={value:roofs14||(roofs14=heightField14())};
+  s.uniforms.quality14=reflectionQuality14;
   s.vertexShader='varying vec3 geo12; varying vec3 geoN12;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n geo12=position;geoN12=normal;');
   s.fragmentShader=`varying vec3 geo12; varying vec3 geoN12;
    uniform sampler2D grainTex;
+   uniform sampler2D roofs14;
+   uniform bool quality14;
    float joint12(float u,float w){float f=fwidth(u);return (1.-smoothstep(w,w+max(.0002,f),abs(fract(u+.5)-.5)))*(1.-smoothstep(.075,.47,f));}
    float hash12(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
+   vec3 streetGlass14(vec3 ray,vec3 sky,float height,float distance14){
+     vec2 p=geo12.xz;
+     if(!quality14||distance14>86.||ray.y<-.58||ray.y>.84)return sky;
+     vec2 site=p.x>2000.?vec2(3020,355):p.x< -2000.?vec2(-2954,-1024):p.y>2050.?vec2(0,3345):vec2(187,70);
+     vec2 corner=p.x>2000.?vec2(1,0):p.x< -2000.?vec2(0,1):p.y>2050.?vec2(1,1):vec2(0);
+     vec2 local=p-site;
+     float span=max(abs(local.x),abs(local.y));
+     if(span>=298.)return sky;
+     float t=1.8;
+     bool openSpace=false;
+     for(int k=0;k<15;k++){
+       vec2 at=local+ray.xz*t;
+       vec3 hit=textureLod(roofs14,(corner+.5+at/768.)*.5,0.).rgb;
+       float y=height+ray.y*t;
+       if(y<.1||y>80.)break;
+       if(hit.r<.01)openSpace=true;
+       else if(openSpace&&hit.r*85.>y){
+         // Approximate a reflected window grid on the opposite block.
+         vec2 window=fract(vec2(dot(p+ray.xz*t,vec2(.91,1.07))/(2.4+hit.b),y/3.27));
+         float pane=smoothstep(.06,.22,window.x)*(1.-smoothstep(.82,.91,window.x))*
+                    smoothstep(.24,.29,window.y)*(1.-smoothstep(.78,.82,window.y));
+         vec3 wall=mix(vec3(.22,.19,.17),vec3(.61,.61,.58),hit.g);
+         wall=mix(wall,vec3(.08,.13,.18),pane);
+         float fade=(1.-smoothstep(50.,86.,distance14))*(1.-smoothstep(258.,298.,span));
+         return mix(sky,wall,.52*fade*(1.-smoothstep(44.,80.,t)));
+       }
+       t=t*1.115+1.82;
+     }
+     return sky;
+   }
    vec3 ambient12(vec3 dir){
      float e=dir.y;
      float t=atan(dir.x,dir.z)*27.;
@@ -104,6 +164,13 @@ function installSurface12(m){
       bump12=.113;
     }else if(cell==12.){
       vec2 w=uv12/vec2(.45,.3);
+      if(abs(uv12.x-193.)<245.&&uv12.y<106.){
+       vec2 tile=mat2(.99624,.08667,-.08667,.99624)*uv12;
+       w=tile/vec2(.3,.3);
+       vec2 cut=abs(fract(tile/3.6)-.5);
+       float frame=1.-smoothstep(.022,.037+min(.02,fwidth(w.x)),.5-max(cut.x,cut.y));
+       diffuseColor.rgb*=1.-frame*.28;
+      }
       if(distance(geo12.xz,vec2(188.,224.))<155.){
        vec2 t=mat2(.8505,-.526,.526,.8505)*(uv12-vec2(149.01,188.42));
        w=t/vec2(.5,.5);
@@ -129,6 +196,14 @@ function installSurface12(m){
       patina*=.89+(rough12.a-.5)*.87+mask*.29+(rough12.b-.5)*.39;
       bump12=.35;
     }
+    // Soot below coping and rain trails on masonry. Keep clean glass and
+    // painted road markings outside this treatment.
+    if(vertical && dist12<78. && cell>=1. && cell!=15. && polish>.42){
+      float damp14=texture2D(grainTex,uv12*vec2(.246,.012)).b;
+      float grit14=smoothstep(.38,.86,damp14)*(.75+.25*rough12.b);
+      float splash14=1.-smoothstep(.08,1.35,abs(agl12)+mask*.36);
+      patina*=(1.-smoothstep(37.,78.,dist12))*(.048-.15*grit14-splash14*.17)+1.;
+    }
     diffuseColor.rgb*=patina;
   `).replace('#include <roughnessmap_fragment>','float roughnessFactor=polish;').replace('#include <metalnessmap_fragment>','float metalnessFactor=alloy;')
    .replace('#include <normal_fragment_maps>',`
@@ -138,7 +213,10 @@ function installSurface12(m){
       if(refl12>0.){
         vec3 sight=normalize(geo12-cameraPosition);
         float f=1.-abs(dot(geomNormal,sight));
-        outgoingLight=mix(outgoingLight,ambient12(reflect(sight,normalize(geomNormal+vec3(.008*mask,.014*(rough12.b-.5),.011*mask))))*.8,refl12*(.84+f*f*.49));
+        vec3 ray14=reflect(sight,normalize(geomNormal+vec3(.008*mask,.014*(rough12.b-.5),.011*mask)));
+        vec3 sky14=ambient12(ray14);
+        if(vertical&&polish<.38)sky14=streetGlass14(ray14,sky14,agl12,dist12);
+        outgoingLight=mix(outgoingLight,sky14*.8,refl12*(.84+f*f*.49));
       }
       #include <opaque_fragment>
    `)

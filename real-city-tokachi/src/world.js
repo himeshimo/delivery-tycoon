@@ -30,6 +30,7 @@ const roofs=[0x586571,0x655552,0x744d47,0x59676c,0x8e9ca8,0x6f8585,0x484e58,0x96
 const hotels=[[216,314,11,'HOTEL NIKKO'],[169,88,13,'Richmond'],[110,83,10,'HOTEL ROUTE INN'],[373,129,10,'APA HOTEL'],[251,75,9,'十勝ガーデンズホテル'],[374,245,10,'Comfort Hotel'],[290,233,5,'P'],[-17,53,12,'東横INN'],[257,229,3,'北洋銀行'],[314,69,9,'ふく井ホテル'],[418,112,10,'ホテルパコ'],[358,-7,11,'グランテラス帯広']];
 function cellMesh(cell,lod,partial=false){
  let g=new Batch(),{x,z}=cell;seed=(x*39+z*157)|0;
+ if(lod<2)traffic14.fill(g,cell);
  for(let bank of cell.bank)riverDetail(g,...bank,lod);
  for(let l of cell.l)landscape(g,...l,lod);
  for(let r of cell.r)if(!bridge011(g,...r,lod))road(g,...r,lod);
@@ -166,7 +167,8 @@ function road(g,a,b,r,lod){
  let t=junc(a)?(main?6:3.2):0,U=d-(junc(b)?(main?6:3.2):0);
  if(!k){if(lod<2)L.line(0,0,d,0,w,.055,id?0xbbbbaf:0xb09e7a);return}
  let c=k===1?0x86898e:main?0x626972:0x777b80;
- if(lod<2&&!bridge&&k>=2)L.line(-.12,0,d+.12,0,w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9);
+ const central14=abs(x-192)<489&&z> -565&&z<464;
+ if(lod<2&&!bridge&&k>=2)g.line(...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk&&central14?12:-1);
  g.line(x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1);
  if(lod<2){
   if(!junc(a))g.disc(x,z,.076,half,c,10);
@@ -195,7 +197,17 @@ function road(g,a,b,r,lod){
     }
    }
    if(main||bridge)L.line(t,s*(half-.3),U,s*(half-.3),.145,.102,ivory);
-   if(!lod&&!suburb&&U-t>2&&walk)L.box((t+U)/2,.13,s*(half+.13),U-t,.145,.25,0xcccac3);
+   if(!lod&&!suburb&&U-t>2&&walk){
+    L.box((t+U)/2,.13,s*(half+.13),U-t,.145,.25,0xbbb8b0,11);
+    if(!bridge&&central14){
+     const o=s*(half+.293);
+     L.line(t,o,U,o,.071,.074,0x555858);
+     for(let j=t+5.2;j<U-.85;j+=14.5){
+      L.box(j,.092,o+s*.155,.68,.052,.332,0x444747);
+      for(let k=-4;k<=4;k++)L.box(j+k*.071,.123,o+s*.151,.031,.017,.304,0x868783)
+     }
+    }
+   }
    if(bridge){
     L.box((t+U)/2,.72,s*(half+.19),U-t,.16,.21,metal);
     for(let i=t;i<U;i+=4)L.box(i,.43,s*(half+.19),.12,.83,.14,metal)
@@ -216,14 +228,15 @@ function road(g,a,b,r,lod){
   let o=(half+1.35)*s;
   if((!one||h)&&!overRoad(...L.point(p,o),.2))junction13.place(g,...L.point(p,o),A+s*pi/2,abs(u)>abs(v))
  }
- if(!bridge&&d>47&&['38','241','236'].includes(ref)&&
+  if(!bridge&&d>47&&['38','38;242','241','236'].includes(ref)&&
      (light(b)||(!one&&light(a))||d>90&&id%3===0)){
   let side=one||!light(a)?-1:1;
-  shield13(g,L,side<0?d-32:32,side*(half+1.32),A-side*pi/2,ref)
+   shield13(g,L,side<0?d-32:32,side*(half+1.32),A-side*pi/2,ref.split(';')[0])
  }
  if(!bridge&&d>16&&k>=2&&!skip((x+X)/2,(z+Z)/2,0,0)){
   let hok=x>2520&&x<3360&&z>55&&z<650;
-  const space=hok?32:suburb?85:48;
+   const focusRoad=main&&!suburb&&(ref==='38'||ref==='38;242'||ref==='241'||ref==='1084'||ref==='236'||ref==='715'||abs(x)<245&&z>2630&&z<3900);
+   const space=hok?32:suburb?85:focusRoad?35:48;
   if(k>=3||hok||d>60)for(let j=max(11,t+3);j<d-7;j+=space){
    let s=one?-1:1,o=s*(half+(walk?1.0:.88)),h=hok?8.7:9;
    if(main&&(light(a)&&j<14||light(b)&&d-j<14))continue;
@@ -233,7 +246,9 @@ function road(g,a,b,r,lod){
     g.pole(px,pz,.05,.35,.153,0x8d8b84,8);
     for(let y of [1.06,1.83])g.pole(px,pz,y,.04,.118,0x63666a,8)
    }
-   if(main){
+    if(focusRoad||main&&ref==='26'&&abs(z)<420){
+     traffic14.street(g,L,j,o,h,s)
+    }else if(main){
     L.box(j,h-.42,o-s*1.12,.115,.125,2.3,0x8b969d);
     L.box(j,h-.51,o-s*2.28,.41,.154,.91,0x778085);
     L.box(j,h-.6,o-s*2.43,.34,.046,.55,0xf8f4e9);
@@ -243,10 +258,14 @@ function road(g,a,b,r,lod){
     L.box(j,h-.95,o,.12,.125,2.1,coal);L.box(j,h-2.1,o-.28,.47,.84,.45,metal);
     for(let m of [-.86,0,.86])L.box(j,h-.835,o+m,.127,.21,.13,0x394043)
    }
-   if(!main||suburb)for(let m of [-.86,.86]){
-    if(j+space>=d-7)continue;
-    const cable=(k,t)=>{let f=k/8,[a,b]=L.point(j+space*f,o+m);return [a,h-.73-1.68*f*(1-f)+t,b]};
-    for(let i=0;i<8;i++)g.face([cable(i,0),cable(i+1,0),cable(i+1,.029),cable(i,.029)],0x28282c)
+    if(focusRoad||!main||suburb){
+     let top=h+(focusRoad?1.69:0);
+     if(focusRoad||suburb&&main){
+      if(focusRoad)g.pole(px,pz,h-.06,1.68,.086,0x7f888c,8);
+      L.box(j,top-.95,o,.12,.118,2.06,coal);
+      for(let m of [-.86,.86])L.box(j,top-.835,o+m,.12,.21,.12,0x424549)
+     }
+     if(j+space<d-7&&!(main&&light(b)&&d-j-space<14))traffic14.cables(g,L,j,j+space,o,top,main)
    }
    if(walk&&!one&&z<5700&&d>40)tree(g,...L.point(j+4,-s*(half+1.57)),4.5+rnd()*3)
    if(main&&suburb&&z<19000&&d>28&&j+18<d&&rnd()<.72)for(let l=0;l<8;l++)tree(g,...L.point(j+l*3.45,-(half+14)),9+rnd()*5,1,true)

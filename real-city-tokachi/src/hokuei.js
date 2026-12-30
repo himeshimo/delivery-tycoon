@@ -178,22 +178,18 @@ function cornerGarden13(g){
  for(let j=0;j<5;j++)fence.box(0,.551+j*.144,.06,9.88,.096,.087,0x795940);
  hedge12(g,fence,1.03,.492,5.34,.94)
 }
-function civic12(g,U,l,h,n,id,level){
- let nik=id===74510,rich=id===74454,span=l/round(l/(rich?2.87:3.23)),ratio=rich?.44:.55;
+function civic12(g,U,l,h,n,id){
+ let nik=id===74510,rich=id===74454,span=l/round(l/(rich?2.87:3.23));
  let dh=h/n;
  if(l<3.4||!isFinite(span))return;
- for(let j=1;j<n;j++){
-  let y=dh*(j+.52);
-  if(!level&&(!rich||j<4))U.box(0,dh*j+.14,.022,l,.17,.13,nik?0xbd946f:0xd7d6cc);
-  for(let u=span/2;u<l-.01;u+=span){
-   if(nik&&l<4.6&&j>2)continue;
-   let x=u-l/2;
-   if(!level)U.box(x,y,.051,span*ratio+.19,dh*.535,.16,nik?0x633f35:0x8c9191);
-   U.box(x,y,.149,span*ratio,dh*.481,.076,(j+round(u*4))%5?0x2f495c:0x5e7282,15);
-   if(!level&&nik)U.box(x,y,.194,.061,dh*.47,.061,0xb69574)
-  }
+ // Sashes now come from the recessed facade material. Keep only projecting
+ // cornices and piers in the mesh, especially where they cast shadows.
+ for(let j=1;j<n;j++)if(!rich||j<4)U.box(0,dh*j+.14,.022,l,.17,.13,nik?0xbd946f:0xd7d6cc);
+ if(nik||rich){
+  U.box(0,h-.48,.061,l,.33,.285,nik?0xc39f77:0xdddcd8);
+  for(let u=-l/2+.11;u<l/2;u+=span*3)U.box(u,(h+3.5)/2,.037,.198,h-3.5,.166,nik?0x8e5d47:0xcacac7);
  }
- if(!level&&l>13){
+ if(l>13){
   U.box(0,3.56,.204,l,.51,.592,nik?0x784c38:coal);
   for(let i=-l/2+.214;i<l/2;i+=span*2)U.box(i,1.727,.38,.46,3.41,.52,nik?0x865145:0x96948b,nik?13:11);
   if(rich&&l>30)U.sign(0,h-1.03,.258,15,1.42,'Richmond Hotel',0xe9e6da,0x364448);

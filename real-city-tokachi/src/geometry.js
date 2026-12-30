@@ -37,15 +37,40 @@ function materials(){
  m.shadowSide=T.DoubleSide;installSurface12(m);occlude12(m);return m
 }
 const weather12=surfaceField12();
-const mat=materials(),labels=canvas(4096,4096),ink=labels.getContext('2d'),signs=new Map(),labelMap=new T.CanvasTexture(labels);
-labelMap.colorSpace=T.SRGBColorSpace;labelMap.anisotropy=8;
-const signmat=new T.MeshBasicMaterial({map:labelMap,side:T.DoubleSide,alphaTest:.32});
+const mat=materials(),signs=new Map(),signPages14=[];
+// Append-only pages keep previously built chunks valid. Only dirty pages upload.
+// Portrait projecting signs use the full 512 px axis for their vertical text.
+function signPage14(page){
+ if(signPages14[page])return signPages14[page];
+ const sheet=canvas(2048,2048),ink=sheet.getContext('2d'),labelMap=new T.CanvasTexture(sheet);
+ labelMap.colorSpace=T.SRGBColorSpace;labelMap.anisotropy=8;
+ // Semi-gloss printed face under the same sunlight and shadows as the casing.
+ // Retain a diffuse floor for light boxes and dark red/blue wayfinding ink.
+ const material=new T.MeshStandardMaterial({map:labelMap,side:T.DoubleSide,alphaTest:.32,roughness:.54});
+ material.onBeforeCompile=s=>{
+  s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+    outgoingLight=outgoingLight*.59+diffuseColor.rgb*.39;
+    #include <opaque_fragment>
+  `)
+ };
+ const luminous=new T.MeshBasicMaterial({map:labelMap,alphaTest:.32});
+ return signPages14[page]={ink,labelMap,material,luminous}
+}
+const signmat=signPage14(0).material;
 function label(txt,bg,fg,ratio){
- const key=[txt,bg,fg,round(ratio*4)].join('|');
+ const key=[txt,bg,fg,round(ratio*16),ratio<.75].join('|');
  if(signs.has(key))return signs.get(key);
- let i=signs.size;if(i>=480)throw Error("Sign atlas capacity");
- signs.set(key,i);let x=408*(i%10),y=85*floor(i/10);
- ink.save();ink.translate(x,y);ink.scale(408/512,85/128);ink.fillStyle=css(bg);ink.fillRect(0,0,512,128);
+ const i=signs.size,{ink,labelMap}=signPage14(i>>6);
+ signs.set(key,i);
+ ink.save();ink.translate((i%4)*512,(i>>2&15)*128);
+ ink.beginPath();ink.rect(0,0,512,128);ink.clip();
+ if(ratio<.75){ink.translate(512,0);ink.rotate(Math.PI/2);ink.scale(.25,4)}
+ ink.fillStyle=css(bg);ink.fillRect(0,0,512,128);
+ if(typeof txt==='string'&&txt.startsWith('@street14')){
+  streetArt14(ink,txt.endsWith('A'));ink.restore();labelMap.needsUpdate=true;return i
+ }
+ if(typeof trafficInk14==='function'&&trafficInk14(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
+ if(typeof drinkInk14==='function'&&drinkInk14(ink,txt)){ink.restore();labelMap.needsUpdate=true;return i}
  ink.fillStyle=css(fg);ink.textAlign='center';ink.textBaseline='middle';
  let lines=String(txt).split('\n');
  lines.forEach((line,j)=>{
@@ -61,7 +86,7 @@ function label(txt,bg,fg,ratio){
 }
 const coal=0x3c464e,metal=0x9babb0,ivory=0xf6f3e8,asphalt=0x6c7179,glass=0x36596b;
 class Batch{
- constructor(){this.level12=[];this.p=[];this.c=[];this.n=[];this.uv=[];this.idx=[];this.sp=[];this.suv=[]}
+ constructor(){this.level12=[];this.p=[];this.c=[];this.n=[];this.uv=[];this.idx=[];this.boards14=[]}
  face(a,c,tex=-1,u=1,v=1){
   let [A,B,C]=a,k=this.p.length/3,X=B[0]-A[0],Y=B[1]-A[1],Z=B[2]-A[2],x=C[0]-A[0],y=C[1]-A[1],z=C[2]-A[2],nx=Y*z-Z*y,ny=Z*x-X*z,nz=X*y-Y*x,r=sqrt(nx*nx+ny*ny+nz*nz)||1;
   const t=paint(c);for(let j=0;j<a.length;j++){
@@ -112,11 +137,15 @@ class Batch{
  disc(x,z,y,r,c,N=14){for(let i=0;i<N;i++){let a=i*tau/N,b=(i+1)*tau/N;this.face([[x,y,z],[x+cos(b)*r,y,z+sin(b)*r],[x+cos(a)*r,y,z+sin(a)*r]],c)}}
  pole(x,z,y,h,r,c,N=7){for(let i=0;i<N;i++){let a=i*tau/N,b=(i+1)*tau/N,X=x+r*cos(a),Z=z+r*sin(a),U=x+r*cos(b),V=z+r*sin(b);this.face([[X,y,Z],[U,y,V],[U,y+h,V],[X,y+h,Z]],c)}}
  sign(x,y,z,w,h,a,t,bg,fg){
-  let i=label(t,bg,fg,w/h),u=(i%10)*408/4096,v=1-floor(i/10)*85/4096,X=cos(a)*w/2,Z=sin(a)*w/2;
+  const i=label(t,bg,fg,w/h),page=i>>6,u=(i%4)/4,v=1-(i>>2&15)/16,X=cos(a)*w/2,Z=sin(a)*w/2;
+  // The signal face emits light even under its visor. Only the front is lit.
+  const lamp=t==='@lens13'||t==='@stop13'||t==='@walk13';
+  const panel=this.boards14[2*page+Number(lamp)]??={p:[],uv:[],page,lamp};
   for(let j of [0,1,2,0,2,3]){
    let right=j===1||j===2,top=j>1;
-   let px=x+(right?X:-X),pz=z+(right?Z:-Z);this.sp.push(px,(this.offset||ground)(px,pz)+y+(top?.5:-.5)*h,z+(right?Z:-Z));
-   this.suv.push(u+(right?.994:.006)*408/4096,v-(top?.023:.977)*85/4096)
+   let px=x+(right?X:-X),pz=z+(right?Z:-Z);panel.p.push(px,(this.offset||ground)(px,pz)+y+(top?.5:-.5)*h,z+(right?Z:-Z));
+   const col=w/h<.75?top:right,row=w/h<.75?right:!top;
+   panel.uv.push(u+(col?.994:.006)/4,v-(row?.977:.023)/16)
   }
  }
  car(x,z,a,body=pick([0xf8f9f4,0xe3e8eb,0x404853,0xecece5,0xbdc5c9,0x668699,0x972f31,0x2f445d,0xf8f7f2])){
@@ -128,9 +157,11 @@ class Batch{
    if(!p.length)return;
    const g=new T.BufferGeometry(),put=(k,v,s=3)=>g.setAttribute(k,new T.Float32BufferAttribute(v,s));
    put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);if(n){put('normal',n);put('color',c);g.setIndex(idx)}
-   let a=new T.Mesh(g,m);a.castShadow=cast&&!!n;a.receiveShadow=!!n;group.add(a)
+   if(!n&&m.isMeshStandardMaterial)g.computeVertexNormals();
+   let a=new T.Mesh(g,m);a.castShadow=cast&&!!n;a.receiveShadow=!!n||m.isMeshStandardMaterial;group.add(a)
   }
-  mesh(this.p,this.n,this.c,this.uv,this.idx,mat);mesh(this.sp,null,null,this.suv,null,signmat);
+  mesh(this.p,this.n,this.c,this.uv,this.idx,mat);
+  this.boards14.forEach(({p,uv,page,lamp})=>mesh(p,null,null,uv,null,signPages14[page][lamp?'luminous':'material']));
   if(this.leaves){
    let {p,c,n,uv,idx}=this.leaves;mesh(p,n,c,uv,idx,leafMat12||(leafMat12=leafSprays12()))
   }

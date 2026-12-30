@@ -14,11 +14,11 @@ def encoded(name):
  return base64.b64encode((src/'fleet'/name).read_bytes()).decode('ascii')
 fleet={'body':encoded('cars.bin'),'maps':[encoded(name) for name in ('cars.jpg','cars-look.jpg','cars-shade.jpg')]}
 js+=inline('const FLEET_DATA='+json.dumps(fleet)+';')
-for s in ['contact','surfaces','objects','geometry','junction','terrain','fleet','world','rail011','districts','stations011','clearance','streets','hokuei','urban','detail','stores','obihiro','airport','cabin','view','finder','ui']:
+for s in ['contact','surfaces','objects','geometry','junction','traffic14','terrain','fleet','world','rail011','districts','stations011','clearance','streets','hokuei','facades14','urban','detail','retail14','stores','obihiro','airport','cabin','view','finder','ui']:
  if (src/(s+'.js')).exists():js+=inline(read(s+'.js'))
  elif 'final' in sys.argv:raise ValueError(s)
  elif s=='rail011':js+=inline('const rail011=()=>{},bridge011=()=>false,roadElevation=ground;')
  elif s=='stores':js+=inline('const extraSkip=()=>false')
-out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.1.3.html' if 'final'in sys.argv else 'test.html'))
+out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.1.4.html' if 'final'in sys.argv else 'test.html'))
 out.write_bytes(html.replace('<!--scripts-->',js).replace('\n','\r\n').encode('utf8'))
 print(out,out.stat().st_size)

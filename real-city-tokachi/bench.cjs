@@ -1,5 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
 (async()=>{
+ fs.mkdirSync('preview',{recursive:true});
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling']});
  try{
  let page=await b.newPage({viewport:{width:1360,height:768},offline:true}),errors=[],net=[],p=async f=>page.evaluate(f);
@@ -86,7 +87,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
   let poses=[];for(let i of [0,1,2,3,4,7,8,11,12,13,14,15,16,18,19,20,21,22])poses.push(stops[i]);
   return {l,poses,total:signs.size,labels:Array.from(signs.keys(),s=>s.split('|')[0])}
  });
- assert.equal(results.stops.l.length,44);
+ assert.equal(results.stops.l.length,49);
  assert(results.reports.every(r=>r.gl===0&&r.triangles>0)&&!errors.length&&!net.length);
  fs.writeFileSync('bench.json',JSON.stringify(results,null,2));console.log('gpu',results.stats.gpu,'errors',errors,net,results.stops.total);
  }finally{await b.close()}

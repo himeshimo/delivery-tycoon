@@ -11,7 +11,7 @@ const url=require('url').pathToFileURL(path.resolve(process.env.OUT||'test.html'
   await p.waitForFunction(()=>window.ready,null,{timeout:35000});report.boot=Date.now()-t;
   await p.keyboard.press('c');
   assert(await p.evaluate(()=>S.cab&&!S.air));
-  for(let i=25;i<44;i++){
+  for(let i=25;i<49;i++){
    await p.keyboard.press('n');
    assert(await p.evaluate(i=>S.area===i&&S.cab&&!S.air,i))
   }
