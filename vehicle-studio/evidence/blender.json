@@ -1,0 +1,34 @@
+[
+  {
+    "asset": "PCX-125",
+    "meshes": 655,
+    "packedImages": 11,
+    "blender": "5.2.6 LTS",
+    "reopened": true,
+    "seconds": 2.0881989002227783
+  },
+  {
+    "asset": "DURVAN",
+    "meshes": 1359,
+    "packedImages": 35,
+    "blender": "5.2.6 LTS",
+    "reopened": true,
+    "seconds": 4.76481032371521
+  },
+  {
+    "asset": "GYRO-CANOPY",
+    "meshes": 1217,
+    "packedImages": 19,
+    "blender": "5.2.6 LTS",
+    "reopened": true,
+    "seconds": 3.8451714515686035
+  },
+  {
+    "asset": "DeliveryBag",
+    "meshes": 17,
+    "packedImages": 1,
+    "blender": "5.2.6 LTS",
+    "reopened": true,
+    "seconds": 0.3207099437713623
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "browser": "159.0.4402.78",
+  "results": [
+    {
+      "name": "DURVAN",
+      "low": false,
+      "meshes": 13,
+      "seat": 12,
+      "rim": 1,
+      "maps": {
+        "Cushion L": {
+          "w": 512,
+          "h": 2048,
+          "thread": 1868,
+          "changed": 0
+        },
+        "Cushion R": {
+          "w": 512,
+          "h": 2048,
+          "thread": 1859,
+          "changed": 0
+        },
+        "Back panel": {
+          "w": 2048,
+          "h": 1024,
+          "thread": 4639,
+          "changed": 0
+        },
+        "Side bolster": {
+          "w": 1024,
+          "h": 1024,
+          "thread": 1403,
+          "changed": 0
+        },
+        "Headrest": {
+          "w": 1024,
+          "h": 512,
+          "thread": 2963,
+          "changed": 0
+        },
+        "Inner rim": {
+          "w": 2048,
+          "h": 256,
+          "thread": 3606,
+          "changed": 0
+        }
+      },
+      "uvValues": 8274,
+      "differentUV": 0,
+      "differentRGB": 0,
+      "standaloneThreads": 0,
+      "sha256": "864f12f71f9b76da6c1eb4c9c99830e8fc92e6e70172487736f0f33a3359d933"
+    },
+    {
+      "name": "DURVAN-game",
+      "low": true,
+      "meshes": 13,
+      "seat": 12,
+      "rim": 1,
+      "maps": {
+        "Cushion L": {
+          "w": 256,
+          "h": 1024,
+          "thread": 493,
+          "changed": 0
+        },
+        "Cushion R": {
+          "w": 256,
+          "h": 1024,
+          "thread": 498,
+          "changed": 0
+        },
+        "Back panel": {
+          "w": 1024,
+          "h": 512,
+          "thread": 1199,
+          "changed": 0
+        },
+        "Side bolster": {
+          "w": 512,
+          "h": 512,
+          "thread": 390,
+          "changed": 0
+        },
+        "Headrest": {
+          "w": 512,
+          "h": 256,
+          "thread": 753,
+          "changed": 0
+        },
+        "Inner rim": {
+          "w": 1024,
+          "h": 128,
+          "thread": 1109,
+          "changed": 0
+        }
+      },
+      "uvValues": 2334,
+      "differentUV": 0,
+      "differentRGB": 0,
+      "standaloneThreads": 0,
+      "sha256": "f8e148e9861cee6df3f732dbc18c1c795802f57027d6290f29ac7d7e76b9f982"
+    }
+  ],
+  "network": [],
+  "errors": []
+}

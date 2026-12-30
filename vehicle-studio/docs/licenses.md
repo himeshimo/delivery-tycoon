@@ -1,0 +1,42 @@
+# 資料台帳・利用条件・標識の考証
+
+確認日 2026年12月30日。モデルは個人の開発・試遊を想定。メーカーの公認や一般配布・商用利用の許諾を示すものではない。
+
+## 0.3で追加した資料
+
+| 参照元 | 使用箇所と取扱い |
+|---|---|
+| ユーザー提供の2点、GYRO CANOPYデカールと車上写真 | 黒と橙の字形を gyro-decal.js に描き起こし、コックピットと計器を gyro-cockpit.js の形状として制作。撮影日・撮影者・第三者への配布許可は不明。私的比較版だけに提供画像を配置 |
+| [Honda 4ストローク世代](https://global.honda/jp/news/2017/2170822-gyro.html)・[カタログ](https://www.honda.co.jp/GYRO/cq_img/gyro_canopy_catalog.pdf) | 基準モデル、外観と主要諸元。画像の再収録なし。[外装台帳](gyro.md)・[計器の資料](gyro-cockpit.md) |
+| [Hondaの機構説明](https://global.honda/jp/news/1993/2930407.html) | 動力部と車体の連結、旋回時の後輪差の考え方。旧世代の説明から機構概念だけを参照 |
+| [川崎市のミニカー区分と標識色](https://www.city.kawasaki.jp/530/page/0000175761.html) | 49 cm³、輪距520 mmを試作。架空の川崎市 み 8316。書体、かな、ボルトや保険標章は表現用に設定。実際の交付番号・車両登録条件の保証なし |
+| [GitHubのファイルサイズ上限](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) | 通常Gitで100 MiB超は不可。Git LFSの利用は管理室の確定方針に従う |
+
+完成車の外部モデル、GitHub上の第三者車体コード、音源、公式写真の画素や映像は流用していない。既存自作モデル、手続き生成する表皮と部品、デカール・銘板を別管理する。Honda商標、デカールや参考写真の一般公開・商用利用・再配布許諾は未取得。ロゴが焼き込まれた車体ファイル、画面記録も未処理のままGitに送らない。公開前には権利処理または表示素材の交換と再出力が必要。
+
+## 0.2から引き継いだ提供資料と実装箇所
+
+| 添付ZIPの画像 | 参照した特徴 | 本作での扱い |
+|---|---|---|
+| 01-DURVAN-Exterior.png | 4方向の外装、窓帯と後部小窓、前後灯火、ガンメタの稜線 | 断面、窓開口、樹脂、バンパー等を立体化。前後の黒い意匠プレートは依頼の事業用仕様を優先 |
+| 02-DURVAN-Interior.png | 前席・中央・ステアリング近接・荷室の4構図 | ナビ図、布・革、スイッチ、ロゴを生成。室内全景と走行時の目線は別々に設定 |
+| 03-PCX-Logo.webp | 専用文字の傾き、細い払い、Xの交差 | 輪郭を描き起こし。側面両側・メーター下とも125の付記を省く |
+| 04-HONDA-Wing-Logo.webp | 羽根、隙間、基部、HONDAの字形 | 中央の銀色レリーフと他の銘板を独立形状で作成 |
+| 05-PCX-Cockpit.webp | 緑の方向表示、ワイド液晶の表示配列、スイッチ、タンク、ハンドル | 可動計器と3D部品の配置を照合。[PCXの公式写真と映像の記録](pcx.md)を参照 |
+| 06-PCX-Pink-Plate.webp | 桃色板の肩の切り落とし・縁・ボルト・ステッカー | 写真とは別の架空番号。色、書体、縁、ステッカーは独自に作図 |
+| 07-DURVAN-Black-Plate.webp | 黒地、黄文字、上下の組み方 | 地域・用途記号・番号は下記に差し替え |
+
+添付の原データには第三者の素材を外部に再配布できることを示す使用許諾書がなかった。[Hondaのウェブサイト利用条件](https://www.honda.co.jp/legal/)と[ブランド利用案内](https://www.honda.co.jp/license/brands/)も確認。メーカーのロゴファイルや写真をダウンロードして試遊版へ貼り付ける方法は採用していない。提供資料の輪郭を基に作った立体マークにも商標等の権利が関係するため、公開利用時の権利処理は未完了。試遊HTML、ソースZIP、GLB、Blenderには添付写真・完成予想図そのものを収録していない。参考画像とレンダーを並べた個人確認用の4枚は専用フォルダーと旧版の別ZIPに限定。0.3には含めない。
+
+## 番号の選定
+
+- DURVAN は前席2名と平床の積載空間を持つ初期仕様を事業用軽貨物と仮定。[軽自動車検査協会の分類・かな・色の説明](https://www.keikenkyo.or.jp/information/knowledge/plate_number.html)で貨物の4系、営業用「り」「れ」、黒地・黄文字を確認。[国土交通省の標識例](https://www.mlit.go.jp/jidosha/content/001745220.pdf)にも480と「り」の組合せがある。これを踏まえて **川崎 480 り 37-26** を前後に設定。地域とかなの組合せが実際にどの時期に払い出されたかの照会はしていない。
+- PCX は国内8BJ-JK05、124 cm³・9.2 kWを想定。[川崎市の原付登録案内](https://www.city.kawasaki.jp/230/page/0000183332.html)と[市の区分案内](https://www.city.kawasaki.jp/templates/faq/530/0000138829.html)、添付06を参照し、桃色・黒文字の **川崎市 す 5627** を設定。図柄、肩の切り落とし、書体、保険ステッカーは例示で、川崎市が実際に交付する現物の厳密な複製ではない。
+- 番号は創作であり、実在車の登録番号から採取していない。偶然の一致は排除できない。実車用の標識や登録申請用資料としては使用できない。
+
+## 使用した基盤
+
+- [Three.js r160](https://github.com/mrdoob/three.js/tree/r160) は [MIT](../vendor/LICENSE-three.txt)。試遊HTMLにも通知文を埋め込んだ。外部車両モデル、第三者のテクスチャ、フォントファイル、音楽は含まない。文字表示に端末のフォントを使用。
+- 検査・記録には [Blender](https://www.blender.org/)、[glTF Validator](https://github.com/KhronosGroup/glTF-Validator)、[Playwright](https://playwright.dev/)、[FFmpeg](https://ffmpeg.org/)、esbuild、Markedを使用。開発ツールの実行環境は同梱していない。
+- 市街地の検証画像と別添動画はREAL CITY 0.2.2 Signsの画面。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)、[国土地理院・標高タイル](https://maps.gsi.go.jp/development/ichiran.html)加工、川崎市・国土交通省 [PLATEAU川崎市2022年度](https://www.geospatial.jp/ckan/dataset/plateau-14130-kawasaki-shi-2022)加工 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。都市データ、店舗の看板、駅舎等の都市用モデルは車両の試遊版には同梱していない。
+

@@ -1,0 +1,78 @@
+{
+  "name": "DeliveryBag",
+  "size": [
+    0.44900000002607704,
+    0.45918272095918655,
+    0.3960000003799796
+  ],
+  "replacement": [],
+  "meshes": 17,
+  "triangles": 8522,
+  "removed": 0,
+  "bytes": 211612,
+  "missing": [],
+  "materials": [
+    {
+      "name": "PCX_Gunmetal",
+      "base": "#333943",
+      "roughness": 0.33,
+      "metalness": 0.52,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "PCX_Recess",
+      "base": "#06070a",
+      "roughness": 0.54,
+      "metalness": 0.05,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "PCX_ABS",
+      "base": "#161b22",
+      "roughness": 0.39,
+      "metalness": 0.11,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "PCX_Canvas",
+      "base": "#242b30",
+      "roughness": 0.84,
+      "metalness": 0.03,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "PCX_Graphite",
+      "base": "#252830",
+      "roughness": 0.31,
+      "metalness": 0.72,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "PCX_Reflective",
+      "base": "#e77332",
+      "roughness": 0.32,
+      "metalness": 0.23,
+      "opacity": 1,
+      "extras": {}
+    },
+    {
+      "name": "Type_DELIVERY",
+      "base": "#ffffff",
+      "opacity": 1,
+      "extras": {},
+      "map": "textures/76ccd8026ee5ba8b.png"
+    }
+  ],
+  "data": {
+    "mount": [
+      0,
+      0.88,
+      0.77
+    ]
+  }
+}
