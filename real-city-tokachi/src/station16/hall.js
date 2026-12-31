@@ -99,7 +99,7 @@ const Hall16=(()=>{
    place(front,Wickets16.build(),0,.19,0);
    overhead(front,j<0?12:34,0,3.262,-5.94,4.188,2.34,.716);
   }
-  clock();handset();scene.add(root);
+  clock();handset();world.add(root);
   turnstiles.update(0,null,velocity);
   setTime()
  }

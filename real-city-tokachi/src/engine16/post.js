@@ -20,8 +20,10 @@ const target = () => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatTy
 class Post {
   constructor(renderer, scene, camera) {
     Object.assign(this, { renderer, scene, camera, shading: true });
-    this.color = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: navigator.maxTouchPoints > 1 && /Mac|iPad|iPhone/.test(navigator.userAgent) ? 0 : 4 });
-    this.color.depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
+    this.color = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, stencilBuffer:true, samples: navigator.maxTouchPoints > 1 && /Mac|iPad|iPhone/.test(navigator.userAgent) ? 0 : 4 });
+    this.color.resolveStencilBuffer = false;
+    this.color.depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedInt248Type);
+    this.color.depthTexture.format = THREE.DepthStencilFormat;
     this.shade = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }); // rgb = 近くの面からの照り返し、a = 陰
     const depth = { value: this.color.depthTexture }, unproject = { value: camera.projectionMatrixInverse }, size = { value: new THREE.Vector2() };
     this.size = size.value;

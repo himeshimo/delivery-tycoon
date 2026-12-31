@@ -18,18 +18,33 @@ const fs=require('node:fs'),path=require('node:path'),url=require('node:url');
     jump(n,false);draw();
     const pixels=new Uint8Array(4);
     gl.readPixels(10,10,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
-    const screens=new Set(),panels=new Set();
+    const panels=new Set();
     scene.traverseVisible(obj=>{
      if(!obj.isMesh)return;
      for(const [i,m] of signPages14.entries()){
-      if(obj.material===m.luminous)screens.add(i);
       if(obj.material===m.material)panels.add(i)
      }
     });
-    views.push({n,panels:panels.size,screens:screens.size,labels:signs.size,error:gl.getError()})
+    // Since 0.1.7 the three car lenses and two walking figures are separate
+    // textured instances, no longer labels on the luminous sign-page atlas.
+    const heads=Mobility17.stats().heads;
+    const lights=world.children.filter(o=>o.isInstancedMesh&&o.visible&&o.instanceColor&&
+      o.material.isMeshBasicMaterial&&o.material.map?.isCanvasTexture&&o.count>0);
+    const lit=(mesh,n)=>{
+     const rgb=new T.Color();
+     for(let i=0;i<n;i++){
+      mesh.getColorAt(i,rgb);
+      if(Math.max(rgb.r,rgb.g,rgb.b)>1)return true
+     }
+     return false
+    };
+    const car=lights.find(o=>o.geometry.type==='CircleGeometry'&&o.count===3*heads);
+    const walk=lights.filter(o=>o.geometry.type==='PlaneGeometry'&&o.count===heads);
+    views.push({n,panels:panels.size,heads,lenses:car?.count||0,pedestrian:walk.length,
+       litCar:!!car&&lit(car,3),litWalk:walk.some(o=>lit(o,1)),labels:signs.size,error:gl.getError()})
    }
    const keys=new Set([...signs.keys()].map(k=>k.split('|')[0]));
-   const sample=['@street14A','@street14B','@plate140','@lens13','@walk13','@drinks14-1','館 内 案 内','ラーメン光林坊','@parking14'];
+   const sample=['@street14A','@street14B','@plate140','@drinks14-1','館 内 案 内','ラーメン光林坊','@parking14'];
    const missing=sample.filter(k=>!keys.has(k));
    const id=label('@street14A',0x006252,ivory,1.024/2.149),page=signPage14(id>>6);
    const snapshot=()=>page.ink.getImageData(id%4*512,(id>>2&15)*128,512,128).data;
@@ -47,7 +62,9 @@ const fs=require('node:fs'),path=require('node:path'),url=require('node:url');
   assert.equal(report.materials.length,16);assert.equal(report.afterStress-report.count,135);
   assert.deepEqual(report.field,[1536,1536]);
   assert.ok(report.views.every(v=>v.error===0&&v.panels>0));
-  assert.ok(report.views.find(v=>v.n===45).screens>0);
+  const signal=report.views.find(v=>v.n===45);
+  assert.ok(signal.heads>0&&signal.lenses===3*signal.heads&&signal.pedestrian===2&&
+    signal.litCar&&signal.litWalk,JSON.stringify(signal));
   assert.deepEqual(report.missing,[]);assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
   fs.writeFileSync('quality14.json',JSON.stringify({...report,errors,net},null,2)+'\n');
   console.log(report.materials.length,'facades,',report.count,'labels,',report.views.length,'stops OK')

@@ -9,7 +9,7 @@
 | 原典 | 動作経路・編集先 | 変更理由 |
 |---|---|---|
 | app/loading.js | [起動処理](../src/engine16/loading.js) の painted、show、stage、gradually を使用。索引、DEM、施設組立、描画準備、初回描画を分けて進行率を表示 | 大きな固定施設の初生成を走行前へ移した。進行率は工程ごとの目安 |
-| app/main.js | [描画制御](../src/engine16/main.js) はシーン、カメラ、WebGLRenderer、光源、Post の初期化、画質段階、サイズ変更、事前コンパイル、setAnimationLoop、経過時間、太陽の座標変換と描画順を抽出・改変 | 走行主体は道路。列車位置を原点に沿線を回転させる処理を外し、十勝のワールド座標でカメラを動かす。停止時は必要なフレームだけ描画 |
+| app/main.js | [描画制御](https://github.com/himeshimo/delivery-tycoon/blob/13c15eff9e55d64eccf490184b0639589e6a0615/real-city-tokachi/src/engine16/main.js) はシーン、カメラ、WebGLRenderer、光源、Post の初期化、画質段階、サイズ変更、事前コンパイル、setAnimationLoop、経過時間、太陽の座標変換と描画順を抽出・改変 | 走行主体は道路。列車位置を原点に沿線を回転させる処理を外し、十勝のワールド座標でカメラを動かす。停止時は必要なフレームだけ描画 |
 | app/light.js・surface.js | [光源](../src/engine16/light.js) で SUN_AT、空の雲・太陽、霞、環境反射の事前計算、setupLight、材質の登録、分割影を直接使用 | 4段から近・中・遠の3段へ調整。36、132、455 mの分割を採用。約3 mの移動・約4.9度の回転・視野変更・近景更新等で影と変換を同期。日高山脈側の稜線は推定。地表材質には別に天空光を追加 |
 | app/post.js | [Post](../src/engine16/post.js) は奥行きからの陰と照り返し、輝度測定、露出追従、5段のにじみ、AgX、粒状感を含むクラスを使用 | オフライン用の名前空間で囲み、川のステンシル用途を外して深度テクスチャに変更。運転席の計器は最後に別カメラで重ねる |
 | Three.js | [r160追加部品](../src/vendor/addons160.js) の FullScreenQuad、CSM、CSMFrustum、CSMShader | 既存のr160を維持。インポートをまとめ、影を切った時に同じ太陽を重ねない分岐を追加 |

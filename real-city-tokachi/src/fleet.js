@@ -91,7 +91,7 @@ function parking13(){
    if(!f.pool.has(key)){
     const m=new T.InstancedMesh(f.kinds[i].levels[lod],f.material,[14,45,310][lod]);
     m.count=0;m.castShadow=lod<2;m.receiveShadow=true;
-    f.pool.set(key,m);scene.add(m)
+    f.pool.set(key,m);world.add(m)
    }
    const m=f.pool.get(key);if(m.count===m.instanceMatrix.count)continue;
    m.setMatrixAt(m.count,car.transform);m.setColorAt(m.count++,paint(car.body));break

@@ -331,18 +331,10 @@ const structure011=(()=>{
             }
           }
         }else if(h>.5) L.box(m,-.34-h*.5,0,len+.05,h+.23,3.52,0x938f7e);
-          L.box(m,-.362,0,len+.063,.32,3.23,mainBridge?0x5c676d:yard?0x716a60:0x746d64,24);
-        for(const s of [-1,1]){
-          if(!lod)L.box(m,-.074,s*.5335,len+.092,.139,.083,0x774f38);
-          L.box(m,-.019,s*.5335,len+.092,.045,.093,0xc2c3bd);
-        }
+        // The rail bed, sleepers, rail heads, switch blades and check rails are
+        // emitted once by railwater17.Rails on this same elevation profile.
       }
       if(lod<2){
-        const space=lod||yard?.84:.68;
-        for(let j=.22;j<d;j+=space){
-          L.box(j,-.163,0,.205,.13,2.31,yard||mainBridge?0x433934:0xaaa79f);
-          if(!lod&&!yard)for(let s of [-1,1])L.box(j,-.099,.5335*s,.245,.035,.297,0x4a4746)
-        }
         if(elev&&!shared){
           const spacing=mainBridge?26.665:18.5;
           for(let j=0;j<d;j+=spacing){
@@ -355,9 +347,10 @@ const structure011=(()=>{
             const [u,v]=L.point(p,0),h=control(u,v);
             if(h<1.34||throughStation(u,v)||overRoad(u,v,2.05))continue;
             const cap=mainBridge?1.87:1.46;
-            L.box(p,-(h+cap+1.12)*.5,0,mainBridge?2.18:1.34,h+1.27-cap,mainBridge?3.2:2.55,0xb1b0a7);
+            const foot=h+(railwater17.at(u,v)?railwater17.depth:0);
+            L.box(p,-(foot+cap+1.12)*.5,0,mainBridge?2.18:1.34,foot+1.27-cap,mainBridge?3.2:2.55,0xb1b0a7);
             L.box(p,-cap-.18,0,mainBridge?2.78:2.48,.63,4.42,0xc9c8bc);
-            L.box(p,-h+.06,0,mainBridge?3.45:2.27,.68,3.49,0x929484);
+            L.box(p,-foot+.06,0,mainBridge?3.45:2.27,.68,3.49,0x929484);
             if(mainBridge)for(let s of [-1,1])L.box(p,-1.76,s*1.34,.74,.39,.7,0x3b5155)
           }
         }

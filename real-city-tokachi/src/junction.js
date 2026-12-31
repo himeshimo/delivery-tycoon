@@ -117,9 +117,8 @@ function manMap(walking) {
 
 // In local space x points to the sidewalk, -z toward the approaching car.
 const steel=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.54,metalness:.13,side:THREE.DoubleSide});
-const diodes=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
 const models=new Map();
-function signal(green){
+function signal(){
  const X=-2.8,Y=5.38;
  const parts=[tube([0,-.18,0],[0,6.5,0],.095,METAL,10,.075),
   tube([0,6.36,0],[X,6.36,0],.054,METAL),
@@ -156,21 +155,19 @@ function signal(green){
  parts.push(box(.32,.51,.184,0,2.05,.186,"#8d979c"),box(.293,.483,.023,0,2.05,.287,"#b1b8b9"),
   box(.025,.074,.017,.104,2.03,.309,"#4b535c"));
  for(let i=0;i<4;i++)parts.push(box(.129,.013,.018,-.027,2.163+.022*i,.302,"#535b61"));
- const face=[],lens=.15,body="#aeb8be";
+ const body="#aeb8be";
  // Separate curved visors stay horizontal on all three modules.
  for(let k=0;k<3;k++){
-  const y=.4*(1-k),lit=k===(green?2:0);
+  const y=.4*(1-k);
   for(let s of [-1,1])parts.push(box(.029,.079,.063,X+s*.22,Y+y,-.11,ZINC));
   parts.push(slab(.43,.394,.1,k===1?.035:.075,.022,X,Y+y,-.11,body,false),
     slab(.30,.33,.06,.05,.023,X,Y+y,-.04,body,false),
     ring(.148,.172,X,Y+y,-.163,"#24282a",true),hood(.17,.17,X,Y+y,-.16,true));
-  face.push(paint(new THREE.CircleGeometry(lens,28).rotateY(Math.PI).translate(X,Y+y,-.166),
-   lit?(green?"#12e6a0":"#ff321b"):["#371d1d","#2b2620","#17292a"][k]));
  }
  // Pedestrian signal faces across the carriageway.
  const turn=g=>g.rotateY(Math.PI/2);
  parts.push(...walkHead(true).map(turn));
- return {parts,face}
+ return parts
 }
 function merge(list){
  const g=new THREE.BufferGeometry();
@@ -183,36 +180,79 @@ function merge(list){
 function attach(group,instances){
  if(instances.utility16)street16.attach(group,instances.utility16);
  if(instances.guides14)traffic14.attach(group,instances.guides14);
- for(const [green,matrices] of instances){
-  if(!models.has(green)){
-   const {parts,face}=signal(green);models.set(green,[merge(parts),merge(face)])
-  }
-  models.get(green).forEach((geometry,i)=>{
-   const m=new THREE.InstancedMesh(geometry,i?diodes:steel,matrices.length);
-   matrices.forEach((matrix,k)=>m.setMatrixAt(k,matrix));
-   m.castShadow=m.receiveShadow=!i;group.add(m)
-  })
- }
+ const heads=instances.heads17;
+ if(!heads?.length)return;
+ if(!models.has('vertical'))models.set('vertical',merge(signal()));
+ const m=new THREE.InstancedMesh(models.get('vertical'),steel,heads.length);
+ heads.forEach(({pose},i)=>m.setMatrixAt(i,pose));
+ m.castShadow=m.receiveShadow=true;
+ group.add(m);group.userData.heads17=heads
 }
 function place(g,x,z,angle,green){
  const types=g.signals13??=new Map();
- if(!types.has(green))types.set(green,[]);
- types.get(green).push(new THREE.Matrix4().makeRotationY(-angle).setPosition(x,ground(x,z),z));
+ const pose=new THREE.Matrix4().makeRotationY(-angle).setPosition(x,ground(x,z),z);
  const F=local(g,x,z,angle),base=ground(x,z),previous=g.offset;
+ // world.road places the pole 8.2 m before the stop node, just beyond the curb.
+ const [a,b]=F.point(-6.1,8.2);
+ (types.heads17??=[]).push({pose,a,b,axis:green?0:1});
  g.offset=()=>base;
  traffic14.plate(F,x,z);
- // Project LED patterns into the shared label atlas.
- const screen=(a,b,y,w,tag,c)=>g.sign(a,y,b,w,w,angle+pi/2,tag,0x111517,c);
- for(const i of [-1,1]){
-  let [a,b]=F.point(-.364,0);
-  screen(a,b,3.05+i*.163,.25,i===1?'@stop13':'@walk13',i===(green?1:-1)?(green?0xff4432:0x21ffbd):0x333232)
- }
- for(let k=0;k<3;k++){
-  let [a,b]=F.point(-2.8,-.169);
-  let lit=k===(green?2:0);
-  g.sign(a,5.38+.4*(1-k),b,.298,.298,angle+pi,'@lens13',0x101416,lit?(green?0x21ffbd:0xff351a):[0x482a29,0x403326,0x1f3b3c][k])
- }
  g.offset=previous
+}
+
+// Nambu app/lamps.js. The 0.1.6 vertical steelwork stays in its source tile.
+// A shared bank holds only the faces. Pedestrians cross the car direction here.
+const LIT = ["#12e6a0", "#ffb81f", "#ff2b1e"], OFF = ["#1c2b28", "#2b2922", "#2c2020"];
+class SignalLamps {
+  constructor(world, most) {
+    const make = (geometry, material, count) => { const m = new THREE.InstancedMesh(geometry, material, count); Object.assign(m, { count: 0, frustumCulled: false }); world.add(m); return m; };
+    this.lenses = make(new THREE.CircleGeometry(1, 24).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lensMap()) }), most * 3);
+    this.men = [false, true].map((walking) => make(new THREE.PlaneGeometry(WALK.pane, WALK.pane).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(manMap(walking)) }), most));
+    for (const m of [this.lenses, ...this.men]) m.setColorAt(0, new THREE.Color());
+    this.spots=[-.4,0,.4].map(dy=>new THREE.Matrix4().makeTranslation(-2.8,5.38+dy,-.169).scale(new THREE.Vector3(.15,.15,1)));
+    this.panes=[WALK.gap,-WALK.gap].map(c=>new THREE.Matrix4().makeRotationY(Math.PI/2).setPosition(-.364,WALK.y+c,0));
+    this.matrix = new THREE.Matrix4();
+    this.color = new THREE.Color();
+    this.previous=[];
+  }
+  begin(){this.count=0}
+  add(pose,state,across){
+    const i=this.count++;
+    const previous=this.previous[i], matrix=this.matrix;
+    if(previous?.pose!==pose){
+    this.spots.forEach((m, k) => this.lenses.setMatrixAt(i * 3 + k, matrix.multiplyMatrices(pose, m)));
+    this.men.forEach((mesh, k) => mesh.setMatrixAt(i, matrix.multiplyMatrices(pose, this.panes[k])));
+      for(const m of [this.lenses,...this.men])m.instanceMatrix.needsUpdate=true;
+    }
+    if(previous?.state!==state||previous?.across!==across)this.show(i,state,across);
+    if(previous?.pose!==pose||previous.state!==state||previous.across!==across)this.previous[i]={pose,state,across};
+  }
+  end(){
+    this.lenses.count=this.count*3;
+    for(const m of this.men)m.count=this.count;
+    this.previous.length=this.count
+  }
+  show(i, state, across) {
+    for (let k = 0; k < 3; k++) this.lenses.setColorAt(i * 3 + k, k === state ? this.color.set(LIT[k]).multiplyScalar(2.6) : this.color.set(OFF[k]).multiplyScalar(2));
+    this.men.forEach((mesh, k) => { const on = (across === 0) === (k === 1); mesh.setColorAt(i, this.color.set(k ? LIT[0] : LIT[2]).multiplyScalar(on ? 2.4 : 0.06)); mesh.instanceColor.needsUpdate = true; });
+    this.lenses.instanceColor.needsUpdate = true;
+  }
+}
+let lamps;
+function display(world,state){
+ lamps??=new SignalLamps(world,512);
+ lamps.begin();
+ world.traverseVisible(o=>{
+   const list=o.userData.heads17;
+   if(!list)return;
+   for(const head of list){
+     if(lamps.count===512)return;
+     const [car,pedestrian]=state(head);
+     lamps.add(head.pose,car,pedestrian);
+   }
+ });
+ lamps.end();
+ return lamps.count
 }
 const patterns={};
 function draw(ctx,key,c){
@@ -236,7 +276,7 @@ function draw(ctx,key,c){
  }
  ctx.restore()
 }
-return {place,attach,draw,merge}
+return {place,attach,draw,merge,display}
 })();
 
 // Adapted from the support rails and clamps of app/roadsigns.js board().

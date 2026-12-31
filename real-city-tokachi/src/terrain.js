@@ -39,7 +39,7 @@ function terrain(){
   }
   let b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(p,3));
   b.setAttribute('uv',new T.Float32BufferAttribute(uv,2));b.setIndex(idx);b.computeVertexNormals();b.computeBoundingSphere();
-  let mesh=new T.Mesh(b,ms[num]);mesh.receiveShadow=true;mesh.visible=false;scene.add(mesh);groundTiles.push(mesh)
+  let mesh=new T.Mesh(b,ms[num]);mesh.renderOrder=-1;mesh.receiveShadow=true;mesh.visible=false;world.add(mesh);groundTiles.push(mesh)
  }
  for(let [a,b,k] of [[0,960,0],[960,nz-1,1]])
  for(let j=a;j<b;j+=60)for(let i=0;i<nx-1;i+=60)drawTile(i,j,min(nx-1,i+60),min(b,j+60),k)

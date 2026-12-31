@@ -102,7 +102,7 @@ const bridges15=(()=>{
    do{
     if(steps.next().done){
      zone.mesh=batch.finish();zone.mesh.visible=false;
-     scene.add(zone.mesh);task=null;break
+     world.add(zone.mesh);task=null;break
     }
    }while(performance.now()<deadline)
   }};

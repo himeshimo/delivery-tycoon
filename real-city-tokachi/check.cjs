@@ -10,7 +10,8 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
  let result={browser:b.version(),offline:true,errors};
  assert(await p(()=>window.ready));console.log(await p(()=>[T.REVISION,signs.size,links.length,S.area]));
  if(!process.env.SKIPUI){
- const click=async s=>await page.click('#'+s,{timeout:5000});
+ // Allow a cold GPU quality change to finish. Frame delays are measured separately.
+ const click=async s=>await page.click('#'+s,{timeout:30000});
  await click('road');assert(!await p(()=>S.air));await page.keyboard.down('w');await page.waitForTimeout(600);await page.keyboard.up('w');
  assert(await p(()=>S.v>0));await page.keyboard.press('Space');
  await page.keyboard.press('2');await click('air');assert(await p(()=>S.area===1&&S.air));

@@ -1,4 +1,17 @@
-# 十勝 0.1.6　収録物と出典
+# 十勝 0.1.7　収録物と出典
+
+## 0.1.7 直接移植と追加資料
+
+| 収録・使用先 | 出典・利用範囲 |
+|---|---|
+| [ホスト・都市・道路・描画](engine17/README.md) | Himeyama/nambu-simulator f55cace443171e3b6fa390d719c99397c9f08187 の app/main.js、city.js、ground.js 等。作者から取得済みの直接移植・改変許可に基づく。原文一致の検査範囲と十勝用の接続を区別 |
+| [鉄道・河川](railwater17/README.md) | 同版の Rails、分岐と面の生成、Water。作者の生成した track.jpg、track-normal.jpg を収録。既存のバラスト・コンクリートを再使用。Nambuの第三者写真は追加しない |
+| [移動・街路](mobility17/README.md) | 同版の Solid、Walker、Cars、People、Rows、SignalLamps 等。作者の車両接地影 contact.jpg を収録。既存の車両原形の条件と加工範囲はリンク先 |
+| [住所区域と検索](address17/README.md) | 川崎 0.3.1 の Places を直接使用。総務省・経済産業省「令和3年経済センサス‐活動調査 町丁・大字境界データ」（e-Stat）北海道の一部を加工。地域名と境界のみ。未加工のZIPは同梱しない |
+| [十勝の基準データ](geo17/README.md) | 0.1.6-open の OpenStreetMap、国土地理院、施設・土地利用等の十層を検証。PLATEAUの仕様を参照、モデルの新規収録なし |
+| [Three.js r160](src/vendor/LICENSE-three.txt) | MIT。元のファイルを保持。組立時に WebGL の多重サンプル解決で対象の resolveStencilBuffer が false のときだけステンシルの転送を除外。著作権・許諾表示をHTMLとZIPに維持 |
+
+旧版の台帳は以下に保全。直接移植許諾を他の第三者の素材へ拡張しない。南武の作者提供部分に新たな汎用ライセンスを付与しない。配布範囲を変更する際は作者との許諾内容、元データと各ライブラリの表示・再配布条件を再確認する。比較画像はローカルの試遊画面から生成。
 
 ## 0.1.6 帯広駅・改札開放版
 

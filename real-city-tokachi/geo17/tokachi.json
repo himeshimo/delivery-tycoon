@@ -1,0 +1,60 @@
+{
+  "name": "tokachi",
+  "version": 1,
+  "base": "13c15eff9e55d64eccf490184b0639589e6a0615",
+  "frame": {
+    "origin": [
+      143.2,
+      42.92
+    ],
+    "scale": [
+      81650,
+      -111094
+    ],
+    "horizontal": "longitude,latitude degrees to local east,south metres",
+    "height": "GSI DEM, m",
+    "tile": 210
+  },
+  "layers": {
+    "osm": {
+      "role": "Transportation/land use",
+      "sha256": "e6e3720067d20f90135d69352a7cb8519d6b4d457ad6f89731ade4ce3a325349"
+    },
+    "gsi": {
+      "role": "Building/WaterBody",
+      "sha256": "edec2508aad4181ede6e81c44652ef65060cca3be15c70fdc1da63cd5f20bd89"
+    },
+    "dem": {
+      "role": "Relief",
+      "sha256": "98d4d1afef477a9ef8b962eb4ea5b5efd9e29bcd1a048b81786dd497139db51f"
+    },
+    "soil": {
+      "role": "LandUse textures",
+      "sha256": "2764cbd397cb3ea12b60a9fc721e5da9955d8bf0b4ab89b06019a7ba3e329914"
+    },
+    "banks": {
+      "role": "WaterBody shoreline",
+      "sha256": "034176c2044f9bee795277bba9b6a3e8ed18195fedaafe0eb53b65921dfd1746"
+    },
+    "art": {
+      "role": "appearance",
+      "sha256": "e0abd77f156f79ef6b707c063a320b677e43eec1fc02cadc0e8e8dc406a7affe"
+    },
+    "use": {
+      "role": "Building usage",
+      "sha256": "25f0359211d8a270d1e23084c60e54c765b138308ab347d72f5643944cc13e66"
+    },
+    "shops": {
+      "role": "POI",
+      "sha256": "a30904e7de1ff053572c8a716fa4c612d4dd123cec0ce7d778cff51bdea3cfe5"
+    },
+    "infra": {
+      "role": "Transportation grades",
+      "sha256": "6d9be46e6be05a970aac773696eb2ece8abe611d1706b54b3097cedfddc6489d"
+    },
+    "hosts": {
+      "role": "POI to Building",
+      "sha256": "c11a0364253196419eb77e1ac76fa905508463377784526896489da846f71012"
+    }
+  }
+}

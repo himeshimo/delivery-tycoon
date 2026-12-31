@@ -51,9 +51,6 @@ for(const [overview,title,subtitle,span,u,v,h,U,V,H] of [
  stops.push([title,subtitle,stops[overview][2].slice(),[x,h,z,X,H,Z]])
 }
 const overviewCount12=stops.length;
-const engine16=createEngine16(),{scene,camera,renderer,sky}=engine16;
-const dom=renderer.domElement;
-dom.id='world';document.body.prepend(dom);
 let dirty=true,low=false,fullRender=true;
 function base(){
  let g=new Batch();
@@ -65,13 +62,10 @@ function base(){
   F.box(-3.75,6.25,0,5.91,1.67,.23,0x375673);
   F.sign(-3.75,6.25,.13,5.82,1.6,txt,0x185492)
  }
- scene.add(g.finish(false))
+ world.add(g.finish(false))
 }
 let state={area:0,air:false,cab:false,x:0,z:0,h:0,yaw:0,pitch:0,drive:false,run:false,s:0,v:0,rate:4,look:0,tilt:0,slide:0,forward:0};
 const S=state;
-function resize(){
- engine16.resize(innerWidth,innerHeight,low);dirty=true
-}
 function pose(x,y,z,X,Y,Z){
  Object.assign(S,{x,z,h:y,yaw:atan2(Z-z,X-x),pitch:atan2(Y-y,hypot(X-x,Z-z)),look:0,v:0});
  dirty=true
@@ -84,13 +78,13 @@ function focus(){
  return [S.x+cos(S.yaw)*d,S.z+sin(S.yaw)*d]
 }
 function refresh(force=false,progressive=false){
- if(force){engine16.snap();fullRender=true}
+ if(force){engine17.snap();fullRender=true}
  let [x,z]=focus();stream(x,z,force,progressive);dirty=true;
  if(typeof sync==='function')sync()
 }
-function draw(){
+function placeCamera17(camera){
  reflectionQuality14.value=!low;
- let [x,z]=focus();updateTerrain(x,z);
+ let [x,z]=focus();
  let elevation=S.air?ground(x,z):roadElevation(S.x,S.z)+(window.stationRamp12?.(S.x,S.z)||0);
  const platform15=S.h>9.4&&S.h<12.1&&S.x>100&&S.x<280&&S.z>165&&S.z<295;
  let eye=S.cab&&!S.air?1.36+(platform15?9.4:0):S.h;
@@ -106,17 +100,45 @@ function draw(){
    cz+=before*sin(S.yaw)-after*sin(yaw)
   }
  }
+ if(!S.air&&!S.cab&&!S.drive)eye+=Mobility17.eyeOffset();
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
- Hall16.visible();parking13();
- engine16.render(S.h,S.air?50:S.cab?64:61,fullRender);fullRender=false;
- if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
- dirty=false
+ return {height:S.h,field:S.air?50:S.cab?64:61,force:fullRender}
 }
-async function start(){
- const {stage,gradually}=loading16;
- resize();
- await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial()});
+// The map cartridge exposes geographic content to the Nambu runtime.
+const Tokachi17 = {
+ center:focus,place:placeCamera17,build:cellMesh,park:park16,
+ sight:()=> (low?810:1390)-TILE*.75,
+ ring:()=>S.air?clamp(S.h*1.9,305,720):232,
+ detail(d,shade,prior){
+  const near=shade?395:250,mid=shade?955:660;
+  const lod=d<near?0:d<mid?1:2;
+  return prior<lod&&d<(prior===0?near:mid)+29?prior:lod
+ },
+ visit({x,z}){
+  parkingDirty13=true;
+  for(const area of staticAreas){
+   const show=hypot(x-area.x,z-area.z)<area.r;
+   if(show&&!area.mesh)buildArea16(area);
+   if(area.mesh)area.mesh.visible=show
+  }
+ },
+ land({x,z}){updateTerrain(x,z);railwater17.update(x,z)},
+ around(){Hall16.visible();parking13();Mobility17.populate()},
+ overlay(){
+  fullRender=false;
+  if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
+  dirty=false
+ },
+ step:dt=>advanceTokachi17(dt),
+ visible:()=>!modal()&&(dirty||queue.length),
+ moving:()=>S.drive&&S.run||abs(S.v)>.2,
+ hud:()=>hud(),controls:()=>startInterface17(),
+ finish(){ $('loading').hidden=true;window.ready=true },
+ async load(stage,gradually){
+ await Promise.all(decoded);
+ await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial();engine17.city.load(cells,TILE)});
+ await stage(.21,'根室本線と河川を組み立てています',railwater17.build);
  await stage(.32,'標高と地表を準備しています',base);
  await stage(.46,'帯広駅周辺を組み立てています',()=>{jump(0,false);Hall16.install()});
  // Assemble expensive single-use landmark meshes in bounded batches. Spatial
@@ -126,8 +148,5 @@ async function start(){
   const area=heavy.shift();if(area)buildArea16(area);
   return heavy.length!==0
  });
- await stage(.81,'ガラス・樹木・光と影を準備しています',engine16.prepare);
- await stage(.93,'帯広駅北口を描画しています',draw);
- await stage(1,'準備ができました');
- window.addEventListener('resize',resize);
-}
+ }
+};

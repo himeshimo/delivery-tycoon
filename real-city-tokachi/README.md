@@ -1,3 +1,23 @@
+# REAL CITY — TOKACHI 0.1.7
+
+ZIPを展開し、REAL-CITY-TOKACHI-0.1.7.html を Windows 版 Edge で開く。WebGL 2 と DecompressionStream が必要。プレイには通信不要。「景観比較.html」では正式承認版 0.1.6-open と同じ位置・方向・画角で比較できる。
+
+## まず確認する場所
+
+- 画面左下のミニマップに地上・運転席の現在地、俯瞰では注視点の町丁・大字を表示。柏林台では地上と俯瞰で国道・鉄道周辺の異なる町丁を確認できる。2021年の統計境界による目安。町字を確認できない場所は市町村などにとどめる。
+- 1 は帯広駅、2 は札内北栄町、3 は柏林台、4 はフレスポ帯広稲田、5 はとかち帯広空港。左上から両橋、高架ホーム、踏切等へ移動できる。C で運転席、V で俯瞰切替。右ドラッグで回転、左ドラッグで平行移動、H で操作表示を切り替える。
+- 地上は W/S で前後、A/D で左右、← → で旋回、Shift で走る。運転席は W/S で加速・減速と後退、A/D で操舵。交差点の交通や信号は簡易表現。駅の改札は G、東通りは F。空港自動走行ボタンで駅から空港まで約24.77 kmを走る。
+- 自動走行と改札体験中は街路の動的交通を休止する。ブラウザのヘルプから軽量表示を選べる。
+
+## 検証と復元
+
+- [移行範囲・原本と変更](engine17/README.md) ／ [地理](geo17/README.md) ／ [住所](address17/README.md) ／ [鉄道と水面](railwater17/README.md) ／ [移動と交通](mobility17/README.md)
+- [検証結果](検証0.1.7.md) ／ [権利台帳](ASSETS.md) ／ [引き継ぎ](HANDOFF.md) ／ [残課題](BACKLOG.md)
+- モジュール直下で Python 3.11 以降を使い「python assemble.py final」→「python verify.py」→「python engine17/verify.py」。配布物を再構成する場合も地図や南武の再取得は不要。住所区域の再生成と原本照合はそれぞれの資料を参照。
+- 0.1.7 は試遊・受入確認用。正式承認済みの [0.1.6-open](https://github.com/himeshimo/delivery-tycoon/tree/13c15eff9e55d64eccf490184b0639589e6a0615/real-city-tokachi) と別に保管する。以下は旧版の開発記録で、ファイル名と実行例は各版のもの。
+
+---
+
 # REAL CITY — TOKACHI 0.1.6　帯広駅・改札開放版
 
 配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.6-open.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。

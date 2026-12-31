@@ -1,0 +1,62 @@
+"""Bundle the tracked module, verified offline build and generated comparison output."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+name = 'REAL-CITY-TOKACHI-0.1.7'
+root = Path(__file__).resolve().parents[1]
+target = Path(sys.argv[1]).resolve()
+target.mkdir(exist_ok=True, parents=True)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require(value, msg):
+    if not value:
+        raise ValueError(msg)
+
+
+def check(base):
+    subprocess.run([sys.executable,'verify.py'],cwd=base,check=True)
+    subprocess.run([sys.executable,'-B','engine17/verify.py'],cwd=base,check=True)
+
+
+check(root)
+tracked = subprocess.check_output(['git','ls-files','-z','--','.'],cwd=root)
+files = {Path(path.decode()) for path in tracked.split(b'\0') if path}
+require(Path('src/mobility17/contact.jpg') in files and Path('src/railwater17/track.jpg') in files,'asset list')
+gallery = json.loads((root/'views/poses.json').read_bytes())
+require(len(gallery['list'])==144 and gallery['sha256']['post']==digest(root/(name+'.html')),'comparison')
+files.update(Path('views')/(row['name']+'.jpg') for row in gallery['list'])
+files.update(Path(x) for x in [name+'.html','景観比較.html','views/start.jpg','運転席比較.jpg','鉄道と水面.jpg',
+                               '店舗と標識.jpg','重点4地区.jpg','橋梁.jpg','駅構内.jpg','空港.jpg','住所表示.jpg'])
+archive = target/(name+'.zip')
+require(not archive.exists(),'choose a fresh release folder')
+with ZipFile(archive,'x',ZIP_DEFLATED,compresslevel=5) as z:
+    for rel in sorted(files,key=Path.as_posix):
+        require('..' not in rel.parts and not rel.is_absolute() and (root/rel).is_file(),rel)
+        data=(root/rel).read_bytes()
+        entry=ZipInfo(name+'/'+rel.as_posix(),(2026,12,31,0,0,0))
+        z.writestr(entry,data,compress_type=ZIP_DEFLATED,compresslevel=5)
+        dest=target/rel
+        dest.parent.mkdir(exist_ok=True,parents=True)
+        dest.write_bytes(data)
+with TemporaryDirectory(dir=target.parent) as work:
+    with ZipFile(archive) as z:
+        require(z.testzip() is None,'bad ZIP')
+        z.extractall(work)
+    restored=Path(work)/name
+    for rel in files:
+        require(digest(restored/rel)==digest(root/rel),rel)
+    check(restored)
+    subprocess.run([sys.executable,'assemble.py','final'],cwd=restored,check=True)
+    check(restored)
+(target/'SHA256.txt').write_bytes(''.join(f'{digest(target/r)}  {r.as_posix()}\n'
+                                   for r in sorted(files|{Path(archive.name)},key=Path.as_posix)).encode())
+print('Restored',len(files),'files;',archive.stat().st_size,'bytes',digest(archive))

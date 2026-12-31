@@ -1,5 +1,5 @@
 const unpack=f=>{let q=[];for(let j=0;j<f.length;j+=2)q.push([f[j]/10,f[j+1]/10]);return q};
-const cells=new Map(),degree=new Map(),signals=new Set(),TILE=210,active=new Map(),centres=[];
+const cells=new Map(),degree=new Map(),signals=new Set(),TILE=Geography17.frame.tile,centres=[];
 const key=(x,z)=>floor(x/TILE)*2000+floor(z/TILE),pk=(x,z)=>round(x*10)*1e6+round(z*10);
 function add(x,z,code,info){
  let i=key(x,z);if(!cells.has(i))cells.set(i,{x:(floor(x/TILE)+.5)*TILE,z:(floor(z/TILE)+.5)*TILE,b:[],r:[],t:[],l:[],p:[],bank:[]});
@@ -39,14 +39,14 @@ function cellMesh(cell,lod,partial=false){
  for(let b of cell.b){seed=(b[0]*5017+b[1]*14969)|0;building(g,...b,lod)}
  return g.finish(lod===0)
 }
-function dispose(a){scene.remove(a);a.traverse(m=>{if(m.isInstancedMesh)m.dispose();if(m.geometry&&!m.geometry.userData.shared13)m.geometry.dispose()})}
-let lastPos=null,staticAreas=[],queue=[];
+function dispose(a){world.remove(a);a.traverse(m=>{if(m.isInstancedMesh)m.dispose();if(m.geometry&&!m.geometry.userData.shared13)m.geometry.dispose()})}
+const staticAreas=[];
 // Bounded reuse of fully built chunks only. Keys include the exact detail level.
 // Count unique geometry buffers and each instance transform, excluding shared assets.
 const recent16=new Map(),cache16={bytes:0,hits:0,evictions:0,limit:96*1024*1024};
 function park16(k,{mesh,lod}){
  if(lod===2){dispose(mesh);return}
- scene.remove(mesh);
+ world.remove(mesh);
  let bytes=0;
  mesh.traverse(o=>{
   if(o.geometry&&!o.geometry.userData.shared13){
@@ -64,69 +64,7 @@ function park16(k,{mesh,lod}){
 }
 function buildArea16(area){
  const group=new Batch();seed=17;area.fn(group);
- area.mesh=group.finish();area.mesh.visible=false;scene.add(area.mesh)
-}
-function stream(x,z,force=false,progressive=false){
- if(!force&&lastPos&&hypot(lastPos[0]-x,lastPos[1]-z)<43){drain(10);return}
- parkingDirty13=true;lastPos=[x,z];let desired=new Set(),jobs=[];
- let range=low?810:1390;
- for(let i=floor((x-range)/TILE);i<=floor((x+range)/TILE);i++)
- for(let j=floor((z-range)/TILE);j<=floor((z+range)/TILE);j++){
-  let k=i*2000+j,c=cells.get(k);if(!c)continue;
-  let dist=hypot(c.x-x,c.z-z);if(dist>range)continue;
-  desired.add(k);let lod=dist<(low?250:395)?0:dist<(low?660:955)?1:2;
-  // Avoid swapping a freshly built near tile back out when the view
-  // oscillates at a boundary. Force loads still produce the exact requested LOD.
-  const prior=active.get(k)?.lod;
-  if(!force&&prior<lod&&dist<(prior===0?(low?250:395):(low?660:955))+29)lod=prior;
-  if(prior!==lod){
-   let pending=queue.find(t=>t.k===k&&t.lod===lod);
-   if(pending){pending.dist=dist;jobs.push(pending)}
-   else jobs.push({k,c,lod,dist})
-  }
- }
- for(let [k,a] of active)if(!desired.has(k)){park16(k,a);active.delete(k)}
- for(let l of staticAreas){
-  let show=hypot(x-l.x,z-l.z)<l.r;
-  if(show&&!l.mesh)buildArea16(l);
-  if(l.mesh)l.mesh.visible=show
- }
- for(const q of queue)if(q.group&&!jobs.includes(q))dispose(q.group);
- queue=jobs.sort((a,b)=>a.dist-b.dist);
- // Guarantee a fully modelled landing area, then refine outwards. Full snapshots
- // and initial boot remain synchronous. Fast tours keep nearby replacements first.
- if(force){
-  const ring=S.air?clamp(S.h*1.9,305,720):232;
-  drain(999,progressive?ring:Infinity)
- }else drain(10)
-}
-// Near buildings can have many small parts. During real-time movement build
-// the replacement group in slices, retaining the entire old tile until ready.
-function drain(n,ring=null){
- const sync=ring!==null,fast=S.drive&&S.run&&S.rate>=4;
- const deadline=performance.now()+(fast?5:2.45);
- while(n--&&queue.length){
-  let job=queue[0],{k,c,lod}=job,mesh;
-  if(sync&&job.dist>ring)break;
-  const id=k*3+lod,cached=recent16.get(id),immediate=sync||fast&&job.dist<285;
-  if(cached){
-   recent16.delete(id);cache16.bytes-=cached.bytes;cache16.hits++;mesh=cached.mesh
-  }else if(job.group||!immediate&&lod<2&&c.b.length>12){
-   if(!job.group){job.group=new T.Group();job.i=0;job.batch=cellMesh(c,lod,true)}
-   while(job.i<c.b.length){
-    let b=c.b[job.i++];seed=(b[0]*5017+b[1]*14969)|0;building(job.batch,...b,lod);
-    if(job.batch.p.length>100000&&job.i<c.b.length){
-     job.group.add(job.batch.finish(lod===0));job.batch=new Batch(true)
-    }
-    if(!immediate&&performance.now()>deadline)return
-   }
-   job.group.add(job.batch.finish(lod===0));mesh=job.group
-  }else mesh=cellMesh(c,lod);
-  queue.shift();if(active.has(k))park16(k,active.get(k));
-  active.set(k,{mesh,lod});scene.add(mesh);dirty=true;
-  if(!lod){fullRender=true;parkingDirty13=true}
-  if(!sync&&performance.now()>=deadline)break
- }
+ area.mesh=group.finish();area.mesh.visible=false;world.add(area.mesh)
 }
 let route,links=[],pathLength=0;
 function indexWorld(){
@@ -212,8 +150,8 @@ function road(g,a,b,r,lod){
  if(!k){if(lod<2)L.line(0,0,d,0,w,.055,id?0xbbbbaf:0xb09e7a);return}
  let c=k===1?0x86898e:main?0x626972:0x777b80;
  const central14=abs(x-192)<489&&z> -565&&z<464;
- if(lod<2&&!bridge&&k>=2)g.line(...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1);
- g.line(x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1);
+ if(lod<2&&!bridge&&k>=2)pave17(g,...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1);
+ pave17(g,x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1);
  if(lod<2){
   if(!junc(a))g.disc(x,z,.076,half,c,10);
   if(!junc(b))g.disc(X,Z,.076,half,c,10)

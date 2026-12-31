@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
    for(let [start,end] of [[0,685],[3050,3880],[23960,24772]]){
     beginTour(start,false);S.rate=2;
     for(let x=0;x<6;x++)await tick();
-    let t=performance.now(),prev=t,history=[],stalls=[],top=0,last=key(S.x,S.z),change=0,updates=0,old=lastPos,miss=0;
+    let t=performance.now(),prev=t,history=[],stalls=[],top=0,last=key(S.x,S.z),change=0,updates=0,old=(typeof engine17==='undefined'?lastPos:engine17.city.last),miss=0;
     S.run=true;
     while(S.s<end&&S.run){
      await tick();
@@ -22,7 +22,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
      history.push(dt);if(dt>16.7)stalls.push([+S.s.toFixed(1),+dt.toFixed(1),queue.length]);
      top=Math.max(top,renderer.info.memory.geometries);
      let cur=key(S.x,S.z);if(last!==cur){change++;last=cur}
-     if(old!==lastPos){updates++;old=lastPos}
+     if(old!==(typeof engine17==='undefined'?lastPos:engine17.city.last)){updates++;old=(typeof engine17==='undefined'?lastPos:engine17.city.last)}
      if(!active.has(cur)&&![...active.keys()].some(k=>abs(k-cur)<2||abs(abs(k-cur)-2000)<2))miss++;
     }
     S.run=false;history.sort((a,b)=>a-b);

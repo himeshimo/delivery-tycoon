@@ -1,10 +1,17 @@
-# REAL CITY 十勝版　0.1.6 引き継ぎ
+# REAL CITY 十勝版　0.1.7 引き継ぎ
 
-## 0.1.6 帯広駅・改札開放版　正式承認前
+## 0.1.7　試遊・受入前
+
+- 担当は himeshimo/delivery-tycoon の dev/tokachi、real-city-tokachi/ のみ。正式承認済み 0.1.6-open は 13c15eff9e55d64eccf490184b0639589e6a0615 から独立復元できる。旧配布 HTML と ZIP は outputs/TOKACHI-0.1.6-open に保持。main・承認タグ・公開範囲の扱いは統合管理室に委ねる。
+- [0.1.7の起動経路](src/engine17/entry.js)と[移行台帳](engine17/README.md)を読む。南武由来のホストに地図を渡す。旧版の起動経路を二重登録しない。原本から直接取り込んだ処理と十勝固有の適合を分けて記録する。
+- [試遊と再構成](README.md)、[回帰試験](検証0.1.7.md)、[出典と利用条件](ASSETS.md)、[残確認](BACKLOG.md)。比較には旧版の正しい HTML を使う。住所・線路・水面・交通の資料は各サブディレクトリにある。
+- Git への通常プッシュは共通手順で保全する。0.1.7 の受入・次期開発は今回の保全に含まない。以下は該当コミット時点の旧手順。
+
+## 0.1.6 帯広駅・改札開放版　正式承認済み（当時の記録）
 
 - 正本は dev/tokachi の real-city-tokachi/。`python assemble.py final` と `python verify.py` で `REAL-CITY-TOKACHI-0.1.6-open.html` を再現する。配布先は `outputs/TOKACHI-0.1.6-open`。[直前の案内表示修正版](https://github.com/himeshimo/delivery-tycoon/tree/725be144dadbbb3c7e1c5293b0078f25c0fcf2ec/real-city-tokachi) のHTMLとZIPは `-signs` として別保管。
 - 北改札と南改札の直上は開放。案内所・番線誘導・自由通路の発車標は残した。開口の検査は `station/interior15.cjs`、時計とLEDの見通しおよび通過試験は `station/gates16.cjs`。`src/station16/platform.js` がホーム端の帯を一括生成する。旧黄色線を重ねない。
-- [実景と検証](駅構内16.md) ／ [出典](ASSETS.md) ／ [残確認](BACKLOG.md)。正式承認を待つ。次期版、main統合、タグ、PRは対象外。
+- [実景と検証](駅構内16.md) ／ [出典](ASSETS.md) ／ [残確認](BACKLOG.md)。正式承認済み。次期版、main統合、タグ、PRは対象外。
 
 ## 0.1.6 案内表示修正版　保全した旧版
 

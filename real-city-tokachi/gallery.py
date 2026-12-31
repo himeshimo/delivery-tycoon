@@ -46,7 +46,7 @@ groups = {
 
 def build():
     poses = json.loads(Path('views/poses.json').read_text('utf8'))
-    assert poses['versions'] == {'pre':'0.1.5','post':'0.1.6-open'}
+    assert poses['versions'] == {'pre':'0.1.6-open','post':'0.1.7'}
     assert not poses['errors'] and not poses['net']
     hints = {i:dict(zip('cda', v, strict=True)) for g in groups.values() for i,v in g.items()}
     assert list(hints) == poses['chosen'] and len(hints) == 24

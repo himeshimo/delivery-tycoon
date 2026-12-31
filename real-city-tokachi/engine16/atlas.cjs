@@ -5,7 +5,7 @@ try{const p=await b.newPage({viewport:{width:1080,height:608},offline:true});con
 p.on('pageerror',e=>errors.push(e.message));
 p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
 p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
-await p.goto(require('url').pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-open.html')).href,{timeout:90000});
+await p.goto(require('url').pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.7.html')).href,{timeout:90000});
 await p.waitForFunction(()=>window.ready,null,{timeout:90000});
 const report=await p.evaluate(()=>{
  const gl=renderer.getContext(),cp=renderer.copyTextureToTexture,updates=[];

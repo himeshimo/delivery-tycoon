@@ -7,8 +7,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
   const report={edge:browser.version(),errors:[],net:[],versions:[]};
-  const targets=process.env.CURRENT_ONLY?[]:[process.env.BEFORE||'before.html'];
-  targets.push(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-open.html');
+  const targets=process.env.CURRENT_ONLY?[]:[process.env.BEFORE||'REAL-CITY-TOKACHI-0.1.6-open.html'];
+  targets.push(process.env.OUT||'REAL-CITY-TOKACHI-0.1.7.html');
   for(const target of targets){
    const p=await browser.newPage({offline:true,viewport:{width:1360,height:768}});
    p.on('pageerror',e=>report.errors.push(e.message));
@@ -19,7 +19,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
    await p.waitForFunction(()=>window.ready,null,{timeout:90000});
    const entry={title:await p.title(),bootMS:Date.now()-launch,results:[]};
    const current=target===targets.at(-1);
-   assert(entry.title.endsWith(current?'0.1.6-open':'0.1.5'));
+   assert(entry.title.endsWith(current?'0.1.7':'0.1.6-open'));
    await p.evaluate(()=>{mode12(true);draw()});
    for(const i of [1,44,3,0,55,49,52,4,1]){
     const row=await p.evaluate(async i=>{
@@ -48,7 +48,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
      for(let i of [0,4,1,3,44,55,1,12])selectSpot(i,false);
      let n=0;
      while(queue.length&&n++<500)await new Promise(r=>requestAnimationFrame(r));
-     const {post,light}=engine16;
+     const {post,light}=engine17;
      const dimensions=()=>[renderer.domElement.width,renderer.domElement.height,post.color.width,post.color.height];
      const original=dimensions();
      const gpu=renderer.getContext();
@@ -61,11 +61,11 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
     assert(!e.err&&!e.lost&&e.shadows===3&&e.env&&e.halos===5&&e.exposure);
     assert.deepEqual(e.original,[1360,768,1360,768]);
     await p.setViewportSize({width:960,height:540});
-    await p.waitForFunction(()=>engine16.post.shade.width===960);
+    await p.waitForFunction(()=>engine17.post.shade.width===960);
     await p.evaluate(()=>{$('help').click();$('quality').click();draw()});
     assert(await p.evaluate(()=>low&&!renderer.shadowMap.enabled&&renderer.getContext().getError()===0));
     await p.evaluate(()=>{$('help').click();$('quality').click();draw()});
-    assert(await p.evaluate(()=>!low&&renderer.shadowMap.enabled&&engine16.post.color.height===540&&renderer.getContext().getError()===0));
+    assert(await p.evaluate(()=>!low&&renderer.shadowMap.enabled&&engine17.post.color.height===540&&renderer.getContext().getError()===0));
    }
    console.log(entry.title, entry.bootMS,entry.results.map(r=>[r.i,Math.round(r.firstMS),Math.round(r.settledMS)]));
    report.versions.push(entry);

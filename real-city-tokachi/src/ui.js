@@ -41,7 +41,7 @@ function leaveTour(){
  S.run=S.drive=false;S.v=0;resetTourView();dirty=true;freeMoved=true;S.area=nearArea(...focus());sync()
 }
 function pause(){
- if(!S.drive){S.v=0;dirty=true;return}
+ if(!S.drive){Mobility17.stop();dirty=true;return}
  if(S.s>=pathLength-1){beginTour(0,true,S.air);return}
  S.run=!S.run;resetTourView();setTourPose();sync()
 }
@@ -128,38 +128,41 @@ function sync(){
  $('rate').textContent=S.rate+'×';hud(true)
 }
 function hud(force=false){
- let t=performance.now();if(!force&&t-lastHUD<105)return;lastHUD=t;
  let [x,z]=focus(),name=stops[S.area],out=freeMoved&&!S.drive&&hypot(x-name[2][3],z-name[2][5])>800;
+ const address=Address17.lookup(x,z), label=$('address');
+ if(label.textContent!==address)label.textContent=address;
+ if(force)$('addressMode').textContent=S.air?'注視点':'現在地';
+ if(force)label.title=(S.air?'注視点':'現在地')+'の町丁・大字の目安';
+ let t=performance.now();if(!force&&t-lastHUD<105)return;lastHUD=t;
  $('current').textContent=S.drive?travelName():out?'自由移動':name[0];
  $('english').textContent=S.drive?'OBIHIRO   →   OBO':out?'TOKACHI  /  FREE VIEW':name[1];
  $('height').textContent=S.air?'高度 '+round(S.h)+' m':S.cab?'運転席':'地上';
- $('latlon').textContent=(42.92-z/111094).toFixed(3)+'° '+(143.2+x/81650).toFixed(3)+'°  /  標高 '+ground(x,z).toFixed(1)+' m';
+ const {origin,scale}=Geography17.frame;
+ $('latlon').textContent=(origin[1]+z/scale[1]).toFixed(3)+'° '+(origin[0]+x/scale[0]).toFixed(3)+'°  /  標高 '+ground(x,z).toFixed(1)+' m';
  $('speed').hidden=S.air||(!S.drive&&abs(S.v)<.1);$('speed').textContent=(S.drive?(S.run?speedAt(S.s):0):round(S.v*3.6))+' km/h';
  if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / 24.77 km';$('roadName').textContent=travelName()}
  mapAt=[x,z,S.air?.48:.82];paintMap($('map'),...mapAt);
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.6  CONCOURSE</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.7</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
-function frame(dt){
+function advanceTokachi17(dt){
  if(!modal()){
   const lastX=S.x,lastZ=S.z;
   if(Hall16.active)Hall16.step(dt);
   else if(S.drive&&S.run){
    S.s=min(pathLength,S.s+dt*S.rate*speedAt(S.s)/3.6);setTourPose();
    if(S.s>=pathLength){S.run=false;sync();notify('とかち帯広空港の降車レーンに到着しました')}
+  }else if(!S.drive&&!S.air){
+   if(Mobility17.move(dt))dirty=freeMoved=true
   }else if(!S.drive){
    const k=(a,b)=>keys.has(a)||keys.has(b)?1:0,b=k('KeyW','ArrowUp')-k('KeyS','ArrowDown'),u=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');
-   if(u||b||abs(S.v)>.01){
+   if(u||b){
     let a=S.yaw,v=clamp(S.h*.9,36,350)*dt;
-    if(S.air){S.x+=(b*cos(a)-u*sin(a))*v;S.z+=(b*sin(a)+u*cos(a))*v}
-    else{
-     S.v=clamp((S.v+b*dt*9)*Math.exp(-dt*(b?.3:2)),-9,24);
-     S.yaw+=u*dt*(S.v<-.1?-1:1)*1.28;S.x+=cos(S.yaw)*S.v*dt;S.z+=sin(S.yaw)*S.v*dt
-    }
+    S.x+=(b*cos(a)-u*sin(a))*v;S.z+=(b*sin(a)+u*cos(a))*v;
     S.x=clamp(S.x,-6900,5350);S.z=clamp(S.z,-3600,22500);dirty=freeMoved=true
    }
   }
   Hall16.tick(dt,lastX,lastZ);
-  if(dirty||queue.length){stream(...focus());draw();hud()}
+  Mobility17.tick(dt);
  }
 
 }
@@ -181,8 +184,8 @@ function controls(){
  $on('rate',()=>{S.rate=({1:2,2:4,4:8,8:16,16:1})[S.rate];sync()});
  $('seek').oninput=()=>{S.s=+$('seek').value;if(S.s>=24772)S.s=pathLength;S.run=false;resetTourView();setTourPose();refresh(false);sync()};
  $('seek').onchange=()=>{fullRender=true;refresh(true,true);$('seek').blur()};
- $on('quality',()=>{low=!low;renderer.shadowMap.enabled=!low;mat.needsUpdate=true;resize();refresh(true,true);$('quality').textContent=low?'標準表示に切替':'軽量表示に切替';$('guide').close()});
- window.onblur=()=>{keys.clear();S.v=0;endDrag();dirty=true};
+ $on('quality',()=>{low=!low;renderer.shadowMap.enabled=!low;mat.needsUpdate=true;engine17.quality();refresh(true,true);$('quality').textContent=low?'標準表示に切替':'軽量表示に切替';$('guide').close()});
+ window.onblur=()=>{keys.clear();Mobility17.stop();endDrag();dirty=true};
  window.addEventListener('keydown',e=>{
   if(modal())return;
   let k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -197,9 +200,9 @@ function controls(){
   if(k==='KeyC')mode12(S.air||!S.cab);if(k==='KeyN')cycle12();if(k==='KeyV')changeMode(!S.air);if(k==='KeyH')hideUI(!$('hud').hidden,false);
   if(k==='KeyM')$('openMap').click();if(k==='KeyR')selectSpot(S.area);
   if(k==='Space')pause();if(k==='Escape'){if(S.drive)leaveTour();$('places').hidden=true;hideUI(false)}
-  keys.add(k)
+  if(!Mobility17.key(k,true))keys.add(k)
  });
- window.onkeyup=e=>{keys.delete(e.code);if(S.cab)dirty=true};
+ window.onkeyup=e=>{if(!Mobility17.key(e.code,false))keys.delete(e.code);if(S.cab)dirty=true};
  dom.oncontextmenu=e=>e.preventDefault();
  function endDrag(e){
   if(!drag||e&&e.pointerId!==drag.id)return;
@@ -252,7 +255,8 @@ function controls(){
   let [a,b]=focus();S.x+=x-a;S.z+=z-b;dirty=true
  }
 }
-Promise.all(decoded).then(start).then(()=>{controls();setupFinder();
+function startInterface17(){
+ controls();setupFinder();
  const query=new URLSearchParams(location.hash.slice(1)),place=Number(query.get('place'));
  if(query.has('place')&&Number.isInteger(place)&&place>=0&&place<overviewCount12){
    S.cab=query.get('view')==='c';selectSpot(place,query.get('view')==='a');draw()
@@ -261,8 +265,4 @@ Promise.all(decoded).then(start).then(()=>{controls();setupFinder();
   Hall16.enter(query.get('gate')==='south');
   if(query.get('gate')==='east')Hall16.key('KeyF')
  }
- $('loading').hidden=true;engine16.run(frame);window.ready=true
-}).catch(e=>{
- $('loadtext').textContent='描画を開始できませんでした。ブラウザのハードウェア アクセラレーションをご確認ください。';
- console.error(e);throw e
-});
+}

@@ -12,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   const press=key=>p.keyboard.press(key);
   const click=id=>p.click('#'+id);
   const wait=fn=>p.waitForFunction(fn,null,{timeout:45000});
-  await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-open.html')).href,{timeout:90000});
+  await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.7.html')).href,{timeout:90000});
   await wait(()=>window.ready);
   const pose=()=>p.evaluate(()=>[S.area,S.x,S.z,S.h,S.yaw,S.pitch,S.drive,S.air,S.cab]);
   const before=await pose();
