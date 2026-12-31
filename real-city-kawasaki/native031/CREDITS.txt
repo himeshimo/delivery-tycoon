@@ -1,0 +1,27 @@
+REAL CITY 川崎 0.3.1　個人試遊版
+
+都市、鉄道、歩行、駅設備、車両の直接移植
+  南武線シミュレーター　Himeyama
+  https://github.com/Himeyama/nambu-simulator
+  固定版 f55cace443171e3b6fa390d719c99397c9f08187
+
+街の操作、駅看板、高架下店舗、配置調整
+  REAL CITY 川崎 開発室
+
+地理情報
+  国土交通省 Project PLATEAU の3D都市モデルを加工
+  © OpenStreetMap contributors（ODbL 1.0）を加工
+  国土地理院 地理院タイル・最適化ベクトルタイルを加工
+
+人物モデル
+  AvatarSample_X / Himeyama（© ひかり）　VRM Public License 1.0
+
+道路車両・材質・空
+  Mint の車両を南武線シミュレーター側で加工、Poly Haven の材質と空（原素材 CC0）
+
+表示と利用範囲
+  店名・駅名・ロゴ・商標の権利は各権利者に帰属します。外部への公開・再配布の
+  許諾は未確認です。詳細は SOURCES.md と画面の「出典・クレジット」を参照してください。
+
+描画
+  Three.js r170　https://threejs.org/

@@ -1,3 +1,11 @@
+# REAL CITY 川崎 0.3.1　Native Engine & Urban Fusion
+
+[試遊版と再構築](native031/README.md) ｜ [歩行・描画の記録](native031/results.json) ｜ [権利と利用範囲](native031/SOURCES.md) ｜ [課題](BACKLOG.md)
+
+最新版は個人試遊用で正式承認前。旧 0.3 は未完成・未承認として保管する。旧版の起動ファイルは以前の状態を再現するために残している。0.3.1 は専用の組み立て先 REAL-CITY-0.3.1 内から起動する。
+
+---
+
 # 川崎 0.3 Rail Direct　個人試遊・受入待ち
 
 [原本接続の操作・ビルド手順](docs/rail-direct.md) ｜ [検証結果](verification/rail-direct/results.json) ｜ [入力台帳](verification/rail-direct/source.json)
