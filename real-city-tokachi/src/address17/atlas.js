@@ -117,7 +117,7 @@ const Atlas17R=(()=>{
   }
   line(rail,'#586776',max(1.6,2*k));
   p.setLineDash([4/k,6/k]);line(rail,'#f4f5f6',max(.7,k));p.setLineDash([]);
-  line(drive,'#fffff7',6);line(drive,'#df6d29',3);
+  const guide18=Routes18.path();line(guide18,'#fffff7',6);line(guide18,'#df6d29',3);
   p.save();p.beginPath();p.rect(...extent);p.clip();
   if(borders){
    if(detail){p.setLineDash([3/k,4/k]);line(towns,'#59679cb0',1)}

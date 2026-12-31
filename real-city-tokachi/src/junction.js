@@ -190,8 +190,8 @@ function attach(group,instances){
 }
 function place(g,x,z,angle,green){
  const types=g.signals13??=new Map();
- const pose=new THREE.Matrix4().makeRotationY(-angle).setPosition(x,ground(x,z),z);
- const F=local(g,x,z,angle),base=ground(x,z),previous=g.offset;
+ const F=local(g,x,z,angle),base=(g.offset||ground)(x,z),previous=g.offset;
+ const pose=new THREE.Matrix4().makeRotationY(-angle).setPosition(x,base,z);
  // world.road places the pole 8.2 m before the stop node, just beyond the curb.
  const [a,b]=F.point(-6.1,8.2);
  (types.heads17??=[]).push({pose,a,b,axis:green?0:1});

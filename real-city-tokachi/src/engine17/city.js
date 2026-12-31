@@ -118,10 +118,14 @@ class City17 {
     if(!this.jobs.length)return;
     const sync=ring!==null,fast=S.drive&&S.run&&S.rate>=4;
     const until=start+(fast?2.6:S.drive&&S.run||abs(S.v)>.2?1.6:3.45);
+    // Kawasaki native032r/performance.py: cap new far tile uploads at
+    // two during travel. Never delay near replacements or forced refresh.
+    let farBudget=2;
     this.stats.slices++;
     while(n--&&this.jobs.length){
       const job=this.jobs[0],{k,c,lod}=job;
       if(sync&&job.dist>ring)break;
+      if(!sync&&lod===2&&!this.tiles.has(k)&&farBudget--<=0)break;
       const id=k*3+lod,cached=recent16.get(id);
       const immediate=sync||(!this.tiles.has(k)&&job.dist<160);
       if(!immediate&&performance.now()>=until)break;

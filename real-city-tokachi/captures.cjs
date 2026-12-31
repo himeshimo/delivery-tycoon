@@ -1,15 +1,16 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
-const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.7-R.html';
-const before=process.env.BEFORE||'REAL-CITY-TOKACHI-0.1.7.html';
-// Four stops in each section. Both releases use the new build's stops.
-const chosen=[67,68,69,70,71,72,73,74,49,52,17,58,0,2,1,4];
-const versions={pre:'0.1.7',post:'0.1.7-R'};
+const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.8.html';
+const before=process.env.BEFORE||'../../../outputs/TOKACHI-0.1.7-R/REAL-CITY-TOKACHI-0.1.7-R.html';
+// Indoor stops use a separate existing curbside, entrance or apron stop for cab mode.
+const chosen=[75,76,69,70,79,80,82,83,84,85,87,88,89,90,92,95,0,1,2,3];
+const exterior={90:20,92:4,95:39};
+const versions={pre:'0.1.7-R',post:'0.1.8'};
 const viewport={width:1536,height:864};
 const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 (async()=>{
- assert.equal(new Set(chosen).size,16);
+ assert.equal(new Set(chosen).size,20);
  const sha256={pre:fingerprint(before),post:fingerprint(out)};
- assert.equal(sha256.pre,'63df0cabed66518bbd8069ba78ce86e6740c07029ab8efe84f7a4555ebf5ffc5','Use the preserved 0.1.7 HTML');
+ assert.equal(sha256.pre,'c1ca6cda8c83f78dc11ad83d094fc136c38b6591b6388b83c2a6b83e78d7cdda','Use the preserved 0.1.7-R HTML');
  fs.mkdirSync('views',{recursive:true});
  let b=await chromium.launch({channel:'msedge',headless:true});
  let buttons=[],errors=[],net=[],list=[];
@@ -23,12 +24,15 @@ const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.re
  assert((await p.title()).endsWith('TOKACHI '+versions[tag]),'Unexpected build version');
  if(tag==='post'){
   buttons=await p.evaluate(()=>stops);
+  assert.equal(buttons[75][0],'十勝川・法尻から天端');
+  assert.equal(buttons[95][0],'空港 3F 展望');
   await p.screenshot({path:'views/start.jpg',quality:94})
  }
  await p.evaluate(buttons=>{hideUI(true,false);for(let i=stops.length;i<buttons.length;i++)stops.push(buttons[i])},buttons);
  for(const idx of chosen){
   for(const mode of ['a','d','c']){
-   let name=tag+'-'+idx+mode,pose=buttons[idx][mode==='a'?2:3];
+   const stop=mode==='c'?(exterior[idx]??idx):idx;
+   let name=tag+'-'+idx+mode,pose=buttons[stop][mode==='a'?2:3];
    const match=tag==='pre'?list.find(v=>v.idx===idx&&v.mode===mode).eye:null;
    let rec=await p.evaluate(({tag,mode,point,idx,match})=>{
     let air=mode==='a';S.cab=mode==='c';
@@ -44,7 +48,7 @@ const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.re
     return {eye,surfaceDelta,target,fov:camera.fov,aspect:camera.aspect,
      postProcessing:!!engine17.post&&!low,
      gl:renderer.getContext().getError(),triangles:renderer.info.render.triangles}
-   },{tag,mode,point:pose,idx,match});
+   },{tag,mode,point:pose,idx:stop,match});
    if(tag==='pre'){
     let post=list.find(x=>x.mode===mode&&x.idx===idx&&x.tag==='post');
     assert.deepEqual([post.eye[0],post.eye[2]],[rec.eye[0],rec.eye[2]]);assert(post.target.every((v,i)=>Math.abs(v-rec.target[i])<1e-7));assert.equal(post.fov,rec.fov);assert.equal(post.aspect,rec.aspect)
@@ -53,12 +57,12 @@ const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.re
    const image='views/'+name+'.jpg';
    const base64=await p.evaluate(()=>renderer.domElement.toDataURL('image/jpeg',.94).split(',')[1]);
    fs.writeFileSync(image,Buffer.from(base64,'base64'));
-   list.push({tag,mode,idx,name,sha256:fingerprint(image),...rec})
+   list.push({tag,mode,idx,stop,name,sha256:fingerprint(image),...rec})
   }
  }
  await p.close();console.log(tag,list.length,errors,net)
  }
- assert.equal(list.length,96);assert(!errors.length&&!net.length);
- fs.writeFileSync('views/poses.json',JSON.stringify({versions,sha256,viewport,buttons,chosen,list,errors,net},null,2)+'\n')
+ assert.equal(list.length,120);assert(!errors.length&&!net.length);
+ fs.writeFileSync('views/poses.json',JSON.stringify({versions,sha256,viewport,buttons,chosen,exterior,list,errors,net},null,2)+'\n')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

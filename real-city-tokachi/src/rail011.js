@@ -6,9 +6,26 @@ const structure011=(()=>{
   const bin=(x,z)=>Math.floor(x/64)*10000+Math.floor(z/64);
   function add(map,key,row){if(!map.has(key)) map.set(key,[]);map.get(key).push(row)}
   for(const [index,[id,x,z,X,Z,k,w,original]] of INFRA.rows.entries()){
+    if(typeof Cuts18!=='undefined'&&Cuts18.falseDeck(id,x,z,X,Z))continue;
     const s=relief17r.profile(index,original);
+    register(id,x,z,X,Z,k,w,s)
+  }
+  // INFRA only stores spans that were raised before the new junction tables.
+  // Extend the same piecewise surface to every intervening approach segment.
+  // No changes to OSM positions or the old table / pier indices.
+  if(typeof Joints18!=='undefined')for(const [id,k,w,,,,,f] of OSM.roads){
+    if(k<2||!ways.has(id))continue;
+    const pts=unpack(f);
+    for(let i=1;i<pts.length;i++){
+      const [x,z]=pts[i-1],[X,Z]=pts[i];
+      if(!Joints18.hub(x,z,52)&&!Joints18.hub(X,Z,52))continue;
+      if(ways.get(id).some(t=>dist(t,x,z)<.0002&&dist(t,X,Z)<.0002))continue;
+      register(id,x,z,X,Z,k,w,[0,0,0,0,Math.round(100*Math.hypot(X-x,Z-z)),0,0,0])
+    }
+  }
+  function register(id,x,z,X,Z,k,w,s){
     const len=Math.hypot(X-x,Z-z);
-    if(!len)continue;
+    if(!len)return;
     const dx=(X-x)/len,dz=(Z-z)/len;
     const r={id,x,z,dx,dz,len,k,w,s};
     add(ways,id,r);
@@ -32,6 +49,10 @@ const structure011=(()=>{
     return u*4
   }
   function surface(r,x,z){
+    const y=designHeight(r,x,z);
+    return typeof Joints18==='undefined'?y:Joints18.fit(x,z,y,r.k,r.id)
+  }
+  function designHeight(r,x,z){
     let t=clamp(projection(r,x,z),0,r.len),i=where(r,t),s=r.s;
     let f=clamp((100*t-s[i])/(s[i+4]-s[i]||1),0,1);
     const dy=mix(s[i+1],s[i+5],f)*.01;
@@ -41,13 +62,17 @@ const structure011=(()=>{
   }
   function roadH(x,z,id){
     let best=Infinity,res=null;
-    const target=bin(x,z),tour=id==null&&typeof S!=='undefined'&&S.drive;
+    const target=bin(x,z),tour=id==null&&typeof S!=='undefined'&&S.drive&&!(typeof Routes18!=='undefined'&&Routes18.active);
     for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){
       let rows=nearby.get(target+di*10000+dj);if(!rows)continue;
       for(let r of rows){
         if(id!==undefined&&id!==null&&r.id!==id||tour&&!tourIDs.has(r.id))continue;
         let d=dist(r,x,z);if(d<(r.w*.5+.85)**2&&d<best){best=d;res=r}
       }
+    }
+    if(id==null&&!tour&&typeof Joints18!=='undefined'){
+      const plane=Joints18.plaza(x,z,2);
+      if(plane!==undefined)return plane
     }
     if(!res)return ground(x,z);
     if(!tour&&id==null&&best>.05&&typeof cells!=='undefined'){
@@ -96,7 +121,7 @@ const structure011=(()=>{
       // Direct span treatment prevents generic light poles or trees on a viaduct.
       let raised=false,lo=where(R,start+.0001),hi=where(R,end-.0001);
       for(let i=lo;i<=hi;i+=4)if(s[i+1]||s[i+5]||s[i+3])raised=true;
-      if(!raised)return false;
+      if(!raised&&(typeof Joints18==='undefined'||k<2||!(Joints18.hub(x,z,52)||Joints18.hub(X,Z,52))))return false;
       const asphalt=k>=3?0x666d75:ped?0xbbbcb6:k===1?0x86898e:0x777b80;
       const step=lod>1?12:5;
       const deckSpan=(u,v,t)=>{
@@ -143,8 +168,17 @@ const structure011=(()=>{
       }
       L.line(-.1,0,d+.1,0,w,ped?.073:.082,asphalt,lod||ped?-1:0);
       if(lod<2&&!ped){
-        if(k>=3||s[lo+3]) for(let side of [-1,1])L.line(0,side*(half-.23),d,side*(half-.23),.14,.105,ivory);
+        if((k>=3||s[lo+3])&&!(typeof Joints18!=="undefined"&&Joints18.hub((x+X)*.5,(z+Z)*.5))) for(let side of [-1,1])L.line(0,side*(half-.23),d,side*(half-.23),.14,.105,ivory);
         if(k>=3)for(let j=1;j<n;j++){
+          if(typeof Joints18!=='undefined'&&Joints18.hub((x+X)/2,(z+Z)/2)){
+            const o=w*(j/n-.5),solid=!one&&abs(o)<.01;
+            for(let p=0;p<d;p+=1){
+              const [px,pz]=L.point(p+.5,o);
+              if(Joints18.plaza(px,pz,1.6)!==undefined||!solid&&(p+start)%10>5)continue;
+              L.line(p,o,min(p+1,d),o,.15,.11,ivory)
+            }
+            continue
+          }
           const o=w*(j/n-.5);
           if(!one&&abs(o)<.01)L.line(0,o,d,o,.16,.11,z>5650?0xf0b448:ivory);
           else for(let p=-((start%10)+10)%10;p<d;p+=10)if(p+5>0)L.line(max(0,p),o,min(d,p+5),o,.15,.11,ivory)
@@ -392,6 +426,8 @@ const structure011=(()=>{
 })();
 function rail011(g,a,b,e,id,lod){return structure011.rail(g,a,b,e,id,lod)}
 function bridge011(g,a,b,r,lod){
+  if(typeof Cuts18!=='undefined'&&Cuts18.replace(a,b,r))return true;
+  if(typeof Seiryu18!=='undefined'&&Seiryu18.ids.has(r[0]))return true;
   // The two full-span models share a single cross-section between carriageways.
   if(typeof bridges15!=='undefined'&&bridges15.ids.has(r[0]))return true;
   if(r[0]===1371948639||r[0]===1371948640){
@@ -401,6 +437,9 @@ function bridge011(g,a,b,r,lod){
   return structure011.elevatedRoad(g,a,b,r,lod)
 }
 function roadElevation(x,z,id){
+  if(typeof Cuts18!=='undefined'){const y=Cuts18.elevation(x,z,id);if(y!==undefined)return y}
+  if(typeof Routes18!=='undefined'){const h=Routes18.height(x,z,id);if(h!==undefined)return h}
+  if(typeof Seiryu18!=='undefined'){const h=Seiryu18.elevation(x,z,id);if(h!==undefined)return h}
   if(z< -290&&typeof bridges15!=='undefined'){
     const h=bridges15.elevation(x,z,id);
     if(h!==undefined)return h

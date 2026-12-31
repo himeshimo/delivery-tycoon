@@ -12,11 +12,12 @@ const DEM_H=(()=>{
  }
  return relief17r.terrain(H)
 })();
-function ground(x,z){
+function datum18(x,z){
  const {nx,nz,step}=DEM,u=clamp((x-DEM.x)/step,0,nx-1),v=clamp((z-DEM.z)/step,0,nz-1);
  const i=min(nx-2,floor(u)),k=min(nz-2,floor(v)),n=k*nx+i,s=u-i,t=v-k,h=DEM_H,p=h[n+1],q=h[n+nx];
  return s+t<=1?h[n]+(p-h[n])*s+(q-h[n])*t:h[n+nx+1]*(s+t-1)+q*(1-s)+p*(1-t)
 }
+function ground(x,z){return typeof Levees18==="undefined"?datum18(x,z):Levees18.surface(x,z)}
 const landscapes=[],groundTiles=[];
 const artwork={},decoded=[stonesReady15];
 function prepareImage(data){
@@ -37,6 +38,7 @@ function terrain(){
    p.push(x,DEM_H[k*nx+l]-.083,z);uv.push(l/(nx-1),num?1-(k-960)/(nz-961):1-k/960);
    if(k<J&&l<I)idx.push(n,n+width,n+1,n+1,n+width,n+width+1)
   }
+  if(typeof Cuts18!=='undefined')Cuts18.clip(p,uv,idx);
   let b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(p,3));
   b.setAttribute('uv',new T.Float32BufferAttribute(uv,2));b.setIndex(idx);b.computeVertexNormals();b.computeBoundingSphere();
   let mesh=new T.Mesh(b,ms[num]);mesh.renderOrder=-1;mesh.receiveShadow=true;mesh.visible=false;world.add(mesh);groundTiles.push(mesh)

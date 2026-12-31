@@ -37,11 +37,11 @@ stone=[base64.b64encode((src/'materials15'/(name+'.jpg')).read_bytes()).decode('
 js+=inline('const STONE15='+json.dumps(stone)+';')
 js+=inline('const TRACK17='+json.dumps([base64.b64encode((src/'railwater17'/(name+'.jpg')).read_bytes()).decode('ascii') for name in ('track','track-normal')])+';')
 js+=inline("const MOBILITY_CONTACT17='data:image/jpeg;base64,"+base64.b64encode((src/'mobility17/contact.jpg').read_bytes()).decode('ascii')+"';")
-for s in ['contact','surfaces','objects','geometry','junction','traffic14','avenue15','street16','relief17r/data','relief17r/main','relief17r/poses','terrain','fleet','world','railwater17/main','rail011','bridges15','sites15','districts','stations011','clearance','streets','hokuei','front16','facades14','urban','detail','retail14','stores','obihiro','station16/east','station16/platform','concourse15','airport','cabin','vendor/addons160','engine17/visibility','engine16/light','engine16/post','engine16/loading','engine17/roads','engine17/city','engine17/main','address17/data','address17/main','address17/atlas','view','mobility17/motion','finder','station16/wickets','station16/audio','station16/led','station16/passage','station16/hall','ui','engine17/entry']:
+for s in ['contact','surfaces','objects','geometry','junction','traffic14','avenue15','street16','relief17r/data','relief17r/main','relief17r/poses','terrain','fleet','world','land18/banks','routes18/data','routes18/main','cuts18/main','land18/joints','railwater17/main','rail011','bridges15','land18/seiryu','sites15','districts','stations011','clearance','streets','hokuei','front16','facades14','urban','detail','retail14','stores','obihiro','station16/east','station16/platform','concourse15','airport','air18/main','air18/link','cabin','vendor/addons160','engine17/visibility','engine16/light','engine16/post','engine16/loading','engine17/roads','engine17/city','engine17/programs18','engine17/main','address17/data','address17/main','address17/atlas','view','mobility17/motion','finder','station16/wickets','station16/audio','station16/led','station16/passage','station16/hall','ui','engine17/entry']:
  if (src/(s+'.js')).exists():js+=inline(read(s+'.js'))
  elif 'final' in sys.argv:raise ValueError(s)
  elif s=='rail011':js+=inline('const rail011=()=>{},bridge011=()=>false,roadElevation=ground;')
  elif s=='stores':js+=inline('const extraSkip=()=>false')
-out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.1.7-R.html' if 'final'in sys.argv else 'test.html'))
+out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.1.8.html' if 'final'in sys.argv else 'test.html'))
 out.write_bytes(html.replace('<!--scripts-->',js).replace('\n','\r\n').encode('utf8'))
 print(out,out.stat().st_size)

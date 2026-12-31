@@ -1,4 +1,33 @@
-# 十勝 0.1.7-R　収録物と出典
+# 十勝 0.1.8　収録物と出典
+
+## 0.1.8　直接流用と新規制作
+
+| 収録範囲 | 原典と扱い |
+|---|---|
+| 基本エンジン、移動・衝突、鉄道、水面、設備 | [Himeyama/nambu-simulator 原本](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187/app) から許諾範囲で直接取り込んだ既存モジュールを継続。[原本と差分](engine17/README.md)。起動、街区、移動の接続処理を更新した |
+| 空港案内板 | [駅案内の移植記録](station/LED16.md)にある picture から glowing までの実コードを [空港](src/air18/main.js) に直接収録。air18/check.cjs が一致を検査。文字・データは空港用に自作。南武線の地理や時刻を移していない |
+| 川崎 0.3.2-R | [26d6667b4d03c737deb2643b73dcb5286e71ce79](https://github.com/himeshimo/delivery-tycoon/tree/26d6667b4d03c737deb2643b73dcb5286e71ce79/real-city-kawasaki/native032r) の render-prep.mjs からコンパイル時の重複整理・非同期待ちを [programs18.js](src/engine17/programs18.js) に直接移植。モジュール形式と Three r160 の判定を適合。performance.py の遠景2件上限を [city.js](src/engine17/city.js) で十勝の街区管理に適用。後者は処理方針の適用。ライブラリの追加同梱なし |
+| 川崎接続 | [接続画面](connect18/arrival.html) とローカル起動補助は十勝用。川崎側の本体・第三者素材・確認写真は一切収録しない。[接続条件](connect18/README.md) |
+| 道路・河川・高さ | 元の OSM、国土地理院の標高と既存の土地利用を継承。差分29件は [抽出条件と元データ](routes18/README.md) を含め ODbL 1.0。元のOSM書き出しボタンは従来収録分。追加分は配布物内 src/routes18/data.js に収録。[堤防・清柳の構造図と撮影期](land18/README.md)、[3掘割の根拠](cuts18/README.md) |
+| 新作モデル | 十勝の道路構造、橋、空港内装、駐車場・案内表示は資料照合と既存モデルを基に編集可能なコードで制作。空港は[公式案内と推定の区別](air18/README.md)を参照。第三者の写真・ロゴ画像の新規収録なし。便名等は表示例 |
+| 照合画面 | 撮影した試遊画面は配布物のみ。実景照合は利用者の操作で[地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)の全国最新写真をリアルタイム表示。出典とリンクを表示し、画像を同梱しない。[地理院タイルの利用方法](https://maps.gsi.go.jp/help/use.html)・[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)。試遊本体からの自動読込なし |
+
+## 映像資料　参照のみ
+
+各動画の序盤から終盤に分散して場面を標本確認。実時間で全フレームを連続視聴した記録ではない。映像・音声・画像・字幕は取り込みも配布もしない。撮影日時が確定できない映像から営業状況や新設を判断しない。
+
+| 参照先 | 確認した特徴と使い方 |
+|---|---|
+| [一般道から空港へ](https://www.youtube.com/watch?v=qi5WLHfxRSI) | 弥生通方面からの道路、盛土と樹列、跨道部の注意色 |
+| [札内清柳大橋](https://www.youtube.com/watch?v=GOnKXC9WaX4) | 緑色の主塔、中央部の斜材、欄干、照明、方向別の青い案内 |
+| [駐車場周辺](https://www.youtube.com/watch?v=YrC9fGKeSE0) | 駐車場の橙色のポール、屋根付き通路、植栽 |
+| [広尾道・積雪](https://www.youtube.com/watch?v=U5_v0B6GzAg) | 畑と路肩の位置、跨道部、柵の連続。季節表現の根拠と道路形状を分けた |
+| [広尾道・無積雪](https://www.youtube.com/watch?v=EJjbIdjIpS8) | 中央柵、路面線、視線誘導、防雪柵を冬の映像と照合 |
+| [館内・駐機場](https://www.youtube.com/watch?v=0U8kI9RiJ-s) | ロビーのガラス、濃紺・白・青の案内画面、駐機場の見え方 |
+| [空港内部](https://www.youtube.com/watch?v=WhG3f3OCxCA) | 茶色の円柱、線形照明、上下階の床色、バス・タクシー乗り場 |
+| [搭乗時の眺め](https://www.youtube.com/watch?v=5whBlHX8JP0) | 搭乗橋と屋根の位置関係、駐機場の車両と見通し |
+
+許諾済みの制作者の資産と第三者分を区別し、従来のライセンス・出典表記を維持。個人素材・住宅別追加情報・私有の川崎環境・生のPBF・航空写真・測量図・動画の複製をGitとZIPに含めない。Public化の際は原作者の公開許諾範囲と既存の第三者クレジットを統合管理室で再確認する。
 
 ## 0.1.7-R　追加・改変の区分
 

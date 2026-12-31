@@ -9,9 +9,9 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
   p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   await p.goto(url.pathToFileURL(path.resolve('景観比較.html')).href,{timeout:90000});
   await p.waitForSelector('#stage',{timeout:15000});
-  assert.equal(await p.locator('#nav section').count(),4);
-  assert.equal(await p.locator('#spot option').count(),16);
-  assert.equal(await p.locator('#nav button').count(),16);
+  assert.equal(await p.locator('#nav section').count(),5);
+  assert.equal(await p.locator('#spot option').count(),20);
+  assert.equal(await p.locator('#nav button').count(),20);
   const images=await p.evaluate(async()=>{
    let cnt=0;
    for(let i=0;i<chosen.length;i++){
@@ -22,14 +22,15 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
       if(img.naturalWidth!==1536||img.naturalHeight!==864)throw Error('image size mismatch');
      }
      if(!$('stem').textContent||$('spot').selectedIndex!==i)throw Error('inconsistent captions');
-     if(!$('launch').href.endsWith('REAL-CITY-TOKACHI-0.1.7-R.html#place='+chosen[i]+'&view='+mode))throw Error('broken launch link');
+     if(!$('launch').href.endsWith('REAL-CITY-TOKACHI-0.1.8.html#place='+destination(chosen[i],mode)+'&view='+mode))throw Error('broken launch link');
+     if(!$('photo').href.startsWith('https://maps.gsi.go.jp/#17/')||!$('source').href.startsWith('https://'))throw Error('missing external references');
      cnt+=2;
     }
    }
    pos=0;mode='c';paint();return cnt;
   });
-  assert.equal(images,96);
-  await p.click('#prev');assert.equal(await p.locator('#spot').inputValue(),'15');
+  assert.equal(images,120);
+  await p.click('#prev');assert.equal(await p.locator('#spot').inputValue(),'19');
   await p.keyboard.press('ArrowRight');assert.equal(await p.locator('#spot').inputValue(),'0');
   await p.click('#right');assert.equal(await p.locator('#split').inputValue(),'0');
   await p.click('#left');assert.equal(await p.locator('#split').inputValue(),'100');
@@ -44,7 +45,7 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
   await p.click('#launch');
   await p.waitForFunction(()=>window.ready,null,{timeout:90000});
   const loc=await p.evaluate(()=>[S.area,S.cab,S.air,stops[S.area][0],document.title]);
-  assert.deepEqual(loc.slice(0,3),[71,true,false]);assert(loc[4].endsWith('TOKACHI 0.1.7-R'));
+  assert.deepEqual(loc.slice(0,3),[79,true,false]);assert(loc[4].endsWith('TOKACHI 0.1.8'));
   const r={images,loc,errors,net};console.log(r);
   fs.writeFileSync('gallerytest.json',JSON.stringify(r)+'\n');assert(!errors.length&&!net.length);
  }finally{await b.close()}

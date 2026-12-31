@@ -37,6 +37,7 @@ function* cellBase17(g,cell,lod){
  for(let bank of cell.bank){riverDetail(g,...bank,lod);if(++count%6===0)yield}
  for(let l of cell.l){landscape(g,...l,lod);if(++count%6===0)yield}
  for(let r of cell.r){
+  if(typeof Routes18!=='undefined'&&Routes18.road(g,...r,lod))continue;
   if(!bridge011(g,...r,lod))road(g,...r,lod);
   if(++count%4===0)yield
  }
@@ -79,7 +80,7 @@ function buildArea16(area){
 let route,links=[],pathLength=0;
 function indexWorld(){
  for(let p of unpack(OSM.signals))signals.add(pk(...p));
- for(let r of OSM.roads){
+ for(let r of (typeof Routes18==='undefined'?OSM.roads:Routes18.roads)){
   let q=unpack(r[7]);
   for(let j=1;j<q.length;j++)if(r[1]>0)for(let v of [q[j-1],q[j]]){
    let k=pk(...v);degree.set(k,(degree.get(k)||0)+1)

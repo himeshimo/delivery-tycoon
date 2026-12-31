@@ -134,7 +134,13 @@ function airport(g) {
   }
   const mainX=10.7, entranceL=-7.3,entranceR=28.7;
   // Main block with an actual deep recess behind the brick-faced lintel.
-  box(mainX,5.31,-16.13,90.3,10.62,34.94,brick);
+  // Leave the interior open. The landside, airside and side walls are
+  // independent skins. The walkable floors are separate near-field batches.
+  box(mainX,.02,-16.13,90.3,.26,34.94,brick);
+  box(mainX,10.44,-21.75,90.3,.3,23.7,brick);
+  box(mainX,10.44,-2.93,90.3,.3,8.54,brick);
+  box(-17.725,10.44,-8.6,33.45,.3,2.6,brick);
+  box(34.425,10.44,-8.6,42.85,.3,2.6,brick);
   for(const [l,r] of [[-34.45,entranceL],[entranceR,55.85]]){
     const mid=(l+r)/2,w=r-l;
     box(mid,5.34,2.98,w,10.68,3.46,ceramic);
@@ -192,10 +198,12 @@ function airport(g) {
   sign(-55.9,3.11,1.43,8,.64,'国際線    INTERNATIONAL','#4b4a47');
   for(let x of [-64,-58,-52,-46])pole(x,4.4,.1,3.56,.116,zinc);
   // Airside windows and curtain mullions behind the boarding bridges.
-  box(mainX,6.83,-33.72,76,4.28,.3,glass);
+  for(const [l,r] of [[-27.3,40.1],[43.9,48.7]])box((l+r)/2,6.83,-33.72,r-l,4.28,.3,glass);
   box(mainX,2.1,-33.72,73,3.9,.26,0x33505d);
-  for(let i=0;i<=38;i++)box(-27.3+i*2,4.55,-33.94,.09,8.89,.13,metal);
-  for(let y of [4.33,7.16,9.24])box(mainX,y,-33.94,77,.16,.15,metal);
+  for(let i=0;i<=38;i++)if(Math.abs(-27.3+i*2-42)>1.8)box(-27.3+i*2,4.55,-33.94,.09,8.89,.13,metal);
+  for(let y of [4.33,9.24])box(mainX,y,-33.94,77,.16,.15,metal);
+  box(6.4,7.16,-33.94,67.4,.16,.15,metal);
+  box(mainX,9.63,-33.55,90,.99,.25,brick);
   for(let x of [-30.7,52.1]){
     box(x,5.24,-33.98,6.6,10.48,.55,brick);
     for(let y of [1.31,5.51,9.48])box(x,y,-34.27,6.6,.29,.08,sand);
@@ -207,28 +215,30 @@ function airport(g) {
   }
   // Central glass hall, bronze spandrels, circular column shoes and entrance
   // doors set back behind the colonnade. Relative sizes follow the reference.
-  box(mainX,4.77,1.41,36.02,9.54,.15,smoked);
+  box(mainX,6.29,1.41,36.02,6.5,.15,smoked);
   for(let j=0;j<18;j++){
     const x=entranceL+2*j;
-    rect(x+.04,.2,x+1.96,3.03,1.52,j%3?0x3a4e55:0x2b393f);
+    const door=Math.min(Math.abs(x-6.7),Math.abs(x-22.7))<1;
+    if(j!==6&&j!==7&&j!==14&&j!==15)rect(x+.04,.2,x+1.96,3.03,1.52,j%3?0x3a4e55:0x2b393f);
     rect(x+.04,3.18,x+1.96,4.65,1.52,0x45565b);
     rect(x+.04,4.82,x+1.96,7.39,1.52,j%4?0x71909a:0x587783);
     rect(x+.04,7.55,x+1.96,9.5,1.52,0x405964);
-    box(x,4.79,1.62,.092,9.43,.19,brass);
+    box(x,door?6.315:4.79,1.62,.092,door?6.38:9.43,.19,brass);
     if(j%2)face([[x,5.1,1.55],[x+.16,5.1,1.55],[x+1.96,7.3,1.55],[x+1.83,7.3,1.55]],0x799ca4);
   }
-  for(let y of [.35,3.11,4.72,7.44,9.17])box(mainX,y,1.62,36,.12,.2,brass);
-  for(let x of [-1.3,6.7,14.7,22.7]){
-    box(x,1.72,1.96,4.62,3.39,.81,bronze);
-    for(let j=0;j<4;j++){
-      const p=x-2.21+1.11*j;
+  for(let y of [3.11,4.72,7.44,9.17])box(mainX,y,1.62,36,.12,.2,brass);
+  for(let x of [6.7,22.7]){
+    box(x,3.16,1.96,5.56,.49,.81,bronze);
+    for(let j of [-1,1]){
+      const p=x+2.16*j-.51;
+      box(p+.51,1.5,1.94,1.1,2.89,.78,bronze);
       rect(p,.24,p+1.02,2.87,2.38,j%2?0x283037:0x303f46);
       rect(p,.29,p+1.02,.45,2.4,brass);
       rect(p,.98,p+1.02,1.06,2.4,brass);
       rect(p+.34,1.69,p+.68,1.8,2.4,white);
     }
     box(x,3.32,2.16,4.8,.14,.99,0x463e39);
-    sign(x,3.05,2.4,1.87,.24,x<1?'到着口':x<18?'入口   IN':'到着口',0x286151);
+    sign(x,3.11,2.42,3.64,.34,x<18?'出発　Departures':'到着　Arrivals',0x286151);
     strip(x,3.11,4.66,1.34,.142,0x7e6250);
     for(let dz=0;dz<5;dz++)strip(x,2.62+.18*dz,4.33,.035,.146,0xa48266);
   }
@@ -280,7 +290,7 @@ function airport(g) {
   }
   for(let i=0;i<18;i++){
     const x=-6.7+i*1.93;
-    box(x+.953,13.41,-34.94,1.9,4.42,.2,i%3===1?0x4f6365:0x556a64);
+    box(x+.953,15.23,-34.94,1.9,.78,.2,i%3===1?0x4f6365:0x556a64);
     box(x,13.41,-35.15,.09,4.45,.18,metal);
   }
   for(const y of [11.83,14.57,15.55])box(mainX,y,-35.15,35.21,.12,.21,metal);
@@ -290,16 +300,17 @@ function airport(g) {
   for(let i=-9;i<10;i++)box(mainX+2.08*i,10.4,-37.06,.029,3.53,.07,zinc);
   for(const [y,v,color] of [[10.29,-37.19,0x4b3837],[10.46,-37.26,0xa92f2c]])
     sign(mainX,y,v,32.1,3.08,'TOKACHI  OBIHIRO',clear,color,PI);
-  box(mainX,5.03,-35.26,66,1.21,3.81,0xcac8be);
+  box(8.5,5.03,-35.26,61.6,1.21,3.81,0xcac8be);
   for(let i=-12;i<=12;i++){
     const x=mainX+2.61*i;
+    if(x>38)continue;
     box(x,7.08,-36.16,2.56,2.85,.2,i%4?0x52666a:0x63777a);
     box(x-1.29,7.08,-36.34,.12,2.94,.24,metal);
     box(x,7.71,-36.35,2.59,.081,.2,metal);
     box(x,6.12,-37.13,.062,1.13,.075,zinc);
     if(i%4===0)box(x,2.21,-35.88,.48,4.43,.62,metal);
   }
-  box(mainX,6.67,-37.13,65.91,.078,.09,zinc);
+  box(8.5,6.67,-37.13,61.6,.078,.09,zinc);
   for(let x of [-5.58,26.98]){
     face([[x,eave,6.23],[x,13.73,5.67],[x,crown,ridge]],0x282b34);
     face([[x,11.67,3.39],[x,13.69,3.39],[x,13.73,5.67],[x,eave,6.23]],0x332d2e);
@@ -333,11 +344,15 @@ function airport(g) {
       box(x+l*unit-r*f,h,z+l*f+r*unit,w,H,d,col,ang);
     }
     if(fixed){
-      beam(len/2,6.33,0,len,4.19,5.5,metal);
-      beam(len/2,6.44,0,len,1.95,5.58,glass);
-      beam(len/2,7.04,0,len,.08,5.66,metal);
+      beam(len/2,4.405,0,len,.34,5.5,metal);
+      for(const side of [-1,1]){
+        beam(len/2,5.04,side*2.66,len,.94,.16,metal);
+        beam(len/2,6.44,side*2.73,len,1.95,.12,glass);
+        beam(len/2,7.04,side*2.75,len,.08,.19,metal);
+        beam(len/2,7.91,side*2.66,len,1,.16,metal);
+        for(let i=0;i<len;i+=1.64)beam(i,6.44,side*2.76,.08,2,.15,metal);
+      }
       beam(len/2,8.56,0,len+.21,.32,5.77,zinc);
-      for(let i=0;i<len;i+=1.64)beam(i,6.44,0,.08,2,5.65,metal);
       for(let i=4;i<len;i+=9)beam(i,2.12,0,.61,4.24,3.41,metal);
       beam(len-.5,4.52,0,5.8,9.04,6.01,0xbabbb5);
     }else{
@@ -399,15 +414,16 @@ function airport(g) {
     box(i,.65,14.41,.11,.124,.11,white);
   }
   for(const [i,label] of [[-43,'空港連絡バス'],[-17,'路線バス'],[10,'タクシー'],[42,'貸切バス']]){
-    const bg=label==='タクシー'?0x1f594a:0x24506a;
+    const bg=label==='タクシー'?0x172127:0x24506a;
     pole(i,7.77,.14,3.72,.069,0x595751);
     box(i,2.01,7.77,.68,1.01,.116,metal);
     rect(i-.29,1.58,i+.29,2.44,7.843,white);
     for(let j=0;j<8;j++)rect(i-.23,1.67+j*.094,i+.23,1.686+j*.094,7.859,j===7?bg:0x83989f);
     pole(i,7.77,2.99,.154,.419,bg);
     box(i,3.53,7.81,3.55,.76,.153,bg);
-    sign(i,3.53,7.91,3.51,.714,label,bg);
-    sign(i,3.53,7.71,3.51,.714,label,bg,white,PI);
+    const title=label==='タクシー'?'TAXI　タクシー':label;
+    sign(i,3.53,7.91,3.51,.714,title,bg);
+    sign(i,3.53,7.71,3.51,.714,title,bg,white,PI);
     box(i,3.97,7.81,.12,.22,.15,zinc);
   }
   for(let x of [-28,-21,29,46]){
@@ -427,6 +443,17 @@ function airport(g) {
       pole(x+2.7,dz,.1,2.56,.059,white);
       box(x+2.7,2.37,dz,.075,.67,.67,navy);
       sign(x+2.65,2.37,dz,.65,.65,'△',navy,white,PI/2);
+    }
+  }
+  // Orange no-parking hatching and flexible markers in front of the garage.
+  for(const [l,r] of [[-67,-36.2],[-27.8,-4],[22,45],[59,87]]){
+    const orange=0xe48642;
+    for(const v of [27.33,29.14])line(l,v,r,v,.098,.173,orange);
+    for(let x=l;x<r-1.42;x+=1.68)line(x,27.33,x+1.4,29.14,.116,.175,orange);
+    for(let x=l+.17;x<r;x+=4.2){
+      pole(x,27.92,.15,.099,.17,ink);
+      pole(x,27.92,.24,.772,.065,orange);
+      for(let y of [.65,.78,.91])pole(x,27.92,y,.062,.067,white);
     }
   }
   // Two-sided taxiway edges and blue runway-link edge fixtures follow
@@ -569,6 +596,23 @@ function airport(g) {
   }
   strip(-31.7,32.75,3.7,7.19,.099,0xc4bdad);
   line(-31.7,29,-31.7,36.2,.46,.134,safety);
+  // Pedestrian links and information pylons at the covered crossings.
+  line(-31.7,6.32,-31.7,7.98,.31,.18,safety);
+  for(const [x,v] of [[-34.3,29.8],[51.4,29.6],[-35,5.1],[27,5.64]]){
+    box(x,1.29,v,.94,2.5,.31,bronze);
+    box(x,2.55,v,1.03,.1,.38,safety);
+    sign(x,2.06,v+.163,.88,.73,'↑','#204955',white);
+    sign(x,1.52,v+.163,.88,.31,v>20?'旅客ビル':'出発   2F','#204955',white);
+    sign(x,.99,v-.163,.88,.48,v>20?'駐車場':'バス','#194b68',white,PI);
+    for(let j=0;j<5;j++)box(x,.39+j*.135,v+.16,.76,.11,.02,j%2?zinc:metal);
+  }
+  for(const [l,r,v] of [[-23,-14,28.9],[16,26,29.2],[72,91,30.3]]){
+    box((l+r)/2,.24,v,r-l,.33,1.12,0x9c968a);
+    for(let j=l+.62;j<r;j+=1.02){
+      pole(j,v,.36,.53,.49,0x546939);
+      g.disc(...at(j,v),.9,.5,j%3>1?0x7d9851:0x698448,10);
+    }
+  }
   for(const x of [-75,-62]){
     box(x,2.98,41.87,4.54,.66,.155,navy);
     sign(x,2.98,41.74,4.5,.59,x===-75?'入口   IN':'出口   OUT',navy,white,PI);

@@ -459,6 +459,7 @@ class Cars {
           gates: [], // この道が渡る踏切。stop は手前で止まる位置、exit は渡り終える位置
         };
         lane.deck = deck;
+        lane.cutId = typeof Cuts18!=='undefined'?Cuts18.trafficWay(edges[id][6]):undefined;
         // 自動車専用の道は、車線ごとに列を分ける。左の車線ほど遅い
         for (const each of fast ? Array.from({ length: count }, (_, k) => ({ ...lane, cars: [], gates: [], fast: true, offset: ((count - 1) / 2 - k) * 3.5, speed: fast * (0.84 + 0.12 * k) })) : [lane]) {
           this.nodes[each.from].out.push(this.lanes.length);
@@ -733,7 +734,7 @@ class Cars {
       const f = this.point(car, car.s + car.half * 0.6);
       if (unseen(sight, f[0], f[1], 20)) continue;
       const r = this.point(car, car.s - car.half * 0.6);
-      const level = (p) => (lane.deck === null ? null : this.overpasses.height(lane.deck, ...p)) ?? this.ramps.at(...p) ?? this.terrain.at(...p) + GROUND, nose = level(f), tail = level(r);
+      const level = (p) => (lane.deck === null ? null : this.overpasses.height(lane.deck, ...p)) ?? this.ramps.at(...p) ?? this.terrain.at(p[0],p[1],lane.cutId) + GROUND, nose = level(f), tail = level(r);
       dummy.position.set((f[0] + r[0]) / 2, (nose + tail) / 2, (f[1] + r[1]) / 2);
       dummy.rotation.set(-Math.atan2(nose - tail, car.half * 1.2), Math.hypot(f[0] - r[0], f[1] - r[1]) > 0.3 ? Math.atan2(f[0] - r[0], f[1] - r[1]) : lane.start, 0);
       dummy.scale.setScalar(1);
@@ -928,6 +929,7 @@ class People {
         for (const [along, yaw] of two ? [[-0.42, way + (rng() - 0.5) * 0.6], [0.42, way + Math.PI + (rng() - 0.5) * 0.6]] : [[0, way + turn + (rng() - 0.5) * 0.8]]) { // 向き合って話す2人か、1人
           const px = x + ux * along, pz = z + uz * along, one = this.#one(rng, px, 0, pz, yaw);
           if (!allowed(px, pz) || !site.free(px, pz, { road: 0.35, wall: 0.45, fence: 0.58, line: 1 })) continue;
+          if(typeof Cuts18!=='undefined'&&Cuts18.footway(px,pz))continue;
           one.y = site.terrain.at(px, pz) + GROUND;
           out.push(one);
         }
@@ -1001,6 +1003,8 @@ function projectWalls(x,z) {
     const F=local(null,cx,cz,a);
     ring([[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>F.point(u*w/2,v*d/2)),h);
   }
+  if(typeof Cuts18!=='undefined')Cuts18.walls(p,x,z);
+  if(typeof Seiryu18!=='undefined')Seiryu18.walls(p,x,z);
   for(const item of [...obstacles.children]){obstacles.remove(item);item.geometry.dispose()}
   if(p.length){
     const geometry=new THREE.BufferGeometry();

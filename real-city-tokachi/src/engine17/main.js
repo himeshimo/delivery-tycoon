@@ -150,13 +150,17 @@ function frame(now) {
   last = now;
   clock += dt;
   metrics.frames++;
+  const probe=metrics.probe, t0=probe?performance.now():0;
   cartridge.step(dt);
   if (!cartridge.visible()) return;
   const [x,z] = cartridge.center();
   const at = { here: {x,z} }, reach = cartridge.sight();
+  const t1=probe?performance.now():0;
   showAround(at, reach);
+  const t2=probe?performance.now():0;
   draw();
   cartridge.hud();
+  if(probe)probe(t1-t0,t2-t1,performance.now()-t2);
   if (!low && cartridge.moving()) watchPace(now);
   else { pace.from = now; pace.frames = 0; }
 }
@@ -174,9 +178,7 @@ async function boot() {
   await stage(0.95, "光と影を整えています");
   metrics.assets = pictures.size;
   if (!TABLET && post) { // iPad は、描き方を一斉に作ると GPU が持たないので、描くときに1つずつ作る
-    renderer.setRenderTarget(post.color); // 実際に描くときと同じ条件で、描き方を先に用意する
-    await renderer.compileAsync(scene, camera);
-    renderer.setRenderTarget(null);
+    metrics.programs = await preparePrograms(renderer, scene, camera, post.color, THREE.REVISION);
   }
   cartridge.controls();
   busy = false;

@@ -51,11 +51,12 @@ for(const [overview,title,subtitle,span,u,v,h,U,V,H] of [
  stops.push([title,subtitle,stops[overview][2].slice(),[x,h,z,X,H,Z]])
 }
 stops.push(...terrainStops17R());
+stops.push(...Levees18.stops(),...Seiryu18.stops(),...Cuts18.stops(),...Routes18.stops(),...Air18.stops());
 const overviewCount12=stops.length;
 let dirty=true,low=false,fullRender=true;
 function base(){
  let g=new Batch();
- terrain();
+ terrain();Levees18.install();Joints18.install();
  for(let [s,txt] of [[15515,'←  帯広空港   109'],[17955,'↑  とかち帯広空港'],[21160,'↑  空港   AIRPORT'],[24455,'↑  帯広空港   OBO']]){
   let [x,z]=sampleRoute(s),[X,Z]=sampleRoute(s+2);
   let F=local(g,x,z,atan2(Z-z,X-x)+pi/2);
@@ -72,7 +73,7 @@ function pose(x,y,z,X,Y,Z){
  dirty=true
 }
 function jump(area,air=S.air,progressive=false){
- Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);refresh(true,progressive)
+ Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);if(!S.air&&Air18.inside())S.cab=false;refresh(true,progressive)
 }
 function focus(){
  let d=S.air?S.h/max(.13,-Math.tan(S.pitch)):0;
@@ -136,7 +137,7 @@ const Tokachi17 = {
   this.landX=x;this.landZ=z;this.landH=S.h;this.landLow=low;
   updateTerrain(x,z,6);railwater17.update(x,z,6)
  },
- around(){Hall16.visible();parking13();Mobility17.populate()},
+ around(){Air18.update();Hall16.visible();parking13();Mobility17.populate()},
  overlay(){
   fullRender=false;
   if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();

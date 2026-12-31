@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>REAL CITY — TOKACHI 0.1.7-R</title>
+<title>REAL CITY — TOKACHI 0.1.8</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dcebf0;color:#f9faf6;font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;user-select:none;--a:#9ff1c5;--panel:rgba(15,34,43,.92)}
 #world{position:fixed;inset:0;touch-action:none;cursor:grab}#world:active{cursor:grabbing}
@@ -145,10 +145,18 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 .riding #mapCard{width:212px}
 @media(max-width:830px){#where{font-size:11px;padding-inline:2px;gap:4px}.riding #mapCard{width:158px}}
 </style>
-</head><body>
+<style>
+#airActions{display:flex;gap:12px;align-items:center;position:absolute;right:22px;bottom:154px;font-size:13px;letter-spacing:.04em;padding:9px 11px;pointer-events:auto;max-width:90vw}
+#airActions button{color:#102f30;background:#b3f1cf;font-weight:700;border-radius:7px;padding:9px 14px}
+#airActions[hidden],#airActions button[hidden],#transferScreen[hidden]{display:none}
+#transferScreen{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#102730;color:white;z-index:44;font-size:20px}
+#transferScreen small{color:#a9eac7;font-size:13px;letter-spacing:.21em;margin-bottom:22px}
+#connectHelp code{display:block;overflow-wrap:anywhere;font-size:14px;background:#18343e;color:#ddf6e5;padding:12px}
+@media(max-width:700px){#airActions{bottom:175px;right:10px;font-size:11px}}
+</style></head><body>
 <div id="hud">
 <section id="placeBox" class="panel">
-<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.7-R</i></div>
+<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.8</i></div>
 <button id="place" aria-label="地区を選ぶ"><div><b id="current"></b><span id="english"></span></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></section>
 <div id="places" class="panel" hidden></div>
 <div id="tools">
@@ -161,6 +169,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 <button id="go"></button><div id="travel"><div><span id="roadName"></span><b id="km"></b></div><input aria-label="経路上の位置" type="range" id="seek" min="0" max="24772" step="1" value="0"></div>
 <button class="addon" id="rate" title="再生倍率を変更">4×</button><button class="addon" id="exit" title="自由移動に戻る">✕</button>
 </div>
+<div class="panel" id="airActions" hidden><span id="airNote"></span><button id="airAlight" hidden>降りて歩く</button><button id="toKawasaki" hidden>川崎へ移動　→</button></div>
 <div id="speed" class="panel" hidden></div><div id="msg" class="panel" hidden></div>
 </div>
 <section id="hall" aria-label="帯広駅の改札体験" hidden>
@@ -174,6 +183,11 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
    <div id="passControls"><button id="reverseGate" title="入場と出場を切替 R"></button><div id="lanes" aria-label="通路を選択"></div><button id="walkGate" title="通過 W">通過する →</button></div>
  </div>
 </section>
+<div id="transferScreen" hidden><small>OBO　→　KEIKYU KAWASAKI</small>川崎へ移動しています…</div>
+<dialog id="connectHelp"><button class="close">閉じる</button><h2>京急川崎駅への試験接続</h2>
+<p>2つの都市を同じPCで起動します。十勝版の配布フォルダで次のコマンドを実行し、開いた画面からもう一度お試しください。</p>
+<code>python connect18/start.py</code>
+<p>別途保管の川崎版 0.3.2-R が必要です。自動検出されない場合は --city で展開済みの city フォルダを指定してください。移動後のセーブデータは共有しません。</p></dialog>
 <div id="caption"></div>
 <div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>　国土地理院最適化ベクトルタイル・標高タイルを加工して作成　｜　建物の高さ・外観等は推定</div>
 <dialog id="directory"><button class="close">閉じる</button><h2>店舗・施設を探す<span id="found"></span></h2><p>選ぶと建物を俯瞰できます。館内の店舗は入居施設へ移動します。<br>公開資料に基づく位置の目安です。営業状況、入口の向きや外装は現況と異なる場合があります。</p><header><input type="search" id="query" aria-label="店舗・施設を検索" placeholder="店名・業種で検索"><select id="filter" aria-label="地区"><option value="">全地区</option></select></header><div id="shoplist"></div></dialog>

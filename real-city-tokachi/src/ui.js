@@ -1,4 +1,4 @@
-const keys=new Set(),$on=(id,f)=>$(id).onclick=f,modal=()=> $('guide').open||$('atlas').open||$('directory').open;
+const keys=new Set(),$on=(id,f)=>$(id).onclick=f,modal=()=> $('connectHelp').open||$('guide').open||$('atlas').open||$('directory').open;
 let msgTimer,lastHUD=-100,mapAt=[0,0,1],drag,freeMoved=false;
 function notify(s){
  $('msg').textContent=s;$('msg').hidden=false;
@@ -26,7 +26,7 @@ function sampleRoute(s){
 }
 function setTourPose(){
  let s=S.s,[x,z]=sampleRoute(s),p=sampleRoute(s-3),q=sampleRoute(s+(S.air?32:7));
- S.yaw=atan2(q[1]-p[1],q[0]-p[0]);let offset=1.54*clamp((s-151)/9,0,1)*clamp((24580-s)/10,0,1);
+ S.yaw=atan2(q[1]-p[1],q[0]-p[0]);let offset=Routes18.active?Routes18.offset(s):1.54*clamp((s-151)/9,0,1)*clamp((24580-s)/10,0,1);
  S.x=x+sin(S.yaw)*offset;S.z=z-cos(S.yaw)*offset;
  if(S.air){S.x-=cos(S.yaw)*82;S.z-=sin(S.yaw)*82;S.pitch=-.738;S.h=79}
  else{S.h=1.84;S.pitch=.018+clamp((roadElevation(...q)-roadElevation(...p))/max(1,dst(p,q)),-.12,.12)}
@@ -46,9 +46,11 @@ function pause(){
  S.run=!S.run;resetTourView();setTourPose();sync()
 }
 function speedAt(s){
+ if(Routes18.active)return Routes18.speed(s);
  return (s<154||s>24575)?16:(s<420||s>24100)?31:(s<5500||abs(s-15634)<130||abs(s-18054)<120)?44:60
 }
 function travelName(){
+ if(Routes18.active)return Routes18.label(S.s);
  let d=S.s;
  if(d>pathLength-.01)return '空港 到着';
  return d<151?'駅前ロータリー':d<412?'駅前通り':d<15634?'国道236号':d<18054?'道道62・109号':d<24584?'新帯広空港線':d<24684?'空港構内':'降車レーン'
@@ -123,19 +125,19 @@ function hud(force=false){
  if(label.textContent!==address)label.textContent=address;
  if(force)$('addressMode').textContent=S.air?'注視点':'現在地';
  if(force)label.title=(S.air?'注視点':'現在地')+'の町丁・大字の目安';
- let t=performance.now();if(!force&&t-lastHUD<105)return;lastHUD=t;
+ let t=performance.now();if(!force&&t-lastHUD<105)return;lastHUD=t;AirLink18.hud();
  $('current').textContent=S.drive?travelName():out?'自由移動':name[0];
  $('english').textContent=S.drive?'OBIHIRO   →   OBO':out?'TOKACHI  /  FREE VIEW':name[1];
  $('height').textContent=S.air?'高度 '+round(S.h)+' m':S.cab?'運転席':'地上';
  const {origin,scale}=Geography17.frame;
  $('latlon').textContent=(origin[1]+z/scale[1]).toFixed(3)+'° '+(origin[0]+x/scale[0]).toFixed(3)+'°  /  標高 '+ground(x,z).toFixed(1)+' m';
  $('speed').hidden=S.air||(!S.drive&&abs(S.v)<.1);$('speed').textContent=(S.drive?(S.run?speedAt(S.s):0):round(S.v*3.6))+' km/h';
- if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / 24.77 km';$('roadName').textContent=travelName()}
+ if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / '+(pathLength/1000).toFixed(2)+' km';$('roadName').textContent=travelName()}
  const scaleMap=S.air?.48:.82;
  if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
   mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
  }
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.7-R</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.8</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
@@ -154,12 +156,14 @@ function advanceTokachi17(dt){
     S.x=clamp(S.x,-6900,5350);S.z=clamp(S.z,-3600,22500);dirty=freeMoved=true
    }
   }
+  if(!S.drive&&!S.air&&S.z>20650)Air18.resolve(lastX,lastZ);
   Hall16.tick(dt,lastX,lastZ);
   Mobility17.tick(dt);
  }
 
 }
 function controls(){
+ Routes18.controls();AirLink18.controls();
  Hall16.controls();
  stops.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s[0];b.dataset.index=i;b.onclick=()=>selectSpot(i);$('places').appendChild(b)});
  $on('place',()=>{
@@ -174,7 +178,7 @@ function controls(){
  $on('data',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(OSM)],{type:'application/json'}));a.download='tokachi-osm-ODbL.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)});
  $on('go',()=>{if(S.drive)pause();else beginTour()});$on('exit',leaveTour);
  $on('rate',()=>{S.rate=({1:2,2:4,4:8,8:16,16:1})[S.rate];sync()});
- $('seek').oninput=()=>{S.s=+$('seek').value;if(S.s>=24772)S.s=pathLength;S.run=false;resetTourView();setTourPose();refresh(false);sync()};
+ $('seek').oninput=()=>{S.s=+$('seek').value;if(S.s>=Math.round(pathLength))S.s=pathLength;S.run=false;resetTourView();setTourPose();refresh(false);sync()};
  $('seek').onchange=()=>{fullRender=true;refresh(true,true);$('seek').blur()};
  $on('quality',()=>{low=!low;renderer.shadowMap.enabled=!low;mat.needsUpdate=true;engine17.quality();refresh(true,true);$('quality').textContent=low?'標準表示に切替':'軽量表示に切替';$('guide').close()});
  window.onblur=()=>{keys.clear();Mobility17.stop();endDrag();dirty=true};
@@ -230,6 +234,7 @@ function controls(){
     S.v=0;freeMoved=true
    }
    Hall16.pan(oldX,oldZ);
+   if(!S.air&&!S.drive&&S.z>20650)Air18.resolve(oldX,oldZ);
   }else if(S.drive){
    S.look=clamp(S.look+dx*(S.air?-.004:.004),-pi,pi);
    S.tilt=clamp(S.pitch+S.tilt-dy*(S.air?.004:.003),S.air?-1.55:-1.45,S.air?-.26:1.4)-S.pitch

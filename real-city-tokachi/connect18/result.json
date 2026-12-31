@@ -1,0 +1,35 @@
+{
+  "version": "0.1.8",
+  "testedPage": "/arrival",
+  "note": "Checked the Kawasaki side independently. HEAD / served the 0.1.7-R preserved HTML as a placeholder. Elapsed time includes browser request interception and screenshots.",
+  "kawasaki": "REAL CITY 0.3.2-R",
+  "kawasakiSourcesSha256": {
+    "app/main.js": "2aa0b0492468d9098f8aa2029c67309201c6c66bb9db9a7e3a4fb286028f3cf6",
+    "app/keikyu-kawasaki.js": "953337c76dd0eb9cf7a9badec15293376f919bf76c3f8556b3be1c500f951480"
+  },
+  "screenCapturesLocalOnlySha256": {
+    "connection.jpg": "bbeabb614d9adfe9702b165d26fe672102eedd81ec0daabc231b2c3d5b393539",
+    "keikyu.jpg": "ba640d610870fba7f5bb7f48f5ad5e5e207f42d883b01785c0c9506672d0b682"
+  },
+  "viewport": [
+    1360,
+    768
+  ],
+  "os": "Windows",
+  "edge": "159.0.4402.78",
+  "loadMs": 96695,
+  "result": {
+    "station": "京急川崎",
+    "fromCenter": 96,
+    "offset": -2.7993150460985037,
+    "relativeY": -0.35750589794163545,
+    "view": "walk",
+    "walk": true,
+    "ready": "1",
+    "focus": true,
+    "stationMenu": "京急川崎駅　中央口",
+    "staleHint": false
+  },
+  "remote": 0,
+  "issues": []
+}

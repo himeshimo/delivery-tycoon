@@ -84,6 +84,7 @@ function driverRig12(){
 }
 let drawCab12;
 function mode12(cab){
+ if(cab&&Air18.inside()){notify('ターミナル内では徒歩移動です');return}
  const air=S.air;S.cab=cab;
  if(air)changeMode(false);
  else {sync();dirty=true}
