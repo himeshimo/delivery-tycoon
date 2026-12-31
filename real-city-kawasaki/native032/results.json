@@ -1,0 +1,1322 @@
+{
+  "base": {
+    "browser": "159.0.4402.78",
+    "ms": 70414,
+    "n": 360,
+    "requests": 342,
+    "station": {
+      "fps": 25.3,
+      "low": 17.99,
+      "p95ms": 48.7,
+      "maxMs": 55.6,
+      "over100": 0,
+      "metres": 0,
+      "triangles": 10199303,
+      "calls": 3705,
+      "passes": {
+        "shadow": {
+          "calls": 2143,
+          "tri": 5844850
+        },
+        "color": {
+          "calls": 1566,
+          "tri": 4354452
+        }
+      },
+      "renderMs": 33.06,
+      "mainThreadBusyPct": 99.7,
+      "gpuPct": 34,
+      "samples": 6,
+      "maxGpuMiB": 3985,
+      "heapMiB": 432,
+      "freeSystemMiB": 3633,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9051.552857735993,
+        20.322,
+        -7270.224258284454,
+        4.230130843059446
+      ]
+    },
+    "road": {
+      "fps": 31.24,
+      "low": 22.09,
+      "p95ms": 35.3,
+      "maxMs": 55.5,
+      "over100": 0,
+      "metres": 0,
+      "triangles": 10371273,
+      "calls": 3282,
+      "passes": {
+        "shadow": {
+          "calls": 1864,
+          "tri": 5657910
+        },
+        "color": {
+          "calls": 1422,
+          "tri": 4713363
+        }
+      },
+      "renderMs": 29.9,
+      "mainThreadBusyPct": 99.7,
+      "gpuPct": 35.2,
+      "samples": 6,
+      "maxGpuMiB": 3982,
+      "heapMiB": 444,
+      "freeSystemMiB": 3581,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9095,
+        20.17999961853027,
+        -7228,
+        0.86
+      ]
+    },
+    "inside": {
+      "fps": 26.13,
+      "low": 20.52,
+      "p95ms": 41.9,
+      "maxMs": 48.8,
+      "over100": 0,
+      "metres": 0,
+      "triangles": 11138585,
+      "calls": 3764,
+      "passes": {
+        "shadow": {
+          "calls": 1998,
+          "tri": 5871103
+        },
+        "color": {
+          "calls": 1766,
+          "tri": 5267483
+        }
+      },
+      "renderMs": 34.86,
+      "mainThreadBusyPct": 99.7,
+      "gpuPct": 37.3,
+      "samples": 6,
+      "maxGpuMiB": 3984,
+      "heapMiB": 509,
+      "freeSystemMiB": 3432,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9063.381590770166,
+        27.14376,
+        -7301.2714379079225,
+        1.1016858242264163
+      ]
+    },
+    "wide": {
+      "fps": 23.11,
+      "low": 17.97,
+      "p95ms": 48.7,
+      "maxMs": 55.9,
+      "over100": 0,
+      "metres": 0,
+      "triangles": 10832008,
+      "calls": 4343,
+      "passes": {
+        "shadow": {
+          "calls": 2159,
+          "tri": 5772172
+        },
+        "color": {
+          "calls": 2184,
+          "tri": 5059837
+        }
+      },
+      "renderMs": 40.71,
+      "mainThreadBusyPct": 99.7,
+      "gpuPct": 34,
+      "samples": 7,
+      "maxGpuMiB": 3991,
+      "heapMiB": 585,
+      "freeSystemMiB": 3957,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9051.552857735993,
+        20.322,
+        -7270.224258284454,
+        4.230130843059446
+      ]
+    },
+    "ride": {
+      "fps": 24.16,
+      "low": 12.8,
+      "p95ms": 48.7,
+      "maxMs": 104,
+      "over100": 1,
+      "metres": 199.77,
+      "triangles": 9918499,
+      "calls": 3488,
+      "passes": {
+        "shadow": {
+          "calls": 1820,
+          "tri": 5201575
+        },
+        "color": {
+          "calls": 1672,
+          "tri": 4716924
+        }
+      },
+      "renderMs": 34.92,
+      "mainThreadBusyPct": 99.7,
+      "gpuPct": 34.7,
+      "samples": 7,
+      "maxGpuMiB": 4063,
+      "heapMiB": 618,
+      "freeSystemMiB": 3734,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9095,
+        20.17999961853027,
+        -7228,
+        0.86
+      ]
+    }
+  },
+  "preview": {
+    "browser": "159.0.4402.78",
+    "ms": 47812,
+    "n": 360,
+    "requests": 345,
+    "station": {
+      "fps": 28.05,
+      "low": 4.61,
+      "p95ms": 48.5,
+      "maxMs": 673.2,
+      "over100": 1,
+      "metres": 0,
+      "triangles": 4466669,
+      "calls": 2255,
+      "passes": {
+        "shadow": {
+          "calls": 746,
+          "tri": 1110246
+        },
+        "color": {
+          "calls": 1604,
+          "tri": 3356423
+        }
+      },
+      "renderMs": 29.26,
+      "mainThreadBusyPct": 96.2,
+      "gpuPct": 22.9,
+      "samples": 7,
+      "maxGpuMiB": 3884,
+      "heapMiB": 466,
+      "freeSystemMiB": 2790,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9051.552857735993,
+        20.322,
+        -7270.224258284454,
+        4.230130843059446
+      ]
+    },
+    "road": {
+      "fps": 39.03,
+      "low": 22.22,
+      "p95ms": 34.6,
+      "maxMs": 48.7,
+      "over100": 0,
+      "metres": 0,
+      "triangles": 3742826,
+      "calls": 1768,
+      "passes": {
+        "shadow": {
+          "calls": 519,
+          "tri": 614771
+        },
+        "color": {
+          "calls": 1365,
+          "tri": 3128055
+        }
+      },
+      "renderMs": 23.94,
+      "mainThreadBusyPct": 99.7,
+      "gpuPct": 27.8,
+      "samples": 5,
+      "maxGpuMiB": 4362,
+      "heapMiB": 492,
+      "freeSystemMiB": 2170,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9095,
+        20.17999961853027,
+        -7228,
+        0.86
+      ]
+    },
+    "inside": {
+      "fps": 36.61,
+      "low": 12.8,
+      "p95ms": 41.9,
+      "maxMs": 111.2,
+      "over100": 1,
+      "metres": 0,
+      "triangles": 4295008,
+      "calls": 2194,
+      "passes": {
+        "shadow": {
+          "calls": 545,
+          "tri": 712713
+        },
+        "color": {
+          "calls": 1774,
+          "tri": 3582295
+        }
+      },
+      "renderMs": 18.17,
+      "mainThreadBusyPct": 99.8,
+      "gpuPct": 45,
+      "samples": 4,
+      "maxGpuMiB": 5323,
+      "heapMiB": 530,
+      "freeSystemMiB": 1222,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9063.381590770166,
+        27.14376,
+        -7301.2714379079225,
+        1.1016858242264163
+      ]
+    },
+    "wide": {
+      "fps": 45.87,
+      "low": 20.58,
+      "p95ms": 27.9,
+      "maxMs": 48.7,
+      "over100": 0,
+      "metres": 0,
+      "triangles": 5818549,
+      "calls": 2789,
+      "passes": {
+        "shadow": {
+          "calls": 647,
+          "tri": 910800
+        },
+        "color": {
+          "calls": 2204,
+          "tri": 4907748
+        }
+      },
+      "renderMs": 18.44,
+      "mainThreadBusyPct": 99.9,
+      "gpuPct": 58.3,
+      "samples": 3,
+      "maxGpuMiB": 5705,
+      "heapMiB": 611,
+      "freeSystemMiB": 1432,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9051.552857735993,
+        20.322,
+        -7270.224258284454,
+        4.230130843059446
+      ]
+    },
+    "ride": {
+      "fps": 34.93,
+      "low": 14.02,
+      "p95ms": 42.2,
+      "maxMs": 90.4,
+      "over100": 0,
+      "metres": 122.79,
+      "triangles": 4215519,
+      "calls": 2229,
+      "passes": {
+        "shadow": {
+          "calls": 676,
+          "tri": 726587
+        },
+        "color": {
+          "calls": 1706,
+          "tri": 3488932
+        }
+      },
+      "renderMs": 31.36,
+      "mainThreadBusyPct": 98.5,
+      "gpuPct": 66.2,
+      "samples": 4,
+      "maxGpuMiB": 5677,
+      "heapMiB": 629,
+      "freeSystemMiB": 1778,
+      "buffer": [
+        1600,
+        901
+      ],
+      "pose": [
+        -9095,
+        20.17999961853027,
+        -7228,
+        0.86
+      ]
+    }
+  },
+  "walk": {
+    "jr": {
+      "success": true,
+      "checks": {
+        "outsideUpCarry": {
+          "horizontal": 0.473,
+          "rise": 0.2
+        },
+        "entry": true,
+        "insideDownCarry": {
+          "horizontal": 0.59,
+          "rise": -0.4
+        },
+        "boarded": {
+          "car": 4,
+          "z": 7.408,
+          "auto": true
+        },
+        "insideUpCarry": {
+          "horizontal": 0.59,
+          "rise": 0.2
+        },
+        "exit": true
+      },
+      "distance": 203.634,
+      "maxFrameMove": 0.744,
+      "maxFrameHeight": 0.4
+    },
+    "west": {
+      "success": true,
+      "checks": {},
+      "distance": 35.735,
+      "maxFrameMove": 0.246,
+      "maxFrameHeight": 0.169
+    },
+    "north": {
+      "success": true,
+      "checks": {},
+      "distance": 52.144,
+      "maxFrameMove": 0.288,
+      "maxFrameHeight": 0.167
+    },
+    "shuku": {
+      "success": true,
+      "checks": {
+        "entry": true,
+        "exit": true
+      },
+      "distance": 46.295,
+      "maxFrameMove": 0.242,
+      "maxFrameHeight": 0.178
+    }
+  },
+  "earlierRuns": {
+    "before": {
+      "browser": "159.0.4402.78",
+      "ms": 89573,
+      "n": 360,
+      "requests": 336,
+      "station": {
+        "fps": 22.53,
+        "low": 5.1,
+        "p95ms": 69.5,
+        "maxMs": 472.3,
+        "over100": 2,
+        "metres": 0,
+        "triangles": 10129226,
+        "calls": 3698,
+        "passes": {
+          "shadow": {
+            "calls": 2139,
+            "tri": 5798018
+          },
+          "color": {
+            "calls": 1563,
+            "tri": 4331208
+          }
+        },
+        "renderMs": 19.87,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 39.7,
+        "samples": 7,
+        "maxGpuMiB": 7610,
+        "heapMiB": 474,
+        "freeSystemMiB": 2545,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9051.552857735993,
+          20.322,
+          -7270.224258284454,
+          4.230130843059446
+        ]
+      },
+      "road": {
+        "fps": 28.23,
+        "low": 15.96,
+        "p95ms": 48.9,
+        "maxMs": 76.6,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 10417085,
+        "calls": 3283,
+        "passes": {
+          "shadow": {
+            "calls": 1864,
+            "tri": 5620201
+          },
+          "color": {
+            "calls": 1423,
+            "tri": 4796884
+          }
+        },
+        "renderMs": 39.74,
+        "mainThreadBusyPct": 99.4,
+        "gpuPct": 63.5,
+        "samples": 6,
+        "maxGpuMiB": 6827,
+        "heapMiB": 498,
+        "freeSystemMiB": 1692,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9095,
+          20.17999961853027,
+          -7228,
+          0.86
+        ]
+      },
+      "inside": {
+        "fps": 20.1,
+        "low": 14.05,
+        "p95ms": 62.4,
+        "maxMs": 76.4,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 11061376,
+        "calls": 3772,
+        "passes": {
+          "shadow": {
+            "calls": 2003,
+            "tri": 5798423
+          },
+          "color": {
+            "calls": 1769,
+            "tri": 5262953
+          }
+        },
+        "renderMs": 40.84,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 81.8,
+        "samples": 8,
+        "maxGpuMiB": 6916,
+        "heapMiB": 553,
+        "freeSystemMiB": 3102,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9063.381590770166,
+          27.14376,
+          -7301.2714379079225,
+          1.1016858242264163
+        ]
+      },
+      "wide": {
+        "fps": 19.81,
+        "low": 11.78,
+        "p95ms": 62.7,
+        "maxMs": 97.1,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 10591399,
+        "calls": 4332,
+        "passes": {
+          "shadow": {
+            "calls": 2148,
+            "tri": 5584745
+          },
+          "color": {
+            "calls": 2184,
+            "tri": 5006654
+          }
+        },
+        "renderMs": 44.77,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 63.5,
+        "samples": 8,
+        "maxGpuMiB": 5595,
+        "heapMiB": 631,
+        "freeSystemMiB": 3338,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9051.552857735993,
+          20.322,
+          -7270.224258284454,
+          4.230130843059446
+        ]
+      },
+      "ride": {
+        "fps": 28.96,
+        "low": 11.52,
+        "p95ms": 55.5,
+        "maxMs": 104.2,
+        "over100": 1,
+        "metres": 158.6,
+        "triangles": 10271931,
+        "calls": 3751,
+        "passes": {
+          "shadow": {
+            "calls": 1992,
+            "tri": 5231586
+          },
+          "color": {
+            "calls": 1759,
+            "tri": 5040345
+          }
+        },
+        "renderMs": 24.52,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 78.5,
+        "samples": 6,
+        "maxGpuMiB": 5856,
+        "heapMiB": 665,
+        "freeSystemMiB": 3556,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9095,
+          20.17999961853027,
+          -7228,
+          0.86
+        ]
+      }
+    },
+    "release": {
+      "browser": "159.0.4402.78",
+      "ms": 128059,
+      "n": 360,
+      "requests": 345,
+      "station": {
+        "fps": 28.8,
+        "low": 13.1,
+        "p95ms": 48.5,
+        "maxMs": 97.3,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 4435875,
+        "calls": 2254,
+        "passes": {
+          "shadow": {
+            "calls": 745,
+            "tri": 1098320
+          },
+          "color": {
+            "calls": 1609,
+            "tri": 3337556
+          }
+        },
+        "renderMs": 30.26,
+        "mainThreadBusyPct": 99.6,
+        "gpuPct": 39.3,
+        "samples": 7,
+        "maxGpuMiB": 3983,
+        "heapMiB": 415,
+        "freeSystemMiB": 4606,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9051.552857735993,
+          20.322,
+          -7270.224258284454,
+          4.230130843059446
+        ]
+      },
+      "road": {
+        "fps": 37.53,
+        "low": 24.89,
+        "p95ms": 34.7,
+        "maxMs": 42.2,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 3687529,
+        "calls": 1746,
+        "passes": {
+          "shadow": {
+            "calls": 497,
+            "tri": 561947
+          },
+          "color": {
+            "calls": 1366,
+            "tri": 3125583
+          }
+        },
+        "renderMs": 24.64,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 28.4,
+        "samples": 5,
+        "maxGpuMiB": 4057,
+        "heapMiB": 426,
+        "freeSystemMiB": 4809,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9095,
+          20.17999961853027,
+          -7228,
+          0.86
+        ]
+      },
+      "inside": {
+        "fps": 32.08,
+        "low": 22.96,
+        "p95ms": 35.1,
+        "maxMs": 48.7,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 4507067,
+        "calls": 2319,
+        "passes": {
+          "shadow": {
+            "calls": 675,
+            "tri": 929438
+          },
+          "color": {
+            "calls": 1774,
+            "tri": 3577630
+          }
+        },
+        "renderMs": 31.06,
+        "mainThreadBusyPct": 99.8,
+        "gpuPct": 35.8,
+        "samples": 5,
+        "maxGpuMiB": 4028,
+        "heapMiB": 503,
+        "freeSystemMiB": 4756,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9063.381590770166,
+          27.14376,
+          -7301.2714379079225,
+          1.1016858242264163
+        ]
+      },
+      "wide": {
+        "fps": 26.59,
+        "low": 20.46,
+        "p95ms": 42,
+        "maxMs": 49,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 6220346,
+        "calls": 2997,
+        "passes": {
+          "shadow": {
+            "calls": 857,
+            "tri": 1309209
+          },
+          "color": {
+            "calls": 2207,
+            "tri": 4911137
+          }
+        },
+        "renderMs": 39.22,
+        "mainThreadBusyPct": 99.8,
+        "gpuPct": 35.3,
+        "samples": 6,
+        "maxGpuMiB": 3978,
+        "heapMiB": 570,
+        "freeSystemMiB": 4369,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9051.552857735993,
+          20.322,
+          -7270.224258284454,
+          4.230130843059446
+        ]
+      },
+      "ride": {
+        "fps": 30.56,
+        "low": 15.97,
+        "p95ms": 41.7,
+        "maxMs": 76.2,
+        "over100": 0,
+        "metres": 147.58,
+        "triangles": 4239529,
+        "calls": 2215,
+        "passes": {
+          "shadow": {
+            "calls": 667,
+            "tri": 756739
+          },
+          "color": {
+            "calls": 1691,
+            "tri": 3482790
+          }
+        },
+        "renderMs": 29.81,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 33.8,
+        "samples": 5,
+        "maxGpuMiB": 4000,
+        "heapMiB": 422,
+        "freeSystemMiB": 4521,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9095,
+          20.17999961853027,
+          -7228,
+          0.86
+        ]
+      }
+    },
+    "paired032": {
+      "browser": "159.0.4402.78",
+      "ms": 91680,
+      "n": 360,
+      "requests": 345,
+      "station": {
+        "fps": 30.69,
+        "low": 17.44,
+        "p95ms": 42,
+        "maxMs": 62.4,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 4465172,
+        "calls": 2263,
+        "passes": {
+          "shadow": {
+            "calls": 753,
+            "tri": 1120663
+          },
+          "color": {
+            "calls": 1609,
+            "tri": 3344509
+          }
+        },
+        "renderMs": 28.86,
+        "mainThreadBusyPct": 95.9,
+        "gpuPct": 28.4,
+        "samples": 7,
+        "maxGpuMiB": 3993,
+        "heapMiB": 423,
+        "freeSystemMiB": 3659,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9051.552857735993,
+          20.322,
+          -7270.224258284454,
+          4.230130843059446
+        ]
+      },
+      "road": {
+        "fps": 39.94,
+        "low": 24.92,
+        "p95ms": 34.5,
+        "maxMs": 48.8,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 3757158,
+        "calls": 1772,
+        "passes": {
+          "shadow": {
+            "calls": 520,
+            "tri": 621018
+          },
+          "color": {
+            "calls": 1367,
+            "tri": 3136140
+          }
+        },
+        "renderMs": 23.52,
+        "mainThreadBusyPct": 99.8,
+        "gpuPct": 25.8,
+        "samples": 4,
+        "maxGpuMiB": 4082,
+        "heapMiB": 448,
+        "freeSystemMiB": 3503,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9095,
+          20.17999961853027,
+          -7228,
+          0.86
+        ]
+      },
+      "inside": {
+        "fps": 31.45,
+        "low": 22.96,
+        "p95ms": 41.3,
+        "maxMs": 48.6,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 4575947,
+        "calls": 2342,
+        "passes": {
+          "shadow": {
+            "calls": 695,
+            "tri": 990193
+          },
+          "color": {
+            "calls": 1776,
+            "tri": 3585754
+          }
+        },
+        "renderMs": 30.66,
+        "mainThreadBusyPct": 99.8,
+        "gpuPct": 37,
+        "samples": 5,
+        "maxGpuMiB": 4085,
+        "heapMiB": 494,
+        "freeSystemMiB": 3462,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9063.381590770166,
+          27.14376,
+          -7301.2714379079225,
+          1.1016858242264163
+        ]
+      },
+      "wide": {
+        "fps": 27.48,
+        "low": 19.82,
+        "p95ms": 41.8,
+        "maxMs": 55.7,
+        "over100": 0,
+        "metres": 0,
+        "triangles": 6118847,
+        "calls": 2927,
+        "passes": {
+          "shadow": {
+            "calls": 785,
+            "tri": 1184406
+          },
+          "color": {
+            "calls": 2208,
+            "tri": 4934442
+          }
+        },
+        "renderMs": 34.95,
+        "mainThreadBusyPct": 99.8,
+        "gpuPct": 39.6,
+        "samples": 5,
+        "maxGpuMiB": 3919,
+        "heapMiB": 572,
+        "freeSystemMiB": 3377,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9051.552857735993,
+          20.322,
+          -7270.224258284454,
+          4.230130843059446
+        ]
+      },
+      "ride": {
+        "fps": 31.74,
+        "low": 18.6,
+        "p95ms": 41.6,
+        "maxMs": 62.6,
+        "over100": 0,
+        "metres": 140.14,
+        "triangles": 4155286,
+        "calls": 2209,
+        "passes": {
+          "shadow": {
+            "calls": 668,
+            "tri": 710072
+          },
+          "color": {
+            "calls": 1696,
+            "tri": 3445214
+          }
+        },
+        "renderMs": 30.12,
+        "mainThreadBusyPct": 99.7,
+        "gpuPct": 35,
+        "samples": 5,
+        "maxGpuMiB": 3957,
+        "heapMiB": 592,
+        "freeSystemMiB": 3322,
+        "buffer": [
+          1600,
+          901
+        ],
+        "pose": [
+          -9095,
+          20.17999961853027,
+          -7228,
+          0.86
+        ]
+      }
+    }
+  },
+  "loadingUI": {
+    "base": {
+      "ms": 68581,
+      "ready": true,
+      "stages": [
+        {
+          "label": "プログラムを受け取っています",
+          "at": 114,
+          "ms": 2450
+        },
+        {
+          "label": "沿線のデータを受け取っています",
+          "at": 2564,
+          "ms": 2458
+        },
+        {
+          "label": "地面と道路を並べています",
+          "at": 5022,
+          "ms": 1423
+        },
+        {
+          "label": "草木を並べています",
+          "at": 6445,
+          "ms": 569
+        },
+        {
+          "label": "踏切と標識を並べています",
+          "at": 7014,
+          "ms": 194
+        },
+        {
+          "label": "並走する線路を並べています",
+          "at": 7208,
+          "ms": 4181
+        },
+        {
+          "label": "車と人を並べています",
+          "at": 11389,
+          "ms": 3290
+        },
+        {
+          "label": "車両を受け取っています",
+          "at": 14679,
+          "ms": 36
+        },
+        {
+          "label": "車両を組み立てています",
+          "at": 14715,
+          "ms": 453
+        },
+        {
+          "label": "街と駅を作っています",
+          "at": 15168,
+          "ms": 3261
+        },
+        {
+          "label": "地面と草木を敷いています",
+          "at": 18429,
+          "ms": 426
+        },
+        {
+          "label": "景色を整えています",
+          "at": 18855,
+          "ms": 780
+        },
+        {
+          "label": "空と街の色を整えています",
+          "at": 19635,
+          "ms": 32
+        },
+        {
+          "label": "光と影を整えています",
+          "at": 19667,
+          "ms": 33989
+        },
+        {
+          "label": "登戸駅前を仕上げています",
+          "at": 53656,
+          "ms": 10319
+        },
+        {
+          "label": "街と駅を作っています",
+          "at": 63975,
+          "ms": 3424
+        },
+        {
+          "label": "地面と草木を敷いています",
+          "at": 67399,
+          "ms": 77
+        },
+        {
+          "label": "景色を整えています",
+          "at": 67476,
+          "ms": 1105
+        }
+      ]
+    },
+    "onDemand": {
+      "ms": 91440,
+      "ready": true,
+      "stages": [
+        {
+          "label": "プログラムを受け取っています",
+          "at": 193,
+          "ms": 2477
+        },
+        {
+          "label": "沿線のデータを受け取っています",
+          "at": 2670,
+          "ms": 2366
+        },
+        {
+          "label": "地面と道路を並べています",
+          "at": 5036,
+          "ms": 1291
+        },
+        {
+          "label": "草木を並べています",
+          "at": 6327,
+          "ms": 721
+        },
+        {
+          "label": "踏切と標識を並べています",
+          "at": 7048,
+          "ms": 167
+        },
+        {
+          "label": "並走する線路を並べています",
+          "at": 7215,
+          "ms": 4085
+        },
+        {
+          "label": "車と人を並べています",
+          "at": 11300,
+          "ms": 3274
+        },
+        {
+          "label": "車両を受け取っています",
+          "at": 14574,
+          "ms": 321
+        },
+        {
+          "label": "車両を組み立てています",
+          "at": 14895,
+          "ms": 444
+        },
+        {
+          "label": "街と駅を作っています",
+          "at": 15339,
+          "ms": 3631
+        },
+        {
+          "label": "地面と草木を敷いています",
+          "at": 18970,
+          "ms": 246
+        },
+        {
+          "label": "景色を整えています",
+          "at": 19216,
+          "ms": 842
+        },
+        {
+          "label": "空と街の色を整えています",
+          "at": 20058,
+          "ms": 55
+        },
+        {
+          "label": "光と影を整えています",
+          "at": 20113,
+          "ms": 4277
+        },
+        {
+          "label": "登戸駅前を仕上げています",
+          "at": 24390,
+          "ms": 67050
+        }
+      ]
+    },
+    "precompiled": {
+      "ms": 58691,
+      "ready": true,
+      "stages": [
+        {
+          "label": "プログラムを受け取っています",
+          "at": 138,
+          "ms": 2404
+        },
+        {
+          "label": "沿線のデータを受け取っています",
+          "at": 2542,
+          "ms": 2356
+        },
+        {
+          "label": "地面と道路を並べています",
+          "at": 4898,
+          "ms": 1365
+        },
+        {
+          "label": "草木を並べています",
+          "at": 6263,
+          "ms": 618
+        },
+        {
+          "label": "踏切と標識を並べています",
+          "at": 6881,
+          "ms": 210
+        },
+        {
+          "label": "並走する線路を並べています",
+          "at": 7091,
+          "ms": 4290
+        },
+        {
+          "label": "車と人を並べています",
+          "at": 11381,
+          "ms": 3222
+        },
+        {
+          "label": "車両を受け取っています",
+          "at": 14603,
+          "ms": 111
+        },
+        {
+          "label": "車両を組み立てています",
+          "at": 14714,
+          "ms": 443
+        },
+        {
+          "label": "街と駅を作っています",
+          "at": 15157,
+          "ms": 3781
+        },
+        {
+          "label": "地面と草木を敷いています",
+          "at": 18938,
+          "ms": 225
+        },
+        {
+          "label": "景色を整えています",
+          "at": 19163,
+          "ms": 847
+        },
+        {
+          "label": "空と街の色を整えています",
+          "at": 20010,
+          "ms": 41
+        },
+        {
+          "label": "光と影を整えています",
+          "at": 20051,
+          "ms": 36777
+        },
+        {
+          "label": "登戸駅前を仕上げています",
+          "at": 56828,
+          "ms": 1863
+        }
+      ]
+    }
+  },
+  "controls": {
+    "startupMs": 113790,
+    "wide": {
+      "fps": 17.522852720422904,
+      "low": 10.649627263046453,
+      "max": 97.10000000000582
+    },
+    "ride": 36.71260434799992,
+    "lift": 65.36975292853819,
+    "frames": 175
+  },
+  "addresses": {
+    "ground": "川崎市多摩区登戸",
+    "wide": "川崎市多摩区登戸",
+    "district": "川崎市多摩区登戸",
+    "free": "川崎市多摩区登戸",
+    "map": "川崎市多摩区登戸",
+    "driver": "川崎市多摩区登戸",
+    "follow": "川崎市多摩区登戸",
+    "north": "川崎市多摩区登戸",
+    "south": "川崎市多摩区登戸",
+    "night": "川崎市多摩区登戸",
+    "shuku": "川崎市多摩区宿河原三丁目",
+    "arcade": "川崎市多摩区登戸",
+    "hall": "川崎市多摩区登戸"
+  },
+  "views": [
+    "ground",
+    "wide",
+    "district",
+    "free",
+    "map",
+    "driver",
+    "follow",
+    "north",
+    "south",
+    "night",
+    "shuku",
+    "arcade",
+    "hall"
+  ],
+  "legacyPoseMaxM": 0,
+  "afterPoseError": {
+    "eye": 2.572441937575794e-12,
+    "axis": 1.8766024088621736e-12
+  },
+  "nambuPoseError": {
+    "eye": 2.572441937575794e-12,
+    "axis": 1.8766024088621736e-12
+  }
+}

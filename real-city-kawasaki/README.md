@@ -1,3 +1,9 @@
+# REAL CITY 川崎 0.3.2　Performance & Identity Restoration
+
+[試遊と再構築](native032/README.md) ｜ [実機比較](native032/VERIFICATION.md) ｜ [数値](native032/results.json) ｜ [出典と利用範囲](docs/ASSET-REGISTER.md) ｜ [課題](BACKLOG.md)
+
+南武エンジン上で駅前の固有景観を復元した個人試遊版。広域・地区・地上・追従・運転席・自由視点を 1〜6 で切り替える。U で広域地図を開き、駅や道路の近くへ移動できる。ユーザー受入前。以下は保全した過去版の記録。
+
 # REAL CITY 川崎 0.3.1　Native Engine & Urban Fusion
 
 [試遊版と再構築](native031/README.md) ｜ [歩行・描画の記録](native031/results.json) ｜ [権利と利用範囲](native031/SOURCES.md) ｜ [課題](BACKLOG.md)

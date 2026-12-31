@@ -1,0 +1,59 @@
+/* Inherit the city shell's palette. The camera strip remains separate from station actions. */
+#city .brief,#city #eye { display:none }
+#city footer{align-items:center;gap:12px;max-width:calc(50vw - 240px)}
+#rc-address{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cee1eb}
+#city #travel{white-space:nowrap}
+#city #rc-atlas-open{padding:7px 10px;color:#a2efdb;background:#5bdcb617}
+#city #rc-atlas-open:hover { background:#5bdcb635 }
+#rc-atlas-open kbd{font:600 10px system-ui;border:1px solid #8cd4d166;border-radius:4px;padding:1px 4px}
+#rc-views,#rc-view-tip{position:fixed;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;align-items:stretch;padding:5px;border:1px solid #ffffff29;border-radius:14px;background:#0c1a26ef;box-shadow:0 5px 22px #0b111939}
+#city #rc-views button{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px;font-size:13px;border-radius:9px;line-height:1.1;color:#dbe7ee}
+#city #rc-views button[aria-pressed=true]{color:#0b302f;background:#87ebd1}
+#rc-views svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rc-view-tip:not([hidden]){bottom:75px;border:0;padding:6px 13px;font-size:12px;white-space:nowrap;color:#e1f2fa;pointer-events:none}
+#rc-view-tip[hidden]{display:none}
+body.walk #stroll {bottom:115px}
+#rc-atlas{position:fixed;inset:0;padding:0;margin:auto;width:min(1200px,94vw);height:min(760px,90vh);max-width:96vw;max-height:94vh;overflow:hidden;color:#f7fbfe;background:#112332;border:1px solid #ffffff36;border-radius:18px;box-shadow:0 20px 65px #08142075;font:500 14px/1.45 system-ui,"Yu Gothic UI",sans-serif}
+#rc-atlas[open]{display:flex;flex-direction:column}
+#rc-atlas::backdrop{background:#08131dd6}
+#rc-atlas *{box-sizing:border-box}
+#rc-atlas .rc-map-head{display:flex;align-items:center;gap:8px;padding:12px 18px 12px 22px;border-bottom:1px solid #b3dce624}
+#rc-atlas .rc-map-head>div{margin-right:auto}
+#rc-atlas h2{margin:0;font-size:20px;letter-spacing:.05em}
+#rc-atlas small{display:block;font-size:11px;letter-spacing:.09em;color:#93c6d7;font-weight:650}
+#rc-atlas button,#rc-atlas input{font:inherit;line-height:1.5;border-radius:8px;border:1px solid transparent;background:#ffffff10;color:#e7f3f7;padding:7px 12px}
+#rc-atlas button:hover{background:#a8ebde2b}
+#rc-atlas button:focus-visible,#rc-atlas input:focus-visible{outline:2px solid #72d9c0}
+#rc-atlas button:disabled{opacity:.4;cursor:default}
+#rc-atlas #rc-map-close{margin-left:6px;padding:0 10px;background:transparent;font-size:22px}
+#rc-atlas .rc-map-main {display:grid;grid-template-columns:minmax(0,1fr) 276px;flex:1;min-height:0}
+.rc-map-canvas{position:relative;overflow:hidden;background:#eae8e1;min-width:0;min-height:0}
+#rc-map{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#rc-map:active{cursor:grabbing}
+.rc-map-note{position:absolute;right:0;bottom:0;font-size:10px;color:#244359;background:#ffffffde;padding:2px 7px;pointer-events:none}
+#rc-atlas .rc-map-zoom{position:absolute;right:16px;top:16px;display:grid;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px #0f283930}
+#rc-atlas .rc-map-zoom button{padding:5px 10px;background:#112332f5;font-size:18px;font-weight:600;border-radius:0}
+#rc-atlas #rc-plus{border-bottom:1px solid #ffffff33}
+.rc-map-menu{display:flex;flex-direction:column;min-height:0}
+.rc-selected,.rc-map-list{padding:16px}
+.rc-selected{border-bottom:1px solid #a2bccc24}
+#rc-picked{display:block;font-size:17px;margin:6px 0}
+#rc-pick-info{display:block;color:#bed0db;min-height:18px;font-size:12px}
+.rc-map-actions{display:flex;gap:6px;margin-top:12px}
+#rc-atlas .rc-map-actions button{flex:1;font-size:13px;padding:8px}
+#rc-atlas [data-arrival=ground]{background:#82e4c9;color:#052d30;font-weight:700}
+#rc-atlas [data-arrival=ground]:hover{background:#a1f2dc}
+.rc-map-list{flex:1;overflow:auto;scrollbar-color:#436274 #112332}
+#rc-atlas .rc-map-list small{margin:0 0 7px}
+#rc-atlas .rc-map-list button{display:flex;align-items:center;text-align:left;gap:8px;background:transparent;font-size:13px;padding:8px 6px;width:100%}
+#rc-atlas .rc-map-list button::before{content:'';flex:0 0 7px;height:7px;border-radius:50%;background:var(--line,#88e5cf)}
+#rc-atlas .rc-map-list button span{color:#9ab8c8;margin-left:auto;font-size:11px}
+#rc-atlas .rc-map-list button:hover,#rc-atlas .rc-map-list button[aria-pressed=true]{background:#b6f7e41c;color:#8df6dc}
+#rc-atlas #rc-search{width:100%;margin-bottom:5px;border-color:#ffffff2c;font-size:13px}
+#rc-atlas #rc-search::placeholder{color:#adbfce}
+#rc-spots {margin-bottom:14px}
+.rc-map-foot{padding:12px 16px 16px;color:#b0c2cc;font-size:11px;line-height:1.7}
+@media(max-width:1180px){#city footer{flex-direction:column;align-items:flex-start;padding:9px 12px;gap:4px;max-width:calc(50vw - 250px)}#rc-address{max-width:100%;font-size:11px}#city .spot{padding-left:2px}}
+@media(max-width:1000px){#city nav{top:86px;left:20px;right:auto}#city #how{top:144px}#message{top:150px}#city footer{bottom:80px;left:14px;max-width:calc(100vw - 220px)}#city #rc-views button{flex-direction:column;font-size:11px;min-width:56px;gap:4px;padding:7px}#rc-view-tip:not([hidden]){bottom:90px;max-width:36vw;white-space:normal}#rc-atlas .rc-map-main{grid-template-columns:minmax(0,1fr) 244px}}
+@media(max-width:780px){.walk #minimap{bottom:89px;right:10px;max-width:136px;max-height:136px}#city footer{bottom:89px;max-width:calc(100vw - 175px)}#rc-view-tip:not([hidden]){display:none}body.walk #stroll{bottom:236px}#rc-atlas .rc-map-main{grid-template-columns:1fr;grid-template-rows:minmax(150px,1fr) minmax(122px,35%)}.rc-map-menu{display:grid;grid-template-columns:1fr 1fr}.rc-selected,.rc-map-list{padding:10px;overflow:auto;min-width:0}.rc-map-foot{display:none}#rc-atlas .rc-map-actions button{padding:6px 3px;font-size:11px}.rc-map-actions{gap:3px}#rc-picked{font-size:13px}}
+@media(max-width:530px){#city header{width:calc(100vw - 12px)}#city .brand{font-size:14px}#city .brand small{font-size:8px}#rc-atlas-open kbd{display:none}#city .spot{min-width:0}#city .spot select{max-width:100%}#city nav{top:70px;left:6px}#city #rc-views button{min-width:48px}#rc-atlas .rc-map-head{padding:6px 10px}#rc-atlas .rc-map-head>button{padding:5px}#rc-atlas .rc-map-head small{font-size:9px}.rc-map-menu{grid-template-columns:53% 47%}}
