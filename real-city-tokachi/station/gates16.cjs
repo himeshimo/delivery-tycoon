@@ -12,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   const press=key=>p.keyboard.press(key);
   const click=id=>p.click('#'+id);
   const wait=fn=>p.waitForFunction(fn,null,{timeout:45000});
-  await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-signs.html')).href,{timeout:90000});
+  await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-open.html')).href,{timeout:90000});
   await wait(()=>window.ready);
   const pose=()=>p.evaluate(()=>[S.area,S.x,S.z,S.h,S.yaw,S.pitch,S.drive,S.air,S.cab]);
   const before=await pose();
@@ -51,6 +51,36 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   await click('platformView');await click('switchPanel');await snap('track4');
   assert.match(await p.textContent('#railNote'),/4 番線/);
   await click('north');await click('switchPanel');await snap('track1');
+  output.platformSightlines=await p.evaluate(()=>{
+   const batch=new Batch();obihiro(batch);
+   const geom=new T.BufferGeometry();
+   geom.setAttribute('position',new T.Float32BufferAttribute(batch.p,3));geom.setIndex(batch.idx);
+   const mesh=new T.Mesh(geom,new T.MeshBasicMaterial({side:T.DoubleSide}));
+   const results=[];
+   for(const name of ['north','south']){
+    $(name).click();$('platformView').click();
+    for(let side=0;side<2;side++){
+     if(side)$('switchPanel').click();
+     draw();
+     const ids=name==='north'?[1,2]:[3,4];
+     const panels=Hall16.leds.filter(m=>ids.includes(m.material.userData.id)
+       &&m.getWorldDirection(new T.Vector3()).dot(camera.position.clone().sub(m.position))>0);
+     if(panels.length!==2)throw Error('Missing platform panel');
+     const points=[panels[0].position.clone().lerp(panels[1].position,.5)];
+     for(const panel of panels)for(const x of [-.96,.96])for(const y of [-.22,.22])
+      points.push(panel.localToWorld(new T.Vector3(x,y,0)));
+     for(const point of points){
+      const ndc=point.clone().project(camera),v=point.clone().sub(camera.position),l=v.length();
+      if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||ndc.z>1||
+        new T.Raycaster(camera.position,v.normalize(),0,l-.02).intersectObject(mesh).length)
+       throw Error('Obscured time or platform number '+[name,side,ndc.x,ndc.y]);
+     }
+     results.push(points.length)
+    }
+   }
+   geom.dispose();mesh.material.dispose();return results
+  });
+  assert.deepEqual(output.platformSightlines,[9,9,9,9]);
   await click('gateView');
   output.matrix=await p.evaluate(()=>{
    const rows=[],ts=Hall16.turnstiles,lanes=[...ts.lanes.values()];

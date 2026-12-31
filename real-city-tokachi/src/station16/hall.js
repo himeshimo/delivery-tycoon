@@ -49,6 +49,21 @@ const Hall16=(()=>{
     screen(frame0,j>0?'east':'west',j*offset,y,t*depth*.515,w,h,t<0?pi:0)
    }
   }
+  // The platform pairs share the live dial texture with the hall.
+  for(const v of [10.1,24.3]){
+   const platform=frame(66.1,v,axis-pi/2);
+   housing(platform,0,12.26,0,4.55,.574,.215);
+   for(const t of [-1,1]){
+    housing(platform,1.72*t,13.017,0,.059,.984,.059);
+    housing(platform,.244*t,12.26,0,.021,.535,.228);
+    const dial=new T.Mesh(new T.PlaneGeometry(.409,.409),clockFace);
+    place(platform,dial,0,12.26,t*.113,t<0?pi:0);
+    for(const side of [-1,1]){
+     const track=(v<17?1:3)+(side>0?1:0);
+     screen(platform,track,-side*1.25,12.26,t*.112,1.957,.45,t<0?pi:0)
+    }
+   }
+  }
   clocks.push(map)
  }
  function setTime(){
@@ -82,13 +97,7 @@ const Hall16=(()=>{
    const front=frame(37.2,17.25+j*4.25,axis+(j>0?pi:0));
    banks.push(front);
    place(front,Wickets16.build(),0,.19,0);
-   overhead(front,j<0?12:34,0,3.57,-5.64,5.14,2.34,.716);
-   const v=j<0?10.1:24.3;
-   for(const side of [-1,1]){
-    const track=(j<0?1:3)+(side>0?1:0);
-    const platform=frame(66.1,v+side*2.22,axis-pi/2);
-    overhead(platform,track,0,12.26,0,13.3,1.86,.64)
-   }
+   overhead(front,j<0?12:34,0,3.262,-5.94,4.188,2.34,.716);
   }
   clock();handset();scene.add(root);
   turnstiles.update(0,null,velocity);
@@ -124,7 +133,7 @@ const Hall16=(()=>{
    $('switchPanel').textContent=trackSide>0?'東側から見る':'西側から見る';
    note(trackSide>0?'西側から東向き　｜　左 1・2 番線　右 3・4 番線':'東通りから西向き　｜　左 3・4 番線　右 1・2 番線')
   }else if(mode==='inner'){
-   aim(F,0,1.78,-2.51,0,3.48,-5.64);
+   aim(F,0,1.78,-2.51,0,3.23,-5.94);
    note('改札内の電光掲示板　｜　表示例')
   }else if(mode==='board'){
    const b=East16.board,v=17.25+(south?1:-1)*b.offset*.93;
@@ -133,12 +142,15 @@ const Hall16=(()=>{
    note('発車案内は表示例です　日本語と英語が自動で切り替わります')
   }else if(mode==='platform'){
    const y=south?24.3:10.1;
-   const plat=frame(66.1,y+trackSide*2.22,axis-pi/2);
-   aim(plat,0,11.03,3.21,0,12.16,0);
+   const plat=frame(66.1,y,axis-pi/2);
+   // Look from the escalator landing. The station nameplate at u=67
+   // and the column behind it must stay behind the departure board.
+   const d=clamp(4.67*innerHeight/innerWidth,2.92,5.9);
+   aim(plat,-trackSide*.71,11.03,-d,-trackSide*.21,12.04,0);
    note((south?trackSide<0?'3 番線　新得方面':'4 番線　札幌方面':trackSide<0?'1 番線　釧路方面':'2 番線　池田方面')+'　｜　表示例')
   }else{
    distance=exit?-4.77:4.08;
-   aim(F,lanes[slot],1.78,distance,lanes[slot],exit?1.41:1.826,exit?0:-.8);
+   aim(F,lanes[slot],1.78,distance,lanes[slot],exit?1.41:1.495,exit?0:-.8);
    $('reverseGate').textContent=exit?'出場 ⇄':'入場 ⇄';
    [...$('lanes').children].forEach((b,i)=>{toggle(b.id,i===slot);b.style.order=exit?3-i:i});
    note((south?'南改札':'北改札')+'　'+(exit?'出場':'入場')+'　｜　← → で通路を選択　W で進む　乗車券は自動読取')

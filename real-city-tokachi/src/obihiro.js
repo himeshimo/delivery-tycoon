@@ -97,8 +97,6 @@ function obihiro(g){
     for(let j=0;j<p.length;j++){
       const [x,z]=p[j],[X,Z]=p[(j+1)%p.length];
       g.face([[x,7.7,z],[X,7.7,Z],[X,9.4,Z],[x,9.4,z]],0x8e9498);
-      const d=hypot(X-x,Z-z),dx=.57*(Z-z)/d,dz=.57*(x-X)/d;
-      g.line(x+dx,z+dz,X+dx,Z+dz,.28,9.415,gold);
     }
     for(let j=-49;j<135;j+=9){
       if(j>=13&&j<=61)continue;
@@ -107,10 +105,14 @@ function obihiro(g){
       S.box(j,9.63,v,.48,.48,.48,concrete);
     }
     for(let j of [-33,0,67,124]){
-      S.box(j,11.68,v,3.4,1.05,.12,gun);
-      S.sign(j,11.68,v+.071,3.35,.98,'お び ひ ろ',white,gun);
-      S.sign(j,11.68,v-.071,3.35,.98,'お び ひ ろ',white,gun,true);
-      S.box(j,11.32,v,3.35,.15,.16,jade);
+      // Use the suspended K31 board at u=73.55 near the escalators.
+      // The legacy plate at u=67 cut through the double-sided clock.
+      if(j!==67){
+        S.box(j,11.68,v,3.4,1.05,.12,gun);
+        S.sign(j,11.68,v+.071,3.35,.98,'お び ひ ろ',white,gun);
+        S.sign(j,11.68,v-.071,3.35,.98,'お び ひ ろ',white,gun,true);
+        S.box(j,11.32,v,3.35,.15,.16,jade);
+      }
       for(let k=-2;k<=2;k++){
         const x=j+4.55+k*.596;
         S.box(x,9.863,v,.562,.135,1.08,0x547e91);
@@ -142,6 +144,7 @@ function obihiro(g){
     S.box((a+b)*.5,3.82,17.25,b-a,7.64,34.5,0xd4dbd9,8);
   }
   concourse15(g,S);
+  platformOpen16(g,S,platforms);
   const facade=(side,center)=>{
     const v=side<0?0:34.5;
     const U=x=>center+side*x,D=d=>v+side*d;

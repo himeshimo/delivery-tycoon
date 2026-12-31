@@ -3,7 +3,7 @@
 const East16=(()=>{
  const axis=.553889,V=17.25,Q=37.2;
  const board={u:41.67,y:3.32,offset:1.344,w:2.14,h:.595,depth:.254};
- const guides={u:37.29,y:2.974,offset:1.385,w:1.29,h:.408};
+ const guides={u:37.29,y:3.076,offset:1.385,w:1.29,h:.408};
  const camera=[47.1,1.84,17.25,37.1,1.84,17.25];
  const black=0x202128,panel=0xd8dadd,metal=0x97999f,navy=0x1c2439;
  function structure(g,S){
@@ -30,7 +30,7 @@ const East16=(()=>{
    const F=cross(guides.u),x=j*guides.offset;
    F.box(x,guides.y,0,1.335,.461,.143,black);
    for(const t of [-1,1]){
-    F.box(x+t*.487,3.751,0,.039,1.081,.039,black);
+    F.box(x+t*.487,3.735,0,.039,.904,.039,black);
     F.sign(x,guides.y,t*.076,guides.w,guides.h,'@obi15p'+(j<0?'34':'12')+(t*j<0?'L':'R'),navy,0xffffff,t<0);
    }
   }
@@ -48,31 +48,44 @@ const East16=(()=>{
    R.box(2.655+s*.49,4.02,0,.035,2.224,.03,metal);
    R.sign(2.655,2.745,s*.065,1.32,.49,'@obi15rental',0x237354,panel,s<0)
   }
-  // Lower soffits enclose an oval, recessed illuminated ceiling over the gate line.
-  box(37.7,4.696,V,17.71,1.02,8.49,0xcbcbd1);
+  // A continuous ceiling extends across both lines of wickets and into
+  // the paid areas, ending before the existing vertical circulation shafts.
+  box(37.7,4.696,V,17.71,1.02,8.5,0xd9dbdd);
   for(const s of [-1,1]){
-   box(37.72,4.052,V+s*3.415,17.82,.451,1.67,0xbbbcc1);
-   box(37.72,3.84,V+s*2.591,17.82,.061,.062,0x7f8589);
-   for(let d=30.44;d<46.8;d+=2.46){
-    const pt=S.point(d,V+s*3.004);
-    g.pole(...pt,3.798,.038,.162,metal,16);
-    g.disc(...pt,3.794,.147,0xfffadd,16)
+   box(37.15,4.696,V+s*7.86,14.28,1.02,7.22,0xd9dbdd);
+   for(const u of [30.47,43.86]){
+    box(u,4.142,V+s*7.82,.12,.106,6.99,0xfffce8);
+    box(u,4.11,V+s*7.82,.034,.086,6.99,metal)
    }
+   box(Q,4.128,V+s*11.11,13.98,.119,.46,0xe7e9e6);
+   box(Q,4.036,V+s*10.908,14.02,.085,.07,0xfff9dc);
+   for(let u=30.05;u<44.2;u+=1.57)
+    box(u,4.18,V+s*7.86,.011,.014,7.21,0xa7a9a9);
+   for(let d=5.61;d<10.8;d+=1.57)
+    box(37.15,4.18,V+s*d,14.27,.014,.011,0xadb0b3);
+   for(let u=29.7;u<46;u+=1.57)
+    box(u,4.18,V+s*2.125,.011,.014,4.237,0xa2a6aa);
+   for(const u of [30.73,33.3,36.2,42.48,45.31]){
+    if(u!==36.2)lamp(u,V+s*1.62);
+    lamp(u,V+s*3.48)
+   }
+   for(const d of [5.54,7.87,10.16])for(const u of [31.67,34.49,37.2,39.91,42.73]){
+    if(d===10.16&&u===37.2)continue;
+    lamp(u,V+s*d)
+   }
+   for(const u of [48.32,52.72,57.12,61.52]){
+    box(u,5.023,V+s*1.86,1.82,.135,.82,0xb6b7ba);
+    box(u,4.945,V+s*1.86,1.75,.035,.755,0xfffef3)
+   }
+  }
+  function lamp(u,v){
+   const pt=S.point(u,v);
+   g.pole(...pt,4.132,.056,.157,0x5a5a5b,16);
+   g.disc(...pt,4.13,.137,0xfffef5,16)
   }
   for(const u of [29.02,46.44]){
-   box(u,4.024,V,.168,.456,8.48,0xd4d4d6);
-   box(u,3.808,V,.185,.032,8.48,metal)
-  }
-  for(const i of [-1,1]){
-   for(let u=29.7;u<46;u+=1.57){
-    box(u,4.18,V+i*1.305,.014,.017,2.586,0x898992);
-    box(u,3.831,V+i*3.417,.013,.012,1.643,0x92949a)
-   }
-   for(let u of [30.73,33.3,36.2,42.48,45.31]){
-    const pt=S.point(u,V+i*1.621);
-    g.pole(...pt,4.139,.055,.164,0x575961,20);
-    g.disc(...pt,4.13,.144,0xfffef2,20)
-   }
+   box(u,4.632,V,.168,.96,8.48,0xe0e1e3);
+   box(u,4.145,V,.183,.026,8.48,metal)
   }
   // Newspaper cases, rental window and wall lining continue behind the exits.
   for(const j of [-1,1]){
@@ -100,15 +113,32 @@ const East16=(()=>{
      [.73,4.09,.695,3.966,0xbfc1c6],[.695,3.966,.528,3.864,0xfffadd],[.528,3.864,.07,3.829,0xfffbe7]]){
     g.face([ring(r,a,h),ring(r,b,h),ring(t,b,H),ring(t,a,H)],c)
    }
+   // Pleated reflector recessed into the luminous rim.
+   const fold=i%2===0?.029:0;
+   g.face([ring(2.126,a,4.163-fold),ring(2.126,b,4.134+fold),
+           ring(.711,b,4.052+fold),ring(.711,a,4.081-fold)],i%2?0xeaeaec:0xdedfe3);
   }
   g.pole(...S.point(centre,V),3.981,.211,.145,metal);
   for(const j of [-1,1]){
    const north=j<0;
    // The staff windows are on the approach side, not in either ticket lane.
    const A=local(g,...S.point(41.14,V+j*3.33),axis+(north?0:pi));
-   A.box(0,2.065,-.536,2.33,3.793,1.056,panel);
+   A.box(0,1.611,-.536,2.33,2.86,1.056,panel);
+   A.box(0,3.178,-.506,2.287,.276,.982,0x728991,15);
+   A.box(0,3.339,-.531,2.416,.054,1.167,0xc3c4c4);
+   A.box(0,3.033,-.492,2.349,.039,1.162,metal);
+   for(let i=-2;i<=2;i++)A.box(i*.563,3.18,-.013,.03,.27,.034,metal);
+   // Glazed return towards the end wicket.
+   const inset=north?-1:1;
+   A.box(1.171*inset,1.855,-.536,.034,1.265,1.047,0x657886);
+   const sideGlass=local(g,...S.point(39.946,V+j*3.865),axis+pi/2);
+   sideGlass.sign(0,1.856,0,1.001,1.224,'@obi15office',0x989898);
+   A.box(1.174*inset,2.484,-.537,.112,.044,1.044,metal);
+   A.box(1.187*inset,1.158,-.537,.022,.054,1.048,0x775839);
+   A.box(1.184*inset,1.24,-.537,.189,.058,1.071,0xc7945d);
+   for(const j of [-1,0,1])A.box(1.202*inset,1.871,-.533+j*.493,.026,1.274,.031,metal);
    A.box(0,.272,.006,2.33,.171,.067,0x50525b);
-   for(let i=-3;i<=3;i++)A.box(i*.375,2.01,.002,.011,3.52,.013,0x959799);
+   for(let i=-3;i<=3;i++)A.box(i*.375,1.611,.002,.011,2.85,.013,0x959799);
    A.box(0,2.753,.066,2.19,.501,.144,metal);
    A.sign(0,2.754,.147,2.14,.462,north?'@obi15serviceN':'@obi15serviceS',navy);
    A.box(0,1.844,.045,2.16,1.276,.171,0x646e76);
@@ -152,19 +182,13 @@ const East16=(()=>{
     P.sign(.31,1.049,.443,1.181,1.571,'@obi15map',0xffffff);
     for(const t of [-1,1])P.box(.31+.55*t,.232,.42,.071,.088,.424,black)
    }
-   // Keep the original opening, escalators and automatic wickets.
+   // The gates open directly onto the paid concourse. Keep the full
+   // width below the ceiling clear, including the former sign backing.
    const F=local(g,...S.point(Q,V+j*4.25),axis+(north?0:pi));
    const side=north?1:-1;
-   F.box(0,3.924,-.114,6.975,2.54,.38,0xd8dadf);
-   F.box(0,2.669,-.044,6.956,.067,.461,0x85888e);
-   for(let k=-3;k<=3;k++){
-    F.box(.957*k,3.42,.084,.014,1.479,.018,metal);
-    F.box(.957*k,2.62,.104,.157,.031,.127,0xfffadd)
-   }
-   for(const t of [-1,1]){
-    F.box(t*3.627,2.064,.01,.618,3.73,.782,panel);
-    F.box(t*3.627,.337,.01,.644,.292,.798,0x727376)
-   }
+   // Finish the ends of the return walls without freestanding gateposts.
+   F.box(-side*3.639,2.16,-.161,.279,3.962,.444,panel);
+   F.box(-side*3.639,.306,-.157,.288,.252,.458,0x63656a);
    // End fence and narrow reader post on each side of the lane group.
    for(const [x,width] of [[-2.42,1.76],[2.886,.645]]){
     F.box(x,.441,-.581,width,.043,.071,metal);

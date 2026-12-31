@@ -64,40 +64,69 @@ function stationDeck15(g,S,p,v){
             outgoingLight*=.59+.41*smoothstep(.1,1.2,depth);
           }
         }
-        // Cool-white fixtures over the ticket hall. The floor uses a 100 mm
-        // ceramic module, grouped into square inlays and narrow perimeter bands.
-        if(b15.x>8.15 && b15.x<66.25 && abs(b15.y-17.25)<5.24) {
-          vec2 pos=b15-vec2(37.2,17.25);
-          vec2 lamps=vec2(mod(b15.x-30.44+1.23,2.46)-1.23,abs(pos.y)-3.);
-          float fall=exp(-1.1*dot(lamps,lamps));
+        // The paid hall is part of the same ceiling and pavement as the aisle.
+        vec2 pos=b15-vec2(37.2,17.25);
+        vec2 extent=abs(pos);
+        bool paid=extent.y>4.2 && extent.y<11.47 && extent.x<23.8;
+        if((b15.x>8.15 && b15.x<66.25 && extent.y<4.21)||paid) {
+          vec2 lamps=vec2(mod(pos.x+1.2,2.4)-1.2,mod(extent.y+.6,2.4)-1.2);
+          float fall=exp(-1.2*dot(lamps,lamps));
           float indirect=.13+.7*exp(-.135*pos.x*pos.x);
           outgoingLight*=vec3(.89,1.,1.15);
           outgoingLight+=diffuseColor.rgb*vec3(.126,.15,.193)*(.8+indirect+fall*.33);
-          if(abs(agl12-.183)<.0035&&abs(geomNormal.y)>.89&&abs(pos.y)<4.2){
-            vec2 grid=pos*10.;
-            vec2 group=mod(floor(grid),12.);
-            vec2 uv=abs(fract(grid)-.5);
-            bool inlay=all(lessThan(abs(group-vec2(5.5)),vec2(3.)));
-            vec2 edge=inlay?abs(fract(grid/6.+.5)-.5):uv;
-            vec2 aa=inlay?fwidth(grid)*.166667:fwidth(grid);
-            vec2 grout=smoothstep(vec2(.5-(inlay?.003:.017))-aa*.56,vec2(.5)+aa*.5,edge);
-            vec3 tint=inlay?vec3(.295,.331,.379):vec3(.71,.735,.775);
-            if(!inlay&&max(abs(group.x-5.5),abs(group.y-5.5))>4.0)tint=vec3(.975,.986,1.);
-            float chip=hash12(floor(grid));
-            vec3 tile=tint*mix(.79,1.14,inlay?.4:chip);
-            float seam=max(grout.x,grout.y)*(1.-smoothstep(.27,1.6,max(aa.x,aa.y)));
-            outgoingLight=outgoingLight*vec3(.265,.344,.47)+tile*(.325+.08*fall);
-            float variation=hash12(floor(grid/4.0));
-            outgoingLight*=.92+.135*variation;
-            outgoingLight+=vec3(.076,.082,.098)*exp(-2.65*abs(pos.y));
-            outgoingLight+=vec3(.08,.07,.065)*exp(-.65*abs(pos.y-1.6));
-            outgoingLight*=.78+.22*smoothstep(0.,.25,abs(abs(pos.y)-.15));
-            float shade=length(vec2(max(abs(pos.x-5.)-2.2,0.),max(3.33-abs(pos.y),0.)));
-            outgoingLight*=.58+.42*smoothstep(0.,.6,shade);
-            outgoingLight*=1.-.33*seam;
-            vec2 refl=lamps*vec2(1.,1.75);
-            outgoingLight+=vec3(.19,.21,.23)*exp(-2.7*dot(refl,refl));
-            outgoingLight*=.64+.36*smoothstep(2.6,3.65,4.3-abs(pos.y)+2.3);
+          if(abs(agl12-.183)<.0035&&abs(geomNormal.y)>.89){
+            // Two rows of inset mosaics either side of the guidance strip.
+            // Each square has four corner stones and a smaller centre stone.
+            vec2 field=vec2(pos.x,extent.y)-vec2(0.,.2);
+            vec2 grid=field*10.;
+            vec2 cell=floor(grid);
+            vec2 zone=abs(mod(cell,26.)-12.5);
+            float border=max(zone.x,zone.y);
+            vec2 corner=abs(zone-6.);
+            bool inset=extent.y>.2&&extent.y<2.8&&extent.x<26.&&abs(pos.x)>.21;
+            if(paid){
+              field=vec2(extent.y-5.45,abs(pos.x)-.2);
+              grid=field*10.;
+              cell=floor(grid);
+              zone=abs(mod(cell,26.)-12.5);
+              corner=abs(zone-6.);
+              border=max(zone.x,zone.y);
+              inset=field.x>=0.&&field.x<5.2&&field.y>0.&&field.y<5.2;
+            }
+            bool stone=inset&&(border<2.||max(corner.x,corner.y)<3.);
+            float chip=hash12(cell);
+            vec3 tile;
+            if(!inset){
+              grid=field/.52;
+              tile=vec3(.59,.55,.51)*(.91+.15*hash12(floor(grid)));
+            }else if(stone){
+              vec2 block=mod(grid,26.)-13.;
+              grid=border<2.?block/4.+.5:(abs(block)-3.)/6.;
+              tile=vec3(.27,.295,.326)*(.94+.08*hash12(floor(grid)));
+            }else if(border>11.){
+              tile=vec3(.42,.411,.40);
+            }else{
+              float pattern=mod(cell.x+cell.y+floor(cell.x/3.)+floor(cell.y/3.),2.);
+              tile=mix(vec3(.668,.63,.582),vec3(.935,.942,.944),pattern)*(.91+.16*chip);
+            }
+            vec2 dist=abs(fract(grid)-.5);
+            vec2 aa=max(fwidth(grid),vec2(.0001));
+            vec2 grout=smoothstep(vec2(.5-((inset&&!stone)?.014:.004))-aa*.54,vec2(.5)+aa*.52,dist);
+            float seam=max(grout.x,grout.y)*(1.-smoothstep(.26,1.,max(aa.x,aa.y)));
+            outgoingLight=outgoingLight*vec3(.09,.113,.145)+tile*(.505+.055*fall);
+            outgoingLight*=1.-.34*seam;
+            outgoingLight*=.973+.054*hash12(floor(b15*386.));
+            float edge=length(vec2(max(abs(pos.x-5.)-2.2,0.),max(3.33-extent.y,0.)));
+            outgoingLight*=.59+.41*smoothstep(0.,.58,edge);
+            float nearGate=length(vec2(max(extent.x-3.6,0.),max(abs(extent.y-4.88)-.73,0.)));
+            outgoingLight*=.54+.46*smoothstep(.01,.76,nearGate);
+            float ax=pos.y<0.?pos.x:-pos.x;
+            float machine=min(min(abs(ax+1.51),abs(ax+.55)),min(abs(ax-.55),min(abs(ax-1.52),abs(ax-2.41))));
+            float foot=length(max(vec2(machine-.144,abs(extent.y-4.94)-.849),0.));
+            outgoingLight*=.42+.58*smoothstep(.03,.31,foot);
+            outgoingLight+=vec3(.078,.079,.077)*exp(-1.22*abs(extent.y-2.87));
+            outgoingLight*=.77+.23*smoothstep(.0,.44,abs(extent.y-11.47));
+            outgoingLight+=vec3(.085,.09,.102)*exp(-1.65*dot(lamps,lamps));
           }
           if(agl12>3.78&&diffuseColor.r>.93&&diffuseColor.g>.86)
             outgoingLight+=vec3(.38,.47,.58);
@@ -105,8 +134,9 @@ function stationDeck15(g,S,p,v){
         if(b15.x>8.15&&b15.x<30.&&abs(b15.y-17.25)<4.24){
           outgoingLight+=vec3(.39,.402,.43)*smoothstep(30.,48.,48.-b15.x);
         }
-        if(b15.x>31.&&b15.x<46.&&abs(b15.y-17.25)<4.26){
-          float ceiling=3.78+.39*(1.-smoothstep(2.59,2.6,abs(b15.y-17.25)));
+        if(b15.x>30.&&b15.x<44.3&&extent.y<11.46){
+          float ceiling=4.18;
+          if(extent.y>8.9)outgoingLight+=diffuseColor.rgb*.28*exp(-1.45*abs(4.1-agl12));
           float coving=1.-smoothstep(.01,.34,abs(agl12-ceiling));
           if(agl12<3.8)outgoingLight*=1.-.18*coving;
           if(agl12>3.78&&abs(geomNormal.y)>.8){
@@ -154,7 +184,7 @@ const icon = (g, x, y, s, bus) => {
   g.fillStyle=color;g.font='bold '+size+'px "Yu Gothic",Meiryo,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(value,x,y,width)
  }
  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
- const k=key.slice(6),n=k==='12',north=k==='N';
+ const k=key.slice(6),north=k==='N';
  rect(0,0,512,128,NAVY);
 // Figures and type are drawn in the shared sign atlas. No photo pixels.
  const motif=(base)=>{
@@ -245,11 +275,6 @@ const icon = (g, x, y, s, bus) => {
   rect(0,0,512,128,'#258979');rect(0,95,512,33,'#49a598')
  }else if(k==='rental'){
   rect(0,0,512,128,'#168572');text('駅レンタカー',260,52,58,'#fff',432);text('JR Rent-A-Car',260,97,23);
- }else if(k==='12'||k==='34'){
-  rect(5,6,502,116,pale);rect(9,10,145,108,n?'#214b74':'#177651');
-  text(n?'1・2':'3・4',82,67,67,pale,128);
-  text(n?'池田・釧路方面':'新得・札幌方面',329,48,49,NAVY,312);
-  text(n?'for Ikeda, Kushiro':'for Shintoku, Sapporo',329,93,26,NAVY,305)
  }else if(k==='N'||k==='S'){
   icon(g,24,21,85,north);rect(121,15,2,98,pale);
   text(north?'北 口':'南 口',223,49,55,amber);text(north?'North Exit':'South Exit',223,96,26);
@@ -257,10 +282,20 @@ const icon = (g, x, y, s, bus) => {
  }else if(k==='L'||k==='R'){
   arrow(g,k==='L'?52:460,64,67,k==='L');icon(g,k==='L'?108:309,22,83,false);
   text('の り ば',k==='L'?342:154,47,51);text('Tickets & Trains',k==='L'?342:154,96,29)
- }else if(k==='t12'||k==='t34'){
-  icon(g,23,22,82,false);
-  text('のりば',197,44,46);text('Tracks',197,95,30);
-  text(k==='t12'?'1・2':'3・4',349,68,59);text('↗',464,68,60);
+ }else if(k==='climb'||k==='noEntry'){
+  rect(0,0,512,128,'#202423');rect(0,114,512,14,'#a7cc46');
+  if(k==='climb')dir(61,57,0,58,pale);
+  else{
+   g.fillStyle='#b43d32';g.beginPath();g.arc(61,58,43,0,7);g.fill();
+   rect(30,49,62,18,'#fff')
+  }
+  text(k==='climb'?'昇り専用':'進入禁止',308,42,54,pale,329);
+  text(k==='climb'?'Up only':'No entry',309,88,24,pale,313)
+ }else if(k==='seatN'||k==='seatS'){
+  rect(0,0,512,128,'#f2f3ef');rect(0,0,512,9,'#519059');
+  text(k==='seatN'?'池田・釧路方面':'新得・札幌方面',256,36,44,NAVY,448);
+  rect(20,67,230,50,'#347255');rect(261,67,230,50,'#366284');
+  text('指定席',135,92,34,pale,180);text('自由席',378,92,34,pale,180)
  }else if(k==='K31'||k==='K31b'){
   rect(0,0,512,128,pale);rect(0,72,512,30,mint);rect(8,7,60,59,'#0c467c');
   text('K31',38,39,30,pale,56);text('お び ひ ろ',248,32,45,NAVY);text('Obihiro',247,59,19,NAVY);
@@ -304,12 +339,12 @@ function concourse15(g,S){
    for(const j of [-1,1])prism(a,b,v+j*1.85-.12,v+j*1.85+.12,5.12,7.77,wall)
   }
  }
- const floor=(x,z,w,d)=>box(x,.123,z,w,.12,d,paver,12);
+ const floor=(x,z,w,d)=>box(x,.123,z,w,.12,d,paver,x===Q?-1:12);
  floor(Q,V,58.22,22.94);
  prism(8.12,66.28,12.93,21.57,5.19,7.47,0xb4ada4);
  prism(30,44.3,5.83,28.66,5.22,7.47,0xbcb7ad);
  function tactile(x,z,w,d){
-  const walk=z===V&&w>60;
+  const walk=w>60||x===Q;
   box(x,.195,z,w,.022,d,walk?0x7d7975:0x938881);
   for(const j of [-1,0,1])box(x+(d>w?j*.084:0),.209,z+(w>d?j*.084:0),w>d?w:.036,.011,d>w?d:.036,walk?0x565355:0x877d73)
  }
@@ -374,6 +409,7 @@ function concourse15(g,S){
   }
   box(x,5.075,V,.137,.24,8.45,metal);
   for(const s of [-1,1]){
+   if(x>46)continue;
    box(x,4.956,V+s*1.93,3.2,.12,.425,shell);
    box(x,4.88,V+s*1.93,3.092,.047,.337,light);
    if(x<10.1||x>62)box(x,.188,V+s*2.36,4.396,.007,.189,0x725f51);
@@ -382,25 +418,37 @@ function concourse15(g,S){
  }
  for(let i=-16;i<=16;i++)box(Q,5.141,V+i*.251,57.9,.05,.021,0x898884);
  for(const j of [-1,1]){
-  const F=local(g,...S.point(Q,V+j*4.25),axis+(j>0?Math.PI:0));
   const n=j<0;
-  F.box(0,3.172,.096,3.187,.678,.116,slate);
-  F.sign(0,3.172,.16,3.13,.612,n?'@obi1512':'@obi1534',cream,coal);
-  tactile(Q,V+j*2.18,.32,4.04);
+  tactile(Q,V+j*4.54,.32,8.75);
   const v=n?10.1:24.3;
   escalators15(g,S,v);
   const face=local(g,...S.point(Q,V+j*11.446),axis+(j>0?Math.PI:0));
-  for(let x of [-2.7,2.7]){
-   face.box(x,1.668,.103,2.39,2.96,.115,metal);
-   for(const t of [-1,1])face.box(x+t*.473,1.53,.186,.928,2.66,.084,0x406869);
-   face.box(x,2.99,.185,.96,.192,.052,slate);
-   face.sign(x,2.99,.218,.92,.183,'▲   2 F    ▼',slate,light)
+  // White horizontal panel joints, plain staff doors, notices under the
+  // separate LED. The north return is inferred from the south entrance.
+  face.box(0,2.192,.059,46.88,4.04,.112,0xd7d9d8);
+  face.box(0,.32,.121,46.86,.27,.05,0x56585b);
+  for(let i=1;i<8;i++)face.box(0,.237+i*.52,.116,46.86,.012,.015,0x979b9c);
+  for(let i=-7;i<=7;i++)face.box(i*3.12,2.182,.114,.009,3.96,.011,0xadafb0);
+  for(const side of [-1,1]){
+   const x=side*2.22;
+   face.box(x,1.316,.175,1.306,2.26,.128,0x72797b);
+   face.box(x,1.295,.239,1.19,2.156,.016,0xbbbebd);
+   face.box(x,1.391,.256,.196,.118,.016,metal);
+   face.box(x-side*.465,1.139,.31,.034,.271,.053,0x3a3d3f);
+   face.box(x-side*.401,1.16,.356,.156,.035,.034,0x333839);
+   face.box(x,.214,.256,1.234,.044,.074,metal)
   }
-  face.box(0,2.52,.23,2.41,.686,.114,slate);
-  face.sign(0,2.52,.295,2.39,.671,n?'@obi15t12':'@obi15t34',slate);
-  for(let x of [38.58,42.38]){
-   box(x,5.06,v,.482,.156,4.794,shell);
-   box(x,4.967,v,.366,.059,4.711,light)
+  face.box(0,1.988,.151,1.679,.502,.059,metal);
+  face.sign(0,1.988,.187,1.643,.469,n?'@obi15seatN':'@obi15seatS',cream);
+  for(let i=-2;i<=2;i++){
+   face.box(i*.419,1.243,.152,.407,.746,.061,i%2?0x91ad57:metal);
+   face.sign(i*.419,1.243,.188,.376,.69,i===0?'@obi15travel':i%2?'@obi15map':'@obi15leaflet',cream)
+  }
+  for(const side of [-1,1]){
+   const E=local(g,...S.point(40.32,v+side*.765),axis+pi/2);
+   E.box(0,2.837,0,1.382,.393,.134,slate);
+   E.sign(0,2.837,.072,1.328,.35,side<0?'@obi15climb':'@obi15noEntry',coal);
+   for(const t of [-1,1])E.box(.516*t,3.607,0,.032,1.166,.031,0x747876)
   }
   for(let i=0;i<5;i++){
    const x=44.9+3.56*i,at=v+j*1.687;
@@ -413,10 +461,6 @@ function concourse15(g,S){
     if(side>0)box(u,13.49,v,.21,.195,7.37,metal);
     box(u,11.989,v+side*.153,1.77,.741,.092,0x484e56);
     sign(u,11.99,v+side*.212,1.72,.718,n?(side>0?'2　池 田':'1　釧 路'):(side>0?'4　札 幌':'3　新 得'),0x21436a,cream,side<0)
-   }
-   for(let u=-28;u<127;u+=9){
-    box(u,13.28,v+side*2.51,5.96,.098,.32,slate);
-    box(u,13.197,v+side*2.51,5.87,.034,.271,light)
    }
    for(let u of [-26.5,9.5,36.95,73.55,117.5]){
     if(side>0)box(u,11.95,v,3.35,.912,.127,metal);
@@ -468,7 +512,7 @@ function escalators15(g,S,v){
     return y0 + (d - w0) * tilt;
   };
 
- const black=0x25282d,steel=0xb0b2ac,glass=0x6f8788,gold=0xe6b945;
+ const black=0x191a1b,steel=0xb8bcbf,glass=0x879c9e,gold=0xe6b945;
  const pt=(x,y,z)=>{const [X,Z]=S.point(x,z);return [X,y,Z]};
  const strip=(x,y,X,Y,a,b,col)=>g.face([pt(x,y,a),pt(x,y,b),pt(X,Y,b),pt(X,Y,a)],col);
  const sheet=(x,y,X,Y,z,d,h,col)=>g.face([pt(x,y+d,z),pt(X,Y+d,z),pt(X,Y+h,z),pt(x,y+h,z)],col);
@@ -482,7 +526,7 @@ function escalators15(g,S,v){
   for(let i=-1;i<=n;i++){
    const a=i===-1?0:C0+(C1-C0)*i/n,b=i===n?long:C0+(C1-C0)*(i+1)/n;
    const x=40.1+a,X=40.1+b,y=level(a),Y=level(b);
-   strip(x,y,X,y,z-.538,z+.538,i<0||i===n?steel:0x575953);
+   strip(x,y,X,y,z-.538,z+.538,i<0||i===n?steel:0x373b3c);
    strip(X,y,X,Y,z-.538,z+.538,black);
    strip(x,y+.004,x+.024,y+.004,z-.537,z+.537,gold)
   }
@@ -503,7 +547,7 @@ function escalators15(g,S,v){
   const z=v+s*1.62;
   for(const [l,r] of [[15.9,29.96],[44.34,59.97]]){
    const at=z+(l===15.9?-s*.218:0);
-   S.box((l+r)*.5,6.332,at,r-l,2.36,.131,0xa8a39c,10);
+   S.box((l+r)*.5,6.332,at,r-l,2.36,.131,0xc3c5c4,10);
    S.box((l+r)*.5,9.89,at,r-l,.917,.061,glass);
    S.box((l+r)*.5,10.37,at,r-l,.073,.104,steel);
    for(let i=l;i<r;i+=2)S.box(i,9.887,at,.063,1.05,.072,steel);

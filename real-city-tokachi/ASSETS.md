@@ -1,5 +1,11 @@
 # 十勝 0.1.6　収録物と出典
 
+## 0.1.6 帯広駅・改札開放版
+
+- [南武線版の原本](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187/app)から[ホーム生成](src/station16/platform.js)へ制作者の許可範囲内で直接移植。`stations.js` の `strip` と `blocks.js` の `ramp`、`speck`、`yellow`、`dot`、`bar`、`near` を収録。突起の配置式を転用し、色、駅の輪郭、共有テクスチャへの出力は十勝向けに改変。
+- Git内の原本SHA-256 は `stations.js` が `a60e602f57d0da48b03e491ff7e6af812c6ba6010def16341fe7b36741cdbe8a`、`blocks.js` が `7e12eb8039b8c55abe0b5c6f6c584720865ffda22207b84c90b774845cef515f`。原本のソース断片を照合。既存の移植LED字形・点灯処理、改札制御・音は維持。中央時計の取付、片側一段表示、床・天井・窓口は十勝側で実装。
+- [帯広駅の参考動画](https://www.youtube.com/watch?v=VIbFIbCSXIQ)は構造・色・配置の目視照合専用。[使用した場面](駅構内16.md)。動画の画像、音声、広告は保存・収録していない。比較画像は試遊版のレンダリング。新しい第三者の画像・音素材は追加していない。公開範囲の拡大は行わない。
+
 ## 0.1.6 案内表示修正版
 
 | 対象 | 区分と原本 |

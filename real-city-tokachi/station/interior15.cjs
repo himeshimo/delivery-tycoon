@@ -36,13 +36,26 @@ const assert=require('node:assert/strict');
     return new T.Vector3(x,ground(x,z)+1.8,z)
    }
    const paths=[[0,-.5,0,35],[74.4,-.5,74.4,35],[0,17.25,74.4,17.25]];
+   // The former fascia and backing wall crossed both banks from 2.62 m.
+   // Shoot through the entire aperture, avoiding the independent turnstiles,
+   // platform arrows above the aisle, and the LED deeper in the paid hall.
+   for(const side of [-1,1])for(const h of [2.56,2.7,3.17,3.49,3.68]){
+    for(let i=-6;i<=6;i++){
+     const u=37.2+i*.44,v=17.25+side*4.25;
+     const a=point(u,v-side*.71),b=point(u,v+side*.71);
+     a.y+=h-1.8;b.y+=h-1.8;
+     const d=b.sub(a),dist=d.length();
+     if(new T.Raycaster(a,d.normalize(),0,dist).intersectObject(mesh).length)
+       throw Error('Blocked gate opening '+JSON.stringify({side,h,u}));
+    }
+   }
    return paths.map(([u,v,x,z])=>{
     const a=point(u,v),d=point(x,z).sub(a),dist=d.length();
     const ray=new T.Raycaster(a,d.normalize(),0,dist);
     return ray.intersectObject(mesh).map(r=>[r.distance,r.faceIndex])
    })
   });
-  console.log('Through passages',JSON.stringify(blocked));
+  console.log('130 rays clear over ticket gates. Through passages',JSON.stringify(blocked));
   assert.deepEqual(blocked,[[],[],[]]);
   assert.deepEqual(errors,[])
  }finally{await browser.close()}

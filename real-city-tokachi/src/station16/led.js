@@ -212,11 +212,33 @@ function drawVision(g, id, first) {
   }
   box(0, 96, 1440, 304, g.createPattern(cell, "repeat"));
 }
+// One imminent departure per track flanking a shared clock, using the
+// Nambu dot font and the same service selection as the two-row inside boards.
+const SINGLE_PIXELS=[1320,303];
+function drawPlatform(g,id,list){
+  g.scale(1.5,1.5);
+  g.fillStyle='#101416';g.fillRect(0,0,880,202);
+  g.fillStyle='#e9e9e3';g.fillRect(9,8,862,61);
+  g.fillStyle='#15212a';g.font='bold 40px '+GOTHIC;
+  const name=east(id)?(english?'Ikeda / Kushiro':'池田・釧路方面'):(english?'Shintoku / Sapporo':'新得・札幌方面');
+  g.fillText((english?'Track '+id:id+'番線')+'　'+name,28,54,650);
+  g.font='bold 28px '+GOTHIC;g.fillText(english?'DEMO':'表示例',741,48,112);
+  const points=lit(list.slice(0,1),english,true);
+  for(const color of [GREEN,ORANGE]){
+    g.fillStyle=color;g.beginPath();
+    for(const [x,y,c] of points)if(c===color){
+      const cx=16+(x+.5)*6.625,cy=82+(y+.5)*6.625;
+      g.moveTo(cx+2.84,cy);g.arc(cx,cy,2.84,0,7)
+    }
+    g.fill()
+  }
+}
 function paint(g, id, list) {
   g.save();
   if (vision(id)) drawVision(g, id, list);
+  else if (!paired(id)) drawPlatform(g,id,list);
   else {
-    const platform = paired(id) ? (east(id) ? "1・2" : "3・4") : String(id);
+    const platform = east(id) ? "1・2" : "3・4";
     const label = english ? "Track " + platform + "    " + (east(id) ? "Ikeda / Kushiro" : "Shintoku / Sapporo") :
        platform + "番線　根室本線　" + (east(id) ? "池田・釧路方面" : "新得・札幌方面");
     drawBoard(g, label, list, GOTHIC, english, paired(id));
@@ -227,7 +249,7 @@ function create(id, width = BOARD.width, height = BOARD.height) {
   if (![1,2,3,4,12,34,"east","west"].includes(id)) throw Error("Unknown platform " + id);
   if (!panels.has(id)) {
     const list = coming(id);
-    const map = picture(...(vision(id) ? HALL_PIXELS : PIXELS), g => paint(g, id, list), false);
+    const map = picture(...(vision(id) ? HALL_PIXELS : paired(id) ? PIXELS : SINGLE_PIXELS), g => paint(g, id, list), false);
     const material = glowing(map, vision(id) ? 1.45 : 1.6);
     Object.assign(material.userData, { id, list, english, boarding: vision(id) && boarding(list), demo: true });
     panels.set(id, material);

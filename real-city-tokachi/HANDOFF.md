@@ -1,8 +1,14 @@
 # REAL CITY 十勝版　0.1.6 引き継ぎ
 
-## 0.1.6 案内表示修正版　正式承認前
+## 0.1.6 帯広駅・改札開放版　正式承認前
 
-- 現行の試遊版は `REAL-CITY-TOKACHI-0.1.6-signs.html`。[直前の駅設備版](https://github.com/himeshimo/delivery-tycoon/tree/42580bf740c9c3315256bc15f2cb2e7585ec0972/real-city-tokachi) と同じ版番号。配布先は `outputs/TOKACHI-0.1.6-signs`。以前の `-station` 版のHTMLとZIPを上書きしない。再構築は[README](README.md)参照。
+- 正本は dev/tokachi の real-city-tokachi/。`python assemble.py final` と `python verify.py` で `REAL-CITY-TOKACHI-0.1.6-open.html` を再現する。配布先は `outputs/TOKACHI-0.1.6-open`。[直前の案内表示修正版](https://github.com/himeshimo/delivery-tycoon/tree/725be144dadbbb3c7e1c5293b0078f25c0fcf2ec/real-city-tokachi) のHTMLとZIPは `-signs` として別保管。
+- 北改札と南改札の直上は開放。案内所・番線誘導・自由通路の発車標は残した。開口の検査は `station/interior15.cjs`、時計とLEDの見通しおよび通過試験は `station/gates16.cjs`。`src/station16/platform.js` がホーム端の帯を一括生成する。旧黄色線を重ねない。
+- [実景と検証](駅構内16.md) ／ [出典](ASSETS.md) ／ [残確認](BACKLOG.md)。正式承認を待つ。次期版、main統合、タグ、PRは対象外。
+
+## 0.1.6 案内表示修正版　保全した旧版
+
+- 当時の試遊版は `REAL-CITY-TOKACHI-0.1.6-signs.html`。[直前の駅設備版](https://github.com/himeshimo/delivery-tycoon/tree/42580bf740c9c3315256bc15f2cb2e7585ec0972/real-city-tokachi) と同じ版番号。配布先は `outputs/TOKACHI-0.1.6-signs`。以前の `-station` 版のHTMLとZIPを上書きしない。再構築は[README](README.md)参照。
 - G → F で東通りへ。`src/station16/east.js` の板の座標を `hall.js` の表示面と共有する。東から西を向くと3・4番線は左、1・2番線は右。通路の両側にある改札の向き・通過判定は維持。[11組の比較手順と検証記録](案内表示16.md)。
 - 橋は地点65〜67で確認。`src/bridges15.js` の標識の高さは道路IDを明示する。空港経路の先読み時に汎用の地表高を使うと橋名板が沈むため、`bridges/test.cjs` の自動走行条件を残す。
 - [未確認項目](BACKLOG.md)はユーザーの実景比較を受けて判断する。ここで作業を止める。main、タグ、PR、次期版は対象外。

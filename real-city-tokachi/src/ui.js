@@ -137,7 +137,7 @@ function hud(force=false){
  $('speed').hidden=S.air||(!S.drive&&abs(S.v)<.1);$('speed').textContent=(S.drive?(S.run?speedAt(S.s):0):round(S.v*3.6))+' km/h';
  if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / 24.77 km';$('roadName').textContent=travelName()}
  mapAt=[x,z,S.air?.48:.82];paintMap($('map'),...mapAt);
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.6  SIGNS</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.6  CONCOURSE</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function frame(dt){
  if(!modal()){

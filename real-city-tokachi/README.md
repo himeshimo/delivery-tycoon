@@ -1,22 +1,28 @@
-# REAL CITY — TOKACHI 0.1.6　案内表示修正版
+# REAL CITY — TOKACHI 0.1.6　帯広駅・改札開放版
 
-配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.6-signs.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
+配布版は ZIP を展開して **REAL-CITY-TOKACHI-0.1.6-open.html** を Windows 版 Edge または Chrome で開く。WebGL 2 と DecompressionStream に対応する環境で通信不要。出典リンクを開く場合は通信が必要。
 
-## 案内表示の見どころ
+## 改札とホームの見どころ
+
+**G** で北改札へ。改札機のすぐ上の方面看板と垂れ壁を撤去し、奥の電光板まで見通せるようにした。「3・4 札幌方面」で南改札に移り、左奥のエスカレーターと奥の壁を見比べられる。**F** で東通りへ。「ホーム」では2番線分の発車表示と中央の時計を一緒に確認できる。**H** で操作表示を隠す。
+
+**駅構内比較.html** に前回の案内表示修正版と今回の8組を収録。[動画との照合・検査手順](駅構内16.md) ／ [試験結果](evidence/open16.json)
+
+## 引き続き確認できる場所
 
 - **G → F** で東通りから西を向く。中央時計の左右に発車標、奥に番線案内、さらに奥に西通りの出口案内が見える。「西側から見る」で反対側へ。H で操作表示を隠せる。
 - **65 十勝大橋・橋名板** で音更から帯広への500 m予告と白い橋名板を見る。**66 札内橋・分岐予告** は帯広方面の車線案内。**67 十勝大橋・河川敷** は主塔、斜材、桁の色を見比べる高い視点。いずれも地上表示で開く。
-- [今回の変更・検証](案内表示16.md) ／ [橋の出典と推定範囲](bridges/README.md)
+- [前回の案内表示修正](案内表示16.md) ／ [橋の出典と推定範囲](bridges/README.md)
 
 ## 改札を通ってみる
 
 画面上の **駅改札** か **G** で帯広駅へ。最初は幅広の両方向通路です。**W** を一度押すとスマホをかざして入場します。通過後は W で折り返し、**Esc** で元の場所へ戻ります。左右キーで通路、R で入出場を切り替えます。入場時に「3 出場」を選ぶと逆方向の警告と扉の停止を確認できます。
 
-「発車案内」から東通りのビジョンと改札内の電光掲示板を、「ホーム」から1～4番線の表示を確認できます。時刻・番線は試遊用の例です。実際の乗車券は不要です。**案内表示比較.html** は0.1.6駅設備版とこの修正版の11組を同じ画角で比較します。
+「発車案内」から東通りのビジョンと改札内の電光掲示板を、「ホーム」から1～4番線の表示を確認できます。時刻・番線は試遊用の例です。実際の乗車券は不要です。
 
 [操作と検証結果](station/設備16.md) ／ [自動改札機](station/WICKETS16.md) ／ [案内と時刻](station/LED16.md)
 
-**景観比較.html** では0.1.5と0.1.6案内表示修正版の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
+**景観比較.html** では0.1.5と0.1.6改札開放版の24地点を同じ位置から比較できる。地上・運転席・俯瞰を切り替え、境界をドラッグする。「この場所を試遊する」で現在の構図を開く。
 
 ## 0.1.6の街の見どころ
 
@@ -63,7 +69,7 @@
 
 南武線シミュレーターからの流用は、許諾された原本の直接移植を指す。[必須条件](AGENTS.md)と[駅設備の原本照合例](ASSETS.md)を参照。
 
-新しい検査はモジュール直下で final ビルド後、PowerShell で `$env:OUT='REAL-CITY-TOKACHI-0.1.6-signs.html'` を指定して行う。`node engine16/atlas.cjs`、`node front16/check.cjs`、`node nature16/check.cjs $env:OUT`、`node street16/check.cjs $env:OUT`。`node engine16/check.cjs` は旧版 before.html を使い、初回と完成時間を測る。復元後に現行版だけを検査する場合は `$env:CURRENT_ONLY='1'` を指定する。再ビルドの前に `Remove-Item Env:OUT -ErrorAction SilentlyContinue` で出力先の指定を解除しておく。
+新しい検査はモジュール直下で final ビルド後、PowerShell で `$env:OUT='REAL-CITY-TOKACHI-0.1.6-open.html'` を指定して行う。`node engine16/atlas.cjs`、`node front16/check.cjs`、`node nature16/check.cjs $env:OUT`、`node street16/check.cjs $env:OUT`。`node engine16/check.cjs` は旧版 before.html を使い、初回と完成時間を測る。復元後に現行版だけを検査する場合は `$env:CURRENT_ONLY='1'` を指定する。再ビルドの前に `Remove-Item Env:OUT -ErrorAction SilentlyContinue` で出力先の指定を解除しておく。
 
 - メッシュ生成の数値照合は `node stream15.cjs`。新規検査は `node sites/check.cjs` と、OUT にモジュール直下の単体HTML名を設定して `node station/interior15.cjs`、`node bridges/test.cjs` を実行。橋の長押し走行は BRIDGE_DRIVE=1 を追加。新旧の比較には[0.1.5のソース](https://github.com/himeshimo/delivery-tycoon/tree/50fcb2760f6755bdb7f315af70265e3bb0c236c9/real-city-tokachi)からも旧版をビルドできる。
 
