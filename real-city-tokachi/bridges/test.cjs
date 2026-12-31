@@ -43,7 +43,40 @@ const assert=require('node:assert/strict');
     if(!zone)throw Error('static area missing for '+b.en);
     const t0=performance.now();
     const batch=new Batch(),oldSeed=seed;
-    zone.fn(batch);seed=oldSeed;
+    // Cached bridge batches may finish while the airport autopilot is on.
+    // Check their elevations after returning to free driving.
+    const oldDrive=S.drive;
+    try{S.drive=true;zone.fn(batch)}finally{seed=oldSeed;S.drive=oldDrive}
+    // In span coordinates, u increases on the outbound carriageway. Read
+    // the actual text quads from the batch to catch inverted back plates,
+    // swapped directions, missing slices and boards drifting off their posts.
+    const fronts=[];
+    for(const p of batch.boards14.filter(Boolean).map(panel=>panel.p)){
+     for(let j=0;j<p.length;j+=18){
+      const [u,v]=b.local15((p[j]+p[j+6])/2,(p[j+2]+p[j+8])/2);
+      const [,v0]=b.local15(p[j],p[j+2]),[,v1]=b.local15(p[j+3],p[j+5]);
+      fronts.push({u,v,w:v1-v0,y:p[j+1],top:p[j+7]})
+     }
+    }
+    const board=(u,s,v,w,count)=>{
+     const panels=fronts.filter(p=>abs(p.u-u-s*(count===4 ? .255 : .216))<.001&&
+      abs(p.v-s*v)<.001&&abs(p.w+s*w)<.001).sort((a,b)=>a.y-b.y);
+     if(panels.length!==count)throw Error('sign orientation/offset '+[b.en,u,panels.length]);
+     for(let j=1;j<count;j++)if(abs(panels[j].y-panels[j-1].top)>.0001)
+      throw Error('discontinuous sign '+[b.en,u,j]);
+     const h=panels[0].y-roadElevation(...b.point(u,s*(b.main?8.64:7.02)));
+     if(count===4?h<5||h>5.2:h<2.2||h>3)throw Error('sign clearance '+[b.en,u,h])
+    };
+    if(b.main){
+     board(-3.28,-1,11.63,2.16,1);
+     board(b.length+4.70,1,12.15,2.16,1);
+     board(b.length+4.70,1,9.30,3.12,4);
+     board(-6.34,1,9.24,3.12,4)
+    }else{
+     board(18,-1,11.005,1.945,1);
+     board(b.length-18,1,11.005,1.945,1);
+     board(259.4,1,7.879,2.35,4)
+    }
     const group=batch.finish();
     const buildMS=performance.now()-t0;
     const ray=new T.Raycaster();

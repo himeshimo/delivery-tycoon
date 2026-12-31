@@ -5,7 +5,7 @@ function interiorStops15(){
  const pose=(u,h,v,x,y,z)=>{const [a,b]=S.point(u,v),[c,d]=S.point(x,z);return [a,h,b,c,y,d]};
  return [
   ['帯広駅 東通り南北自由通路','EAST CONCOURSE',pose(78,4.46,9.57,72,1.3,21),pose(75.67,1.85,3.72,72.94,2.27,21)],
-  ['帯広駅 東西自由通路・改札','TICKET HALL',pose(51,4.08,17.57,36,1.4,17.3),pose(47.1,1.84,17.21,37.1,2.03,17.4)],
+  ['帯広駅 東西自由通路・改札','TICKET HALL',pose(50.3,3.66,17.54,36,1.23,17.25),pose(...East16.camera)],
   ['帯広駅 北改札・1・2番線','NORTH GATES',pose(31.7,4.04,19.7,37.1,1.23,11.9),pose(35.5,1.81,19.74,37.6,2.05,12.13)],
   ['帯広駅 改札内・昇降設備','ESCALATORS',pose(35.36,4.62,6.07,42,.7,10.1),pose(36.81,1.75,8.16,45.93,2.59,10.38)],
   ['帯広駅 高架ホーム・3・4番線','PLATFORMS',pose(88,12.74,21.77,66.23,9.95,24.6),pose(81.69,11.03,22.2,65.7,11.79,24.24)]
@@ -64,6 +64,57 @@ function stationDeck15(g,S,p,v){
             outgoingLight*=.59+.41*smoothstep(.1,1.2,depth);
           }
         }
+        // Cool-white fixtures over the ticket hall. The floor uses a 100 mm
+        // ceramic module, grouped into square inlays and narrow perimeter bands.
+        if(b15.x>8.15 && b15.x<66.25 && abs(b15.y-17.25)<5.24) {
+          vec2 pos=b15-vec2(37.2,17.25);
+          vec2 lamps=vec2(mod(b15.x-30.44+1.23,2.46)-1.23,abs(pos.y)-3.);
+          float fall=exp(-1.1*dot(lamps,lamps));
+          float indirect=.13+.7*exp(-.135*pos.x*pos.x);
+          outgoingLight*=vec3(.89,1.,1.15);
+          outgoingLight+=diffuseColor.rgb*vec3(.126,.15,.193)*(.8+indirect+fall*.33);
+          if(abs(agl12-.183)<.0035&&abs(geomNormal.y)>.89&&abs(pos.y)<4.2){
+            vec2 grid=pos*10.;
+            vec2 group=mod(floor(grid),12.);
+            vec2 uv=abs(fract(grid)-.5);
+            bool inlay=all(lessThan(abs(group-vec2(5.5)),vec2(3.)));
+            vec2 edge=inlay?abs(fract(grid/6.+.5)-.5):uv;
+            vec2 aa=inlay?fwidth(grid)*.166667:fwidth(grid);
+            vec2 grout=smoothstep(vec2(.5-(inlay?.003:.017))-aa*.56,vec2(.5)+aa*.5,edge);
+            vec3 tint=inlay?vec3(.295,.331,.379):vec3(.71,.735,.775);
+            if(!inlay&&max(abs(group.x-5.5),abs(group.y-5.5))>4.0)tint=vec3(.975,.986,1.);
+            float chip=hash12(floor(grid));
+            vec3 tile=tint*mix(.79,1.14,inlay?.4:chip);
+            float seam=max(grout.x,grout.y)*(1.-smoothstep(.27,1.6,max(aa.x,aa.y)));
+            outgoingLight=outgoingLight*vec3(.265,.344,.47)+tile*(.325+.08*fall);
+            float variation=hash12(floor(grid/4.0));
+            outgoingLight*=.92+.135*variation;
+            outgoingLight+=vec3(.076,.082,.098)*exp(-2.65*abs(pos.y));
+            outgoingLight+=vec3(.08,.07,.065)*exp(-.65*abs(pos.y-1.6));
+            outgoingLight*=.78+.22*smoothstep(0.,.25,abs(abs(pos.y)-.15));
+            float shade=length(vec2(max(abs(pos.x-5.)-2.2,0.),max(3.33-abs(pos.y),0.)));
+            outgoingLight*=.58+.42*smoothstep(0.,.6,shade);
+            outgoingLight*=1.-.33*seam;
+            vec2 refl=lamps*vec2(1.,1.75);
+            outgoingLight+=vec3(.19,.21,.23)*exp(-2.7*dot(refl,refl));
+            outgoingLight*=.64+.36*smoothstep(2.6,3.65,4.3-abs(pos.y)+2.3);
+          }
+          if(agl12>3.78&&diffuseColor.r>.93&&diffuseColor.g>.86)
+            outgoingLight+=vec3(.38,.47,.58);
+        }
+        if(b15.x>8.15&&b15.x<30.&&abs(b15.y-17.25)<4.24){
+          outgoingLight+=vec3(.39,.402,.43)*smoothstep(30.,48.,48.-b15.x);
+        }
+        if(b15.x>31.&&b15.x<46.&&abs(b15.y-17.25)<4.26){
+          float ceiling=3.78+.39*(1.-smoothstep(2.59,2.6,abs(b15.y-17.25)));
+          float coving=1.-smoothstep(.01,.34,abs(agl12-ceiling));
+          if(agl12<3.8)outgoingLight*=1.-.18*coving;
+          if(agl12>3.78&&abs(geomNormal.y)>.8){
+            vec2 p=(b15-vec2(38.74,17.25))*vec2(.81967,1.);
+            float glow=exp(-4.*abs(length(p)-2.34));
+            outgoingLight+=vec3(.318,.31,.293)*glow;
+          }
+        }
         if(agl12>3.4&&diffuseColor.r>.91&&diffuseColor.g>.72)
           outgoingLight+=vec3(.68,.64,.56);
       }
@@ -105,7 +156,96 @@ const icon = (g, x, y, s, bus) => {
  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  const k=key.slice(6),n=k==='12',north=k==='N';
  rect(0,0,512,128,NAVY);
- if(k==='12'||k==='34'){
+// Figures and type are drawn in the shared sign atlas. No photo pixels.
+ const motif=(base)=>{
+  rect(0,0,512,128,'#fafaf9');rect(0,0,512,18,base);
+  g.save();g.translate(250,10);g.scale(5.7,1);
+  text(k==='map'?'構内のご案内':k==='leaflet'?'列車のご案内':'帯広駅  ご案内',0,0,11,'#fff',78);g.restore();
+  for(let row=0;row<12;row++){
+   rect(24,23+row*8,465,5,row%2?'#d9e5e5':'#e8ebee');
+   for(let i=0;i<10;i++)rect(29+46*i,24+row*8,19+(row*3+i*57)%21,1.68,i===0?base:'#78858c')
+  }
+ };
+ const dir=(x,y,angle,size,color)=>{
+  g.save();g.translate(x,y);g.rotate(angle);
+  g.lineWidth=size*.146;g.strokeStyle=color;g.lineCap='square';g.lineJoin='miter';
+  g.beginPath();g.moveTo(0,size*.49);g.lineTo(0,-size*.46);
+  g.moveTo(-size*.39,-size*.083);g.lineTo(0,-size*.47);g.lineTo(size*.39,-size*.083);g.stroke();g.restore()
+ };
+ if(k==='p12L'||k==='p12R'||k==='p34L'||k==='p34R'){
+  const left=k.endsWith('L'),x=left?184:102;
+  rect(0,0,512,128,'#151d32');
+  dir(left?65:446,62,left?-.785:.785,66,'#fff');
+  text('のりば',x,43,36,'white',132);text('Tracks',x,85,23,'white',129);
+
+  text(k.startsWith('p12')?'1·2':'3·4',left?371:284,68,98,'#fff',182);
+ }else if(k==='serviceN'||k==='serviceS'){
+  rect(0,0,512,128,'#424d64');
+  const north=k==='serviceN';
+  for(const i of [0,1]){
+   let x=256*i;
+   if(!i&&north){
+    rect(x+3,28,55,72,'#14934b');dir(x+30,64,0,33,'white')
+   }else{
+    g.fillStyle='white';g.beginPath();g.ellipse(x+31,65,24,38,0,0,7);g.fill();
+    text(i===1&&!north?'¥':'?',x+31,68,56,'#344054',43)
+   }
+   const name=i===0&&north?'北改札口':i===1&&!north?'精算所':'案内所';
+   text(name,x+147,53,38,'white',154);
+   text(name==='案内所'?'Question & Answer':north?'North Gates':'Fare Adjustment',x+147,92,20,'white',183)
+  }
+ }else if(k==='office'){
+  const glass=g.createLinearGradient(0,0,0,128);
+  glass.addColorStop(0,'#878c90');glass.addColorStop(.31,'#dce6e7');glass.addColorStop(1,'#94a6af');
+  rect(0,0,512,128,glass);
+  for(let i=0;i<4;i++){
+   const a=i*128;
+   rect(a+7,13,106,4,'#f7fffd');rect(a+53,33,69,51,'#a3b2b9');
+   for(let j=0;j<8;j++)rect(a+j*6,40,5,35,j%2?'#92a597':'#e9eadf');
+   rect(a,70,84,4,'#83908e');
+   rect(a+77,81,7,28,'#464955');rect(a+54,62,53,32,'#4c5156');
+   rect(a+11,68,35,47,'#eee');
+   for(let j=0;j<7;j++)rect(a+15,80+j*4,24,1,'#616b69');
+   rect(a+15,70,25,6,i%2?'#b4494c':'#549874');
+   g.fillStyle='#ffffff36';g.beginPath();g.moveTo(a,122);g.lineTo(a+66,0);g.lineTo(a+117,0);g.lineTo(a+65,124);g.fill()
+  }
+ }else if(k==='travel'){
+  rect(0,0,512,128,'#80bad6');
+  g.fillStyle='#ebeeeb';g.beginPath();g.moveTo(0,68);
+  for(let i=0;i<9;i++)g.lineTo(i*66,41+(i*73)%22);g.lineTo(512,84);g.lineTo(0,84);g.fill();
+  for(let i=0;i<7;i++)rect(0,73+i*8,512,9,['#82a152','#829d4a','#c0b646','#beb357','#397554','#356046','#2e5353'][i]);
+  for(let i=0;i<39;i++){
+   const x=11+i*12,y=58+(i*87)%14;
+   rect(x,y,4,81-y,'#455156');rect(x-3,y,11,14,'#365952');rect(x,y-3,5,4,'#467463')
+  }
+  rect(0,88,512,3,'#d1c8b2');rect(0,107,512,21,'#1e3940');
+  for(let i=0;i<3;i++){
+   const x=i*147-35;
+   rect(x,77,143,10,'#e9ece7');rect(x,84,143,2,'#497960');
+   for(let j=0;j<7;j++)rect(x+8+17*j,78,12,4,'#314a59')
+  }
+  g.save();g.translate(256,0);g.scale(6.7,1);
+  text('十 勝',0,20,16,'white',58);text('TOKACHI',0,116,9,'white',61);g.restore()
+ }else if(k==='map'){
+  motif('#438355');rect(33,22,445,62,'#c6dab9');
+  for(let i=0;i<13;i++){
+   rect(45+i*33,26,26,53,'#ebefec');
+   rect(45+i*33,29+(i*35)%34,26,8,i%2?'#87ac9a':'#a7b9c2')
+  }
+  rect(35,55,442,3,'#4277aa')
+ }else if(k==='leaflet'){
+  motif('#359867')
+ }else if(k==='exitW'||k==='exitE'){
+  rect(0,0,512,128,'#ffdf3b');dir(34,62,0,59,'#231f18');dir(477,62,0,59,'#231f18');
+  for(const [x,w,s,e] of [[115,86,k==='exitW'?'西通り':'東通り',k==='exitW'?'West Walkway':'East Walkway'],
+      [221,84,'待合所','Waiting Room'],[326,96,'駅前交番','Police Box'],[416,52,'TAXI','タクシー']]){
+   text(s,x,50,35,'#231f18',w);text(e,x,88,20,'#282520',w)
+  }
+ }else if(k==='teal'){
+  rect(0,0,512,128,'#258979');rect(0,95,512,33,'#49a598')
+ }else if(k==='rental'){
+  rect(0,0,512,128,'#168572');text('駅レンタカー',260,52,58,'#fff',432);text('JR Rent-A-Car',260,97,23);
+ }else if(k==='12'||k==='34'){
   rect(5,6,502,116,pale);rect(9,10,145,108,n?'#214b74':'#177651');
   text(n?'1・2':'3・4',82,67,67,pale,128);
   text(n?'池田・釧路方面':'新得・札幌方面',329,48,49,NAVY,312);
@@ -169,8 +309,9 @@ function concourse15(g,S){
  prism(8.12,66.28,12.93,21.57,5.19,7.47,0xb4ada4);
  prism(30,44.3,5.83,28.66,5.22,7.47,0xbcb7ad);
  function tactile(x,z,w,d){
-  box(x,.195,z,w,.022,d,yellow);
-  for(const j of [-1,0,1])box(x+(d>w?j*.084:0),.209,z+(w>d?j*.084:0),w>d?w:.036,.011,d>w?d:.036,0xe6a724)
+  const walk=z===V&&w>60;
+  box(x,.195,z,w,.022,d,walk?0x7d7975:0x938881);
+  for(const j of [-1,0,1])box(x+(d>w?j*.084:0),.209,z+(w>d?j*.084:0),w>d?w:.036,.011,d>w?d:.036,walk?0x565355:0x877d73)
  }
  tactile(Q,V,74.4,.32);
  for(const u of [0,74.4]){
@@ -224,6 +365,7 @@ function concourse15(g,S){
   }
  }
  for(let x=10;x<66;x+=4.4){
+  if(x>29&&x<46)continue;
   for(let side of [-1,1]){
    const spot=S.point(x+1.26,V+side*3.168);
    g.pole(...spot,5.066,.124,.24,slate,12);g.disc(...spot,5.056,.189,light,12);
@@ -234,7 +376,7 @@ function concourse15(g,S){
   for(const s of [-1,1]){
    box(x,4.956,V+s*1.93,3.2,.12,.425,shell);
    box(x,4.88,V+s*1.93,3.092,.047,.337,light);
-   box(x,.188,V+s*2.36,4.396,.007,.189,0x725f51);
+   if(x<10.1||x>62)box(x,.188,V+s*2.36,4.396,.007,.189,0x725f51);
    box(x,.188,V+s*3.85,4.396,.008,.154,0x887365)
   }
  }
@@ -242,37 +384,9 @@ function concourse15(g,S){
  for(const j of [-1,1]){
   const F=local(g,...S.point(Q,V+j*4.25),axis+(j>0?Math.PI:0));
   const n=j<0;
-  for(const x of [-3.66,3.66]){
-   F.box(x,2.72,.015,.68,5.27,.81,wall,11);F.box(x,.64,.015,.735,.91,.844,slate);
-   F.box(x,4.91,.015,1.1,.52,1,0x9b9183);
-   F.box(x,2.06,.457,.43,.91,.116,cream);F.sign(x,2.07,.519,.411,.87,n?'１\n２':'３\n４',n?0x214b74:green)
-  }
-  const D=local(g,...F.point(5.96,1.89),axis+Math.PI*.5+(j>0?Math.PI:0));
-  D.box(0,3.236,0,2.88,.775,.138,slate);
-  for(let t of [-1,1])D.box(t*.964,4.343,0,.034,1.529,.035,slate);
-  D.sign(0,3.241,-.076,2.792,.697,n?'@obi15t12':'@obi15t34',slate,cream,true);
-  D.sign(0,3.241,.076,2.792,.697,n?'@obi15t12':'@obi15t34',slate,cream);
-  F.box(0,3.53,-.08,6.89,1.66,.56,0x414343);
-  F.box(0,2.672,.16,6.86,.098,.168,n?0x25589c:green);
-  F.sign(-1.302,3.52,.225,3.85,1.018,n?'@obi1512':'@obi1534',cream,coal);
-  F.box(1.94,3.52,.192,2.549,1.071,.046,green);
-  // The inset is occupied by a time-dependent display (station16/hall.js).
-  for(let i=-3;i<=3;i++)F.box(i*.914,2.605,.06,.42,.031,.128,light);
-  F.box(-2.416,1.338,-.51,1.647,2.368,2.37,0x7c786d);
-  F.box(-2.416,1.796,-.47,1.692,1.067,2.512,blue,15);
-  for(const t of [-1,1]){
-   F.box(-2.416+t*.784,1.74,.798,.052,1.157,.061,metal);
-   F.box(-2.416+t*.746,2.456,.314,.098,.205,1.082,slate)
-  }
-  F.box(-2.416,2.398,.779,1.77,.192,.098,slate);
-  F.box(-2.416,1.677,.814,1.526,.081,.062,metal);
-  F.box(-2.526,1.931,.815,.894,.382,.035,0x658690,15);
-  F.box(-2.416,1.23,.739,1.8,.094,.492,metal);
-  F.sign(-2.416,1.013,.686,1.13,.307,'案 内',green);
-  tactile(Q,V+j*1.74,.32,3.49);
-  // Moving wicket banks share this coordinate frame and the .19 m floor.
-  F.box(2.82,.786,-.584,.56,1.052,.113,metal);
-  for(let i=-3;i<=3;i++)F.box(2.82+i*.079,.812,-.529,.032,1.04,.032,shell);
+  F.box(0,3.172,.096,3.187,.678,.116,slate);
+  F.sign(0,3.172,.16,3.13,.612,n?'@obi1512':'@obi1534',cream,coal);
+  tactile(Q,V+j*2.18,.32,4.04);
   const v=n?10.1:24.3;
   escalators15(g,S,v);
   const face=local(g,...S.point(Q,V+j*11.446),axis+(j>0?Math.PI:0));
@@ -321,7 +435,7 @@ function concourse15(g,S){
   G.box(0,.62,.24,16.12,.886,.37,0x8a735d);
   if(j<0){
    for(let i=0;i<3;i++){
-    let x=-6.873+i*1.25;
+    let x=-3.76+i*1.25;
     G.box(x,1.217,.503,1.205,2.15,.66,0x819091);
     G.box(x,1.611,.851,.976,.683,.125,slate);
     G.box(x,1.602,.931,.703,.53,.043,0xa5d2c7);
@@ -329,14 +443,14 @@ function concourse15(g,S){
     G.box(x,2.164,.859,1.131,.202,.084,green);
     G.sign(x,2.164,.915,1.083,.178,'きっぷ',green)
    }
-  }else for(let x of [-5,5])for(let i=-2;i<=2;i++){
+  }else for(let x of [-5,3.68])for(let i=-2;i<=2;i++){
    G.box(x+i*.574,.671,.795,.56,.133,.525,0x9e6349);
    G.box(x+i*.574,.991,.527,.56,.68,.108,0x9e6349);
    G.box(x+i*.574,.431,.803,.125,.512,.126,shell)
   }
  }
- for(let x of [22.68,56.9])guide(x,3.61,V,2.95,.723,'帯 広 駅    OBIHIRO',Math.PI/2);
- box(Q,4.39,V,.219,1.08,1.088,slate);
+ for(let x of [56.9])guide(x,3.61,V,2.95,.723,'帯 広 駅    OBIHIRO',Math.PI/2);
+ East16.structure(g,S);
 }
 
 // Adapted from Himeyama/nambu-simulator app/escalators.js. Preserve the end

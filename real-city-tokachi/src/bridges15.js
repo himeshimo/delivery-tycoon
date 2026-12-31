@@ -1,3 +1,81 @@
+// Draw into the shared 512 x 128 sign atlas. Large panels occupy four strips.
+// Original polygon, word, line, head, guide label, fonts and palette taken from
+// Himeyama/nambu-simulator app/roadsigns.js f55cace, lines 14–16, 21–22, 160–167.
+// The local wording, shield, lane arrows and bridge pictograms are from Tokachi.
+function bridgeInk16(g,tag){
+ if(typeof tag!=='string'||!tag.startsWith('@bridge16:'))return false;
+ const [,type,strip]=tag.split(':'),large=type==='route'||type==='lane'||type==='junction';
+ const tall=type==='lane'?960:768;
+ const height=large?tall/4:type==='name'||type==='river'?248:158;
+ // Match Batch.sign's gutter exactly. A full-size drawing is clipped against
+ // the current row to preserve lettering without allocating extra materials.
+ g.save();g.translate(512*.006,128*.023);g.scale(512*.988/768,128*.954/height);
+ if(large)g.translate(0,-Number(strip)*height);
+const GOTHIC = '"BIZ UDPGothic", "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif';
+const RED = "#b0101b", BLUE = "#064b96", WHITE = "#f1f2ef", YELLOW = "#f4c812", BLACK = "#17181a";
+const polygon = (g, color, points) => { g.fillStyle = color; g.beginPath(); points.forEach((p) => g.lineTo(...p)); g.closePath(); g.fill(); };
+const word = (g, text, x, y, size, color, width, font = GOTHIC) => { Object.assign(g, { font: `bold ${size}px ${font}`, fillStyle: color, textAlign: "center", textBaseline: "middle" }); g.fillText(text, x, y, width); };
+  const head = (x, y, dx, dy) => polygon(g, WHITE, [[x + dx * 46, y + dy * 46], [x - dy * 40, y + dx * 40], [x + dy * 40, y - dx * 40]]);
+  const line = (...points) => { Object.assign(g, { strokeStyle: WHITE, lineWidth: 34, lineCap: "butt", lineJoin: "miter" }); g.beginPath(); points.forEach((p) => g.lineTo(...p)); g.stroke(); };
+  const label = (name, x, y, width) => { if (!name) return; word(g, name[0], x, y, 66, WHITE, width); word(g, name[1], x, y + 54, 34, WHITE, width, "Arial, sans-serif"); };
+ if(large){
+  g.fillStyle=BLUE;g.fillRect(-16,-16,800,tall+32);
+  g.strokeStyle=WHITE;g.lineWidth=7;
+  g.beginPath();g.roundRect(13,13,742,tall-26,21);g.stroke();
+  if(type!=='lane'){
+   label(['帯広駅','Obihiro Sta.'],384,70,479);
+   label(['釧 路','Kushiro'],144,287,211);
+   label(['広 尾','Hiroo'],144,447,195);
+   label(['富良野','Furano'],616,268,229);
+   label(['清 水','Shimizu'],616,428,212);
+   line([384,674],[384,209]);head(384,209,0,-1);
+   line([83,620],[384,620],[684,562]);head(83,620,-1,0);head(684,562,.982,-.19);
+   g.strokeStyle=WHITE;g.lineWidth=5;g.fillStyle=BLUE;
+   g.beginPath();g.moveTo(177,590);g.bezierCurveTo(164,556,300,556,287,590);
+   g.bezierCurveTo(284,617,255,663,232,666);g.bezierCurveTo(207,663,181,617,177,590);
+   g.fill();g.stroke();
+   word(g,'241',232,608,48,WHITE,88,'Arial, sans-serif');
+   if(type==='route')word(g,'500m',384,713,66,WHITE,235,'Arial, sans-serif');
+  }else{
+   g.fillStyle=WHITE;
+   for(let x of [265,503])for(let y=72;y<681;y+=118)g.fillRect(x-6,y,12,71);
+   for(let x of [178,413]){
+    line([x,669],[x,437],[x-73,372]);head(x-73,372,-.76,-.65)
+   }
+   for(let x of [413,624]){
+    line([x,669],[x,180]);head(x,180,0,-1)
+   }
+   word(g,'この先300m',384,829,115,WHITE,650)
+  }
+  for(let i=1;i<4;i++){
+   g.fillStyle='#10182744';g.fillRect(12,i*height-2,744,2);
+   g.fillStyle='#faffff38';g.fillRect(12,i*height,744,2)
+  }
+ }else if(type==='name'||type==='river'){
+  g.fillStyle=WHITE;g.fillRect(-20,-20,808,288);
+  g.strokeStyle=BLUE;g.lineWidth=7;g.strokeRect(8,8,752,232);
+  g.beginPath();g.roundRect(36,40,173,168,15);g.fillStyle=BLUE;g.fill();
+  g.strokeStyle=WHITE;g.lineWidth=6;g.strokeRect(50,143,145,4);
+  for(let x of [85,159]){
+   g.fillStyle=WHITE;g.fillRect(x-3,type==='name'?65:137,6,type==='name'?111:39);
+   if(type==='name')for(let s of [-1,1])for(let i=0;i<5;i++){
+    g.lineWidth=2;g.beginPath();g.moveTo(x,71+i*10);g.lineTo(x+s*(33-i*5.5),143);g.stroke()
+   }
+  }
+  const tok=type==='name';
+  word(g,tok?'十勝大橋':'札 内 橋',478,82,99,BLUE,472);
+  word(g,tok?'Tokachi Ohashi Bridge':'Satsunai Bridge',478,172,54,BLUE,495,'Arial, sans-serif')
+ }else{
+  g.fillStyle='#aaaba1';g.fillRect(-14,-12,796,182);
+  g.lineWidth=4;g.strokeStyle='#555856';g.strokeRect(6,6,756,146);
+  word(g,type==='kana'?'とかちおおはし':'十 勝 大 橋',384,80,93,'#292827',618,'"Yu Mincho",serif');
+  for(let x of [27,741])for(let y of [26,131]){
+   g.beginPath();g.arc(x,y,5,0,tau);g.fill()
+  }
+ }
+ g.restore();return true
+}
+
 // Two whole-span structures. Local u increases toward Otofuke or Makubetsu,
 // v<0 on the left carriageway. Coordinates are OSM decimetres converted to m.
 // The engineering length applies to the girder. End plates absorb the small
@@ -85,10 +163,11 @@ const bridges15=(()=>{
    }
   }
   function lamp(u,s,v){
-   let m=v*s,y=main?10.47:9.43;
+   if(main){tokachiLamp(u,s);return}
+   let m=v*s,y=9.43;
    const pole=(h,H,r,tint)=>g.pole(...point(u,m),h,H,r,tint,9);
-   if(main||s===-1){
-    box(u,.36,m,.49,main?.36:.71,.48,cast,11);
+   if(s===-1){
+    box(u,.36,m,.49,.71,.48,cast,11);
     pole(.54,.29,.165,carbon);pole(.8,y-1.3,.107,zinc);
     for(let h of [1.2,1.56,y-1.31])pole(h,.085,.128,carbon)
    }
@@ -97,8 +176,7 @@ const bridges15=(()=>{
     shell(u-w/2,u+w/2,q,zinc,-1);
     for(let a of [-1,1])g.face(q.map(([V,Y])=>at(u+w*.5*a,Y,V)),zinc)
    };
-   if(main)head(v,y-.52,v-.64,y-.14,.126);
-   else{
+   {
     head(0,y-.52,-.68,y+.48,.138);
     head(-.68,y+.48,-2.03,y+1.18,.126);
     y+=1.32;v=-1.39;m=v*s
@@ -108,19 +186,155 @@ const bridges15=(()=>{
    box(u,y-.128,m-1.93*s,.444,.073,.9,inox);
    box(u,y-.185,m-2.02*s,.345,.065,.62,0xf6f2dc)
   }
-  function plate(u,s,off){
+  // Project sign stations onto the existing approach roads. The supports
+  // straddle the verge; each board and both arms share one horizontal datum.
+  function plate(u,s,off,kind,marker=false){
    const B=local(g,...point(u,s*off),angle-s*pi/2);
-   B.box(0,3.05,0,2.96,1.03,.085,metal);
-   B.sign(0,3.05,.052,2.92,1.0,b.name+'\n'+b.en,0x12447d);
-   for(let y of [2.77,3.33])B.box(0,y,-.082,2.9,.044,.052,inox);
-   for(let d of [-1,1]){
-    const [x,z]=B.point(d*.9,-.158);
-    g.pole(x,z,.18,3.32,.056,zinc,8);
-    B.box(d*.9,.32,-.158,.24,.275,.24,rc,11)
+   const slope=g.offset;
+   // Warm-up can run during the airport tour. Always sample the approach
+   // by way ID so roadH cannot filter the bridge out of the active route.
+   const access=u>L?177181840:s<0?1354861095:177181936;
+   const base=(u<0||u>L)?roadElevation(...point(u,s*8.64),access):grade(u,s*off);
+   g.offset=()=>base;
+   const post=(y,h,r,c=zinc)=>g.pole(...B.point(0,0),y,h,r,c,12);
+   const frame=kind==='route'||kind==='junction'||kind==='lane';
+   const foot=ground(...point(u,s*off))-base;
+   const root=u<0||u>L ? min(0,foot)-.12 : .18;
+   post(root,(frame?7.84:3.29)-root,frame ? .131 : .078);
+   B.box(0,.24,0,.46,.29,.48,rc,11);
+   B.box(0,.397,0,.36,.045,.37,zinc);
+   for(let a of [-1,1])for(let b of [-1,1])B.box(a*.135,.429,b*.135,.046,.042,.046,carbon);
+   if(frame){
+    const w=kind==='lane'?2.35:3.12,h=kind==='lane'?2.93:3.12;
+    const y=5.08+h*.5,x=w/2+.83,arm=x+w/2-.096;
+    for(let k of [-.30,.30]){
+     const level=y+h*k;
+     post(level-.104,.208,.169,inox);
+     B.box(.25,level,0,.45,.158,.162,zinc);
+     for(let j=0;j<8;j++){
+      const pt=(t,l)=>{const [X,Z]=B.point(l,.085*sin(t*pi/4));return [X,level+.085*cos(t*pi/4),Z]};
+      g.face([pt(j,.2),pt(j,arm),pt(j+1,arm),pt(j+1,.2)],zinc)
+     }
+     B.box(x,level,.086,w-.08,.142,.082,zinc)
+    }
+    post(7.783,.067,.153,carbon);
+    for(let k=-2;k<=2;k++){
+     B.box(x+k*w*.215,y,.139,.062,h-.08,.076,inox);
+     for(let s of [-.30,.30])B.box(x+k*w*.215,y+h*s,-.098,.151,.21,.051,carbon)
+    }
+    B.box(x,y,.21,w+.045,h+.045,.072,inox);
+    for(let j=0;j<4;j++)B.sign(x,y+h*(.375-j/4),.255,w,h/4,'@bridge16:'+kind+':'+j,0x064b96);
+   }
+   if(marker){
+    const w=main?2.16:1.945,h=w*248/768,x=frame?-.46:0;
+    B.box(x,2.926,.175,w+.038,h+.038,.066,zinc);
+    for(let Y of [2.71,3.14]){
+     post(Y-.041,.082,frame ? .144 : .101);
+     B.box(x,Y,.121,w-.068,.05,.04,inox)
+    }
+    B.sign(x,2.926,.216,w,h,main?'@bridge16:name':'@bridge16:river',0xf1f2ef)
+   }
+   g.offset=slope
+  }
+  // The cast stone wing at each end is bevelled in plan. Its plaque
+  // faces someone walking onto the bridge, rather than the river.
+  function endStone(s,start){
+   const u=start?0:L,dir=start?1:-1;
+   const E=local(g,...point(u,s*(width/2-.68)),angle+dir*pi/2);
+   const stone=0x38383e;
+   E.box(0,.65,-.614,1.3,1.15,1.23,stone);
+   const facing=s*dir;
+   const p=(x,z,h)=>{const [X,Z]=E.point(x*facing,z);return [X,h,Z]};
+   const contour=[[-.65,1.426],[.24,1.426],[.42,1.34],[.65,1.303]];
+   for(let i=1;i<contour.length;i++){
+    const [A,Y]=contour[i-1],[B,H]=contour[i];
+    g.face([p(A,0,Y),p(B,0,H),p(B,-1.23,H),p(A,-1.23,Y)],stone);
+    for(let z of [0,-1.23])g.face([p(A,z,Y),p(B,z,H),p(B,z,1.2),p(A,z,1.2)],stone)
+   }
+   E.box(0,1.298,-.615,1.296,.152,1.227,stone);
+   E.box(-.106*facing,1.009,.018,.76,.175,.035,carbon);
+   E.sign(-.106*facing,1.009,.041,.745,.153,s>0?'@bridge16:kana':'@bridge16:kanji',0xaba999)
+  }
+  function tokachiLamp(u,s){
+   // A curved silver shaft, two asymmetric blades over the carriageway,
+   // and a shorter pedestrian lamp on the back of the stem.
+   const v=11.49,p=(x,h,d)=>at(u+x,h,s*(v+d));
+   const tube=(y,h,r,c)=>g.pole(...point(u,s*v),y,h,r,c,10);
+   tube(.19,1.57,.195,0x54433e);tube(1.76,.134,.169,0xe1bc6c);
+   tube(1.894,6.01,.111,0xa5abab);
+   const ring=(t,i)=>p(.108*cos(t*pi/5),7.904+.53*i,.108*sin(t*pi/5)-.021*i*i);
+   for(let j=0;j<6;j++)for(let k=0;k<10;k++)
+    g.face([ring(k,j),ring(k+1,j),ring(k+1,j+1),ring(k,j+1)],0xa5abab);
+   function blade(y,offset,d,length,thick){
+    const a=p(0,y,offset),b=p(-.18,y+.54,offset+d*.29*length),
+          c=p(-.116,y+.78,offset+d*length),e=p(.116,y+.78,offset+d*length),
+          f=p(.18,y+.54,offset+d*.29*length),m=p(0,y+.48,offset+d*.55*length);
+    for(let [c1,c2] of [[a,b],[b,c],[c,e],[e,f],[f,a]])g.face([c1,c2,m],0x8c6d60);
+    const cap=q=>[q[0],q[1]+thick,q[2]];
+    for(let [C,D] of [[b,c],[c,e],[e,f]])g.face([C,D,cap(D),cap(C)],carbon);
+    g.face([cap(b),cap(c),cap(e),cap(f)],0xbcc5c7);
+    g.face([p(-.11,y+.51,offset+d*.65*length),p(-.1,y+.726,offset+d*.94*length),
+     p(.1,y+.726,offset+d*.94*length),p(.11,y+.51,offset+d*.65*length)],0xfff4de)
+   }
+   blade(8.27,-.02,-1,1.04,.071);
+   blade(9.59,-.248,-1,1.19,.074);
+   blade(4.064,0,1,.84,.074)
+  }
+  function markerLamp(u,s){
+   for(let j of [-1,1])box(u+j*.286,3.358,s*11.463,.131,6.33,.146,zinc);
+   const verts=[[-.477,6.594],[.477,6.594],[0,5.39]];
+   for(let d of [-.09,.09])g.face(verts.map(([x,y])=>at(u+x,y,s*11.463+d)),0xf1ede0);
+   for(let i=0;i<3;i++){
+    let [X,Y]=verts[i],[U,V]=verts[(i+1)%3];
+    g.face([at(u+X,Y,s*11.463-.09),at(u+U,V,s*11.463-.09),at(u+U,V,s*11.463+.09),at(u+X,Y,s*11.463+.09)],carbon)
    }
   }
   const mid=main?2.78:1.17,edge=main?10.92:9.31,half=width/2,outer=half-.18;
   const lanes=main?6.825:5.285;
+  // Build up both verges and close the gap between the two independent
+  // approach decks. Follow the existing OSM polylines and road profiles,
+  // including the taper on the Otofuke bank. Leave the carriageways intact.
+  function* approach(north){
+   const routes=(north?[177181845,177181840]:[1354861095,177181936]).map((id,j)=>{
+    const path=unpack(ways.get(id)[7]).map(p=>b.local15(...p)).sort((a,b)=>a[0]-b[0]);
+    const s=j===0?-1:1;
+    return u=>{
+     const endIndex=path.findIndex(p=>p[0]>=u);
+     const i=endIndex<0?path.length-1:max(1,endIndex);
+     const [a,A]=path[i-1],[c,C]=path[i],v=mix(A,C,clamp((u-a)/(c-a),0,1));
+     const y=structure011.roadH(...point(u,v),id);
+     const P=(d,h)=>at(u,y+h,v+d*s);
+     const inner=P(-4,.105),walk=P(4,.112);
+     const w=4+mix(5.47,2.1,clamp((north?u-L:-u)/63,0,1));
+     const end=P(w,.192);
+     return [inner,P(-4,.277),P(-4.19,.277),P(-4.19,.186),P(-4,.042),
+             walk,P(4,.31),P(4.235,.31),P(4.235,.196),end,
+             [end[0],ground(end[0],end[2])-.54,end[2]],P(4,.042)]
+    }
+   });
+   const slope=g.offset;
+   g.offset=()=>0;
+   let prev;
+   const n=north?130:34;
+   for(let t=0;t<=n;t++){
+    if(t%24===0)yield;
+    const p=routes.map(fn=>fn(north?L+t:-t));
+    if(prev){
+     g.face([prev[0][3],p[0][3],p[1][3],prev[1][3]],0x919275,11);
+     for(let j=0;j<2;j++){
+      // A recessed asphalt underlay seals the seams between road chunks.
+      g.face([prev[j][4],p[j][4],p[j][11],prev[j][11]],0x666d75);
+      for(let k of [0,1,2,5,6,7,8,9]){
+       const color=k===9?cast:k===8?0xaaa8a3:0xd5d1c7;
+       g.face([prev[j][k],p[j][k],p[j][k+1],prev[j][k+1]],color,11)
+      }
+     }
+    }
+    prev=p
+   }
+   g.offset=slope
+  }
+  if(main){yield* approach(false);yield* approach(true)}
   const parts=Math.ceil(L/6);
   for(let j=0;j<parts;j++){
    if(j%3===0)yield;
@@ -167,8 +381,21 @@ const bridges15=(()=>{
     box(m,.269,s*outer,w,.215,.36,rc,11);
     box(m,.225,s*(mid-.17),w,.318,.34,kerb,11);
     for(let k of [.465,.72])box(m,k,s*(mid-.137),w,.127,.106,inox);
-    for(let h of [.55,.82,1.088])box(m,h,s*(edge+.17),w,.093,.113,inox);
-    for(let h of [.51,.865,1.294])box(m,h,s*outer,w,h>1?.114:.069,.115,main?0x889293:0x829794);
+    if(main){
+     box(m,.577,s*(edge+.17),w,.061,.084,0x35363b);
+     box(m,.953,s*(edge+.17),w,.127,.128,0x60636b);
+     box(m,.997,s*(edge+.17),w,.052,.132,0x9b9693)
+    }else for(let h of [.55,.82,1.088])box(m,h,s*(edge+.17),w,.093,.113,inox);
+    if(main){
+     box(m,.478,s*outer,w,.074,.089,0x555456);
+     box(m,1.327,s*outer,w,.15,.145,0x644f49);
+     // Wash marks on the exposed fascia, seeded by segment rather than runtime RNG.
+     for(let k=0;k<9;k++){
+      const f=(k*29+j*7)%41/41,t=u+w*f,l=.23+.347*((13*j+k*37)%53/53);
+      const d=half+.006,dx=.029+.089*((j*17+3*k)%19/19);
+      g.face([at(t,.015,s*d),at(t+dx,.015,s*d),at(t+dx*.71,.015-l,s*d),at(t+dx*.29,.015-l,s*d)],k%3?0xb2afa6:0x8a8982)
+     }
+    }else for(let h of [.51,.865,1.294])box(m,h,s*outer,w,h>1?.114:.069,.115,0x829794);
     box(m,-.252,s*(half+.005),w,.063,.03,carbon)
    }
   }
@@ -177,8 +404,8 @@ const bridges15=(()=>{
    for(let u=.46;u<L;u+=2.5){
     if(round((u-.46)/2.5)%20===0)yield;
     box(u,.523,s*(mid-.183),.1,.594,.119,zinc);
-    box(u,.705,s*(edge+.182),.113,.855,.119,zinc);
-    box(u,.814,s*outer,.127,1.03,.149,main?0x808a8c:0x7a918c);
+    box(u,main?.648:.705,s*(edge+.182),.113,main?.742:.855,.119,main?0x4f4f51:zinc);
+    box(u,.814,s*outer,.127,1.03,.149,main?0x414247:0x7a918c);
     if(round((u-.46)/2.5)%4===0){
      box(u,.98,s*(mid-.193),.11,.4,.13,carbon);
      box(u,1.126,s*(mid-.193),.129,.108,.139,s<0?0xf7c048:ivory)
@@ -186,18 +413,30 @@ const bridges15=(()=>{
    }
    let n=main?13:16;
    for(let j=0;j<n;j++)lamp((j+.5)*L/n,s,main?edge+.69:0);
-   if(!main){
+   {
     // Powder-coated vertical infill below the tubular guard, seen on R38.
     // A folded strip keeps its depth in oblique views with four triangles.
-    for(let j=.22;j<L;j+=.3125){
-     if(round((j-.22)/.3125)%130===0)yield;
+    const pitch=main?.159:.3125;
+    for(let j=.22;j<L;j+=pitch){
+     if(round((j-.22)/pitch)%130===0)yield;
      const v=s*outer;
-     for(let d of [-1,1])g.face([at(j,.53,v-.018*s),at(j,1.26,v-.018*s),at(j+d*.029,1.26,v+.018*s),at(j+d*.029,.53,v+.018*s)],0x70817e)
+     for(let d of [-1,1])g.face([at(j,.53,v-.018*s),at(j,1.26,v-.018*s),at(j+d*(main?.017:.029),1.26,v+.018*s),at(j+d*(main?.017:.029),.53,v+.018*s)],main?0x474646:0x70817e)
     }
    }
-   plate(s<0?18:L-18,s,edge+1.695);
-   for(let t of [1.35,L-1.35]){
-    box(t,.727,s*outer,1.1,1.407,.49,main?0x7c898d:0x94938a,11);
+   if(main){
+    if(s<0)plate(-3.28,s,edge+.71,null,true);
+    else{
+     plate(L+4.7,s,edge+.77,'route',true);
+     plate(-6.34,s,edge+.71,'junction')
+    }
+    endStone(s,true);endStone(s,false);
+    for(let u of [8.85,125,250.5,376,L-8.85])markerLamp(u,s)
+   }else{
+    plate(s<0?18:L-18,s,edge+1.695,null,true);
+    if(s>0)plate(259.4,s,edge+.574,'lane')
+   }
+   if(!main)for(let t of [1.35,L-1.35]){
+    box(t,.727,s*outer,1.1,1.407,.49,0x94938a,11);
     box(t,1.427,s*outer,1.19,.118,.556,carbon)
    }
   }
@@ -220,39 +459,50 @@ const bridges15=(()=>{
    for(let i=0;i<8;i++){
     const j=(i+1)%8;
     const pt=(C,k,h)=>at(u+C[k][0],h,C[k][1]);
-    g.face([pt(foot,i,.11),pt(foot,j,.11),pt(crown,j,67.71),pt(crown,i,67.71)],i%2?0xe5e4dd:0xcecfcb,11)
+    g.face([pt(foot,i,.11),pt(foot,j,.11),pt(crown,j,67.71),pt(crown,i,67.71)],i%2?0xeae9e5:0xd1d1ce,-1)
    }
-   box(u,67.84,0,3.35,.32,4.72,0xf0f1ec);
-   box(u,67.48,0,3.43,.074,4.82,0x849095);
+   const cap=corners(1.32,2.036,.29);
+   for(let i=0;i<8;i++){
+    const j=(i+1)%8;
+    const pt=(C,k,h)=>at(u+C[k][0],h,C[k][1]);
+    g.face([pt(crown,i,67.71),pt(crown,j,67.71),pt(cap,j,68),pt(cap,i,68)],0xf0f1ec)
+   }
+   box(u,67.94,0,2.62,.128,4.012,0xe8e8e5);
+   box(u,68.041,0,2.57,.08,3.86,0x849095);
    box(u,.81,0,4.219,1.4,4.68,0xb3b6b3,11);
+   g.pole(...point(u,0),68,1.15,.044,zinc);
+   box(u,68.283,0,.561,.385,.71,inox);
    for(let s of [-1,1]){
     box(u+s*1.24,68.13,0,.34,.247,.382,carbon);
     box(u+s*1.24,68.35,0,.19,.203,.197,0xb23927)
    }
    // Lines and bands use the same inclined frame as the stay. Each ring
    // closes at the same section so there are no floating anchor cylinders.
-   function stay(U,h,v){
+   function stay(U,h,v,level){
     const target=grade(U,v)+.591-y0;
     const P=u+Math.sign(U-u)*1.48,X=U-P,Y=target-h,length=hypot(X,Y);
-    function tube(a,b,r,R,tint){
+    function tube(a,b,r,R,tint,lit=tint){
      function vertex(f,i,size){
       const t=i*pi/3,A=cos(t)*size/length;
       return at(P+X*f-Y*A,h+Y*f+X*A,v+sin(t)*size)
      }
-     for(let i=0;i<6;i++)g.face([vertex(a,i,r),vertex(a,i+1,r),vertex(b,i+1,R),vertex(b,i,R)],tint)
+     for(let i=0;i<6;i++)g.face([vertex(a,i,r),vertex(a,i+1,r),vertex(b,i+1,R),vertex(b,i,R)],(X<0?i===2||i===3:i===0||i===5)?lit:tint)
     }
-    tube(0,1,.1,.1,0xebece9);
-    tube(0,1.07/length,.213,.138,0x697477);
-    tube(1-2.06/length,1,.157,.236,0x8d9b9c);
+    // Four top pairs catch the sky. The remaining pairs have dark sheaths.
+    tube(0,1,.1,.1,level>=12?0x858e98:0x252b36,level>=12?0xd8dfe6:0x5c6976);
+    const edge=1.94-(1.94-1.68)*(h-.11)/67.6;
+    box(u+Math.sign(X)*edge,h-.33,v,.118,.724,.384,0x383e47);
+    tube(0,1.48/length,.213,.138,0x444d5c,0x808d96);
+    tube(1-2.06/length,1,.157,.236,0x8795a3,0xc6cdd1);
     tube(1-2.191/length,1-2.051/length,.179,.179,carbon);
     const s=Math.sign(U-P);
-    box(U,.5+target,v,1.03,1.085,.527,0xbbc3c3);
+    box(U,.5+target,v,1.03,1.085,.527,0x919b9e);
     box(U+s*.32,1.055+target,v,.255,.105,.541,0x616a6d);
    }
    for(let side of [-1,1])for(let j=0;j<16;j++){
     if(j%4===0)yield;
     const U=u+side*(14.1+j*7);
-    for(let v of [-.471,.471])stay(U,11.91+3.48*j,v);
+    for(let v of [-.471,.471])stay(U,11.91+3.48*j,v,j);
     box(U,.411+grade(U,0)-y0,0,1.89,.516,2.39,0xaeb4b2,11);
     box(U,.7+grade(U,0)-y0,0,1.493,.087,1.96,carbon)
    }
@@ -283,8 +533,8 @@ const bridges15=(()=>{
  function eye(b,u,v,y){let [x,z]=b.point(u,v);return [+x.toFixed(4),y,+z.toFixed(4)]}
  function tours(){
   return [
-   view(tok,'十勝大橋・帯広側','TOKACHI · NORTHBOUND',9,-8.64,137,12.14,[-130,145,-1652,174,26,-1900]),
-   view(tok,'十勝大橋・音更側','TOKACHI · SOUTHBOUND',493,8.59,355,12.6,[388,107,-2205,171,16,-1911]),
+   view(tok,'十勝大橋・帯広側','TOKACHI · NORTHBOUND',-18.28,-8.64,137,12.14,[-130,145,-1652,174,26,-1900]),
+   view(tok,'十勝大橋・音更側','TOKACHI · SOUTHBOUND',526.4,8.59,355,12.6,[388,107,-2205,171,16,-1911]),
    ['十勝大橋・主塔','TOKACHI · PYLON',[28,115,-1815,134,57,-1782],[...eye(tok,84,-5,1.65),...eye(tok,126,-.3,17.55)]],
    view(sat,'札内橋・幕別方面','SATSUNAI · EASTBOUND',1.64,-7.02,126,3.85,[2385,143,-416,2571,3,-554]),
    view(sat,'札内橋・帯広方面','SATSUNAI · WESTBOUND',sat.length-3.1,7.02,495,4.04,[2740,158,-770,2654,4,-493])

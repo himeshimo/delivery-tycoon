@@ -41,6 +41,15 @@ stops.push(
 for(const setup of [window.bridgeStops15,window.interiorStops15,window.districtStops15,window.avenueStops15]){
  if(setup)stops.push(...setup())
 }
+// Append new perspectives so existing links, favourites and capture IDs remain valid.
+for(const [overview,title,subtitle,span,u,v,h,U,V,H] of [
+ [50,'十勝大橋・橋名板','TOKACHI · ROUTE 241',bridges15.tok,517,8.6,1.68,505.7,9.5,6],
+ [53,'札内橋・分岐予告','SATSUNAI · ROUTE 38',bridges15.sat,279,7,1.68,259,8,5],
+ [51,'十勝大橋・河川敷','TOKACHI · RIVERBANK',bridges15.tok,56,-48,11.1,125,26,40]
+]){
+ const [x,z]=span.point(u,v),[X,Z]=span.point(U,V);
+ stops.push([title,subtitle,stops[overview][2].slice(),[x,h,z,X,H,Z]])
+}
 const overviewCount12=stops.length;
 const engine16=createEngine16(),{scene,camera,renderer,sky}=engine16;
 const dom=renderer.domElement;

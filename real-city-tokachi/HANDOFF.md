@@ -1,10 +1,17 @@
 # REAL CITY 十勝版　0.1.6 引き継ぎ
 
+## 0.1.6 案内表示修正版　正式承認前
+
+- 現行の試遊版は `REAL-CITY-TOKACHI-0.1.6-signs.html`。[直前の駅設備版](https://github.com/himeshimo/delivery-tycoon/tree/42580bf740c9c3315256bc15f2cb2e7585ec0972/real-city-tokachi) と同じ版番号。配布先は `outputs/TOKACHI-0.1.6-signs`。以前の `-station` 版のHTMLとZIPを上書きしない。再構築は[README](README.md)参照。
+- G → F で東通りへ。`src/station16/east.js` の板の座標を `hall.js` の表示面と共有する。東から西を向くと3・4番線は左、1・2番線は右。通路の両側にある改札の向き・通過判定は維持。[11組の比較手順と検証記録](案内表示16.md)。
+- 橋は地点65〜67で確認。`src/bridges15.js` の標識の高さは道路IDを明示する。空港経路の先読み時に汎用の地表高を使うと橋名板が沈むため、`bridges/test.cjs` の自動走行条件を残す。
+- [未確認項目](BACKLOG.md)はユーザーの実景比較を受けて判断する。ここで作業を止める。main、タグ、PR、次期版は対象外。
+
 ## 南武の流用条件
 
-制作者の許諾範囲で原本を直接移植する。割合の上限はない。原実装の改変箇所、参考利用、独自制作を分けて記録する。[必須条件](AGENTS.md)と[照合例](ASSETS.md)を引き継ぐ。今回の追記は文書のみ。試遊版・配布物は既存の駅設備版を維持する。
+制作者の許諾範囲で原本を直接移植する。割合の上限はない。原実装の改変箇所、参考利用、独自制作を分けて記録する。[必須条件](AGENTS.md)と[照合例](ASSETS.md)を引き継ぐ。
 
-## 0.1.6 駅設備版　今回の提出範囲
+## 0.1.6 駅設備版　改修前の記録
 
 - [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の real-city-tokachi/ だけを更新。保全版は [7ed3d915474d1c5a43544018be766d6959213f0b](https://github.com/himeshimo/delivery-tycoon/tree/7ed3d915474d1c5a43544018be766d6959213f0b/real-city-tokachi)。従来版のHTMLは SHA-256 `eb66dbe7d0fa8faa3be0d2f1e731d43a60979c314b2b2d8a7ff22061d716f0ca`、ZIP は `c3cab53bf5341e76cdb90638a35889ee34c2e8cc5eaed49fcba95eeeab6ee463`。outputs 内の TOKACHI-0.1.6 と TOKACHI-0.1.6-station を分離。
 - [ビルド](README.md)後、G で改札に入る。駅の組立は src/station16/hall.js。src/concourse15.js に静止した改札を戻すと機器が重なる。[流用履歴・試験方法](station/設備16.md)、[検証記録](evidence/station16.json)、[未確認事項](BACKLOG.md)を参照。

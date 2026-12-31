@@ -8,7 +8,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
  try{
   const report={edge:browser.version(),errors:[],net:[],versions:[]};
   const targets=process.env.CURRENT_ONLY?[]:[process.env.BEFORE||'before.html'];
-  targets.push(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-station.html');
+  targets.push(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-signs.html');
   for(const target of targets){
    const p=await browser.newPage({offline:true,viewport:{width:1360,height:768}});
    p.on('pageerror',e=>report.errors.push(e.message));
@@ -19,7 +19,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
    await p.waitForFunction(()=>window.ready,null,{timeout:90000});
    const entry={title:await p.title(),bootMS:Date.now()-launch,results:[]};
    const current=target===targets.at(-1);
-   assert(entry.title.endsWith(current?'0.1.6-station':'0.1.5'));
+   assert(entry.title.endsWith(current?'0.1.6-signs':'0.1.5'));
    await p.evaluate(()=>{mode12(true);draw()});
    for(const i of [1,44,3,0,55,49,52,4,1]){
     const row=await p.evaluate(async i=>{

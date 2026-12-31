@@ -39,10 +39,15 @@ const Hall16=(()=>{
  }
  function clock(){
   const face=canvas(384,384),map=new T.CanvasTexture(face);map.colorSpace=T.SRGBColorSpace;
-  const frame0=frame(37.2,17.25);
+  const {u,y,w,h,offset,depth}=East16.board;
+  const frame0=frame(u,17.25,axis-pi/2);
+  const clockFace=new T.MeshBasicMaterial({map,toneMapped:false,transparent:true});
   for(const t of [-1,1]){
-   const mesh=new T.Mesh(new T.PlaneGeometry(1.023,1.023),new T.MeshBasicMaterial({map,toneMapped:false}));
-   place(frame0,mesh,t*.121,4.39,0,t*pi*.5)
+   const plane=new T.Mesh(new T.PlaneGeometry(.369,.369),clockFace);
+   place(frame0,plane,0,y,t*depth*.512,t<0?pi:0);
+   for(const j of [-1,1]){
+    screen(frame0,j>0?'east':'west',j*offset,y,t*depth*.515,w,h,t<0?pi:0)
+   }
   }
   clocks.push(map)
  }
@@ -52,9 +57,9 @@ const Hall16=(()=>{
   minute=current;
   $('railClock').textContent=[floor(current/60)%24,current%60].map(v=>String(v).padStart(2,'0')).join(':');
   for(const map of clocks){
-   const p=map.image.getContext('2d');p.save();p.fillStyle='#edece2';p.fillRect(0,0,384,384);p.translate(192,192);
+   const p=map.image.getContext('2d');p.save();p.fillStyle='#fffef7';p.beginPath();p.roundRect(0,0,384,384,46);p.fill();p.translate(192,192);
    p.fillStyle='#152634';
-   for(let i=0;i<60;i++){const w=i%5?2:8;p.fillRect(-w/2,-176,w,i%5?10:27);p.rotate(pi/30)}
+   for(let i=0;i<60;i++){const w=i%5?2:6;p.fillRect(-w/2,-172,w,i%5?7:21);p.rotate(pi/30)}
    for(const [period,h,w] of [[720,104,14],[60,146,9]]){
     p.save();p.rotate(tau*(minute%period)/period);p.fillRect(-w/2,-h,w,h+21);p.restore()
    }
@@ -77,8 +82,6 @@ const Hall16=(()=>{
    const front=frame(37.2,17.25+j*4.25,axis+(j>0?pi:0));
    banks.push(front);
    place(front,Wickets16.build(),0,.19,0);
-   screen(front,j<0?'east':'west',1.94,3.52,.236,2.44,.938);
-   // The hanging blue platform pointers remain fixed and distinct from the LED rows.
    overhead(front,j<0?12:34,0,3.57,-5.64,5.14,2.34,.716);
    const v=j<0?10.1:24.3;
    for(const side of [-1,1]){
@@ -110,15 +113,23 @@ const Hall16=(()=>{
   clear();dirty=fullRender=true;
   const F=current();
   toggle('south',south);toggle('north',!south);
-  for(const m of ['gate','board','platform'])toggle(m+'View',mode===m||m==='board'&&mode==='inner');
+  for(const m of ['gate','hall','board','platform'])toggle(m+'View',mode===m||m==='board'&&mode==='inner');
   $('passControls').hidden=mode!=='gate';
   $('panelControls').hidden=mode==='gate';
-  $('switchPanel').textContent=mode==='platform'?(south?trackSide<0?'4 番線へ':'3 番線へ':trackSide<0?'2 番線へ':'1 番線へ'):mode==='inner'?'改札上のビジョン':'改札内の電光掲示板';
-  if(mode==='inner'){
+  $('switchPanel').textContent=mode==='platform'?(south?trackSide<0?'4 番線へ':'3 番線へ':trackSide<0?'2 番線へ':'1 番線へ'):mode==='inner'?'東通りの発車標':'改札内の電光掲示板';
+  if(mode==='hall'){
+   const [x,y,z,X,Y,Z]=East16.camera;
+   if(trackSide>0)aim(station,33.63,1.81,17.25,41.67,2.5,17.25);
+   else aim(station,x,y,z,X,Y,Z);
+   $('switchPanel').textContent=trackSide>0?'東側から見る':'西側から見る';
+   note(trackSide>0?'西側から東向き　｜　左 1・2 番線　右 3・4 番線':'東通りから西向き　｜　左 3・4 番線　右 1・2 番線')
+  }else if(mode==='inner'){
    aim(F,0,1.78,-2.51,0,3.48,-5.64);
    note('改札内の電光掲示板　｜　表示例')
   }else if(mode==='board'){
-   aim(F,1.93,1.84,2.41,1.94,3.49,.24);
+   const b=East16.board,v=17.25+(south?1:-1)*b.offset*.93;
+   const dist=clamp(1.98*innerHeight/innerWidth*1.38,1.98,4.99);
+   aim(station,b.u+dist,1.88,v,b.u,b.y-.039,v);
    note('発車案内は表示例です　日本語と英語が自動で切り替わります')
   }else if(mode==='platform'){
    const y=south?24.3:10.1;
@@ -126,13 +137,13 @@ const Hall16=(()=>{
    aim(plat,0,11.03,3.21,0,12.16,0);
    note((south?trackSide<0?'3 番線　新得方面':'4 番線　札幌方面':trackSide<0?'1 番線　釧路方面':'2 番線　池田方面')+'　｜　表示例')
   }else{
-   distance=exit?-4.77:5.32;
-   aim(F,lanes[slot],1.78,distance,lanes[slot],exit?1.41:2.08,exit?0:-.8);
+   distance=exit?-4.77:4.08;
+   aim(F,lanes[slot],1.78,distance,lanes[slot],exit?1.41:1.826,exit?0:-.8);
    $('reverseGate').textContent=exit?'出場 ⇄':'入場 ⇄';
    [...$('lanes').children].forEach((b,i)=>{toggle(b.id,i===slot);b.style.order=exit?3-i:i});
    note((south?'南改札':'北改札')+'　'+(exit?'出場':'入場')+'　｜　← → で通路を選択　W で進む　乗車券は自動読取')
   }
-  S.area=mode==='platform'?58:56;
+  S.area=mode==='platform'?58:mode==='hall'||mode==='board'?55:56;
   S.look=0;S.v=0;
   refresh(false)
  }
@@ -255,6 +266,7 @@ const Hall16=(()=>{
  function pick(i){slot=(i+4)%4;mode='gate';reset()}
  function reverse(){exit=!exit;mode='gate';reset()}
  function key(k){
+  if(k==='KeyF'){mode='hall';trackSide=-1;reset();return}
   if(k==='KeyG'||k==='Escape'){if(saved)leave();else enter();return}
   if(k==='KeyH')$('hall').hidden=hidden=!hidden;
   if(k==='KeyR')reverse();
@@ -264,13 +276,13 @@ const Hall16=(()=>{
  }
  function controls(){
   $('gates').onclick=()=>enter();$('leaveGate').onclick=leave;
-  for(const m of ['gate','board','platform'])$(m+'View').onclick=()=>{mode=m;reset()};
+  for(const m of ['gate','hall','board','platform'])$(m+'View').onclick=()=>{mode=m;trackSide=-1;reset()};
   $('switchPanel').onclick=()=>{
-   if(mode==='platform')trackSide*=-1;
+   if(mode==='platform'||mode==='hall')trackSide*=-1;
    else mode=mode==='board'?'inner':'board';
    reset()
   };
-  $('north').onclick=()=>{south=false;reset()};$('south').onclick=()=>{south=true;reset()};
+  $('north').onclick=()=>{south=false;if(mode==='hall')mode='gate';reset()};$('south').onclick=()=>{south=true;if(mode==='hall')mode='gate';reset()};
   $('reverseGate').onclick=reverse;$('walkGate').onclick=walk;
   labels.forEach((name,i)=>{
    const b=document.createElement('button');b.id='lane'+i;b.textContent=(i+1)+' '+name;

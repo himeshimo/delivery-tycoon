@@ -12,13 +12,24 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   const press=key=>p.keyboard.press(key);
   const click=id=>p.click('#'+id);
   const wait=fn=>p.waitForFunction(fn,null,{timeout:45000});
-  await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-station.html')).href,{timeout:90000});
+  await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.6-signs.html')).href,{timeout:90000});
   await wait(()=>window.ready);
   const pose=()=>p.evaluate(()=>[S.area,S.x,S.z,S.h,S.yaw,S.pitch,S.drive,S.air,S.cab]);
   const before=await pose();
   await click('gates');
   await wait(()=>Hall16.active&&Hall16.turnstiles.lanes.size===8);
   await snap('north');
+  await press('f');await wait(()=>Hall16.status.mode==='hall');await snap('hall');
+  const projected=()=>p.evaluate(()=>{
+   const materialSide=Hall16.leds.filter(m=>m.material.userData.id==='east'||m.material.userData.id==='west');
+   return materialSide.filter(m=>m.getWorldDirection(new T.Vector3()).dot(camera.position.clone().sub(m.position))>0)
+    .map(m=>[m.material.userData.id,m.position.clone().project(camera).x]).sort((a,b)=>a[1]-b[1])
+  });
+  output.east=await projected();
+  assert.deepEqual(output.east.map(m=>m[0]),['west','east']);
+  await click('switchPanel');await snap('reverse');output.west=await projected();
+  assert.deepEqual(output.west.map(m=>m[0]),['east','west']);
+  await click('gateView');
   await press('w');
   await wait(()=>!!Hall16.turnstiles.tap);
   await snap('reader');
@@ -77,7 +88,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
    Led16.update(Hall16.status.elapsed);
    return {faces:displays.length,materials:new Set(displays).size,stable,first,en,next,loop}
   });
-  assert.deepEqual(output.led,{faces:14,materials:8,stable:true,first:'10:14',en:true,next:'10:30',loop:true});
+  assert.deepEqual(output.led,{faces:16,materials:8,stable:true,first:'10:14',en:true,next:'10:30',loop:true});
   await click('north');await click('lane1');await p.setViewportSize({width:390,height:844});
   await snap('mobile');
   assert(await p.evaluate(()=>[...$('hall').querySelectorAll('button')].every(el=>{
@@ -108,6 +119,6 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);
   output.roundTrip=true;output.restore=true;output.mobile=true;
   if(folder)fs.writeFileSync(path.join(folder,'test.json'),JSON.stringify(output,null,2)+'\n');
-  console.log(output.browser,'offline OK, 16 directions, 2-way trip, refusal, audio toggle, 14 faces, mobile, restore, pedestrian',output.pedestrian);
+  console.log(output.browser,'offline OK, 16 directions, 2-way trip, refusal, audio toggle, 16 faces, mobile, restore, pedestrian',output.pedestrian);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.message,e.stack?.slice(0,420));process.exitCode=1})

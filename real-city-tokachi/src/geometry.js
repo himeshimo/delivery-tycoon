@@ -96,6 +96,7 @@ function label(txt,bg,fg,ratio){
  if(typeof txt==='string'&&txt.startsWith('@street14')){
   streetArt14(ink,txt.endsWith('A'));ink.restore();return i
  }
+ if(typeof bridgeInk16==='function'&&bridgeInk16(ink,txt)){ink.restore();return i}
  if(typeof avenueInk15==='function'&&avenueInk15(ink,txt)){ink.restore();return i}
  if(typeof stationInk15==='function'&&stationInk15(ink,txt)){ink.restore();return i}
  if(typeof trafficInk14==='function'&&trafficInk14(ink,txt)){ink.restore();return i}

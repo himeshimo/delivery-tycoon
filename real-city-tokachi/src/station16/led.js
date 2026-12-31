@@ -141,38 +141,76 @@ const coming = id => trips.filter(t => t.minutes > minute &&
   (paired(id) ? east(id) === east(t.track) : id === t.track))
   .sort((a, b) => a.minutes - b.minutes).slice(0, 2);
 
+// Each half of the twin departure display suspended over the public passage.
+// The fixed enamel header, status windows and three LED strips share one atlas.
+const HALL_PIXELS = [1440, 400];
+const boarding = list => list[0].minutes - minute <= 5;
+let cell;
 function drawVision(g, id, first) {
-  const key = east(id), accent = key ? "#206ca2" : "#078159";
-  const white = "#f3fafc", amber = "#ffca55", ink = "#09131d";
-  function box(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
-  function label(text, x, y, px, w, color = white, align = "center") {
-    g.fillStyle = color; g.textAlign = align; g.textBaseline = "middle";
-    g.font = "700 " + px + "px " + GOTHIC;
+  const orange = "#ffac46", green = "#50ff92", gold = "#ffe688";
+  const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  function label(text, x, y, px, w, color, lit = true) {
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "bold " + px + "px Arial, " + GOTHIC;
+    g.fillStyle = color;
+    if (lit) {
+      g.shadowColor = color; g.shadowBlur = 12;
+      g.fillText(text, x, y, w);
+      g.shadowBlur = 0;
+    }
     g.fillText(text, x, y, w);
   }
-  box(0, 0, 1280, 492, ink);
-  box(0, 0, 1280, 95, accent);
-  label(english ? "Departures" : "列車発車案内", 27, 49, 54, 348, white, "left");
-  label(english ? (key ? "Ikeda / Kushiro" : "Shintoku / Sapporo") :
-    (key ? "池田・釧路方面" : "新得・札幌方面"), 408, 53, 40, 420, white, "left");
-  box(876, 16, 168, 64, "#122637");
-  label(english ? "DEMO" : "表示例", 960, 49, 37, 138, amber);
-  label(time(Math.floor(minute)), 1163, 50, 60, 191);
-  const headings = english ? ["TIME", "SERVICE", "DESTINATION", "TRACK"] : ["発車時刻", "列車名", "行き先", "のりば"];
-  headings.forEach((t, i) => label(t, [135,478,879,1178][i], 128, 36, [219,340,345,155][i], "#bdd1df"));
+  const plate = g.createLinearGradient(0, 0, 0, 91);
+  plate.addColorStop(0, "#a8aaab"); plate.addColorStop(.18, "#d3d4d3");
+  plate.addColorStop(.88, "#c7caca"); plate.addColorStop(1, "#96999b");
+  box(0, 0, 1440, 400, "#27292e");
+  box(0, 0, 1440, 91, plate);
+  label("発　車　時　刻　案　内", 615, 48, 61, 678, "#192027", false);
+  label("Departure", 1092, 54, 41, 219, "#35393b", false);
+  label(english ? "Track" : "のりば", 1374, 51, 35, 113, "#202529", false);
+  label(english ? "DEMO" : "表示例", 94, 49, 38, 151, "#484e52", false);
+  for (let r = 0; r < 3; r++) {
+    const y = 98 + r * 102;
+    box(0, y - 2, 1440, 96, "#08090b");
+    box(0, y + 2, 175, 88, "#251419");
+    box(189, y + 2, 1251, 88, "#14171b");
+    box(0, y + 94, 1440, 2, "#404147");
+  }
   first.forEach((trip, i) => {
-    const y = 159 + 167 * i;
-    box(0, y, 1280, 164, i ? "#111e2b" : "#192d3c");
-    box(0, y, 10, 164, i ? "#627c93" : amber);
-    label(trip.time, 135, y + 84, 83, 218, amber);
-    box(271, y + 26, 408, 111, trip.express ? "#b7303d" : "#207451");
-    const service = trip.express ? english ? "Ltd. Exp. " + trip.name : "特急 " + trip.train :
-      english ? "Local" : "普　通";
-    label(service, 475, y + 84, trip.express ? 63 : 67, 368);
-    label(english ? trip.en : trip.to[0] + " " + trip.to[1], 878, y + 84, english ? 68 : 96, 350);
-    box(1092, y + 17, 164, 130, white);
-    label(String(trip.track), 1174, y + 86, 107, 132, ink);
+    const y = 145 + i * 102;
+    if (i === 0 && boarding(first))
+      label(english ? "Boarding" : "改札中", 88, y, english ? 44 : 55, 160, orange);
+    if (trip.express) {
+      const number = (trip.track === 1 ? 3 : 6) + 2 * lines[trip.track][4].indexOf(trip.minutes - epoch);
+      box(194, y - 39, 559, 78, "#651a0c");
+      box(197, y - 36, 553, 72, "#46140b");
+      label(english ? "Reserved" : "全車指定席", 308, y, 61, 209, gold);
+      label(english ? trip.name + " " + number : "特急" + trip.train + " " + number + "号", 584, y, 70, 320, orange);
+    } else label(english ? "Local" : "普 通", 316, y, 78, 232, green);
+    label(trip.time, 906, y, 90, 274, green);
+    label(english ? trip.en : trip.to, 1191, y, 78, 264, green);
+    label(String(trip.track), 1391, y, 88, 77, gold);
   });
+  const note = east(id) ?
+    (english ? ["Please", "mind the gap", "when boarding"] : ["ご乗車の際は", "足もと", "にご注意ください"]) :
+    (english ? ["All seats", "reserved", "on express trains"] : ["特急列車は", "全車指定席", "です"]);
+  const widths = east(id) ? (english ? [260, 460, 513] : [428, 235, 570]) :
+    (english ? [306, 341, 586] : [435, 467, 214]);
+  let x = 198;
+  note.forEach((s, i) => {
+    if (i === 1) box(x, 310, widths[i], 78, "#66170b");
+    label(s, x + widths[i] / 2, 349, 74, widths[i] - 16, [gold, orange, green][i]);
+    x += widths[i];
+  });
+  // A fine mask retains the LED texture close up; mipmaps preserve strokes at a distance.
+  if (!cell) {
+    cell = document.createElement("canvas"); cell.width = cell.height = 5;
+    const c = cell.getContext("2d");
+    c.fillStyle = "rgba(0,0,0,.38)"; c.fillRect(0, 0, 5, 5);
+    c.globalCompositeOperation = "destination-out";
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(2.5, 2.5, 2.31, 0, 7); c.fill();
+  }
+  box(0, 96, 1440, 304, g.createPattern(cell, "repeat"));
 }
 function paint(g, id, list) {
   g.save();
@@ -189,9 +227,9 @@ function create(id, width = BOARD.width, height = BOARD.height) {
   if (![1,2,3,4,12,34,"east","west"].includes(id)) throw Error("Unknown platform " + id);
   if (!panels.has(id)) {
     const list = coming(id);
-    const map = picture(...(vision(id) ? [1280,492] : PIXELS), g => paint(g, id, list), false);
+    const map = picture(...(vision(id) ? HALL_PIXELS : PIXELS), g => paint(g, id, list), false);
     const material = glowing(map, vision(id) ? 1.45 : 1.6);
-    Object.assign(material.userData, { id, list, english, demo: true });
+    Object.assign(material.userData, { id, list, english, boarding: vision(id) && boarding(list), demo: true });
     panels.set(id, material);
   }
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), panels.get(id));
@@ -208,9 +246,10 @@ function update(seconds) {
   let redraw = false;
   for (const [id, material] of panels) {
     const list = coming(id);
-    if (!changed && !vision(id) && list[0] === material.userData.list[0]) continue;
+    const open = vision(id) && boarding(list);
+    if (!changed && open === material.userData.boarding && list[0] === material.userData.list[0]) continue;
     paint(material.map.image.getContext("2d"), id, list);
-    Object.assign(material.userData, { list, english });
+    Object.assign(material.userData, { list, english, boarding: open });
     material.map.needsUpdate = true;
     redraw = true;
   }

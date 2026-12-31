@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>REAL CITY — TOKACHI 0.1.6-station</title>
+<title>REAL CITY — TOKACHI 0.1.6-signs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dcebf0;color:#f9faf6;font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;user-select:none;--a:#9ff1c5;--panel:rgba(15,34,43,.92)}
 #world{position:fixed;inset:0;touch-action:none;cursor:grab}#world:active{cursor:grabbing}
@@ -89,12 +89,12 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 #hall button:disabled{opacity:.66;cursor:default}
 #hall .on{background:#e6f2ec;color:#123735}
 @media(max-width:1024px){#brand{gap:4px;font-size:10px;letter-spacing:1px}#brand svg{width:18px}#tools{gap:4px}#tools button{padding-inline:7px}#tools svg{display:none}}
-@media(max-width:770px){.rail-top{margin:8px;justify-content:center}#hall button,#hall #lanes button{padding:7px;font-size:11px}.rail-heading b{font-size:13px}
+@media(max-width:860px){.rail-top{margin:8px;justify-content:center}#hall button,#hall #lanes button{padding:7px;font-size:11px}.rail-heading b{font-size:13px}
 #passControls{flex-wrap:wrap;justify-content:center}#lanes{justify-content:center}#hall .rail-bottom{bottom:32px}#railClock{margin:0 3px}#railNote{font-size:12px}
 #tools{max-width:calc(100% - 245px);justify-content:end}}
 @media(max-width:718px){#tools{top:120px;left:10px;max-width:calc(100% - 20px);justify-content:start;flex-wrap:wrap}}
 @media(max-width:660px){#tools button{padding-inline:5px;font-size:11px}#lanes{order:-1;flex-basis:100%}#hall #lanes button{flex-grow:1}#hall .rail-bottom{width:340px}}
-@media(max-width:370px){#hall .rail-top button{padding-inline:5px}.rail-top{gap:2px;margin:5px}.rail-heading b{margin-left:4px}#hall #lanes button{padding-inline:4px}}
+@media(max-width:370px){#hall .rail-top button{padding-inline:4px}.rail-top{gap:2px;margin:5px}.rail-heading b{margin-left:4px}#hall #lanes button{padding-inline:4px}}
 </style>
 </head><body>
 <div id="hud">
@@ -117,7 +117,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 <section id="hall" aria-label="帯広駅の改札体験" hidden>
  <div class="rail-top">
   <div class="panel rail-heading"><b>帯広駅</b><span id="railClock"></span><button id="north" aria-label="北改札 1・2番線">1・2 釧路方面</button><button id="south" aria-label="南改札 3・4番線">3・4 札幌方面</button></div>
-  <div class="panel rail-tools"><button id="gateView">改札</button><button id="boardView">発車案内</button><button id="platformView">ホーム</button><button id="railAudio" aria-label="改札の効果音"></button><button id="leaveGate" title="元の場所へ Esc" aria-label="改札体験を終了">✕</button></div>
+  <div class="panel rail-tools"><button id="gateView">改札</button><button id="hallView" title="東西通路 F">東通り</button><button id="boardView">発車案内</button><button id="platformView">ホーム</button><button id="railAudio" aria-label="改札の効果音"></button><button id="leaveGate" title="元の場所へ Esc" aria-label="改札体験を終了">✕</button></div>
  </div>
  <div class="rail-bottom panel">
    <div id="railNote" role="status" aria-live="polite"></div>
@@ -129,7 +129,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 <div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>　国土地理院最適化ベクトルタイル・標高タイルを加工して作成　｜　建物の高さ・外観等は推定</div>
 <dialog id="directory"><button class="close">閉じる</button><h2>店舗・施設を探す<span id="found"></span></h2><p>選ぶと建物を俯瞰できます。館内の店舗は入居施設へ移動します。<br>公開資料に基づく位置の目安です。営業状況、入口の向きや外装は現況と異なる場合があります。</p><header><input type="search" id="query" aria-label="店舗・施設を検索" placeholder="店名・業種で検索"><select id="filter" aria-label="地区"><option value="">全地区</option></select></header><div id="shoplist"></div></dialog>
 <dialog id="guide"><button class="close">閉じる</button><h2>操作と地図データ</h2>
-<table><tr><td>G</td><td>帯広駅の改札を体験。左右で通路選択、Wで通過、Escで元の場所に戻ります。</td></tr><tr><td>1 / 2 / 3 / 4 / 5</td><td>帯広駅・北栄町・柏林台・稲田・空港</td></tr><tr><td>W A S D・矢印キー</td><td>俯瞰で平行移動、道路で前後進と操舵</td></tr><tr><td>右ドラッグ</td><td>視点を回転</td></tr><tr><td>左ドラッグ</td><td>向きを保って平行移動</td></tr><tr><td>ホイール</td><td>俯瞰の高度を調整</td></tr><tr><td>C / N</td><td>運転席と地上を切替 / 新しい見どころを順に移動</td></tr><tr><td>V / R / M</td><td>視点切替 / 地区の初期位置 / 広域地図</td></tr><tr><td>Space / H</td><td>走行の停止・再開 / 画面表示の切替</td></tr></table>
+<table><tr><td>G</td><td>帯広駅の改札を体験。Fで東通り、左右で通路選択、Wで通過、Escで元の場所に戻ります。</td></tr><tr><td>1 / 2 / 3 / 4 / 5</td><td>帯広駅・北栄町・柏林台・稲田・空港</td></tr><tr><td>W A S D・矢印キー</td><td>俯瞰で平行移動、道路で前後進と操舵</td></tr><tr><td>右ドラッグ</td><td>視点を回転</td></tr><tr><td>左ドラッグ</td><td>向きを保って平行移動</td></tr><tr><td>ホイール</td><td>俯瞰の高度を調整</td></tr><tr><td>C / N</td><td>運転席と地上を切替 / 新しい見どころを順に移動</td></tr><tr><td>V / R / M</td><td>視点切替 / 地区の初期位置 / 広域地図</td></tr><tr><td>Space / H</td><td>走行の停止・再開 / 画面表示の切替</td></tr></table>
 <p>左上で地区を選べます。地図上をクリックすると付近の道路へ移動します。運転席は目線高1.36m の試作です。地下駐車場は進入部までの再現です。自由走行では衝突判定がなく、道路を外れて周囲も観察できます。</p>
 <h3>空港までの自動走行</h3><p>駅北口を出発し、大正を経て空港の降車レーンで停車します。倍率ボタンで速度を変更、バーを動かすとその地点で停止します。自動走行中のドラッグはカメラだけを動かします。停止・再開すると視点が戻ります。実際の交通規制や信号制御を反映したナビゲーションには使えません。</p>
 <button id="quality" style="border:1px solid #ffffff42;margin-top:12px">軽量表示に切替</button>
