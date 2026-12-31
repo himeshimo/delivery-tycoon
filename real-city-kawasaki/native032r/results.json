@@ -1,0 +1,715 @@
+{
+  "baseline": {
+    "browser": "159.0.4402.78",
+    "readyMs": 74125,
+    "requests": 351,
+    "station": {
+      "frames": 360,
+      "fps": 22.33,
+      "low": 1.49,
+      "maxMs": 1604.7,
+      "p95ms": 55.3,
+      "over100": 2,
+      "longestIndex": 357,
+      "metres": 0,
+      "triangles": 4560738,
+      "calls": 2291,
+      "shadow": {
+        "calls": 806,
+        "tri": 1231808
+      },
+      "mainThreadPct": 99.48,
+      "renderMs": 38.27,
+      "gpuPct": 36.89,
+      "vramMiB": 5146,
+      "jsMiB": 535.33
+    },
+    "road": {
+      "frames": 360,
+      "fps": 36.3,
+      "low": 15.28,
+      "maxMs": 130,
+      "p95ms": 34.9,
+      "over100": 1,
+      "longestIndex": 348,
+      "metres": 0,
+      "triangles": 3826468,
+      "calls": 1833,
+      "shadow": {
+        "calls": 549,
+        "tri": 653610
+      },
+      "mainThreadPct": 98.96,
+      "renderMs": 26.12,
+      "gpuPct": 30.6,
+      "vramMiB": 5313,
+      "jsMiB": 556.05
+    },
+    "inside": {
+      "frames": 360,
+      "fps": 22.7,
+      "low": 1.5,
+      "maxMs": 1535.1,
+      "p95ms": 48.8,
+      "over100": 3,
+      "longestIndex": 321,
+      "metres": 0,
+      "triangles": 4586485,
+      "calls": 2360,
+      "shadow": {
+        "calls": 719,
+        "tri": 1006757
+      },
+      "mainThreadPct": 99.72,
+      "renderMs": 35.47,
+      "gpuPct": 35.8,
+      "vramMiB": 5376,
+      "jsMiB": 626.53
+    },
+    "wide": {
+      "frames": 360,
+      "fps": 24.32,
+      "low": 12.52,
+      "maxMs": 117.8,
+      "p95ms": 48.7,
+      "over100": 1,
+      "longestIndex": 209,
+      "metres": 0,
+      "triangles": 6312072,
+      "calls": 3035,
+      "shadow": {
+        "calls": 896,
+        "tri": 1386901
+      },
+      "mainThreadPct": 99.66,
+      "renderMs": 41.06,
+      "gpuPct": 32.83,
+      "vramMiB": 5321,
+      "jsMiB": 688.45
+    },
+    "ride": {
+      "frames": 360,
+      "fps": 25.05,
+      "low": 13.69,
+      "maxMs": 83.2,
+      "p95ms": 55.6,
+      "over100": 0,
+      "longestIndex": 87,
+      "metres": 190.8,
+      "triangles": 4238618,
+      "calls": 2217,
+      "shadow": {
+        "calls": 696,
+        "tri": 838718
+      },
+      "mainThreadPct": 99.62,
+      "renderMs": 34.18,
+      "gpuPct": 48.67,
+      "vramMiB": 5663,
+      "jsMiB": 741.61
+    }
+  },
+  "revision": {
+    "browser": "159.0.4402.78",
+    "readyMs": 65228,
+    "requests": 352,
+    "station": {
+      "frames": 360,
+      "fps": 28.97,
+      "low": 12.81,
+      "maxMs": 124.6,
+      "p95ms": 48.5,
+      "over100": 1,
+      "longestIndex": 14,
+      "metres": 0,
+      "triangles": 4434438,
+      "calls": 2241,
+      "shadow": {
+        "calls": 727,
+        "tri": 1066749
+      },
+      "mainThreadPct": 99.74,
+      "renderMs": 29.99,
+      "gpuPct": 35.83,
+      "vramMiB": 4248,
+      "jsMiB": 408.56
+    },
+    "road": {
+      "frames": 360,
+      "fps": 38.42,
+      "low": 27.21,
+      "maxMs": 41.6,
+      "p95ms": 34.7,
+      "over100": 0,
+      "longestIndex": 130,
+      "metres": 0,
+      "triangles": 3735774,
+      "calls": 1767,
+      "shadow": {
+        "calls": 520,
+        "tri": 618734
+      },
+      "mainThreadPct": 99.78,
+      "renderMs": 24.54,
+      "gpuPct": 50,
+      "vramMiB": 4156,
+      "jsMiB": 445.62
+    },
+    "inside": {
+      "frames": 360,
+      "fps": 29.94,
+      "low": 22.91,
+      "maxMs": 48.5,
+      "p95ms": 41.7,
+      "over100": 0,
+      "longestIndex": 269,
+      "metres": 0,
+      "triangles": 4574987,
+      "calls": 2351,
+      "shadow": {
+        "calls": 708,
+        "tri": 998232
+      },
+      "mainThreadPct": 99.79,
+      "renderMs": 32.61,
+      "gpuPct": 38.2,
+      "vramMiB": 4158,
+      "jsMiB": 505.73
+    },
+    "wide": {
+      "frames": 360,
+      "fps": 26.01,
+      "low": 20.46,
+      "maxMs": 49.1,
+      "p95ms": 48.4,
+      "over100": 0,
+      "longestIndex": 227,
+      "metres": 0,
+      "triangles": 6232192,
+      "calls": 2991,
+      "shadow": {
+        "calls": 844,
+        "tri": 1294846
+      },
+      "mainThreadPct": 99.78,
+      "renderMs": 37.73,
+      "gpuPct": 33.67,
+      "vramMiB": 4166,
+      "jsMiB": 564.95
+    },
+    "ride": {
+      "frames": 360,
+      "fps": 30.07,
+      "low": 17.47,
+      "maxMs": 62.3,
+      "p95ms": 41.7,
+      "over100": 0,
+      "longestIndex": 180,
+      "metres": 150.81,
+      "triangles": 4295276,
+      "calls": 2267,
+      "shadow": {
+        "calls": 721,
+        "tri": 839372
+      },
+      "mainThreadPct": 99.69,
+      "renderMs": 32.07,
+      "gpuPct": 35,
+      "vramMiB": 4202,
+      "jsMiB": 613.02
+    }
+  },
+  "comparison": {
+    "matches": [
+      "bridge",
+      "approach",
+      "under",
+      "north",
+      "close",
+      "south",
+      "retail",
+      "life",
+      "market",
+      "jr",
+      "transfer",
+      "od",
+      "northDark",
+      "southDark",
+      "retailDark",
+      "marketDark",
+      "jrDark"
+    ],
+    "maxCoordinateError": 1.8189894035458565e-12
+  },
+  "diagnostic": {
+    "baseline": {
+      "frames": 271,
+      "over100": 24,
+      "readyMs": 72869.1,
+      "hitches": [
+        {
+          "frame": 8,
+          "ms": 3715,
+          "top": [
+            [
+              "getProgramInfoLog@:0",
+              1027
+            ],
+            [
+              "(program)@:0",
+              6
+            ],
+            [
+              "texSubImage3D@:0",
+              6
+            ],
+            [
+              "bindTexture@:0",
+              5
+            ]
+          ],
+          "tasks": [
+            [
+              "post.render",
+              3570
+            ],
+            [
+              "renderer.render",
+              3569
+            ],
+            [
+              "town.update",
+              37
+            ],
+            [
+              "shadow.render",
+              26
+            ],
+            [
+              "city.update",
+              24
+            ],
+            [
+              "ride.passes",
+              19
+            ]
+          ]
+        },
+        {
+          "frame": 2,
+          "ms": 1985.2,
+          "top": [
+            [
+              "getParameters@three.module.js:20650",
+              45
+            ],
+            [
+              "(idle)@:0",
+              16
+            ],
+            [
+              "parts@gates.js:335",
+              12
+            ],
+            [
+              "getProgram@three.module.js:30503",
+              10
+            ]
+          ],
+          "tasks": [
+            [
+              "town.update",
+              52
+            ],
+            [
+              "land.update",
+              46
+            ],
+            [
+              "renderer.render",
+              40
+            ],
+            [
+              "post.render",
+              40
+            ],
+            [
+              "shadow.render",
+              10
+            ],
+            [
+              "gl.getProgramParameter",
+              8
+            ]
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "name": "shops.settle",
+          "start": 73224.9,
+          "ms": 119.1
+        },
+        {
+          "name": "forest.yield",
+          "start": 73344,
+          "ms": 87.9
+        },
+        {
+          "name": "land.refresh",
+          "start": 73431.9,
+          "ms": 94.9
+        },
+        {
+          "name": "overpasses.extend",
+          "start": 73526.8,
+          "ms": 128.7
+        }
+      ]
+    },
+    "revision": {
+      "frames": 271,
+      "over100": 16,
+      "readyMs": 66392.4,
+      "hitches": [
+        {
+          "frame": 2,
+          "ms": 638.5,
+          "top": [
+            [
+              "(garbage collector)@:0",
+              60
+            ],
+            [
+              "fillText@:0",
+              52
+            ],
+            [
+              "drawImage@:0",
+              26
+            ],
+            [
+              "sheet@rooms.js:127",
+              12
+            ]
+          ],
+          "tasks": [
+            [
+              "post.render",
+              133
+            ],
+            [
+              "renderer.render",
+              132
+            ],
+            [
+              "town.update",
+              85
+            ],
+            [
+              "city.update",
+              43
+            ],
+            [
+              "walker.update",
+              13
+            ],
+            [
+              "shadow.render",
+              12
+            ]
+          ]
+        },
+        {
+          "frame": 8,
+          "ms": 402.6,
+          "top": [
+            [
+              "getProgramInfoLog@:0",
+              142
+            ],
+            [
+              "#collect@solid.js:34",
+              5
+            ],
+            [
+              "setup@three.module.js:15263",
+              3
+            ],
+            [
+              "getProgram@three.module.js:30503",
+              2
+            ]
+          ],
+          "tasks": [
+            [
+              "post.render",
+              332
+            ],
+            [
+              "renderer.render",
+              331
+            ],
+            [
+              "town.update",
+              26
+            ],
+            [
+              "walker.update",
+              12
+            ],
+            [
+              "city.update",
+              11
+            ],
+            [
+              "shadow.render",
+              10
+            ]
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "name": "shops.settle",
+          "start": 15807,
+          "ms": 121.4
+        },
+        {
+          "name": "forest.yield",
+          "start": 15929.3,
+          "ms": 67.5
+        },
+        {
+          "name": "land.refresh",
+          "start": 15996.9,
+          "ms": 83.7
+        },
+        {
+          "name": "overpasses.extend",
+          "start": 16081.4,
+          "ms": 109.2
+        }
+      ]
+    }
+  },
+  "prep": {
+    "total": 10998,
+    "unique": 957,
+    "parallel": true,
+    "extra": 0,
+    "remaining": 0,
+    "ms": 34917.19999998808
+  },
+  "driving": {
+    "metres": 167.63,
+    "maxGapM": 0.000923577598261005,
+    "brakeFrames": 213,
+    "frames": 179,
+    "recordedMs": 16289
+  },
+  "crossingSetup": {
+    "deck": 19,
+    "lanes": 12,
+    "gates": 0,
+    "dead": 0,
+    "nearCrossings": [],
+    "crossingHeight": 29.597011372852897,
+    "rail": 21.7772,
+    "floor": 29.597011426660526,
+    "tripSecond": 36098.19240196081,
+    "dir": -1,
+    "startHeight": 29.463272174622485,
+    "pierCount": 2
+  },
+  "bridge": {
+    "frames": 332,
+    "maxGap": 0.0009246350378759871,
+    "carStart": 70,
+    "carEnd": 175.78096249899977,
+    "under": 152,
+    "shared": 28,
+    "trainMin": 442.65859999939863,
+    "trainMax": 685.999999999287,
+    "carClearance": 6.688190713853341,
+    "carDeckMin": 29.242287889256414,
+    "trainAtCrossing": [
+      -9581.785834576756,
+      21.78965430000205,
+      -7442.917976063853
+    ],
+    "scooterAtCrossing": [
+      -9579.18507117756,
+      29.588123331590914,
+      -7440.590646494563
+    ],
+    "trainObjects": 107,
+    "start": [
+      -9547.637247421655,
+      29.46414037275901,
+      -7467.10424305537
+    ],
+    "seconds": 9.542799999995623,
+    "end": [
+      -9631.790163885069,
+      29.09172001021566,
+      -7396.379983474401
+    ],
+    "travel": 109.92558502266219
+  },
+  "walks": {
+    "jr": {
+      "distance": 203.508,
+      "passed": true,
+      "checks": {
+        "outsideUpCarry": {
+          "horizontal": 0.584,
+          "rise": 0.4
+        },
+        "entry": true,
+        "insideDownCarry": {
+          "horizontal": 0.575,
+          "rise": -0.4
+        },
+        "boarded": {
+          "car": 4,
+          "z": 7.409,
+          "auto": true
+        },
+        "insideUpCarry": {
+          "horizontal": 0.575,
+          "rise": 0.4
+        },
+        "exit": true
+      }
+    },
+    "west": {
+      "distance": 35.771,
+      "passed": true,
+      "checks": {}
+    },
+    "north": {
+      "distance": 52.063,
+      "passed": true,
+      "checks": {}
+    },
+    "shuku": {
+      "distance": 46.295,
+      "passed": true,
+      "checks": {
+        "entry": true,
+        "exit": true
+      }
+    }
+  },
+  "beforeFollowing": {
+    "browser": "159.0.4402.78",
+    "readyMs": 65311,
+    "requests": 351,
+    "station": {
+      "frames": 360,
+      "fps": 29.1,
+      "low": 16.93,
+      "maxMs": 62.5,
+      "p95ms": 48.5,
+      "over100": 0,
+      "longestIndex": 8,
+      "metres": 0,
+      "triangles": 4458858,
+      "calls": 2260,
+      "shadow": {
+        "calls": 746,
+        "tri": 1100744
+      },
+      "mainThreadPct": 99.75,
+      "renderMs": 29.88,
+      "gpuPct": 37.17,
+      "vramMiB": 4239,
+      "jsMiB": 541.79
+    },
+    "road": {
+      "frames": 360,
+      "fps": 37.4,
+      "low": 24.78,
+      "maxMs": 48.8,
+      "p95ms": 34.7,
+      "over100": 0,
+      "longestIndex": 132,
+      "metres": 0,
+      "triangles": 3775581,
+      "calls": 1779,
+      "shadow": {
+        "calls": 531,
+        "tri": 635695
+      },
+      "mainThreadPct": 99.74,
+      "renderMs": 25.25,
+      "gpuPct": 33.6,
+      "vramMiB": 4147,
+      "jsMiB": 569.01
+    },
+    "inside": {
+      "frames": 360,
+      "fps": 30.26,
+      "low": 22.96,
+      "maxMs": 48.4,
+      "p95ms": 41.6,
+      "over100": 0,
+      "longestIndex": 331,
+      "metres": 0,
+      "triangles": 4586040,
+      "calls": 2349,
+      "shadow": {
+        "calls": 709,
+        "tri": 996995
+      },
+      "mainThreadPct": 99.78,
+      "renderMs": 32.13,
+      "gpuPct": 38,
+      "vramMiB": 4149,
+      "jsMiB": 442.73
+    },
+    "wide": {
+      "frames": 360,
+      "fps": 25.74,
+      "low": 19.1,
+      "maxMs": 55.9,
+      "p95ms": 48.5,
+      "over100": 0,
+      "longestIndex": 305,
+      "metres": 0,
+      "triangles": 6186492,
+      "calls": 2961,
+      "shadow": {
+        "calls": 816,
+        "tri": 1232715
+      },
+      "mainThreadPct": 99.77,
+      "renderMs": 37.44,
+      "gpuPct": 33.67,
+      "vramMiB": 4157,
+      "jsMiB": 493.37
+    },
+    "ride": {
+      "frames": 360,
+      "fps": 30.65,
+      "low": 17.95,
+      "maxMs": 63.1,
+      "p95ms": 41.7,
+      "over100": 0,
+      "longestIndex": 183,
+      "metres": 146.88,
+      "triangles": 4239729,
+      "calls": 2209,
+      "shadow": {
+        "calls": 663,
+        "tri": 768997
+      },
+      "mainThreadPct": 99.68,
+      "renderMs": 29.26,
+      "gpuPct": 37.2,
+      "vramMiB": 4193,
+      "jsMiB": 525.43
+    }
+  }
+}

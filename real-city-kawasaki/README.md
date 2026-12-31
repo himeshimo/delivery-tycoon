@@ -1,4 +1,10 @@
-# REAL CITY 川崎 0.3.2　Performance & Identity Restoration
+# REAL CITY 川崎 0.3.2-R　Urban Refinement & Performance
+
+[試遊方法・開発報告](native032r/README.md) ｜ [登戸陸橋](native032r/CROSSING.md) ｜ [鉄道案内](native032r/RAIL.md) ｜ [店舗の看板](native032r/SHOPS.md) ｜ [実機記録](native032r/results.json)
+
+R は 0.3.2 と共通化準備版を残した独立試遊版。南武の描画・鉄道・歩行を継続し、登戸陸橋の走行経路、向ヶ丘遊園北口の黒文字、駅の案内、店舗の重複と起動中の処理を修正した。試遊版は許諾済みの手元環境で組み立てる。リポジトリに実行用の素材一式は含めない。
+
+## 0.3.2　Performance & Identity Restoration
 
 **共通エンジン移行準備**　[性能差分と独立検査](engine-prep/README.md) ｜ [十勝への適用手順](engine-prep/MIGRATION.md) ｜ [宿河原・遊園の看板比較](engine-prep/SIGNS.md)
 
