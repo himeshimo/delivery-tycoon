@@ -1,5 +1,9 @@
 # REAL CITY 川崎 0.3.2　Performance & Identity Restoration
 
+**共通エンジン移行準備**　[性能差分と独立検査](engine-prep/README.md) ｜ [十勝への適用手順](engine-prep/MIGRATION.md) ｜ [宿河原・遊園の看板比較](engine-prep/SIGNS.md)
+
+試遊版の履歴は `c1277859f93bf1f19a2891fe637186081f99b604`。移行候補の処理は engine-prep に分け、試遊版の組立・起動からは呼び出さない。川崎モジュールで `node engine-prep/check.mjs` を実行すると地域データなしで接続条件を検査できる。
+
 [試遊と再構築](native032/README.md) ｜ [実機比較](native032/VERIFICATION.md) ｜ [数値](native032/results.json) ｜ [出典と利用範囲](docs/ASSET-REGISTER.md) ｜ [課題](BACKLOG.md)
 
 南武エンジン上で駅前の固有景観を復元した個人試遊版。広域・地区・地上・追従・運転席・自由視点を 1〜6 で切り替える。U で広域地図を開き、駅や道路の近くへ移動できる。ユーザー受入前。以下は保全した過去版の記録。
