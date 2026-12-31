@@ -5,6 +5,7 @@ function startNambu17(cartridge) {
 const { stage, gradually } = loading16;
 const { SUN, SIGHT, setupLight } = Light16, Post = Post16;
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance", stencil: true, preserveDrawingBuffer: true });
+Kawasaki17R.visibility(THREE,renderer);
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -13,8 +14,25 @@ const light = setupLight(renderer, scene, camera);
 const post = renderer.capabilities.isWebGL2 && renderer.extensions.has("EXT_color_buffer_float") ? new Post(renderer, scene, camera) : null, sunward = new THREE.Vector3(), UPWARD = new THREE.Vector3(0, 1, 0);
 if (post) post.sun = () => sunward.copy(SUN).applyAxisAngle(UPWARD, world.rotation.y); // 描く向きに合わせた、日の向き
 
+// Register shadow-receiving materials on admission, including initially hidden
+// layers, instead of flattening every visible material on every frame.
 const world = new THREE.Group();
 scene.add(world);
+world.add=function(...children) {
+  for(const child of children){
+    THREE.Group.prototype.add.call(this,child);
+    registerParking17(child);
+    if(!busy)child.traverse(adopt);
+  }
+  return this;
+};
+world.remove=function(...children){
+  for(const child of children){
+    if(parkingGroups17.delete(child))parkingDirty13=true;
+    THREE.Group.prototype.remove.call(this,child);
+  }
+  return this;
+};
 
 renderer.domElement.id = "world";
 renderer.shadowMap.autoUpdate = false;
@@ -24,7 +42,9 @@ let clock = 0, busy = true, fov = 0;
 const metrics = { frames: 0, rendered: 0, shifts: 0, assets: 0 };
 const shadowEye = new THREE.Vector3(), shadowTurn = new THREE.Quaternion();
 const adopt = object => {
-  if (object.material) light.adopt(...[object.material].flat());
+  const m=object.material;
+  if (Array.isArray(m)) light.adopt(...m);
+  else if(m) light.adopt(m);
 };
 // 重いときに順に下げる画質。解像度は、文字や線路がギザギザに見えない細かさより下げない
 const TABLET = navigator.maxTouchPoints > 1 && /Mac|iPad|iPhone/.test(navigator.userAgent); // iPad の Safari は GPU のメモリが少なく、足りないと描画が失われる
@@ -105,7 +125,8 @@ function draw() {
     camera.updateProjectionMatrix();
     light.resize();
   }
-  const update = force || field !== fov || oldNear !== camera.near ||
+  const reset = force || field !== fov || oldNear !== camera.near;
+  const update = reset ||
     shadowEye.distanceToSquared(camera.position) > 9 || shadowTurn.angleTo(camera.quaternion) > .085;
   if (update) {
     shadowEye.copy(camera.position);
@@ -114,8 +135,7 @@ function draw() {
     fov = field;
   }
   cartridge.around();
-  light.update(clock, world.rotation.y, update);
-  world.traverseVisible(adopt);
+  light.update(clock, world.rotation.y, update, reset);
   renderer.info.reset();
   if (post && !low) post.render();
   else renderer.render(scene, camera);

@@ -9,16 +9,18 @@ const {chromium}=require('playwright'), path=require('node:path'),assert=require
   await page.waitForFunction(()=>window.ready,null,{timeout:60000});
   const data=await page.evaluate(()=>{
    const g=new Batch();airport(g);
+   const geo=g.finish().children.find(m=>m.geometry?.attributes.level12).geometry;
+   const p=geo.attributes.position.array,level=geo.attributes.level12.array;
    const a=Math.atan2(2448,922.5),c=Math.cos(a),s=Math.sin(a);
    function count(x,y,z,w,h,d){
     let n=0;
-    for(let i=0;i<g.p.length;i+=3){
-     const X=g.p[i]-1024,Z=g.p[i+2]-20860;
-     if(Math.abs(X*c+Z*s-x)<w&&Math.abs(g.level12[i/3]-y)<h&&Math.abs(Z*c-X*s-z)<d)n++;
+    for(let i=0;i<p.length;i+=3){
+     const X=p[i]-1024,Z=p[i+2]-20860;
+     if(Math.abs(X*c+Z*s-x)<w&&Math.abs(level[i/3]-y)<h&&Math.abs(Z*c-X*s-z)<d)n++;
     }
     return n;
    }
-   return {finite:g.p.every(Number.isFinite),faces:g.idx.length/3,roof:count(-53,7.8,56,31,.21,21),
+   return {finite:p.every(Number.isFinite)&&level.every(Number.isFinite),faces:geo.index.count/3,roof:count(-53,7.8,56,31,.21,21),
     clerestory:count(10.7,13.7,-35,18,2.5,.9),laneObstructions:count(-26,2,18.2,74,1.62,1.47),
     skybridges:[-32,42].map(u=>count(u,6.3,-44,3,2.65,10))};
   });

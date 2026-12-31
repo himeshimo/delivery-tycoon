@@ -10,7 +10,7 @@ const DEM_H=(()=>{
    v+=extra[j]?.[0]===a?extra[j++][1]:delta[a];H[n++]=v*unit
   }
  }
- return H
+ return relief17r.terrain(H)
 })();
 function ground(x,z){
  const {nx,nz,step}=DEM,u=clamp((x-DEM.x)/step,0,nx-1),v=clamp((z-DEM.z)/step,0,nz-1);
@@ -44,8 +44,8 @@ function terrain(){
  for(let [a,b,k] of [[0,960,0],[960,nz-1,1]])
  for(let j=a;j<b;j+=60)for(let i=0;i<nx-1;i+=60)drawTile(i,j,min(nx-1,i+60),min(b,j+60),k)
 }
-function updateTerrain(x,z){
- let far=low?1630:2540;
+function updateTerrain(x,z,pad=0){
+ let far=(low?1630:2540)+pad;
  for(let m of groundTiles){
   let p=m.geometry.boundingSphere.center;
   m.visible=(p.x-x)**2+(p.z-z)**2<(far+S.h*1.6)**2

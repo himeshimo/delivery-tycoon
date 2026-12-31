@@ -50,6 +50,7 @@ for(const [overview,title,subtitle,span,u,v,h,U,V,H] of [
  const [x,z]=span.point(u,v),[X,Z]=span.point(U,V);
  stops.push([title,subtitle,stops[overview][2].slice(),[x,h,z,X,H,Z]])
 }
+stops.push(...terrainStops17R());
 const overviewCount12=stops.length;
 let dirty=true,low=false,fullRender=true;
 function base(){
@@ -109,7 +110,7 @@ function placeCamera17(camera){
 const Tokachi17 = {
  center:focus,place:placeCamera17,build:cellMesh,park:park16,
  sight:()=> (low?810:1390)-TILE*.75,
- ring:()=>S.air?clamp(S.h*1.9,305,720):232,
+ ring:()=>S.air?clamp(S.h*1.2,232,520):176,
  detail(d,shade,prior){
   const near=shade?395:250,mid=shade?955:660;
   const lod=d<near?0:d<mid?1:2;
@@ -117,13 +118,24 @@ const Tokachi17 = {
  },
  visit({x,z}){
   parkingDirty13=true;
+  let next, nearest=Infinity;
   for(const area of staticAreas){
-   const show=hypot(x-area.x,z-area.z)<area.r;
+   const gap=hypot(x-area.x,z-area.z)-area.r;
+   const show=gap<0;
    if(show&&!area.mesh)buildArea16(area);
+   if(!show&&!area.mesh&&!area.warm&&gap<375&&gap<nearest){next=area;nearest=gap}
    if(area.mesh)area.mesh.visible=show
   }
+  // Prime one neighbouring shop per spatial change, never the full district.
+  if(next&&S.drive&&S.run)buildArea16(next);
  },
- land({x,z}){updateTerrain(x,z);railwater17.update(x,z)},
+ land({x,z}){
+  // Retain the expanded fringe until the next visibility test. No exposed
+  // terrain disappears between tests. Reset immediately on zoom/quality.
+  if(this.landH===S.h && this.landLow===low && (x-this.landX)**2+(z-this.landZ)**2<36)return;
+  this.landX=x;this.landZ=z;this.landH=S.h;this.landLow=low;
+  updateTerrain(x,z,6);railwater17.update(x,z,6)
+ },
  around(){Hall16.visible();parking13();Mobility17.populate()},
  overlay(){
   fullRender=false;

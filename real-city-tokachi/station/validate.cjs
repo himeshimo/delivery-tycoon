@@ -9,10 +9,12 @@ const {chromium}=require('playwright'), path=require('path');
   const result=await page.evaluate(()=>{
    let pieces=[];
    const g=new Batch();obihiro(g);
+   const geo=g.finish().children.find(m=>m.geometry?.attributes.level12).geometry;
+   const positions=geo.attributes.position.array,indices=geo.index.array;
    const v=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),Q=new T.Vector3(),r=new T.Ray();
    let pushed=0;
-   for(let j=0;j<g.idx.length;j+=3){
-    let tri=[0,1,2].map(i=>v.fromArray(g.p,3*g.idx[j+i]).clone());
+   for(let j=0;j<indices.length;j+=3){
+    let tri=[0,1,2].map(i=>v.fromArray(positions,3*indices[j+i]).clone());
     if(Math.max(...tri.map(p=>p.y))<37||Math.min(...tri.map(p=>p.y))>50)continue;
     if(Math.max(...tri.map(p=>p.x))<148||Math.min(...tri.map(p=>p.x))>230)continue;
     if(Math.max(...tri.map(p=>p.z))<101||Math.min(...tri.map(p=>p.z))>199)continue;
@@ -58,7 +60,7 @@ const {chromium}=require('playwright'), path=require('path');
      }
     }
    }
-   return {triangles:g.idx.length/3,clippedTriangles:pieces.length,testTour,testRamp,cars:g.cars13.length,carHits}
+   return {triangles:indices.length/3,clippedTriangles:pieces.length,testTour,testRamp,cars:g.cars13.length,carHits}
   });
   console.log(b.version(),JSON.stringify(result));
   if(result.carHits.length||result.testTour.concat(result.testRamp).some(v=>v.collisions.length))process.exitCode=1;

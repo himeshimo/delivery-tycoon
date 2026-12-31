@@ -116,8 +116,7 @@ function setupLight(renderer, scene, camera, baked) {
     light.shadow.bias = [-0.00009, -0.00029, -0.00068][i]; // 光の届く範囲 1800 m に対する割合。近くでは、影が足元から離れないようにする
   });
   csm.fade = true;
-  const far = csm.lights[2].shadow; // いちばん遠い影は、近景と同時に更新
-  far.autoUpdate = false;
+  const refreshShadows=Kawasaki17R.shadowSchedule(THREE,csm,camera);
   let reach = SIGHT, near = camera.near;
 
   const adopted = new Set();  const up = new THREE.Vector3(0, 1, 0);
@@ -151,13 +150,13 @@ function setupLight(renderer, scene, camera, baked) {
     /** 視野が変わったときに呼ぶ。 */
     resize() { csm.updateFrustums(); },
     /** turn は、画面に対する街の向き。空と太陽も一緒に回す。 */
-    update(seconds, turn, refresh) {
+    update(seconds, turn, refresh, invalidate) {
       camera.updateMatrixWorld();
       csm.lightDirection.copy(SUN).negate().applyAxisAngle(up, turn);
       // 同じ地図を再使用する間は光源行列も凍結し、車窓での影の滑りを防ぐ。
       if (refresh) {
         csm.update();
-        far.needsUpdate = true;
+        refreshShadows(seconds, turn, invalidate);
       }
       sky.position.copy(camera.position);
       sky.rotation.y = turn;

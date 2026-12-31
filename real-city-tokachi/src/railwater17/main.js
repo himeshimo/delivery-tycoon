@@ -889,13 +889,13 @@ async function build() {
     deadline = performance.now() + 12;
   }
 }
-function update(x,z) {
+function update(x,z,pad=0) {
   if (!rails) return;
   const range = low ? 810 : 1390;
-  rails.update({x,z}, range);
-  const reach = low ? 112 : 182;
+  rails.update({x,z}, range+pad);
+  const reach = (low ? 112 : 182)+pad;
   for (const c of tieCells) c.mesh.visible = S.h < 90 && (c.x-x)**2 + (c.z-z)**2 < reach**2;
-  const sight = (low ? 1630 : 2540) + S.h * 1.6;
+  const sight = (low ? 1630 : 2540) + S.h * 1.6 + pad;
   for (const {sphere,meshes} of chunks) {
     const visible = (sphere.center.x-x)**2 + (sphere.center.z-z)**2 < (sight+sphere.radius)**2;
     for (const mesh of meshes) mesh.visible = visible;

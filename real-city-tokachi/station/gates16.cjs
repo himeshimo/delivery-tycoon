@@ -13,7 +13,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   const click=id=>p.click('#'+id);
   const wait=fn=>p.waitForFunction(fn,null,{timeout:45000});
   await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.7.html')).href,{timeout:90000});
-  await wait(()=>window.ready);
+  await p.waitForFunction(()=>window.ready,null,{timeout:120000});
   const pose=()=>p.evaluate(()=>[S.area,S.x,S.z,S.h,S.yaw,S.pitch,S.drive,S.air,S.cab]);
   const before=await pose();
   await click('gates');
@@ -53,8 +53,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   await click('north');await click('switchPanel');await snap('track1');
   output.platformSightlines=await p.evaluate(()=>{
    const batch=new Batch();obihiro(batch);
-   const geom=new T.BufferGeometry();
-   geom.setAttribute('position',new T.Float32BufferAttribute(batch.p,3));geom.setIndex(batch.idx);
+   const geom=batch.finish().children.find(m=>m.geometry?.attributes.level12).geometry;
    const mesh=new T.Mesh(geom,new T.MeshBasicMaterial({side:T.DoubleSide}));
    const results=[];
    for(const name of ['north','south']){

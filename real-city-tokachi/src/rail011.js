@@ -5,7 +5,8 @@ const structure011=(()=>{
   const satsRoad=new Set([177735249,463809942]),satsPath=new Set([557687879,557687880]);
   const bin=(x,z)=>Math.floor(x/64)*10000+Math.floor(z/64);
   function add(map,key,row){if(!map.has(key)) map.set(key,[]);map.get(key).push(row)}
-  for(const [id,x,z,X,Z,k,w,s] of INFRA.rows){
+  for(const [index,[id,x,z,X,Z,k,w,original]] of INFRA.rows.entries()){
+    const s=relief17r.profile(index,original);
     const len=Math.hypot(X-x,Z-z);
     if(!len)continue;
     const dx=(X-x)/len,dz=(Z-z)/len;
@@ -126,6 +127,8 @@ const structure011=(()=>{
             // Retaining faces bed into the natural terrain on the approaches.
             let tall=height+1.38;
             L.box(c,-.025-tall*.5,0,len+.05,tall,w+.45,0xb6b5a9);
+            if(r[6]==='E60;236'&&height>.32)
+              relief17r.shoulder(g,L,j,m,half,false,lod);
           }
         }
         if(viaduct&&lod<2) for(let j=u+.38;j<v;j+=lod?5:2.35){
@@ -298,7 +301,10 @@ const structure011=(()=>{
     const mainBridge=id===545661686,yard=yards.has(id);
     const head=(u,v)=>railH(u,v,id);
     const control=(u,v)=>head(u,v)-ground(u,v);
-    const centre=(x+X)/2,elev=e||control(centre,(z+Z)/2)>1.3;
+    // West of Hakurindai the untagged lead-in is on fill until the elevated
+    // way starts. Keep the original track profile, apparatus and bridge spans.
+    const fill=id===174716899&&(x+X)/2>=-3930;
+    const centre=(x+X)/2,elev=!fill&&(e||control(centre,(z+Z)/2)>1.3);
     const beam=mainBridge?0x477077:0xb0b3ac;
     const throughStation=(u,v)=>(u>20&&u<305&&v>65&&v<360)||(u>-2970&&u< -2822);
     g.offset=head;
@@ -330,7 +336,10 @@ const structure011=(()=>{
               }
             }
           }
-        }else if(h>.5) L.box(m,-.34-h*.5,0,len+.05,h+.23,3.52,0x938f7e);
+        }else if(h>.5){
+          L.box(m,-.34-h*.5,0,len+.05,h+.23,3.52,0x938f7e);
+          if(fill)relief17r.shoulder(g,L,j,n,1.80,true,lod)
+        }
         // The rail bed, sleepers, rail heads, switch blades and check rails are
         // emitted once by railwater17.Rails on this same elevation profile.
       }

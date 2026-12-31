@@ -26,9 +26,7 @@ const assert=require('node:assert/strict');
   }
   const blocked=await p.evaluate(()=>{
    const g=new Batch();obihiro(g);
-   const geometry=new T.BufferGeometry();
-   geometry.setAttribute('position',new T.Float32BufferAttribute(g.p,3));
-   geometry.setIndex(g.idx);
+   const geometry=g.finish().children.find(m=>m.geometry?.attributes.level12).geometry;
    const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({side:T.DoubleSide}));
    const frame=local(null,149.01,188.42,.553889);
    function point(a,b){

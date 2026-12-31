@@ -9,9 +9,9 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
   p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   await p.goto(url.pathToFileURL(path.resolve('景観比較.html')).href,{timeout:90000});
   await p.waitForSelector('#stage',{timeout:15000});
-  assert.equal(await p.locator('#nav section').count(),6);
-  assert.equal(await p.locator('#spot option').count(),24);
-  assert.equal(await p.locator('#nav button').count(),24);
+  assert.equal(await p.locator('#nav section').count(),4);
+  assert.equal(await p.locator('#spot option').count(),16);
+  assert.equal(await p.locator('#nav button').count(),16);
   const images=await p.evaluate(async()=>{
    let cnt=0;
    for(let i=0;i<chosen.length;i++){
@@ -22,19 +22,19 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
       if(img.naturalWidth!==1536||img.naturalHeight!==864)throw Error('image size mismatch');
      }
      if(!$('stem').textContent||$('spot').selectedIndex!==i)throw Error('inconsistent captions');
-     if(!$('launch').href.endsWith('REAL-CITY-TOKACHI-0.1.7.html#place='+chosen[i]+'&view='+mode))throw Error('broken launch link');
+     if(!$('launch').href.endsWith('REAL-CITY-TOKACHI-0.1.7-R.html#place='+chosen[i]+'&view='+mode))throw Error('broken launch link');
      cnt+=2;
     }
    }
    pos=0;mode='c';paint();return cnt;
   });
-  assert.equal(images,144);
-  await p.click('#prev');assert.equal(await p.locator('#spot').inputValue(),'23');
+  assert.equal(images,96);
+  await p.click('#prev');assert.equal(await p.locator('#spot').inputValue(),'15');
   await p.keyboard.press('ArrowRight');assert.equal(await p.locator('#spot').inputValue(),'0');
   await p.click('#right');assert.equal(await p.locator('#split').inputValue(),'0');
   await p.click('#left');assert.equal(await p.locator('#split').inputValue(),'100');
   await p.click('#half');assert.equal(await p.locator('#split').inputValue(),'50');
-  await p.locator('#nav button').nth(18).click();assert.equal(await p.locator('#spot').inputValue(),'18');
+  await p.locator('#nav button').nth(12).click();assert.equal(await p.locator('#spot').inputValue(),'12');
   await p.setViewportSize({width:390,height:844});
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.setViewportSize({width:1430,height:914});
@@ -44,7 +44,7 @@ const fs=require('node:fs'),url=require('node:url'),path=require('node:path'),as
   await p.click('#launch');
   await p.waitForFunction(()=>window.ready,null,{timeout:90000});
   const loc=await p.evaluate(()=>[S.area,S.cab,S.air,stops[S.area][0],document.title]);
-  assert.deepEqual(loc.slice(0,3),[47,true,false]);assert(loc[4].endsWith('TOKACHI 0.1.7'));
+  assert.deepEqual(loc.slice(0,3),[71,true,false]);assert(loc[4].endsWith('TOKACHI 0.1.7-R'));
   const r={images,loc,errors,net};console.log(r);
   fs.writeFileSync('gallerytest.json',JSON.stringify(r)+'\n');assert(!errors.length&&!net.length);
  }finally{await b.close()}

@@ -1,4 +1,12 @@
-# REAL CITY 十勝版　0.1.7 引き継ぎ
+# REAL CITY 十勝版　0.1.7-R 引き継ぎ
+
+## 0.1.7-R　試遊・正式受入前
+
+- 正本は himeshimo/delivery-tycoon の dev/tokachi、real-city-tokachi/。0.1.7 の [a04133ae62c2daf771afa87c1717b65fab4cbf6e](https://github.com/himeshimo/delivery-tycoon/commit/a04133ae62c2daf771afa87c1717b65fab4cbf6e) と配布物は保全。直近の正式承認版は0.1.6-open。main・公開・タグは統合管理室が担当する。
+- [試遊手順](README.md) ／ [回帰検証と計測](検証0.1.7-R.md) ／ [移植内容](stability17r/README.md) ／ [地形](relief17r/README.md) ／ [地図](address17r/README.md)。[素材管理](ASSETS.md)と[課題](BACKLOG.md)も読む。
+- `assemble.py` の r160 パッチは標準の色・深度転送とインスタンス選別の両方を検査する。ライブラリを変更する際は、影・色の各描画、描画されない物体の衝突判定、GPU属性の復帰を確認する。地物の追加・削除はワールドの add/remove 経由で行う。
+- 基準となる原データの差し替えや、全域への再平滑化を避ける。道路・鉄道・建物の高さは `node relief17r/check.cjs` で照合する。町字判定は Address17.lookup を共用する。
+- 配布フォルダは outputs/TOKACHI-0.1.7-R。試遊HTML・ZIP・比較画像、入力DEMの加工前の格子、川崎と南武の原本はGit外。検査証跡と実行用差分はGitに保全。以下は旧版当時の記録。
 
 ## 0.1.7　試遊・受入前
 

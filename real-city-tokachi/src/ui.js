@@ -1,5 +1,5 @@
 const keys=new Set(),$on=(id,f)=>$(id).onclick=f,modal=()=> $('guide').open||$('atlas').open||$('directory').open;
-let msgTimer,lastHUD=-100,mapAt=[0,0,1],bigAt,drag,freeMoved=false;
+let msgTimer,lastHUD=-100,mapAt=[0,0,1],drag,freeMoved=false;
 function notify(s){
  $('msg').textContent=s;$('msg').hidden=false;
  clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('msg').hidden=true,2300)
@@ -68,11 +68,14 @@ function mapMove(e,id,at){
  let m=$(id),B=m.getBoundingClientRect(),w=min(B.width/m.width,B.height/m.height)*m.width,h=w*m.height/m.width;
  let x=at[0]+((e.clientX-B.left-B.width/2)/w)*m.width/at[2],z=at[1]+((e.clientY-B.top-B.height/2)/h)*m.height/at[2],p=closest(x,z);
  if(!p||dst([x,z],p)>1200){$('atlas').close();notify('この位置は走行範囲の外です');return}
+ moveToRoad17(p)
+}
+function moveToRoad17(p){
  $('atlas').close();freeMoved=true;S.area=nearArea(...p);S.drive=S.run=false;S.v=0;S.look=0;
- let d=S.air?max(50,min(320,S.h)):0;S.yaw=S.air?-pi/2:p[2];S.pitch=S.air?-.785:.025;
+ let d=S.air?max(50,min(320,S.h)):0;S.yaw=S.air?-pi/2:p[2];S.pitch=S.air?-pi/4:.025;
  S.x=p[0];S.z=p[1]+d;S.h=S.air?d:1.92;refresh(true,true)
 }
-function paintMap(el,cx,cz,scale,large=false){
+function paintMap(el,cx,cz,scale){
  const p=el.getContext('2d'),w=el.width,h=el.height;
  p.setTransform(1,0,0,1,0,0);p.fillStyle='#e2e8dd';p.fillRect(0,0,w,h);p.lineJoin='round';p.lineCap='round';
  let px=x=>w/2+(x-cx)*scale,pz=z=>h/2+(z-cz)*scale;
@@ -83,41 +86,27 @@ function paintMap(el,cx,cz,scale,large=false){
  function background(t,f){
   if(t===6||t===1||t===2)chain(unpack(f),t===6?'#95c6d5':'#b7d4aa')
  }
- let cellsNear=[];
- for(let c of cells.values())if(abs(c.x-cx)<w/(2*scale)+350&&abs(c.z-cz)<h/(2*scale)+350){
-  cellsNear.push(c);for(let a of c.l)background(...a)
+ const cellsNear=[],rx=w/(2*scale)+350,rz=h/(2*scale)+350;
+ for(let i=floor((cx-rx)/TILE);i<=floor((cx+rx)/TILE);i++)
+ for(let j=floor((cz-rz)/TILE);j<=floor((cz+rz)/TILE);j++){
+  const c=cells.get(i*2000+j);
+  if(c&&abs(c.x-cx)<rx&&abs(c.z-cz)<rz)cellsNear.push(c)
  }
- if(large)for(let a of bigAreas)background(...a);
- if(large)chain(unpack(GSI.hokuei),'#72be9766','#308774',2);
+ cellsNear.sort((a,b)=>a.order17-b.order17);
+ for(const c of cellsNear)for(const a of c.l)background(...a);
  chain(airportOutline,'#bcd3bb');
  for(let c of cellsNear){
   for(let [a,b,r] of c.r)if(r[1]>0&&!(scale<.045&&r[1]<3)){
    let main=r[1]>=3;let pieces=r[1]===1&&typeof cutAisle12==='function'?cutAisle12(a,b,r):null;for(let ends of pieces||[[a,b]])chain(ends,null,main?'#fffef8':'#fcfcfa',max(main?2:1,scale*r[2]+(main?2:.45)))
   }
-  for(let [a,b] of c.t)chain([a,b],null,'#8e9690',large?1.8:2)
+  for(let [a,b] of c.t)chain([a,b],null,'#8e9690',2)
  }
- chain(route,null,'#fffdf8',large?9:7);chain(route,null,'#dc753b',large?5:4);
+ chain(route,null,'#fffdf8',7);chain(route,null,'#dc753b',4);
  let [x,z]=focus();
- if(large){
-  p.font='bold 23px "Yu Gothic UI",sans-serif';p.lineWidth=6;p.strokeStyle='#f5faf7';p.fillStyle='#1a3d3a';
-  for(let i of (scale<.045?[0,4]:[0,1,2,3,7,8,9])){
-   let a=stops[i],X=px(a[2][3]),Z=pz(a[2][5]);p.beginPath();p.arc(X,Z,6,0,tau);p.fill();
-   let u=clamp(X+10,10,w-p.measureText(a[0]).width-10),v=Z-10-(i===1?22:0);
-   p.strokeText(a[0],u,v);p.fillText(a[0],u,v)
-  }
-  if(scale<.045)for(let [s,t] of [[9700,'国道236号'],[15634,'大正'],[20100,'道道109号']]){
-   let [X,Z]=sampleRoute(s);p.fillText(t,px(X)+18,pz(Z)+7)
-  }
- }else{
-  p.fillStyle='#173d42';p.font='bold 19px sans-serif';p.fillText('N',w-34,31);p.fillRect(w-28,39,2,19);
-  p.font='bold 16px sans-serif';p.fillText('100 m',14,h-21);p.fillRect(14,h-15,scale*100,3)
- }
+ p.fillStyle='#173d42';p.font='bold 19px sans-serif';p.fillText('N',w-34,31);p.fillRect(w-28,39,2,19);
+ p.font='bold 16px sans-serif';p.fillText('100 m',14,h-21);p.fillRect(14,h-15,scale*100,3)
  p.save();p.translate(px(x),pz(z));p.rotate(S.yaw+S.look);
  p.beginPath();p.moveTo(19,0);p.lineTo(-13,12);p.lineTo(-8,0);p.lineTo(-13,-12);p.closePath();p.strokeStyle='#fff';p.lineWidth=5;p.stroke();p.fillStyle='#006e64';p.fill();p.restore()
-}
-function showAtlas(city){
- bigAt=city?[-650,930,.085]:[-770,9350,.0308];$('city').classList.toggle('on',city);$('corridor').classList.toggle('on',!city);
- paintMap($('big'),...bigAt,true)
 }
 function sync(){
  $('air').classList.toggle('on',S.air);$('road').classList.toggle('on',!S.air&&!S.cab);$('cab').classList.toggle('on',!S.air&&S.cab);
@@ -127,6 +116,7 @@ function sync(){
  $('go').textContent=S.drive?(S.run?'Ⅱ 停止':S.s>=pathLength?'↻ 最初から':'▶ 再開'):'▶ 空港へ自動走行';
  $('rate').textContent=S.rate+'×';hud(true)
 }
+let lastMapYaw17;
 function hud(force=false){
  let [x,z]=focus(),name=stops[S.area],out=freeMoved&&!S.drive&&hypot(x-name[2][3],z-name[2][5])>800;
  const address=Address17.lookup(x,z), label=$('address');
@@ -141,8 +131,11 @@ function hud(force=false){
  $('latlon').textContent=(origin[1]+z/scale[1]).toFixed(3)+'° '+(origin[0]+x/scale[0]).toFixed(3)+'°  /  標高 '+ground(x,z).toFixed(1)+' m';
  $('speed').hidden=S.air||(!S.drive&&abs(S.v)<.1);$('speed').textContent=(S.drive?(S.run?speedAt(S.s):0):round(S.v*3.6))+' km/h';
  if(S.drive){$('seek').value=round(S.s);$('km').textContent=(S.s/1000).toFixed(2)+' / 24.77 km';$('roadName').textContent=travelName()}
- mapAt=[x,z,S.air?.48:.82];paintMap($('map'),...mapAt);
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.7</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ const scaleMap=S.air?.48:.82;
+ if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
+  mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
+ }
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.7-R</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
@@ -175,9 +168,8 @@ function controls(){
  });
  $on('air',()=>changeMode(true));$on('road',()=>mode12(false));$on('cab',()=>mode12(true));$on('nextView',cycle12);sync();
  $on('help',()=>{$('places').hidden=true;$('guide').showModal()});
- $on('openMap',()=>{$('places').hidden=true;$('atlas').showModal();showAtlas(focus()[1]<5800)});
- $on('city',()=>showAtlas(true));$on('corridor',()=>showAtlas(false));
- $on('map',e=>mapMove(e,'map',mapAt));$on('big',e=>mapMove(e,'big',bigAt));
+ Atlas17R.install();
+ $on('map',e=>mapMove(e,'map',mapAt));
  for(let el of document.querySelectorAll('.close'))el.onclick=()=>el.parentElement.close();
  $on('data',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(OSM)],{type:'application/json'}));a.download='tokachi-osm-ODbL.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)});
  $on('go',()=>{if(S.drive)pause();else beginTour()});$on('exit',leaveTour);

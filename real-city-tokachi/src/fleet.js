@@ -71,17 +71,29 @@ function registerCar13(g,x,z,a,body,taxi=false){
  (g.cars13??=[]).push({kind,x,z,transform,body:kind===1||kind===3?0xe1e6e8:body})
 }
 let parkingDirty13=true;
+// Filled by the same root admission/removal path as the render batches.
+// A cell may contain multiple groups, with their own visibility gates.
+const parkingGroups17=new Map();
+function registerParking17(root){
+ const groups=[];
+ root.traverse(o=>{if(o.userData.cars13)groups.push(o)});
+ if(groups.length){parkingGroups17.set(root,groups);parkingDirty13=true}
+}
 function parking13(){
  const f=fleet13,pos=camera.position;
  if(!parkingDirty13&&f.last&&f.last.distanceToSquared(pos)<9&&low===f.light)return;
  parkingDirty13=false;f.last=pos.clone();f.light=low;
  const visible=[];
- scene.traverseVisible(m=>{
-  if(m.userData.cars13)for(const car of m.userData.cars13){
+ for(const [root,groups] of parkingGroups17){
+  if(!root.visible)continue;
+  nextGroup: for(const m of groups){
+   for(let a=m;a!==root;a=a.parent)if(!a.visible)continue nextGroup;
+   for(const car of m.userData.cars13){
    const d=hypot(car.x-pos.x,car.z-pos.z,car.transform.elements[13]-pos.y);
    if(d<(low?235:495)||S.air&&d<S.h*2.5)visible.push({car,d})
+   }
   }
- });
+ }
  f.pool??=new Map();
  for(const m of f.pool.values())m.count=0;
  for(const {car,d} of visible.sort((a,b)=>a.d-b.d)){

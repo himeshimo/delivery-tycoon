@@ -28,13 +28,23 @@ function split(q,cb){
 }
 const roofs=[0x586571,0x655552,0x744d47,0x59676c,0x8e9ca8,0x6f8585,0x484e58,0x96574a,0x495963,0x384958],walls=[0xe6e2d8,0xf3eee2,0xdac6ac,0xe4d5c5,0xe7e4da,0xb0b3b3,0xf7f3df,0xd5dbd3,0xb9b5ae,0x88949a,0xaf9181];
 const hotels=[[216,314,11,'HOTEL NIKKO'],[169,88,13,'Richmond'],[110,83,10,'HOTEL ROUTE INN'],[373,129,10,'APA HOTEL'],[251,75,9,'十勝ガーデンズホテル'],[374,245,10,'Comfort Hotel'],[290,233,5,'P'],[-17,53,12,'東横INN'],[257,229,3,'北洋銀行'],[314,69,9,'ふく井ホテル'],[418,112,10,'ホテルパコ'],[358,-7,11,'グランテラス帯広']];
-function cellMesh(cell,lod,partial=false){
- let g=new Batch(true),{x,z}=cell;seed=(x*39+z*157)|0;
+// Same feature order and pseudo-random sequence in both synchronous builds
+// and cooperative jobs. Restore the road generator state after a frame yield.
+function* cellBase17(g,cell,lod){
+ const {x,z}=cell;seed=(x*39+z*157)|0;
  if(lod<2)traffic14.fill(g,cell);
- for(let bank of cell.bank)riverDetail(g,...bank,lod);
- for(let l of cell.l)landscape(g,...l,lod);
- for(let r of cell.r)if(!bridge011(g,...r,lod))road(g,...r,lod);
- for(let t of cell.t)rail011(g,...t,lod);
+ let count=0;
+ for(let bank of cell.bank){riverDetail(g,...bank,lod);if(++count%6===0)yield}
+ for(let l of cell.l){landscape(g,...l,lod);if(++count%6===0)yield}
+ for(let r of cell.r){
+  if(!bridge011(g,...r,lod))road(g,...r,lod);
+  if(++count%4===0)yield
+ }
+ for(let t of cell.t){rail011(g,...t,lod);if(++count%6===0)yield}
+}
+function cellMesh(cell,lod,partial=false){
+ const g=new Batch(true);
+ for(const step of cellBase17(g,cell,lod)){/* synchronous build */}
  if(partial)return g;
  for(let b of cell.b){seed=(b[0]*5017+b[1]*14969)|0;building(g,...b,lod)}
  return g.finish(lod===0)
@@ -147,7 +157,9 @@ function road(g,a,b,r,lod){
  let A=atan2(Z-z,X-x),u=cos(A),v=sin(A),L=local(g,x,z,A),half=w/2,suburb=z>5650,walk=k>=3&&!suburb,main=k>=3;
  const junc=p=>(degree.get(pk(...p))||0)>2,light=p=>signals.has(pk(...p));
  let t=junc(a)?(main?6:3.2):0,U=d-(junc(b)?(main?6:3.2):0);
- if(!k){if(lod<2)L.line(0,0,d,0,w,.055,id?0xbbbbaf:0xb09e7a);return}
+ if(!k){if(lod<2)relief17r.path(g,L,x,z,d,w,id?0xbbbbaf:0xb09e7a);return}
+ if(k===1&&lod<2&&(z< -1440||x>1540&&x<2950&&z<1350))
+  relief17r.verge(g,L,d,w,.077,0x938b7d);
  let c=k===1?0x86898e:main?0x626972:0x777b80;
  const central14=abs(x-192)<489&&z> -565&&z<464;
  if(lod<2&&!bridge&&k>=2)pave17(g,...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1);

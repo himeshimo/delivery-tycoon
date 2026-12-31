@@ -7,7 +7,14 @@ class City17 {
   }
   load(cells, tile) {
     this.head = {tile};
-    this.names = Array.from(cells, ([name, data]) => ({name, x:data.x, z:data.z, data}));
+    this.index = new Map();
+    this.names = [];
+    let order=0;
+    for(const [name,data] of cells){
+      data.order17=order++;
+      this.index.set(name,{name,x:data.x,z:data.z,data});
+    }
+    this.stats={slices:0,yields:0,cancelled:0,commits:0,peakPending:0};
   }
   #drop(entry) {
     this.map.park(entry.name, entry);
@@ -21,7 +28,22 @@ class City17 {
       return;
     }
     this.last = here;
+    const start=performance.now();
     this.map.visit(here);
+    // Same circular cut and insertion order as Nambu, but fetch only the
+    // grid enclosing the disc. Retire distant tiles on jumps as well.
+    const size=this.head.tile,r=sight+size*.75;
+    this.names.length=0;
+    for(const entry of this.tiles.values()){
+      const q=this.index.get(entry.name);
+      if(Math.hypot(q.x-eye.x,q.z-eye.z)>=r)this.#drop(entry);
+    }
+    for(let u=floor((eye.x-r)/size);u<=floor((eye.x+r)/size);u++)
+    for(let v=floor((eye.z-r)/size);v<=floor((eye.z+r)/size);v++){
+      const q=this.index.get(u*2000+v);
+      if(q)this.names.push(q);
+    }
+    this.names.sort((a,b)=>a.data.order17-b.data.order17);
     const reach = sight + this.head.tile * 0.75, wanted = [], ready = [];
     for (const place of this.names) {
       const d = Math.hypot(place.x - eye.x, place.z - eye.z), entry = this.tiles.get(place.name);
@@ -34,7 +56,7 @@ class City17 {
     this.wanted = wanted.sort((p, q) => q[0] - p[0]);
     this.#fetch(ready, shade);
     if (force) this.drain(Infinity, progressive ? this.map.ring() : Infinity);
-    else this.drain(jumped ? 18 : 10);
+    else this.drain(jumped ? 18 : 10,null,start);
   }
 
   #fetch(ready, shade) {
@@ -52,33 +74,71 @@ class City17 {
       job.dist = dist;
       this.jobs.push(job);
     }
-    for (const job of pending.values()) if (job.group) dispose(job.group);
+    this.stats.peakPending=max(this.stats.peakPending,this.jobs.length);
+    for (const job of pending.values()) if (job.group) {
+      job.batch.release17();
+      dispose(job.group);
+      this.stats.cancelled++;
+    }
   }
 
-  drain(n,ring=null){
-   const sync=ring!==null,fast=S.drive&&S.run&&S.rate>=4;
-   const deadline=performance.now()+(fast?5:2.45);
-   while(n--&&this.jobs.length){
-    let job=this.jobs[0],{k,c,lod}=job,mesh;
-    if(sync&&job.dist>ring)break;
-    const id=k*3+lod,cached=recent16.get(id),immediate=sync||fast&&job.dist<285;
-    if(cached){
-     recent16.delete(id);cache16.bytes-=cached.bytes;cache16.hits++;mesh=cached.mesh
-    }else if(job.group||!immediate&&lod<2&&c.b.length>12){
-     if(!job.group){job.group=new T.Group();job.i=0;job.batch=this.map.build(c,lod,true)}
-     while(job.i<c.b.length){
-      let b=c.b[job.i++];seed=(b[0]*5017+b[1]*14969)|0;building(job.batch,...b,lod);
-      if(job.batch.p.length>100000&&job.i<c.b.length){
-       job.group.add(job.batch.finish(lod===0));job.batch=new Batch(true)
+  // One frame deadline includes cell discovery. Geometry stays off scene
+  // until a complete replacement exists; an abandoned batch can be recycled.
+  #advance(job,until) {
+    const {c,lod}=job;
+    if(!job.group){
+      job.group=new T.Group();
+      job.i=0;
+      job.batch=new Batch(true);
+      job.base=cellBase17(job.batch,c,lod);
+    }
+    if(job.base){
+      if(job.saved!==undefined)seed=job.saved;
+      while(!job.base.next().done){
+        if(performance.now()>=until){job.saved=seed;return}
       }
-      if(!immediate&&performance.now()>deadline)return
-     }
-     job.group.add(job.batch.finish(lod===0));mesh=job.group
-    }else mesh=this.map.build(c,lod);
-    this.jobs.shift();if(this.tiles.has(k))this.map.park(k,this.tiles.get(k));
-    this.tiles.set(k,{mesh,lod,name:k});this.world.add(mesh);dirty=true;
-    if(!lod){fullRender=true;parkingDirty13=true}
-    if(!sync&&performance.now()>=deadline)break
-   }
+      job.base=null;
+      if(performance.now()>=until)return;
+    }
+    while(job.i<c.b.length){
+      const b=c.b[job.i++];
+      seed=(b[0]*5017+b[1]*14969)|0;
+      building(job.batch,...b,lod);
+      if(job.batch.p.length>100000&&job.i<c.b.length){
+        job.group.add(job.batch.finish(lod===0));
+        job.batch=new Batch(true);
+      }
+      if(performance.now()>=until)return;
+    }
+    job.group.add(job.batch.finish(lod===0));
+    return job.group;
+  }
+
+  drain(n,ring=null,start=performance.now()){
+    if(!this.jobs.length)return;
+    const sync=ring!==null,fast=S.drive&&S.run&&S.rate>=4;
+    const until=start+(fast?2.6:S.drive&&S.run||abs(S.v)>.2?1.6:3.45);
+    this.stats.slices++;
+    while(n--&&this.jobs.length){
+      const job=this.jobs[0],{k,c,lod}=job;
+      if(sync&&job.dist>ring)break;
+      const id=k*3+lod,cached=recent16.get(id);
+      const immediate=sync||(!this.tiles.has(k)&&job.dist<160);
+      if(!immediate&&performance.now()>=until)break;
+      let mesh;
+      if(cached){
+        recent16.delete(id);cache16.bytes-=cached.bytes;
+        cache16.hits++;mesh=cached.mesh;
+      }else if(job.group||!immediate){
+        mesh=this.#advance(job,immediate?Infinity:until);
+        if(!mesh){this.stats.yields++;return}
+      }else mesh=this.map.build(c,lod);
+      this.jobs.shift();
+      if(this.tiles.has(k))this.map.park(k,this.tiles.get(k));
+      this.tiles.set(k,{mesh,lod,name:k});this.world.add(mesh);dirty=true;
+      this.stats.commits++;
+      if(!lod){fullRender=true;parkingDirty13=true}
+      if(!sync&&performance.now()>=until)break;
+    }
   }
 }
