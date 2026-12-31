@@ -22,11 +22,12 @@ async function sheet(file,mode,frames){
  .composite(layers).jpeg({quality:93,chromaSubsampling:'4:4:4'}).toFile(file);
 }
 (async()=>{
- assert.equal(poses.versions.post,'0.1.8');
+ assert.equal(poses.versions.post,'0.1.8-R');
  assert.equal(poses.chosen.length,20);
  const ids=poses.chosen;
  await sheet('地形比較.jpg','c',ids.slice(0,9));
  await sheet('地形俯瞰.jpg','a',ids.slice(0,9));
  await sheet('道路比較.jpg','c',ids.slice(9,12));
+ await sheet('帯広駅比較.jpg','d',ids.slice(16,20));
  await sheet('空港比較.jpg','d',ids.slice(12,16));
 })().catch(e=>{console.error(e);process.exitCode=1});

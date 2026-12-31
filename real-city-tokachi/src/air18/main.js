@@ -9,10 +9,13 @@ const Air18=(()=>{
    {low:0,x:-13,end:-2,z:-3,w:4,n:27},
    {low:1,x:13,end:-1,z:-8.6,w:2.6,n:40}
  ];
+ // Escalators serve 1F—2F. Keep the existing adjacent stair and slab opening.
+ const lifts=[{z:-2.65,up:true},{z:-1.55,up:false}];
+ let liftBase=0,carriage;
  const entrance=x=>Math.abs(x-6.7)<1.26||Math.abs(x-22.7)<1.26;
  const between=(v,l,h)=>v>l&&v<h;
  const inPlan=(x,z)=>between(x,-34.4,55.8)&&between(z,-33.9,1.5)||
-   between(x,39.28,44.72)&&between(z,-53,-33.8);
+   Pier18R.floor(x,z)!==null;
  function inside(){
    if(S.air||S.drive||S.z<20750)return false;
    const [x,z]=uv();
@@ -36,6 +39,8 @@ const Air18=(()=>{
    if(car){
      return between(z,-34.6,5.97)&&between(x,-35.45,56.9)||between(z,-34.6,2.2)&&between(x,-68,-35)?null:h;
    }
+   // Crossing the apron at ground level must never snap the user up to a jetway.
+   if(z< -34.25&&h<f[0]+.5)return f[0];
    if(!inPlan(x,z)){
      if(between(x,-67, -34.39)&&between(z,-33.5,-2.9))return null;
      if(between(z,-34.25,5.25)&&between(x,-34.8,56.21)){
@@ -45,11 +50,22 @@ const Air18=(()=>{
      }
      return h>f[0]+1?null:f[0];
    }
+   if(z< -33&&h>2.8&&h<5.05){
+     const floor=Pier18R.floor(x,z);
+     return floor!==null&&Math.abs(floor-h)<.31?floor:null;
+   }
    for(const t of stairs){
      if(h<f[t.low]-.35||h>f[t.low+1]+.35)continue;
      const r=(x-t.x)/(t.end-t.x),d=Math.abs(z-t.z);
      if(r>0&&r<1&&d<t.w*.5+.24){
-       if(d>t.w*.5-.25||(!t.low&&d<.29))return null;
+       if(!t.low&&z> -3.22){
+         for(const lift of lifts)if(lift.lane){
+           const y=lift.lane.floor(x+13,z-lift.z,h+liftBase);
+           if(y!==undefined)return y===null?null:y-liftBase;
+         }
+         return null;
+       }
+       if(d>t.w*.5-.25||!t.low&&z> -3.46)return null;
        const y=f[t.low]+r*(f[t.low+1]-f[t.low]);
        return Math.abs(y-h)<.31?y:null;
      }
@@ -59,47 +75,54 @@ const Air18=(()=>{
    if(k===0){
      if(!between(x,-33.85,55.3)||z< -33.03||z>.93&&!entrance(x))return null;
    }else if(k===1){
-     if(z< -33.02){
-       if(!between(x,40.72,43.35)||z< -49.03)return null;
-     }else if(!between(x,-33.8,55.25)||z>.84)return null;
+     if(!between(x,-33.8,55.25)||z>.84||z< -32.04&&x>39.5&&x<44.5&&Math.abs(x-42)>.58)return null;
    }else if(!between(x,-5.97,25.85)||z< -33.12||z> -6.54)return null;
    if(!k&&Math.abs(z+10.9)<.63&&[-30,-20,-10,0,10,19,29,48].some(q=>Math.hypot(q-x,z+10.9)<.63))return null;
    if(blocked[k].some(([l,r,b,t])=>between(x,l,r)&&between(z,b,t)))return null;
    return f[k];
  }
- function resolve(oldX,oldZ){
+ function resetTrip(){Pier18R.reset()}
+ function resolve(oldX,oldZ,dt=0){
+   if(dt&&carriage&&!S.air&&!S.drive&&!S.cab&&Math.abs(oldZ-20860)<29){
+     const ride=Lift18R.carry(oldX,oldZ,liftBase+S.h-eye,dt);
+     if(ride){S.x+=ride.x;S.z+=ride.z;dirty=freeMoved=true}
+   }
    if(oldX===S.x&&oldZ===S.z||S.air||S.drive)return;
    let [x,z]=uv(oldX,oldZ);
    const [u,v]=uv();
-   if(Math.abs(u)>95||v>77||v< -75||Math.hypot(x-u,z-v)>120)return;
+   if(Math.abs(u)>95||v>77||v< -81||Math.hypot(x-u,z-v)>120){resetTrip();return}
+   if(!dt||S.cab)resetTrip();
    const n=Math.max(1,Math.ceil(Math.hypot(x-u,z-v)/.15)),dx=(u-x)/n,dz=(v-z)/n;
    let h=inPlan(x,z)&&!S.cab?S.h-eye:f[0];
    if(h<f[0]||h>f[2]+.3)h=f[0];
    for(let j=0;j<n;j++){
+     const px=x,pz=z;
      const X=walk(x+dx,z,h,S.cab);
      if(X!==null){h=X;x+=dx}
      const Z=walk(x,z+dz,h,S.cab);
      if(Z!==null){h=Z;z+=dz}
+     if(dt&&!S.cab)Pier18R.step(px,pz,x,z,h);
    }
    [S.x,S.z]=point(x,z);
    if(!S.cab)S.h=h+eye;
    if(S.cab&&Math.hypot(u-x,v-z)>.005)Mobility17.stop();
+   if(canTransfer()&&typeof AirLink18!=='undefined'&&Pier18R.take())AirLink18.arrive()
+
  }
  function canTransfer(){
    if(!inside()||S.cab)return false;
-   const [x,z]=uv(),h=S.h-eye;
-   return Math.abs(h-f[2])<.15&&z< -27.59||
-     Math.abs(h-f[1])<.15&&z< -24&&(x<-19||x>30);
+   return Pier18R.ready()&&Pier18R.onDoor(...uv())&&Math.abs(S.h-eye-3.2)<.05;
  }
  function near(){
    if(S.z<20725||S.z>21160||S.air)return false;
    const [x,z]=uv();
-   return between(x,-139,258)&&between(z,-54,95);
+   return between(x,-139,258)&&between(z,-77,95);
  }
  function prompt(){
    if(!near())return '';
    if(!inside())return S.cab||S.drive?'空港　降車':'空港　旅客ターミナル';
    const [x,z]=uv(),h=S.h-eye,k=level(h);
+   if(z< -33&&h>2.8&&h<5.05)return !Pier18R.armed()?'搭乗口3を通過すると川崎へ接続':z< -71?'機体乗降口　← 川崎へ':z< -51?'搭乗橋 3　↖ 機体乗降口へ':'搭乗橋 3　機体乗降口から川崎へ';
    if(Math.abs(h-f[k])>.15)return h<f[1]?'1F ↔ 2F　出発ロビー':'2F ↔ 3F　展望ホール';
    if(k===2)return '3F　展望ホール';
    if(k===1)return z< -33?'2F　搭乗橋 3':z< -21?'2F　搭乗待合室':'2F　出発ロビー';
@@ -193,20 +216,15 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        vec3 light=vec3(1.05,1.0,.97)*(.73+.21*hn.y+.09*hn.x+.23*lit);
        float fl=min(abs(hp.y-.2),min(abs(hp.y-4.68),abs(hp.y-11.55)));
        if(fl<.008 && hn.y>.9){
-         vec2 sq=hp.xz/.685;
-         vec2 dist=abs(fract(sq+.5)-.5);
-         vec2 aa=max(fwidth(sq),vec2(.001));
-         vec2 seam=vec2(1.)-smoothstep(vec2(0.),aa+vec2(.011),dist);
-         seam*=min(vec2(1.),.025/aa);
-         float marble=sin(12.41*floor(sq.x)+25.17*floor(sq.y));
-         light*=.89+.05*marble-.23*max(seam.x,seam.y);
          light*=.79+.21*edge;
          light+=.16*exp(-dot(grid,grid)*1.7);
          // Diffuse contact bands beneath the standing counters and chairs.
          float shadow=1.;
          if(hp.y<1.){
            float column=length(vec2(mod(hp.x+5.,10.)-5.,hp.z+10.9));
-           if(hp.x<18.)shadow*=.61+.39*smoothstep(0.,1.45,hp.z+12.36);
+           if(hp.x<18.)shadow*=.46+.54*smoothstep(0.,1.74,hp.z+12.36);
+           if(hp.x>19.)shadow*=.65+.35*smoothstep(.0,1.5,hp.z+13.);
+           if(hp.x>14.)shadow*=.79+.21*smoothstep(.0,1.5,abs(hp.z+.8)-.64);
            if(hp.x<13.)shadow*=.55+.45*smoothstep(.22,.91,column);
            if(hp.x< -2.)shadow*=.71+.29*smoothstep(0.,.83,abs(hp.z+3.)-2.);
          }else if(hp.y<6.){
@@ -228,6 +246,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        if(min(diffuseColor.r,diffuseColor.g)>.92&&diffuseColor.b>.68)light=vec3(2.85,2.59,2.29);
        diffuseColor.rgb*=light;
      `);
+     Finish18R.shader(program);
    };
    return m;
  }
@@ -237,16 +256,35 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    const sea=0x16485e,ink=0x222e39,off=0xe1dcd0,bright=0xfffee2,amber=0xf1ba40,cream=0xf2ebe0;
    const wood=0xba855b,grain=0xe0b682,edge=0x59473b,glass=0x62818b,chrome=0xb0b7b8,stone=0x797d7c;
    const base=ground(1024,20860);g.offset=()=>base;
-   function b(x,y,z,w,h,d,col,rot=0){
-     const [X,Z]=point(x,z);g.box(X,H+y,Z,w,h,d,a+rot,col)
+   if(k===1){
+     liftBase=base;
+     carriage=new T.Group();
+     carriage.name='OBO lifts';
+     world.add(carriage);
+     for(const lift of lifts){
+       lift.lane=Lift18R.add(carriage,{at:d=>point(-13+d,lift.z),long:11,y0:base+f[0],y1:base+f[1],wide:.604,body:1.08,up:lift.up,glass:true});
+     }
+   }
+   const signs=Finish18R.atlas(room,point,a,base+H,glowing);
+   // Mark material in the otherwise unused texture coordinate of this local batch.
+   // No new draw calls or atlas allocations per chair, placard or wall panel.
+   function material(first,m){
+     if(m)for(let j=first;j<g.uv.length;j+=2)g.uv.buf[j]=m;
+   }
+   function b(x,y,z,w,h,d,col,rot=0,m=0){
+     const [X,Z]=point(x,z),i=g.uv?.length||0;
+     g.box(X,H+y,Z,w,h,d,a+rot,col);
+     material(i,m||(col===chrome?4:col===glass?6:col===cream||col===off?5:col===wood||col===grain||col===edge?7:0))
    }
    function board(x,y,z,w,h,text,bg=sea,fg=0xffffff,r=0){
-     const [X,Z]=point(x,z);g.sign(X,H+y,Z,w,h,a+r,text,bg,fg)
+     signs.add(x,y,z,w,h,text,bg,fg,r)
    }
    function hung(x,y,z,w,text,rot=0){
      const co=Math.cos(rot),si=Math.sin(rot),len=top-H-y;
      for(const side of [-1,1])b(x+w*side*.36*co,y+len/2,z+w*side*.36*si,.035,len,.035,ink);
      b(x,y,z,w,.54,.16,ink,rot);
+     for(const offset of [-.257,.257])b(x,y+offset,z,w+.032,.035,.182,chrome,rot);
+     for(const side of [-1,1])b(x+w*side*.492*co,y,z+w*side*.492*si,.076,.59,.18,ink,rot);
      board(x-.094*si,y,z+.094*co,w-.06,.465,text,ink,0xffe1a2,rot)
    }
    function flights(x,y,z,w,arr=false){
@@ -257,7 +295,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      for(const side of [-1,1])b(x+w*side*.33,(y+top-H)/2,z,.065,top-H-y,.07,ink);
    }
    function panel(l,r,t,u,y,color,depth=.2){
-     if(r>l&&u>t)b((l+r)/2,y-depth/2,(t+u)/2,r-l,depth,u-t,color)
+     if(r>l&&u>t)b((l+r)/2,y-depth/2,(t+u)/2,r-l,depth,u-t,color,0,y===0?(k===2?2:1):y>.1?3:2)
    }
    function slab(t,y,col,depth){
      const l=k===2?-6.7:-34,r=k===2?28:55.8,end=k===2?-6.2:1.3;
@@ -268,14 +306,15 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      panel(l,Math.min(t.x,t.end),low,high,y,col,depth);
      panel(Math.max(t.x,t.end),r,low,high,y,col,depth);
    }
-   slab(stairs[k-1],0,k===0?0xa67a5b:k===1?0xe8e3da:0xa78c71,.04);
+   slab(stairs[k-1],0,k===0?0xb28473:k===1?0xe2dfda:0xb49292,.04);
    slab(stairs[k],top-H+.12,cream,.12);
    // A luminous grid, panel seams and downstands stop at real stair openings.
    for(let x=k===2?-5:-30;x<(k===2?27:54);x+=5){
      for(let z=-32;z<(k===2?-7:0);z+=4){
        if(stairs[k]&&Math.abs(z-stairs[k].z)<stairs[k].w/2&&x>=-13&&x<=15)continue;
-       b(x,top-H-.058,z,4.93,.111,.40,chrome);
-       b(x,top-H-.122,z,4.87,.049,.245,bright);
+       b(x,top-H-.042,z,4.91,.078,.24,chrome);
+       if((x/5+z/4)%3===0)b(x+.72,top-H-.015,z+1.3,.64,.027,.64,cream,0,8);
+       b(x,top-H-.089,z,4.82,.029,.148,bright);
        b(x,top-H-.013,z-1.2,4.99,.026,.04,0xa19f9c);
      }
    }
@@ -289,31 +328,28 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      b(x,.39,z,w,.077,.18,chrome);
      for(let i=0;i<n;i++){
        const q=x+.64*(i-(n-1)/2);
-       b(q,.47,z,.59,.13,.56,col);b(q,.758,z-.24,.59,.55,.12,col);
+       b(q,.47,z,.59,.13,.56,col,0,2);
+       b(q,.748,z-.24,.59,.55,.12,col,0,2);
+       b(q,.745,z-.17,.532,.44,.032,col,0,2);
+       b(q,.399,z+.162,.573,.027,.164,chrome);
+       for(const t of [-.24,.24])b(q+t,.758,z-.151,.013,.398,.009,0xaca49a);
        b(q,.971,z-.24,.59,.038,.13,0x708b92);
        b(q-.307,.56,z,.033,.36,.064,chrome);b(q-.307,.718,z,.045,.053,.49,ink);
      }
    }
    if(k<2){
      const t=stairs[k],rise=f[k+1]-H,run=t.end-t.x,dx=run/t.n,dy=rise/t.n;
-     const stair=k===0?-4:-8.6;
+     const stair=k===0?-4.1:-8.6;
      for(let i=0;i<t.n;i++){
        const x=t.x+dx*(i+.5),y=dy*(i+1);
-       b(x,y*.5,stair,Math.abs(dx)+.002,y,k?2.52:1.92,0xb8aca0);
-       b(x,y+.009,stair,Math.abs(dx),.025,k?2.52:1.92,0xd3c5b3);
-       b(x-dx*.39,y+.025,stair,.046,.009,k?2.52:1.92,0x60564b);
-       if(k===0){
-         b(x,y*.5,-2,dx+.002,y,1.78,stone);
-         b(x,y+.015,-2,dx,.033,1.58,ink);
-         b(x-dx*.38,y+.036,-2,.034,.01,1.58,amber);
-         for(let q=-.7;q<.74;q+=.08)b(x,y+.035,-2+q,dx,.013,.025,stone);
-       }
+       b(x,y*.5,stair,Math.abs(dx)+.002,y,k?2.52:1.75,0xb8aca0);
+       b(x,y+.009,stair,Math.abs(dx),.025,k?2.52:1.75,0xd3c5b3);
+       b(x-dx*.39,y+.025,stair,.046,.009,k?2.52:1.75,0x60564b);
      }
-     for(const z of k?[-9.84,-7.36]:[-4.92,-3,-1.08]){
+     for(const z of k?[-9.84,-7.36]:[-4.92,-3.25]){
        for(let i=0;i<t.n;i++){
          const x=t.x+dx*(i+.5),y=dy*(i+1);
-         if(i%3===0||!k&&z>-4)b(x,y+.43,z,.082,.96,.093,chrome);
-         if(k===0&&z>-4)b(x,y+.427,z,dx+.003,.79,.06,0x70959d);
+         if(i%3===0)b(x,y+.43,z,.082,.96,.093,chrome);
        }
        const pt=(r,h,d)=>{const [X,Z]=point(t.x+r*run,z+d);return [X,H+h+r*rise,Z]};
        for(const d of [-.061,.061]){
@@ -342,7 +378,9 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      }
      for(const [x,z] of k?[[23.8,-15.4],[-12.85,-16],[-28.8,-24],[22.6,-23.9],[38.5,-23.9],[54.4,-17.15]]:
                                 [[-30,-10.9],[-20,-10.9],[-10,-10.9],[0,-10.9],[10,-10.9],[19,-10.9],[29,-10.9],[48,-10.9]]){
-       g.pole(...point(x,z),H,hz,.32,0x705140,16);
+       const idx=g.uv.length;
+       g.pole(...point(x,z),H,hz,.32,0x956546,24);
+       material(idx,7);
        g.pole(...point(x,z),H,.256,.347,edge,16);
        g.pole(...point(x,z),top-.18,.18,.356,grain,16);
        for(const y of [.3,1.22,2.86])g.pole(...point(x,z),H+y,.034,.324,grain,16);
@@ -365,7 +403,9 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      for(let x=-32;x<=15;x+=1.37)b(x,2,-13,.018,4,.088,stone);
      function checkIn(x,count,name,tint){
        const w=2.4*count;
-       b(x,3.55,-12.9,w,.88,.46,tint);
+       const check=name==='JAL'||name==='AIRDO';
+       b(x,3.55,-12.9,w,.88,.46,check?0xeeeeea:tint);
+       b(x,3.995,-12.9,w,.04,.5,chrome);
        b(x,3.08,-12.77,w,.064,.49,bright);
        board(x,3.56,-12.65,w*.57,.66,name,tint);
        for(let j=0;j<count;j++){
@@ -378,8 +418,29 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
          b(u+1.18,.13,-12.78,.81,.26,1.66,ink);
          for(let z=-13.3;z< -11.92;z+=.13)b(u+1.18,.266,z,.81,.01,.015,chrome);
          for(const d of [.8,1.56])b(u+d,.27,-12.78,.034,.37,1.64,chrome);
-         b(u,2.76,-12.42,1.21,.724,.12,ink);
-         board(u,2.763,-12.349,1.15,.65,name+(name==='レンタカー'?'\nRent a Car':name==='エアロＫ'?'\n国際線':'\n東京 羽田'),tint)
+         if(check){
+           b(u,2.966,-12.405,2.396,.342,.158,ink);
+           board(u,2.97,-12.318,2.35,.32,'desk:'+(j+1)+':'+name,tint);
+           for(const side of [-1,1])b(u+.667*side,.701,-12.25,.022,.51,.031,chrome);
+           b(u,.944,-12.221,1.45,.018,.052,chrome);
+           b(u+.559,1.23,-12.47,.18,.28,.12,cream);
+           b(u+.559,1.25,-12.402,.14,.18,.018,tint);
+           b(u+.13,1.41,-12.438,.493,.283,.02,glass)
+         }
+         b(u,2.41,-12.42,1.21,.724,.12,ink);
+         board(u,2.41,-12.349,1.15,.65,name+(name==='レンタカー'?'\nRent a Car':name==='エアロＫ'?'\n国際線':'\n東京 羽田'),tint)
+       }
+       if(check){
+         for(let j=1;j<count;j+=2){
+           const q=x+(j-count/2)*2.4;
+           for(const z of [-10.41,-8.07]){
+             g.pole(...point(q,z),H,.932,.033,chrome,10);
+             g.pole(...point(q,z),H+.013,.057,.162,stone,12);
+             g.pole(...point(q,z),H+.804,.166,.049,ink,12)
+           }
+           b(q,.879,-9.24,.022,.076,2.34,tint);
+           b(q,.017,-7.701,1.64,.019,.059,0x427d6d)
+         }
        }
        for(const side of [-1,1]){
          const q=x+side*(w/2-.24);
@@ -427,7 +488,17 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      }
    }
    if(k===1){
-     for(const [l,r] of [[-34,40],[43.96,55.3]])b((l+r)/2,2.61,-33.31,r-l,5.22,.21,0xb8c6c3);
+     for(const [l,r] of [[-34,40],[43.96,55.3]]){
+       b((l+r)/2,2.61,-33.31,r-l,5.22,.21,0xb8c6c3);
+       b((l+r)/2,.33,-33.172,r-l,.657,.116,wood);
+       b((l+r)/2,3.116,-33.158,r-l,.319,.151,wood);
+       for(let x=l+1;x<=r-1;x+=2){
+         if(x< -28||Math.abs(x+25)<3.35||Math.abs(x-6.12)<5.3)continue;
+         b(x,1.79,-33.165,1.879,2.242,.112,glass);
+         b(x,2.255,-33.1,1.89,.063,.083,chrome);
+         b(x+.96,1.79,-33.104,.11,2.347,.087,chrome);
+       }
+     }
      // Airside security channel A and B. Only schematic portals, not procedures.
      for(const [l,r] of [[-33.8,-3.5],[1.52,10.65],[15.45,55.4]]){
        b((l+r)/2,1.8,-21.02,r-l,3.6,.24,0xb8c4c5);
@@ -444,7 +515,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
          b(x+side*1.98,1.77,-20.68,1.05,.85,.07,ink);
        }
        b(x,2.64,-21.08,2.64,.29,.74,stone);
-       b(x,3.68,-20.52,5.55,1.09,.51,sea);
+       b(x,3.68,-20.52,5.55,1.09,.51,ink);
        board(x,3.68,-20.247,5.36,.94,'出発口  '+t+'\nSecurity Check',sea);
      }
      flights(6.2,3.4,-19.4,5.35);
@@ -490,9 +561,9 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      b(45.6,1.78,-11.23,18,3.56,8.31,off);
      board(45.62,2.44,-15.51,7,.66,'プレミアムラウンジ',sea,cream,pi);
      for(const x of [-26,-19,-12,5,12,19,26,33]){
-       panel(x-2.47,x+2.47,-28.52,-24.48,.011,0x68828a,.024);
+       panel(x-2.47,x+2.47,-28.52,-24.48,.011,0xa19994,.024);
        for(const side of [-1,1])b(x+side*2.24,.016,-26.5,.065,.008,3.72,0x8ba3ad);
-       seats(x,-27.32,6,0x345972);seats(x,-25.7,6,0x3c6d74);
+       seats(x,-27.32,6,0xb29883);seats(x,-25.7,6,0x947861);
      }
      for(const [x,text] of [[-25,'2   AIRDO'],[42,'3   JAL']]){
        for(const side of [-1,1]){
@@ -500,20 +571,84 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
          b(x+side*2.54,.51,-32.33,1.39,1.02,.78,wood);
          b(x+side*2.54,1.07,-32.33,1.48,.092,.92,edge);
        }
-       b(x,3.35,-32.71,5.51,1.32,.81,sea);
+       b(x,3.35,-32.71,5.51,1.32,.81,ink);
+       for(const d of [-1,1]){
+         b(x+d*.79,.568,-32.67,.232,1.14,.97,cream);
+         b(x+d*.79,1.15,-32.67,.245,.032,1,glass);
+         b(x+d*.79,1.178,-32.37,.17,.031,.23,ink);
+         b(x+d*.79,.638,-32.174,.156,.87,.026,x>0?0x2dffab:0x4c5961);
+         b(x+d*.79,.623,-32.15,.124,.819,.023,cream);
+         b(x+d*1.18,.6,-32.54,.527,.87,.051,glass);
+         b(x+d*1.18,1.045,-32.54,.532,.047,.056,chrome)
+       }
        board(x,3.33,-32.28,5.4,1.1,'搭乗口   '+text,sea,amber);
        if(x<0){
          b(x,1.45,-33.11,3.29,2.92,.17,glass);
          b(x,1.45,-33,.104,2.92,.14,chrome)
        }
      }
+     hung(12.85,2.94,-24.63,6.97,'← ２　 搭乗口　 ３ →');
      hung(21,3.31,-24,6.7,'← ３　 搭乗口　 ２ →',pi);
-     panel(39.37,44.63,-50.1,-32.86,-.017,0x899695,.106);
-     for(let z=-35;z> -50;z-=1.72){
-       b(42,3.58,z,1.54,.072,.26,bright);
-       for(let side of [-1,1])b(42+2.49*side,.97,z,.068,.083,1.74,chrome);
+     // The fixed gallery and the telescopic jetway share the same walk surface.
+     // End of the PBB follows the authored aircraft at (22.5,-87).
+     b(42,-.071,-43.23,4.99,.142,19.47,0xbdb7ac,0,2);
+     b(42,3.05,-43.21,4.96,.15,19.68,cream,0,3);
+     for(const d of [-1,1]){
+       b(42+2.24*d,.008,-43.23,.24,.013,19.4,0x4b4a4a);
+       b(42+2.47*d,.64,-43.23,.104,1.28,19.47,off);
+       b(42+2.47*d,2.71,-43.23,.104,.51,19.47,off);
+       b(42+2.47*d,.071,-43.23,.153,.141,19.47,ink);
+       for(const y of [.68,.91])b(42+d*2.27,y,-43.23,.071,.064,19.41,grain);
+       for(let z=-34.4;z> -53;z-=1.53){
+         b(42+2.47*d,1.88,z,.156,1.22,.115,chrome);
+         b(42+2.50*d,1.88,z-.76,.057,1.21,1.424,glass);
+         b(42+2.34*d,.79,z,.2,.046,.053,chrome)
+       }
      }
-     board(42,2.22,-49.38,3.98,.54,'搭乗橋   3　　BRIDGE',sea);
+     for(let z=-34;z> -53;z-=2.37)b(42,2.945,z,1.46,.059,.235,bright);
+     b(42,2.54,-51.26,3.15,.414,.141,ink);
+     board(42,2.54,-51.17,3.02,.383,'BRIDGE',ink);
+     for(const d of [-1,1]){
+       b(42+d*1.72,1.2,-52.26,1.394,2.44,.11,off);
+       b(42+d*1.14,1.18,-52.14,.104,2.34,.12,chrome)
+     }
+     Pier18R.draw((quads,col,m)=>{
+       const i=g.uv.length;
+       g.face(quads.map(([x,y,z])=>{const [X,Z]=point(x,z);return [X,y,Z]}),col);
+       material(i,m)
+     },true);
+     const foot=3.2-H;
+     b(25.49,foot-.061,-74,2.19,.121,2.138,stone,0,2);
+     b(25.49,foot+2.315,-74,2.19,.12,2.138,cream,0,3);
+     b(25.82,foot+2.219,-74,.32,.106,.781,bright);
+     b(25.64,foot+1.13,-75.068,2.278,2.31,.129,stone);
+     b(24.873,foot+1.13,-72.93,.976,2.31,.129,stone);
+     // The rubber gaiter wraps the narrow body door.
+     for(const side of [-1,1])for(let i=0;i<6;i++){
+       b(24.61+.114*i,foot+1.11,-74+side*(.88+.071*(i%2)),.115,2.26,.086,i%2?stone:ink);
+     }
+     for(const side of [-1,1]){
+       b(24.54,foot+1.12,-74+.834*side,.103,2.263,.576,cream);
+       b(24.62,foot+1,-74+.515*side,.066,1.69,.078,chrome);
+       for(const t of [-1,1])for(let i=0;i<10;i++){
+         const r=(i+.5)*pi/20;
+         b(24.62,foot+1+t*(.81+.181*Math.sin(r)),-74+side*(.333+.181*Math.cos(r)),.075,.059,.08,chrome);
+       }
+     }
+     b(24.556,foot+2.075,-74,.14,.219,1.09,cream);
+     b(24.634,foot+.015,-74,.19,.03,.835,chrome);
+     b(24.577,foot+1.992,-74,.078,.037,.675,chrome);
+     b(24.647,foot+2.104,-74,.035,.124,.389,ink);
+     board(24.675,foot+2.104,-74,.368,.107,'搭乗口',0x9b2636,0xffffff,-pi/2);
+     // Partial galley beyond the threshold. The handoff fires before the jamb.
+     b(24.485,foot+1,-74,.03,1.934,1.006,0x7b858b);
+     for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+       b(24.508,foot+.371+.578*i,-74.201+.398*j,.02,.552,.366,cream);
+       b(24.524,foot+.523+.578*i,-74.201+.398*j,.018,.078,.236,chrome)
+     }
+     b(24.524,foot+1.84,-74,.018,.064,.79,bright);
+     b(24.732,foot+.561,-74.668,.194,.757,.148,0x962737);
+     b(24.732,foot+.931,-74.668,.226,.069,.154,ink);
    }
 
    if(k===2){
@@ -548,6 +683,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        for(let i of [-1,1])b(x+i*.149,1.42,-32.54,.13,.16,.69,ink);
      }
    }
+   signs.finish();
    const chunk=g.finish(false);
    chunk.children[0].material=hallMaterial??=lightMaterial();
    room.add(chunk);room.name='OBO · '+(k+1)+'F';world.add(room);
@@ -560,10 +696,11 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    // Separate batches so the apron and the automatic tour pay no interior
    // draw cost. On stairs both rooms are present, including the landing.
    for(let k=0;k<3;k++){
-     const on=show&&(k===0?h<5.1:k===1?h>.37&&h<12.2:h>4.84);
+     const on=show&&(k===0?h<5.1:k===1?(h>.37||Math.abs(x+7.5)<38&&z> -14)&&h<12.2:h>4.84);
      if(on&&!rooms[k])rooms[k]=build(k);
      if(rooms[k])rooms[k].visible=on;
    }
+   if(carriage)carriage.visible=show&&h<9&&z> -25;
  }
- return {point,uv,walk,resolve,inside,near,alight,prompt,canTransfer,stops,update};
+ return {point,uv,walk,resolve,inside,near,alight,prompt,canTransfer,stops,update,resetTrip};
 })();

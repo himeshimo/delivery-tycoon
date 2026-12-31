@@ -1,16 +1,16 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
-const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.8.html';
-const before=process.env.BEFORE||'../../../outputs/TOKACHI-0.1.7-R/REAL-CITY-TOKACHI-0.1.7-R.html';
+const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.8-R.html';
+const before=process.env.BEFORE||'../../../outputs/TOKACHI-0.1.8/REAL-CITY-TOKACHI-0.1.8.html';
 // Indoor stops use a separate existing curbside, entrance or apron stop for cab mode.
-const chosen=[75,76,69,70,79,80,82,83,84,85,87,88,89,90,92,95,0,1,2,3];
-const exterior={90:20,92:4,95:39};
-const versions={pre:'0.1.7-R',post:'0.1.8'};
+const chosen=[75,76,77,78,96,97,98,99,100,82,83,84,90,92,93,94,55,101,102,103];
+const exterior={90:20,92:4,93:39,94:89,55:0,101:42,102:0,103:42};
+const versions={pre:'0.1.8',post:'0.1.8-R'};
 const viewport={width:1536,height:864};
 const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 (async()=>{
  assert.equal(new Set(chosen).size,20);
  const sha256={pre:fingerprint(before),post:fingerprint(out)};
- assert.equal(sha256.pre,'c1ca6cda8c83f78dc11ad83d094fc136c38b6591b6388b83c2a6b83e78d7cdda','Use the preserved 0.1.7-R HTML');
+ assert.equal(sha256.pre,'0f2d9421755b2de084b18d230c6cca79a947225d2e673524a17fb04de1a3d2c4','Use the preserved 0.1.8 HTML');
  fs.mkdirSync('views',{recursive:true});
  let b=await chromium.launch({channel:'msedge',headless:true});
  let buttons=[],errors=[],net=[],list=[];

@@ -109,7 +109,9 @@ function showAround({ here }, reach, force = false, progressive = false) {
   shown = here;
   // At altitude point the loading cone at the ground, not the lens.
   const eye = here;
+  const started=metrics.probe?performance.now():0;
   city.update(eye, here, reach, !low, force, progressive, jumped);
+  if(started)metrics.blocks=performance.now()-started;
   cartridge.land(here);
 }
 let shown = null;
@@ -134,11 +136,15 @@ function draw() {
     renderer.shadowMap.needsUpdate = true;
     fov = field;
   }
+  const setup=metrics.probe?performance.now():0;
   cartridge.around();
+  if(setup)metrics.facilities=performance.now()-setup;
   light.update(clock, world.rotation.y, update, reset);
   renderer.info.reset();
+  const submit=metrics.probe?performance.now():0;
   if (post && !low) post.render();
   else renderer.render(scene, camera);
+  if(submit)metrics.submit=performance.now()-submit;
   cartridge.overlay();
   metrics.rendered++;
 }

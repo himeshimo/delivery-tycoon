@@ -1,6 +1,15 @@
-# REAL CITY 十勝版　0.1.8 引き継ぎ
+# REAL CITY 十勝版　0.1.8-R 引き継ぎ
 
-## 0.1.8　正式受入前
+## 受入試験の改修版
+
+- 正本は [himeshimo/delivery-tycoon の dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi)。作業範囲は real-city-tokachi/ のみ。[0.1.8 の保全コミット](https://github.com/himeshimo/delivery-tycoon/commit/daec34f9871732c6cc24b9e3e4a5d6775990bbe8) と旧HTML・旧ZIPを別置きで維持。公南弥生トンネル、弥生通り・札内のアンダーパスは0.1.8で部分合格。今回の0.1.8-R全体は正式受入前。main、PR、タグ、公開設定は変更しない。
+- [操作方法](README.md)、[再現手順と検証](検証0.1.8-R.md)、[出典と公開範囲](ASSETS.md)、[残課題](BACKLOG.md)を確認。ビルドは十勝のモジュール直下から `python assemble.py final` と `python verify.py`。従来の地点番号を保ち末尾に8地点を追加。機能試験は checks18/run.py のテスト名で個別再実行できる。
+- [堤体と取付道路](land18r/README.md)は標高の元格子と表示用の地面を分離。南武の帯の分割間隔は登路近傍のみ1.2 m。[橋詰](land18/舗装.md)は Pavement18R で元の枝を置き換え、描画と接地を同じ面から取得する。新しい道路区間を加えたら静的モデル、元の道路帯、歩道、自動走行、橋上・橋下の判別をまとめて検査する。共通化は設計候補に留めた。
+- [帯広駅](station18r/README.md)の階段室、開口と歩行高さは StationWalk18R と concourse15.js で対応。駅4機と空港2機の踏段・手すりと搬送は Lift18R に共通化。改札の自動往復と「ホームへ歩く」後の歩行を別々に試す。[国内線](air18/README.md)の階別メッシュは一度作って再訪時に使う。動線を変える場合は機体側の床、壁、固定通路との継ぎ目を確認。
+- [移動試験](connect18/README.md)は搭乗口3、固定通路、機体ドアの順序が条件。展望ホールと搭乗口の旧ボタンは廃止。川崎版0.3.2-Rは別途必要で、十勝の配布物に同梱しない。単体HTMLの場合はドアで案内を表示し、移動しない。
+- 測定中は他の描画試験を重ねない。通常走行、再走、駅と空港の反復、メモリの回収試験を区別する。0.1.8 の単発停止を再現できなかった場合も解決確定としない。以下は各版の作業時点の記録。
+
+## 0.1.8　当時の記録
 
 - 等速時の7.426秒停止は未解決。配布HTMLでの測定・同一区間再走・橋詰修正前の試験を分離して確認する。
 - 正本は himeshimo/delivery-tycoon の dev/tokachi、real-city-tokachi/。[0.1.7-Rの保全コミット](https://github.com/himeshimo/delivery-tycoon/commit/3db0d8332bc3a0a8e14c59f9f1144aa4552b7e42) と旧配布物を保持。試遊提出と正式承認は別。統合・タグ・公開変更を行わない。

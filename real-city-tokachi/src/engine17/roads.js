@@ -67,12 +67,14 @@ class Ribbons {
 
 }
 const terrain = { cell:6, at: (x,z)=>ground(x,z), normal:()=>[0,1,0] };
-function strip(g,x,z,X,Z,w,y,c,tex=-1) {
+function strip(g,x,z,X,Z,w,y,c,tex=-1,source) {
+  const owners=source&&masks.get(source);
   const d=Math.hypot(X-x,Z-z);
   if(d<.005)return;
   if(g.offset){g.line(x,z,X,Z,w,y,c,tex);return}
   const parts=Math.ceil(w/7.1), width=w/parts;
-  const ribbons=new Ribbons(terrain);
+  const onRamp=typeof Levees18!=='undefined'&&Levees18.accessNear?.(x,z,X,Z);
+  const ribbons=new Ribbons(onRamp?{...terrain,cell:1.2}:terrain);
   for(let i=0;i<parts;i++){
     const s=((i+.5)*width-w/2)/d, dx=(z-Z)*s, dz=(X-x)*s;
     ribbons.add([[x+dx,z+dz],[X+dx,Z+dz]],width,[width/2,1,0,0]);
@@ -81,9 +83,92 @@ function strip(g,x,z,X,Z,w,y,c,tex=-1) {
     const at=i=>[p[3*i],y,p[3*i+2],p[3*i+1]];
     for(let i=0;i<index.length;i+=6){
       const a=index[i],b=index[i+2],u=(along[b*2+1]-along[a*2+1])/6;
-      g.face([at(a+1),at(b+1),at(b),at(a)],c,tex,u,tex>=17?1:width/6,true)
+      const quad=[at(a+1),at(b+1),at(b),at(a)];
+      if(!owners||!covered(g,quad,owners,c))g.face(quad,c,tex,u,tex>=17?1:width/6,true)
     }
   }
 }
+// Keep the Nambu strip generator as the default owner. Explicit intersection
+// triangulations take ownership of entire source edges, never a second skin.
+strip.replaced=(r,a,b)=>typeof Pavement18R!=='undefined'&&Pavement18R.suppress(r,a,b);
+// Tokachi extension. A ground intersection has exactly one owner at any
+// plan coordinate. Rank, width and way ID determine ownership once, before
+// chunking or changing LOD. Mixed-level nodes stay with the civil models.
+const masks=new WeakMap();
+const stats={nodes:0,legs:0};
+function registerJunctions(){
+ const excluded=new Set(INFRA.rows.map(row=>row[0])),nodes=new Map();
+ for(const {r:pieces} of cells.values())for(const seg of pieces){
+  const [a,b,r]=seg;if(r[1]<2)continue;
+  for(const p of [a,b]){
+   const k=pk(...p);
+   if(!(degree.get(k)>=3)||p[1]>4500)continue;
+   if(!nodes.has(k))nodes.set(k,[]);
+   nodes.get(k).push(seg)
+  }
+ }
+ for(const legs of nodes.values()){
+  if(legs.length<2||legs.some(([a,b,r])=>r[5]||excluded.has(r[0])||strip.replaced(r,a,b)||
+    Joints18.hub(...a,65)||Joints18.hub(...b,65)||Cuts18.replace(a,b,r)||dst(a,b)<.15))continue;
+  legs.sort((a,b)=>b[2][1]-a[2][1]||b[2][2]-a[2][2]||a[2][0]-b[2][0]||pk(...a[0])-pk(...b[0]));
+  stats.nodes++;
+  const owners=[];
+  for(const [a,b,r] of legs){
+   const d=dst(a,b),u=(b[0]-a[0])/d,v=(b[1]-a[1])/d;
+   if(owners.length){
+    if(!masks.has(a))masks.set(a,[]);
+    masks.get(a).push(...owners);stats.legs++
+   }
+   owners.push({x:a[0],z:a[1],u,v,d,w:r[2]/2})
+  }
+ }
+}
+// Partition only intersecting quads against a finite road rectangle. Points
+// stay on the original terrain interpolation and retain the existing datum.
+function splitMask(poly,m,out){
+ let cur=poly;
+ const {x,z,u,v,w,d}=m;
+ for(const [dx,dz,limit] of [[u,v,.12],[-u,-v,d+.12],[-v,u,w],[v,-u,w]]){
+  const pos=[],neg=[];
+  let a=cur.at(-1),h=(a[0]-x)*dx+(a[2]-z)*dz+limit;
+  for(const b of cur){
+   const k=(b[0]-x)*dx+(b[2]-z)*dz+limit;
+   if(h*k<0){
+    const t=h/(h-k),c=[mix(a[0],b[0],t),a[1],mix(a[2],b[2],t),mix(a[3],b[3],t)];
+    pos.push(c);neg.push(c)
+   }
+   if(k>=0)pos.push(b);
+   if(k<=0)neg.push(b);
+   a=b;h=k
+  }
+  if(neg.length>=3)out.push(neg);
+  if(pos.length<3)return;
+  cur=pos
+ }
+}
+function covered(g,q,owners,c){
+ let list=[q];
+ for(const m of owners){
+  if(!list.length)break;
+  const {x,z,u,v,w,d}=m;
+  const s=(q[0][0]-x)*u+(q[0][2]-z)*v,t=(q[0][2]-z)*u-(q[0][0]-x)*v;
+  if(s< -12||s>d+12||abs(t)>w+12)continue;
+  const next=[];
+  for(const poly of list)splitMask(poly,m,next);
+  list=next
+ }
+ if(list.length===1&&list[0].length===4&&list[0].every((p,i)=>q.includes(p)))return false;
+ for(const poly of list){
+  const a=poly[0];
+  for(let i=2;i<poly.length;i++){
+   const b=poly[i-1],d=poly[i];
+   if(abs((b[0]-a[0])*(d[2]-a[2])-(b[2]-a[2])*(d[0]-a[0]))>1e-6)
+    g.face([a,b,d],c,0,1,1,true)
+  }
+ }
+ return true
+}
+strip.junctions=registerJunctions;
+strip.stats=stats;
 return strip;
 })();

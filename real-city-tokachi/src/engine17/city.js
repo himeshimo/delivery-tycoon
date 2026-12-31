@@ -120,7 +120,9 @@ class City17 {
     const until=start+(fast?2.6:S.drive&&S.run||abs(S.v)>.2?1.6:3.45);
     // Kawasaki native032r/performance.py: cap new far tile uploads at
     // two during travel. Never delay near replacements or forced refresh.
-    let farBudget=2;
+    // Limit GPU admissions independently from time-sliced CPU generation.
+    // The current/nearest tile and synchronous photographic captures bypass it.
+    let farBudget=2,uploads=0;
     this.stats.slices++;
     while(n--&&this.jobs.length){
       const job=this.jobs[0],{k,c,lod}=job;
@@ -128,6 +130,9 @@ class City17 {
       if(!sync&&lod===2&&!this.tiles.has(k)&&farBudget--<=0)break;
       const id=k*3+lod,cached=recent16.get(id);
       const immediate=sync||(!this.tiles.has(k)&&job.dist<160);
+      if(!immediate&&!cached&&uploads>=(fast?3:2)){
+        this.stats.uploadYields=(this.stats.uploadYields||0)+1;break
+      }
       if(!immediate&&performance.now()>=until)break;
       let mesh;
       if(cached){
@@ -137,6 +142,7 @@ class City17 {
         mesh=this.#advance(job,immediate?Infinity:until);
         if(!mesh){this.stats.yields++;return}
       }else mesh=this.map.build(c,lod);
+      if(!cached)uploads++;
       this.jobs.shift();
       if(this.tiles.has(k))this.map.park(k,this.tiles.get(k));
       this.tiles.set(k,{mesh,lod,name:k});this.world.add(mesh);dirty=true;

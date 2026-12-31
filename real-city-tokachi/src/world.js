@@ -152,6 +152,7 @@ function tree(g,x,z,h=6,lod=0,conifer=false){
  }
 }
 function road(g,a,b,r,lod){
+ if(!r[1]&&typeof Levees18!=='undefined'&&Levees18.crownPath?.(r[0]))return;
  if(r[1]===1&&typeof clipStoreRoad12==='function'&&clipStoreRoad12(g,a,b,r,lod))return;
  if(r[0]===327016567||r[0]===327364008)return; // covered by the descending deck at the north entrance
  let [id,k,w,n,one,bridge,ref]=r,[x,z]=a,[X,Z]=b,d=dst(a,b);if(d<.05)return;
@@ -161,10 +162,10 @@ function road(g,a,b,r,lod){
  if(!k){if(lod<2)relief17r.path(g,L,x,z,d,w,id?0xbbbbaf:0xb09e7a);return}
  if(k===1&&lod<2&&(z< -1440||x>1540&&x<2950&&z<1350))
   relief17r.verge(g,L,d,w,.077,0x938b7d);
- let c=k===1?0x86898e:main?0x626972:0x777b80;
+ let c=k===1?0x86898e:main?0x676e76:0x777b80;
  const central14=abs(x-192)<489&&z> -565&&z<464;
  if(lod<2&&!bridge&&k>=2)pave17(g,...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1);
- pave17(g,x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1);
+ pave17(g,x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1,a);
  if(lod<2){
   if(!junc(a))g.disc(x,z,.076,half,c,10);
   if(!junc(b))g.disc(X,Z,.076,half,c,10)

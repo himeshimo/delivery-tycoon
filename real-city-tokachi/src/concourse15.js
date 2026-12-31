@@ -24,8 +24,10 @@ function stationDeck15(g,S,p,v){
   });
   return edge
  }
+ const deck=[];
+ const floor=q=>{deck.push(q);g.poly(q,9.4,0xaaa69e)};
  for(const [i,j] of [[-80,15.9],[29.96,44.34],[59.97,161]]){
-  g.poly(clip(clip(p,i,1),j,-1),9.4,0xaaa69e)
+  floor(clip(clip(p,i,1),j,-1))
  }
  // Straight portions of the mapped sides bordering the openings.
  const low=v<17?.001524:.00336*-1,high=v<17?-.00342:.000289;
@@ -33,10 +35,11 @@ function stationDeck15(g,S,p,v){
  for(const [a,b,d] of [[15.9,29.96,1.34],[44.34,59.97,1.57]]){
   for(const side of [-1,1]){
    const far=side<0?lower:upper,h=v+side*d;
-   g.poly([S.point(a,h),S.point(b,h),S.point(b,far(b)+side*.014),S.point(a,far(a)+side*.014)],9.4,0xaaa69e);
+   floor([S.point(a,h),S.point(b,h),S.point(b,far(b)+side*.014),S.point(a,far(a)+side*.014)]);
    S.box((a+b)/2,8.68,h+side*.04,b-a,1.419,.08,0x9c9a93,11)
   }
  }
+ StationWalk18R.deck(v,p,deck);
 }
 // Station-only bounce and strip-light pool. No global lights or extra render pass.
 (function(){
@@ -282,6 +285,23 @@ const icon = (g, x, y, s, bus) => {
  }else if(k==='L'||k==='R'){
   arrow(g,k==='L'?52:460,64,67,k==='L');icon(g,k==='L'?108:309,22,83,false);
   text('の り ば',k==='L'?342:154,47,51);text('Tickets & Trains',k==='L'?342:154,96,29)
+ }else if(k==='stairs12'||k==='stairs34'||k==='return'){
+  const back=k==='return',n=k==='stairs12',fg=back?'#21272e':'#fcfcf9',bg=back?'#f9cf44':'#263549';
+  rect(0,0,512,128,bg);
+  // Screen-printed stair symbol, with a yellow/black exit version on the return.
+  rect(13,12,102,102,fg);rect(17,16,94,94,bg);
+  g.save();g.strokeStyle=fg;g.lineWidth=6;g.lineCap='square';
+  g.beginPath();g.moveTo(28,97);for(let i=0;i<4;i++){g.lineTo(45+i*18,97-i*15);g.lineTo(45+i*18,82-i*15)}
+  g.stroke();g.restore();dir(51,45,back?3.927:.785,33,fg);
+  if(back){
+   text('改 札 口',251,46,52,fg,224);text('Ticket gates',249,91,27,fg,203);
+   rect(376,18,1,91,'#88773d');dir(443,63,Math.PI,58,fg);
+  }else{
+   text('のりば',200,53,35,fg,128);text('Tracks',196,91,23,fg,125);
+   text(n?'1・2':'3・4',387,61,82,fg,211);
+   rect(0,121,512,7,'#88b75e');
+  }
+  for(const y of [8,118])for(const x of [9,501]){rect(x,y,5,5,'#777e88');rect(x,y,4,2,'#dededf')}
  }else if(k==='climb'||k==='noEntry'){
   rect(0,0,512,128,'#202423');rect(0,114,512,14,'#a7cc46');
   if(k==='climb')dir(61,57,0,58,pale);
@@ -342,7 +362,7 @@ function concourse15(g,S){
  const floor=(x,z,w,d)=>box(x,.123,z,w,.12,d,paver,x===Q?-1:12);
  floor(Q,V,58.22,22.94);
  prism(8.12,66.28,12.93,21.57,5.19,7.47,0xb4ada4);
- prism(30,44.3,5.83,28.66,5.22,7.47,0xbcb7ad);
+ prism(31.42,44.3,5.83,28.66,5.22,7.47,0xbcb7ad);
  function tactile(x,z,w,d){
   const walk=w>60||x===Q;
   box(x,.195,z,w,.022,d,walk?0x7d7975:0x938881);
@@ -448,7 +468,30 @@ function concourse15(g,S){
    const E=local(g,...S.point(40.32,v+side*.765),axis+pi/2);
    E.box(0,2.837,0,1.382,.393,.134,slate);
    E.sign(0,2.837,.072,1.328,.35,side<0?'@obi15climb':'@obi15noEntry',coal);
-   for(const t of [-1,1])E.box(.516*t,3.607,0,.032,1.166,.031,0x747876)
+   for(const t of [-1,1]){
+    E.box(.516*t,3.607,0,.032,1.166,.031,0x747876);
+    E.box(.516*t,3.051,0,.087,.055,.083,0x565961);
+    E.box(0,2.837+.184*t,.067,1.36,.016,.008,t>0?0xabb0ad:0x373c41);
+   }
+  }
+  // Suspend the stair sign inside the paid hall only. No panels over the gates.
+  const stairs=local(g,...S.point(34.1,v),axis-pi/2);
+  stairs.box(0,3.381,0,2.02,.521,.123,slate);
+  stairs.sign(0,3.381,.066,1.962,.472,n?'@obi15stairs12':'@obi15stairs34',slate);
+  for(const t of [-1,1]){
+   stairs.box(.725*t,3.912,0,.035,.547,.033,metal);
+   stairs.box(.725*t,4.153,0,.132,.056,.112,slate);
+  }
+  const back=local(g,...S.point(31.355,v),axis+pi/2);
+  back.box(0,4.708,0,2.276,.583,.107,shell);
+  back.sign(0,4.708,.059,2.217,.526,'@obi15return',0xf9cf44);
+  // Bright non-slip warning tiles before the stair edge and before each comb.
+  for(const [u,h,w] of [[35.04,.209,2.48],[39.56,.209,2.88],[15.34,9.419,2.48],[60.58,9.419,2.89]]){
+   box(u,h,v,.325,.022,w,0xcab455);
+   for(let d=-w*.5;d<w*.5;d+=.302){
+    box(u,h+.013,v+d,.319,.004,.011,0x917b42);
+    for(let i=-2;i<=2;i++)box(u+i*.059,h+.015,v+d+.14,.026,.012,.195,0xe5d174);
+   }
   }
   for(let i=0;i<5;i++){
    const x=44.9+3.56*i,at=v+j*1.687;
@@ -497,51 +540,19 @@ function concourse15(g,S){
  East16.structure(g,S);
 }
 
-// Adapted from Himeyama/nambu-simulator app/escalators.js. Preserve the end
-// transitions and nominal angle. Emit static risers on the sampled profile.
+// The animated pairs themselves belong to Hall16. The surrounds and stairs
+// use the static station batch; collision uses this exact same step table.
 function escalators15(g,S,v){
- const y0=.193,y1=9.4,long=19.9,SLOPE=Math.PI/6;
-   const rise = y1 - y0, slant = rise / Math.tan(SLOPE), spare = Math.max(2.6, long - slant), w0 = spare * 0.53, w1 = w0 + slant, C0 = Math.min(1, w0 - 0.6), C1 = long - Math.min(0.92, long - w1 - 0.55); // w0〜w1 が斜めの線、C0・C1 がくし板の先
-  const tilt = Math.tan(SLOPE), bend = [1.1, 1.5].map((r, i) => Math.min(r * Math.tan(SLOPE / 2), (i ? C1 - w1 : w0 - C0) - 0.02));
-  /** 踏段の面の高さ。両端は水平で、丸くつながる。 */
-  const level = (d) => {
-    if (d <= w0 - bend[0]) return y0;
-    if (d >= w1 + bend[1]) return y1;
-    if (d < w0 + bend[0]) { const u = d - (w0 - bend[0]); return y0 + (tilt * u * u) / (4 * bend[0]); }
-    if (d > w1 - bend[1]) { const u = w1 + bend[1] - d; return y1 - (tilt * u * u) / (4 * bend[1]); }
-    return y0 + (d - w0) * tilt;
-  };
-
- const black=0x191a1b,steel=0xb8bcbf,glass=0x879c9e,gold=0xe6b945;
+ const black=0x191a1b,steel=0xb8bcbf,glass=0x879c9e,y0=.193,y1=9.4;
  const pt=(x,y,z)=>{const [X,Z]=S.point(x,z);return [X,y,Z]};
  const strip=(x,y,X,Y,a,b,col)=>g.face([pt(x,y,a),pt(x,y,b),pt(X,Y,b),pt(X,Y,a)],col);
  const sheet=(x,y,X,Y,z,d,h,col)=>g.face([pt(x,y+d,z),pt(X,Y+d,z),pt(X,Y+h,z),pt(x,y+h,z)],col);
  function rail(x,y,X,Y,z,h){
-  sheet(x,y,X,Y,z,h,h+.061,black);
-  strip(x,y+h+.061,X,Y+h+.061,z-.041,z+.041,black)
- }
- for(const s of [-1,1]){
-  const z=v+s*.765;
-  const n=Math.ceil((C1-C0)/.351);
-  for(let i=-1;i<=n;i++){
-   const a=i===-1?0:C0+(C1-C0)*i/n,b=i===n?long:C0+(C1-C0)*(i+1)/n;
-   const x=40.1+a,X=40.1+b,y=level(a),Y=level(b);
-   strip(x,y,X,y,z-.538,z+.538,i<0||i===n?steel:0x373b3c);
-   strip(X,y,X,Y,z-.538,z+.538,black);
-   strip(x,y+.004,x+.024,y+.004,z-.537,z+.537,gold)
-  }
-  for(const j of [-1,1]){
-   const d=z+j*.605;
-   const samples=[.54,w0-bend[0],w0,w0+bend[0],w1-bend[1],w1,w1+bend[1],long-.47];
-   for(let i=1;i<samples.length;i++){
-    const a=samples[i-1],b=samples[i],x=40.1+a,X=40.1+b,y=level(a),Y=level(b);
-    sheet(x,y,X,Y,d,-.43,.207,steel);
-    sheet(x,y,X,Y,d,.207,.921,glass);
-    strip(x,y+.207,X,Y+.207,d-.083,d+.083,steel);
-    rail(x,y,X,Y,d,.928);
-    if(i===1||i===samples.length-1)S.box(i===1?x:X,y+.48,d,.128,.996,.097,black)
-   }
-  }
+  sheet(x,y,X,Y,z,h,h+.061,0x33383a);
+  strip(x,y+h+.061,X,Y+h+.061,z-.041,z+.041,0x666764);
+  const inside=Math.sign(v-z);
+  sheet(x,y,X,Y,z+inside*.034,h-.029,h+.009,0xadb5bc);
+  sheet(x,y,X,Y,z+inside*.026,h-.049,h-.031,0xf8e9c0)
  }
  for(const s of [-1,1]){
   const z=v+s*1.62;
@@ -556,13 +567,10 @@ function escalators15(g,S,v){
    S.box(x,10.37,v,.209,.073,2*Math.abs(at-v),black)
   }
  }
- let u=34.48;
- for(let i=0;i<54;i++){
-  const d=i===26?1.991:.313,y=y0+(y1-y0)*i/54,Y=y0+(y1-y0)*(i+1)/54;
+ for(const [u,b,y,Y] of StationWalk18R.steps){
   strip(u,y,u,Y,v-1.34,v+1.34,0x75726b);
-  strip(u,Y,u-d,Y,v-1.34,v+1.34,0xbdbcb7);
+  strip(u,Y,b,Y,v-1.34,v+1.34,0xbdbcb7);
   strip(u,Y+.003,u-.052,Y+.003,v-1.34,v+1.34,0x323638);
-  u-=d
  }
  for(const s of [-1,1]){
   const z=v+s*1.348;

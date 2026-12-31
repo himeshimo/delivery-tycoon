@@ -203,7 +203,7 @@ const Routes18=(()=>{
    F.box((side+end)*.5,y,0,end-side+.72,.109,.12,0xbabdb8)
   }
   F.box(left,6.2,.15,width+.09,1.88,.155,0xc7cfcb);
-  F.sign(left,6.2,.24,width,1.8,text,express?0x196446:0x205087)
+  F.sign(left,6.2,.24,width,1.8,(express?'@bridge16:exp:':'@bridge16:road:')+text,express?0x196446:0x205087)
  }
  const signs=new Map();
  for(const [id,x,z,d,text,exp] of D.signs){

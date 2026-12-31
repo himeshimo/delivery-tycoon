@@ -7,12 +7,12 @@ import sys
 
 final = '--drive' in sys.argv
 inspect = '--first-km' in sys.argv
-html = 'REAL-CITY-TOKACHI-0.1.8.html'
-jobs = [['node','checks18/drive.cjs',html,str(r),'evidence/'+f+'18.json'] for r,f in [(1,'normal'),(16,'fast')]] if final else [['node','checks18/segment.cjs','evidence/repeat18.json']]
+html = 'REAL-CITY-TOKACHI-0.1.8-R.html'
+jobs = [['node','checks18/drive.cjs',html,str(r),'evidence/'+f+'18r.json'] for r,f in [(1,'normal'),(16,'fast')]] if final else [['node','checks18/segment.cjs','evidence/repeat18r.json']]
 cmd=['nvidia-smi','--query-gpu=utilization.gpu,utilization.memory,memory.used',
      '--format=csv,noheader,nounits','--loop-ms=1000']
 if inspect:
-    jobs=[['node','checks18/segment.cjs','evidence/firstkm18.json','720']]
+    jobs=[['node','checks18/segment.cjs','evidence/firstkm18r.json','720']]
 with subprocess.Popen(cmd,stdout=subprocess.PIPE,text=True) as monitor:
     def sample():
         return list(map(int,next(csv.reader([monitor.stdout.readline()]))))
@@ -32,5 +32,5 @@ with subprocess.Popen(cmd,stdout=subprocess.PIPE,text=True) as monitor:
         monitor.terminate()
 report={'unit':['gpu utilization %','memory utilization %','VRAM MiB'],
         'periodSeconds':1,'before':before,'includingBoot':during if final else during[0],'after':after}
-Path('evidence/firstload18.json' if inspect else 'evidence/load18.json' if final else 'evidence/gpu18.json').write_bytes((json.dumps(report,indent=1)+'\n').encode())
+Path('evidence/firstload18r.json' if inspect else 'evidence/load18r.json' if final else 'evidence/gpu18r.json').write_bytes((json.dumps(report,indent=1)+'\n').encode())
 print('after',after)

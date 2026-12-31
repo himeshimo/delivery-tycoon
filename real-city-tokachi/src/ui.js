@@ -75,7 +75,7 @@ function mapMove(e,id,at){
 function moveToRoad17(p){
  $('atlas').close();freeMoved=true;S.area=nearArea(...p);S.drive=S.run=false;S.v=0;S.look=0;
  let d=S.air?max(50,min(320,S.h)):0;S.yaw=S.air?-pi/2:p[2];S.pitch=S.air?-pi/4:.025;
- S.x=p[0];S.z=p[1]+d;S.h=S.air?d:1.92;refresh(true,true)
+ Air18.resetTrip();S.x=p[0];S.z=p[1]+d;S.h=S.air?d:1.92;refresh(true,true)
 }
 function paintMap(el,cx,cz,scale){
  const p=el.getContext('2d'),w=el.width,h=el.height;
@@ -137,11 +137,13 @@ function hud(force=false){
  if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
   mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
  }
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.8</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.8-R</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
+  if(S.air||S.drive)Air18.resetTrip();
   const lastX=S.x,lastZ=S.z;
+  Lift18R.tick(dt);
   if(Hall16.active)Hall16.step(dt);
   else if(S.drive&&S.run){
    S.s=min(pathLength,S.s+dt*S.rate*speedAt(S.s)/3.6);setTourPose();
@@ -156,7 +158,7 @@ function advanceTokachi17(dt){
     S.x=clamp(S.x,-6900,5350);S.z=clamp(S.z,-3600,22500);dirty=freeMoved=true
    }
   }
-  if(!S.drive&&!S.air&&S.z>20650)Air18.resolve(lastX,lastZ);
+  if(!S.drive&&!S.air&&S.z>20650)Air18.resolve(lastX,lastZ,dt);
   Hall16.tick(dt,lastX,lastZ);
   Mobility17.tick(dt);
  }
@@ -233,7 +235,7 @@ function controls(){
     S.z=clamp(S.z+scale*(-dx*cos(S.yaw)+dy*sin(S.yaw)),-3600,22500);
     S.v=0;freeMoved=true
    }
-   Hall16.pan(oldX,oldZ);
+   Air18.resetTrip();Hall16.pan(oldX,oldZ);
    if(!S.air&&!S.drive&&S.z>20650)Air18.resolve(oldX,oldZ);
   }else if(S.drive){
    S.look=clamp(S.look+dx*(S.air?-.004:.004),-pi,pi);

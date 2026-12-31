@@ -32,7 +32,14 @@ for name, ranges in checks.items():
     lines = raw.decode('utf8').splitlines()
     target = junction if name == 'lamps.js' else motion
     for start, end in ranges:
-        block = '\n'.join(lines[start-1:end]).replace('export ', '')
+        # 0.1.8 retained the original lines and inserted one local check
+        # in each of two ranges. Verify both insertions in place as well.
+        piece = lines[start-1:end]
+        if (name, start, end) == ('cars.js', 34, 79):
+            piece.insert(59-start, "        lane.cutId = typeof Cuts18!=='undefined'?Cuts18.trafficWay(edges[id][6]):undefined;")
+        if (name, start, end) == ('people.js', 190, 220):
+            piece.insert(203-start, "          if(typeof Cuts18!=='undefined'&&Cuts18.footway(px,pz))continue;")
+        block = '\n'.join(piece).replace('export ', '')
         if block not in target:
             raise ValueError((name, start, end))
 print('PASS')

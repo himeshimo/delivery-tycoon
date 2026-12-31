@@ -52,27 +52,47 @@ for(const [overview,title,subtitle,span,u,v,h,U,V,H] of [
 }
 stops.push(...terrainStops17R());
 stops.push(...Levees18.stops(),...Seiryu18.stops(),...Cuts18.stops(),...Routes18.stops(),...Air18.stops());
+// Append acceptance viewpoints. Keep all 96 prior bookmark indices stable.
+for(const [i,id] of [177181946,1371940175,463809468,1371944229].entries()){
+ const [x,z,y,w,r,a,name]=Joints18.nodes[i],path=unpack(OSM.roads.find(o=>o[0]===id)[7]);
+ const [p,q]=path.at(-1);
+ const [u,v]=path.slice().reverse().find(([X,Z])=>hypot(X-x,Z-z)>30);
+ const ratio=clamp(24/hypot(u-p,v-q),0,1);
+ stops.push([name,'BRIDGE · JUNCTION',[x-cos(a)*56,82,z-sin(a)*56,x,1,z],
+  [mix(p,u,ratio),1.66,mix(q,v,ratio),p,1.66,q]])
+}
+{
+ const [x,z]=Seiryu18.point(-27,8.5),[X,Z]=Seiryu18.point(-62,8.5);
+ stops.push(['清柳大橋・方向案内','SEIRYU · WESTBOUND',stops[79][2],[x,1.67,z,X,6.07,Z]]);
+ const a=.553889;
+ for(const [name,u,v,h,b,k] of [['改札内・階段下',37.2,10.1,1.8,a+pi,.18],['上りエスカレーター',37.2,9.335,1.8,a,.11],['ホームから改札へ',60.7,10.865,11.01,a+pi,-.33]]){
+  const x=149.01+cos(a)*u-sin(a)*v,z=188.42+sin(a)*u+cos(a)*v;
+  stops.push(['帯広駅 '+name,'OBIHIRO · PLATFORM',stops[57][2],[x,h,z,x+cos(b)*8,h+8*Math.tan(k),z+sin(b)*8]])
+ }
+}
 const overviewCount12=stops.length;
 let dirty=true,low=false,fullRender=true;
 function base(){
  let g=new Batch();
- terrain();Levees18.install();Joints18.install();
+ terrain();Levees18.install();Joints18.install();pave17.junctions();
  for(let [s,txt] of [[15515,'←  帯広空港   109'],[17955,'↑  とかち帯広空港'],[21160,'↑  空港   AIRPORT'],[24455,'↑  帯広空港   OBO']]){
   let [x,z]=sampleRoute(s),[X,Z]=sampleRoute(s+2);
   let F=local(g,x,z,atan2(Z-z,X-x)+pi/2);
   F.box(-5.4,3.6,0,.25,7.2,.25,metal);
   F.box(-3.75,6.25,0,5.91,1.67,.23,0x375673);
-  F.sign(-3.75,6.25,.13,5.82,1.6,txt,0x185492)
+  F.sign(-3.75,6.25,.13,5.82,1.6,"@bridge16:road:"+txt,0x185492)
  }
  world.add(g.finish(false))
 }
 let state={area:0,air:false,cab:false,x:0,z:0,h:0,yaw:0,pitch:0,drive:false,run:false,s:0,v:0,rate:4,look:0,tilt:0,slide:0,forward:0};
 const S=state;
 function pose(x,y,z,X,Y,Z){
+ Seiryu18.reset();
  Object.assign(S,{x,z,h:y,yaw:atan2(Z-z,X-x),pitch:atan2(Y-y,hypot(X-x,Z-z)),look:0,v:0});
  dirty=true
 }
 function jump(area,air=S.air,progressive=false){
+ Air18.resetTrip?.();
  Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);if(!S.air&&Air18.inside())S.cab=false;refresh(true,progressive)
 }
 function focus(){

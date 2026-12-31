@@ -188,6 +188,8 @@ class Walker {
   constructor(world, keys, ground, wet, turnstiles) {
     Object.assign(this,{world,keys,ground,wet,turnstiles});
     this.solid = new Solid(world, () => false);
+    // Air18 has its own local floor model and uses the same treads in resolve().
+    this.escalators={under:at=>at.z<1000&&typeof Lift18R!=='undefined'?Lift18R.under(at):null};
     this.at = new THREE.Vector3(); // 足元
     this.velocity = new THREE.Vector3();
     this.body = new THREE.Vector3();
@@ -268,7 +270,7 @@ class Walker {
     }
 
 
-    const carry = null; // Tokachi does not have moving escalator colliders.
+    const carry = this.grounded && !this.riding ? this.escalators.under(at) : null; // エスカレーターが運ぶ速さ
     const speed = Math.hypot(velocity.x + (carry?.x ?? 0), velocity.z + (carry?.z ?? 0)), fast = Math.max(speed, Math.abs(velocity.y)), parts = clamp(Math.ceil((fast * dt) / 0.12), 1, 40), t = dt / parts;
     for (let i = 0; i < parts; i++) {
       const [x, z] = [at.x, at.z];
@@ -290,7 +292,7 @@ class Walker {
       if (y <= floor) { y = floor; velocity.y = 0; this.grounded = true; }
       at.y = y;
     }
-    const foot = at.y;
+    const foot = (this.grounded && !this.riding && this.escalators.under(at)?.y) || at.y;
     if (!this.grounded) this.shown = at.y;
     else this.shown = Math.abs(this.shown - foot) > 1 ? foot : lerp(this.shown, foot, 1 - Math.exp(-dt * 16));
 
@@ -1003,6 +1005,7 @@ function projectWalls(x,z) {
     const F=local(null,cx,cz,a);
     ring([[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>F.point(u*w/2,v*d/2)),h);
   }
+  if(typeof StationWalk18R!=='undefined')StationWalk18R.walls(p,x,z);
   if(typeof Cuts18!=='undefined')Cuts18.walls(p,x,z);
   if(typeof Seiryu18!=='undefined')Seiryu18.walls(p,x,z);
   for(const item of [...obstacles.children]){obstacles.remove(item);item.geometry.dispose()}
@@ -1040,11 +1043,16 @@ function eyeOffset(){return current()?offset:0}
 function move(dt){
   const w=activeWalker();
   const input=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k));
-  if(!input&&!S.v&&(!current()||w.grounded&&Math.abs(offset)<.001))return false;
+  const nearStation=!S.cab&&S.z>120&&S.z<337&&Math.abs(S.x-174)<154&&typeof StationWalk18R!=='undefined';
+  const riding=nearStation&&current()&&w.escalators.under(w.at);
+  const settling=nearStation&&current()&&Math.abs(w.at.y-w.shown)>.001;
+  if(!input&&!S.v&&!riding&&!settling&&(!current()||w.grounded&&Math.abs(offset)<.001))return false;
+  if(typeof Seiryu18!=='undefined')Seiryu18.follow(S.x,S.z);
   const yaw=Math.PI/2-S.yaw;
   projectWalls(S.x,S.z);
   if(!current()||previous.v!==S.v){
-    w.place(S.x,surface(S.x,S.z),S.z,yaw);
+    const floor=nearStation?Math.max(0,S.h-1.61):0;
+    w.place(S.x,surface(S.x,S.z)+floor,S.z,yaw);
     w.riding=S.cab;
     w.pace=S.v;
     w.velocity.set(Math.sin(yaw)*S.v,0,Math.cos(yaw)*S.v);
@@ -1064,6 +1072,11 @@ function move(dt){
   S.v=S.cab?w.pace:Math.hypot(w.velocity.x,w.velocity.z);
   if(Math.abs(S.v)<.012&&!input){S.v=w.pace=0;w.velocity.x=w.velocity.z=0}
   offset=w.shown-surface(S.x,S.z);
+  // Preserve the actual selected storey through a mouse pan, a stop and a
+  // return from the gate demonstration. Leave the city camera alone elsewhere.
+  if(nearStation&&(offset>.82||StationWalk18R.inside(S.x,S.z))){
+    S.h=1.61+offset;offset=0;
+  }
   previous={x:S.x,z:S.z,h:S.h,cab:S.cab,v:S.v};
   return true;
 }

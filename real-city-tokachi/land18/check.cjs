@@ -8,10 +8,11 @@ const source=[
  'const {floor,round,max,min,atan2,hypot,abs,sin,cos,PI:pi,sqrt}=Math,clamp=(x,a,b)=>max(a,min(x,b)),mix=(x,y,t)=>x+(y-x)*t,dst=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]);',
  src('relief17r/data'),src('relief17r/main'),src('terrain').split('const landscapes')[0],
  src('world').split('const roofs=')[0],src('world').slice(src('world').indexOf('function overRoad'),src('world').indexOf('function landscape(')),
- src('land18/banks'),src('land18/joints'),src('cuts18/main'),src('routes18/data'),src('routes18/main'),
+ src('land18/banks'),src('land18/joints'),src('land18/pavement'),src('cuts18/main'),src('routes18/data'),src('routes18/main'),
  src('rail011'),src('land18/seiryu'),src('bridges15')
 ];
 function test(){
+ Pavement18R.init();
  const fmt=x=>+x.toFixed(3),stats=a=>{
   assert(a.length&&a.every(Number.isFinite));
   a.sort((x,y)=>x-y);return [a[0],a[floor(a.length/2)],a.at(-1)].map(fmt)
@@ -64,6 +65,24 @@ function test(){
    }
   }
   assert(min(...clearance)>4.5);
+  // Enter from the river road, turn to face parallel with the bridge,
+  // then repeat on the deck while looking directly across its parapet.
+  for(const d of [1,-1]){
+   b.reset();
+   for(let m=20;m>=0;m--){
+    const k=(d*m-v)/(V-v);
+    S.x=mix(p[0],q[0],k);S.z=mix(p[1],q[1],k);
+    b.follow(S.x,S.z);
+    S.yaw=b.angle;
+    assert(abs(roadElevation(S.x,S.z)-ground(S.x,S.z))<.1)
+   }
+   b.reset();
+   S.yaw=b.angle;
+   [S.x,S.z]=b.point(s,7*d);b.follow(S.x,S.z);
+   S.yaw=b.angle+pi/2;
+   assert(abs(roadElevation(S.x,S.z)-b.grade(s))<.01);
+   b.reset()
+  }
   lower.push({way:r[0],station:fmt(s),surfaceDelta:fmt(b.grade(s)-h),aboveGround:fmt(h-ground(x,z)),soffit:fmt(b.grade(s)-2.59-h),minimum:fmt(min(...clearance)),samples:clearance.length})
  }
  const deck=[],guards=[],seams=[];

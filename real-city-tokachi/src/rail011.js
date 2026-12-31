@@ -49,6 +49,12 @@ const structure011=(()=>{
     return u*4
   }
   function surface(r,x,z){
+    // Keep the longitudinal profile independent of ground across the road.
+    // Surface clips in Cuts18 are handled before this ordinary span path.
+    if(r.k>=2&&typeof Joints18!=='undefined'&&Joints18.hub(x,z,120)){
+      const s=clamp(projection(r,x,z),0,r.len);
+      x=r.x+s*r.dx;z=r.z+s*r.dz
+    }
     const y=designHeight(r,x,z);
     return typeof Joints18==='undefined'?y:Joints18.fit(x,z,y,r.k,r.id)
   }
@@ -122,7 +128,7 @@ const structure011=(()=>{
       let raised=false,lo=where(R,start+.0001),hi=where(R,end-.0001);
       for(let i=lo;i<=hi;i+=4)if(s[i+1]||s[i+5]||s[i+3])raised=true;
       if(!raised&&(typeof Joints18==='undefined'||k<2||!(Joints18.hub(x,z,52)||Joints18.hub(X,Z,52))))return false;
-      const asphalt=k>=3?0x666d75:ped?0xbbbcb6:k===1?0x86898e:0x777b80;
+      const asphalt=k>=3?0x676e76:ped?0xbbbcb6:k===1?0x86898e:0x777b80;
       const step=lod>1?12:5;
       const deckSpan=(u,v,t)=>{
         if(v-u<.002)return;
@@ -166,7 +172,10 @@ const structure011=(()=>{
         deckSpan(max(0,s[i]*.01-start),min(d,s[j+4]*.01-start),t);
         i=j+4;
       }
-      L.line(-.1,0,d+.1,0,w,ped?.073:.082,asphalt,lod||ped?-1:0);
+      if(!ped&&k>=3){
+        const count=max(1,Math.ceil(d/(lod>1?6:2.3)));
+        for(let i=0;i<count;i++)g.line(...L.point(d*i/count,0),...L.point(d*(i+1)/count,0),w,.082,asphalt,16+clamp(n||1,1,6))
+      }else L.line(0,0,d,0,w,ped?.073:.082,asphalt,lod||ped?-1:0);
       if(lod<2&&!ped){
         if((k>=3||s[lo+3])&&!(typeof Joints18!=="undefined"&&Joints18.hub((x+X)*.5,(z+Z)*.5))) for(let side of [-1,1])L.line(0,side*(half-.23),d,side*(half-.23),.14,.105,ivory);
         if(k>=3)for(let j=1;j<n;j++){
@@ -426,6 +435,7 @@ const structure011=(()=>{
 })();
 function rail011(g,a,b,e,id,lod){return structure011.rail(g,a,b,e,id,lod)}
 function bridge011(g,a,b,r,lod){
+  if(typeof pave17!=='undefined'&&pave17.replaced(r,a,b))return true;
   if(typeof Cuts18!=='undefined'&&Cuts18.replace(a,b,r))return true;
   if(typeof Seiryu18!=='undefined'&&Seiryu18.ids.has(r[0]))return true;
   // The two full-span models share a single cross-section between carriageways.
@@ -443,6 +453,9 @@ function roadElevation(x,z,id){
   if(z< -290&&typeof bridges15!=='undefined'){
     const h=bridges15.elevation(x,z,id);
     if(h!==undefined)return h
+  }
+  if(typeof Pavement18R!=='undefined'){
+    const y=Pavement18R.height(x,z,id);if(y!==undefined)return y
   }
   return structure011.roadH(x,z,id)
 }

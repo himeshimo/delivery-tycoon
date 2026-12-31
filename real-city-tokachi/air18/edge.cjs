@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
-const {lobby,gate,deck}=require('./check.cjs');
+const {lobby,gate,deck,tunnel}=require('./check.cjs');
 (async()=>{
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio']});
  try{
@@ -20,7 +20,7 @@ const {lobby,gate,deck}=require('./check.cjs');
        jump(id,false);draw();
        return [Air18.prompt(),Air18.canTransfer(),world.children.filter(m=>m.name.startsWith('OBO · ')&&m.visible).length]
      },id);
-     assert.equal(data[1],i>=4);assert(data[2]&&data[0]);
+     assert.equal(data[1],false);assert(data[2]&&data[0]);
      if(out)await p.locator('#world').screenshot({path:path.join(out,'hall'+i+'.jpg'),quality:93});
      console.log(i,...data)
    }
@@ -49,9 +49,29 @@ const {lobby,gate,deck}=require('./check.cjs');
        const back=go([...lobby,...target].reverse());
        roundTrips.push({steps,back,place,canTransfer,height,returned:!Air18.inside()&&Math.abs(S.h-1.81)<.01});
      }
-     return roundTrips
+     jump(first,false);draw();
+     go([...lobby.slice(0,-2),[-15,-2.65],[-11.61,-2.65]]);
+     const rides=[];
+     function hold(up){
+       const phase=Lift18R.phase,belt=Lift18R.belt,y0=S.h;
+       let elapsed=0,delta=0,step=false,movingBelt=false;
+       for(;elapsed<32;elapsed+=.05){
+         const h=S.h;
+         advanceTokachi17(.05);
+         delta=Math.max(delta,Math.abs(S.h-h));
+         step||=phase!==Lift18R.phase;movingBelt||=belt!==Lift18R.belt;
+         if(up?Air18.uv()[0]>=-2:Air18.uv()[0]<=-13)break
+       }
+       rides.push({up,y0,y1:S.h,seconds:elapsed,maxDelta:delta,step,belt:movingBelt,uv:Air18.uv()});
+       if(Math.abs(S.h-(up?6.29:1.81))>.06||elapsed>=32||delta>.15)throw Error(JSON.stringify(rides));
+     }
+     hold(true);
+     go([[0,-2.65],[0,-1.55],[-3.44,-1.55]]);
+     hold(false);
+     return {roundTrips,rides}
    },{lobby,gate,deck,first:shots[0]});
-   assert(trips.every(t=>t.returned&&t.canTransfer));
+   assert(trips.roundTrips.every(t=>t.returned&&!t.canTransfer));
+   assert(trips.rides.every(t=>t.step&&t.belt));
    assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
    console.log(JSON.stringify({trips,shots,errors,net}))
  }finally{await b.close()}

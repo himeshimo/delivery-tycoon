@@ -6,11 +6,11 @@ function bridgeInk16(g,tag){
  if(typeof tag!=='string'||!tag.startsWith('@bridge16:'))return false;
  const [,type,strip]=tag.split(':'),large=type==='route'||type==='lane'||type==='junction';
  const tall=type==='lane'?960:768;
- const height=large?tall/4:type==='name'||type==='river'?248:158;
+ const height=type==='exp'||type==='road'?234:type.startsWith('west')?262:large?tall/4:type==='name'||type==='river'||type==='seiryu'?248:158;
  // Match Batch.sign's gutter exactly. A full-size drawing is clipped against
  // the current row to preserve lettering without allocating extra materials.
  g.save();g.translate(512*.006,128*.023);g.scale(512*.988/768,128*.954/height);
- if(large)g.translate(0,-Number(strip)*height);
+ if(large||type.startsWith("west"))g.translate(0,-Number(strip)*height);
 const GOTHIC = '"BIZ UDPGothic", "Yu Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif';
 const RED = "#b0101b", BLUE = "#064b96", WHITE = "#f1f2ef", YELLOW = "#f4c812", BLACK = "#17181a";
 const polygon = (g, color, points) => { g.fillStyle = color; g.beginPath(); points.forEach((p) => g.lineTo(...p)); g.closePath(); g.fill(); };
@@ -18,7 +18,88 @@ const word = (g, text, x, y, size, color, width, font = GOTHIC) => { Object.assi
   const head = (x, y, dx, dy) => polygon(g, WHITE, [[x + dx * 46, y + dy * 46], [x - dy * 40, y + dx * 40], [x + dy * 40, y - dx * 40]]);
   const line = (...points) => { Object.assign(g, { strokeStyle: WHITE, lineWidth: 34, lineCap: "butt", lineJoin: "miter" }); g.beginPath(); points.forEach((p) => g.lineTo(...p)); g.stroke(); };
   const label = (name, x, y, width) => { if (!name) return; word(g, name[0], x, y, 66, WHITE, width); word(g, name[1], x, y + 54, 34, WHITE, width, "Arial, sans-serif"); };
- if(large){
+ if(type==='exp'||type==='road'){
+  const fast=type==='exp',bg=fast?'#0c654c':'#12477f';
+  const arrow=strip.includes('↖')?-.785:strip.includes('←')?-pi/2:strip.includes('→')?pi/2:0;
+  const exit=strip.includes('幸福'),ic=strip.includes('川西IC'),river=strip.includes('川西大橋');
+  const jp=ic?'帯広川西':river?'川西大橋　札内川':exit?(strip.includes('帯広')?'幸福　帯広空港':'幸 福'):strip.includes('広尾')?'広 尾　帯広空港':'とかち帯広空港';
+  const en=ic?'Obihiro-Kawanishi IC':river?'Kawanishi Bridge · Satsunai River':exit?(strip.includes('帯広')?'Kofuku   Obihiro Airport':'Kofuku'):strip.includes('広尾')?'Hiroo   Obihiro Airport':'Tokachi-Obihiro Airport';
+  g.fillStyle=bg;g.fillRect(-10,-10,788,254);g.beginPath();g.roundRect(7,6,754,222,15);g.strokeStyle=WHITE;g.lineWidth=5;g.stroke();
+  if(river){
+   for(let y of [73,105,137]){
+    g.beginPath();g.moveTo(32,y);for(let i=0;i<3;i++)g.quadraticCurveTo(51+38*i,y+(i%2?24:-24),70+38*i,y);
+    g.lineWidth=11;g.stroke()
+   }
+  }else{
+   g.save();g.translate(102,116);g.rotate(arrow);
+   polygon(g,WHITE,[[-16,69],[16,69],[16,-15],[54,-15],[0,-77],[-54,-15],[-16,-15]]);
+   g.restore()
+  }
+  const km=strip.match(/(\d)km/);
+  word(g,jp,375,79,74,WHITE,389);
+  word(g,en,375,163,39,WHITE,399,'Arial');
+  if(km||ic||strip.includes('E60')){
+   word(g,km?'出口':'E60',663,84,53,WHITE,122);
+   word(g,km?km[1]+' km':'広尾道',663,156,38,WHITE,128);
+  }else if(strip.includes('109')){
+   const hex=r=>Array.from({length:6},(_,i)=>[668+cos(i*pi/3)*r,119+sin(i*pi/3)*r]);
+   polygon(g,WHITE,hex(85));polygon(g,bg,hex(77));word(g,'109',668,119,59,WHITE,121,'Arial')
+  }else if(!river){
+   // Airport symbol. Authored vectors only.
+   g.save();g.translate(672,117);g.rotate(.56);
+   g.beginPath();g.roundRect(-8,-72,16,139,8);g.fillStyle=WHITE;g.fill();
+   polygon(g,WHITE,[[-65,2],[0,-24],[65,2],[65,16],[0,3],[-65,16]]);
+   polygon(g,WHITE,[[-27,56],[0,40],[27,56],[27,65],[0,60],[-27,65]]);g.restore()
+  }
+ }else if(type.startsWith('west')){
+  const i=Number(type.slice(-1)),blue=g.createLinearGradient(0,0,706,524);
+  blue.addColorStop(0,'#133f7b');blue.addColorStop(.6,'#104c96');blue.addColorStop(1,'#0b4186');
+  g.fillStyle=blue;g.fillRect(-14,-15,800,556);
+  g.strokeStyle='#e4eef1';g.lineWidth=5;
+  g.beginPath();g.roundRect(9,9,750,506,13);g.stroke();
+  if(i===3){
+   word(g,'中央線',384,118,111,WHITE,540);
+   polygon(g,WHITE,[[305,187],[463,187],[463,315],[625,315],[384,486],[143,315],[305,315]]);
+  }else{
+   if(i===1){
+    word(g,'JR 帯広駅',422,95,106,WHITE,566);
+    word(g,'JR Obihiro Sta.',432,183,53,WHITE,515,'Arial');
+    line([318,474],[318,392],[345,333],[439,256]);head(439,256,.77,-.64);
+   }else{
+    const pos=i===0?1:-1;
+    const shield=i===0?'236':'241';
+    g.strokeStyle=WHITE;g.lineWidth=5;
+    g.beginPath();g.moveTo(42,81);g.bezierCurveTo(23,30,227,30,204,81);
+    g.bezierCurveTo(188,135,142,190,123,190);g.bezierCurveTo(96,190,54,130,42,81);g.stroke();
+    word(g,shield,123,103,55,WHITE,130,'Arial');
+    const dest=i===0?['広尾','中札内','Hiroo','Nakasatsunai']:['音更','富良野','Otofuke','Furano'];
+    for(let k=0;k<2;k++){
+     word(g,dest[k],333+k*251,84,81,WHITE,k?228:184);
+     word(g,dest[k+2],333+k*251,163,42,WHITE,224,'Arial')
+    }
+    const x=t=>384+t*pos;
+    line([x(245),470],[x(245),349],[x(203),300],[x(-253),300]);head(x(-253),300,-pos,0);
+   }
+  }
+  for(let y of [262]){
+   g.fillStyle='#081b3933';g.fillRect(10,y,748,3);
+   g.fillStyle='#edf7fb40';g.fillRect(10,y+3,748,2)
+  }
+  for(let x of [29,739])for(let y of [27,498]){
+   g.fillStyle='#dae2e4';g.beginPath();g.arc(x,y,3.8,0,tau);g.fill()
+  }
+ }else if(type==='seiryu'){
+  g.fillStyle=WHITE;g.fillRect(-10,-10,788,270);
+  g.strokeStyle=BLUE;g.lineWidth=6;g.strokeRect(9,9,750,230);
+  g.fillStyle='#5a8269';g.fillRect(36,36,173,174);
+  g.strokeStyle=WHITE;g.lineWidth=7;g.strokeRect(48,154,149,2);
+  g.fillStyle=WHITE;g.fillRect(116,53,11,130);
+  for(let j=0;j<5;j++)for(let k of [-1,1]){
+   g.beginPath();g.moveTo(121,61+j*13);g.lineTo(121+k*(72-j*12),154);g.lineWidth=2.4;g.stroke()
+  }
+  word(g,'札内清柳大橋',480,89,82,BLUE,482);
+  word(g,'Satsunai Seiryu Bridge',480,175,46,BLUE,478,'Arial')
+ }else if(large){
   g.fillStyle=BLUE;g.fillRect(-16,-16,800,tall+32);
   g.strokeStyle=WHITE;g.lineWidth=7;
   g.beginPath();g.roundRect(13,13,742,tall-26,21);g.stroke();
@@ -294,8 +375,8 @@ const bridges15=(()=>{
   // Build up both verges and close the gap between the two independent
   // approach decks. Follow the existing OSM polylines and road profiles,
   // including the taper on the Otofuke bank. Leave the carriageways intact.
-  function* approach(north){
-   const routes=(north?[177181845,177181840]:[1354861095,177181936]).map((id,j)=>{
+  function* approach(){
+   const routes=[177181845,177181840].map((id,j)=>{
     const path=unpack(ways.get(id)[7]).map(p=>b.local15(...p)).sort((a,b)=>a[0]-b[0]);
     const s=j===0?-1:1;
     return u=>{
@@ -305,7 +386,7 @@ const bridges15=(()=>{
      const y=structure011.roadH(...point(u,v),id);
      const P=(d,h)=>at(u,y+h,v+d*s);
      const inner=P(-4,.105),walk=P(4,.112);
-     const w=4+mix(5.47,2.1,clamp((north?u-L:-u)/63,0,1));
+     const w=4+mix(5.47,2.1,clamp((u-L)/63,0,1));
      const end=P(w,.192);
      return [inner,P(-4,.277),P(-4.19,.277),P(-4.19,.186),P(-4,.042),
              walk,P(4,.31),P(4.235,.31),P(4.235,.196),end,
@@ -315,10 +396,10 @@ const bridges15=(()=>{
    const slope=g.offset;
    g.offset=()=>0;
    let prev;
-   const n=north?130:34;
+   const n=130;
    for(let t=0;t<=n;t++){
     if(t%24===0)yield;
-    const p=routes.map(fn=>fn(north?L+t:-t));
+    const p=routes.map(fn=>fn(L+t));
     if(prev){
      g.face([prev[0][3],p[0][3],p[1][3],prev[1][3]],0x919275,11);
      for(let j=0;j<2;j++){
@@ -334,12 +415,12 @@ const bridges15=(()=>{
    }
    g.offset=slope
   }
-  if(main){yield* approach(false);yield* approach(true)}
+  if(main)yield* approach()
   const parts=Math.ceil(L/6);
   for(let j=0;j<parts;j++){
    if(j%3===0)yield;
    const u=j*L/parts,U=(j+1)*L/parts,m=(u+U)/2,w=U-u;
-   const apron=j===0?u-inset-.22:u,end=j===parts-1?U+inset+.22:U;
+   const apron=j===0?u-inset:u,end=j===parts-1?U+inset:U;
    if(main){
     // 4-cell PC girder with deepened root at the two pylons.
     const H=3.34+1.35*max(0,1-min(abs(m-125),abs(m-376))/69);
@@ -373,7 +454,7 @@ const bridges15=(()=>{
     // Match the transverse interpolation break at each lane divider. A
     // single 8 m strip could otherwise hide paint on the lower carriageway.
     for(let [centre,span] of [[(lanes+mid)*.5,lanes-mid],[(lanes+edge)*.5,edge-lanes]])
-     g.line(...point(apron,s*centre),...point(end,s*centre),span,.082,main?0x6b7077:0x696f76,18);
+     g.line(...point(apron,s*centre),...point(end,s*centre),span,.082,0x676e76,17);
     for(let side of [mid+.407,edge-.415])F.line(u,s*side,U,s*side,.153,.107,ivory);
     const kerb=main?0xd4d6d3:0xbbbdb8;
     box(m,.11,s*(edge+half)*.5,w,.176,half-edge,main?0x9e9d98:0xacaba9,11);

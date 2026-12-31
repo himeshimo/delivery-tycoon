@@ -354,15 +354,21 @@ function airport(g) {
       }
       beam(len/2,8.56,0,len+.21,.32,5.77,zinc);
       for(let i=4;i<len;i+=9)beam(i,2.12,0,.61,4.24,3.41,metal);
-      beam(len-.5,4.52,0,5.8,9.04,6.01,0xbabbb5);
+      if(x===42){
+        beam(len-.46,2.09,0,5.8,4.18,6.01,0xbabbb5);
+        beam(len-.46,8.59,0,5.8,.9,6.01,0xbabbb5);
+        for(const side of [-1,1])beam(len-.46,6.19,2.86*side,5.8,4.05,.18,metal)
+      }else beam(len-.5,4.52,0,5.8,9.04,6.01,0xbabbb5);
     }else{
-      for(let i=0;i<3;i++){
+      if(x===42)Pier18R.draw(face,false);
+      else for(let i=0;i<3;i++){
         const d=len/3;
         beam(d*(i+.5),5.29,0,d+.18,3.29-.15*i,3.36-.21*i,metal);
         beam(d*(i+.5),5.66,0,.6,.82,3.4-.21*i,smoked);
         beam(d*i,5.29,0,.17,3.35-.15*i,3.42-.21*i,zinc);
       }
-      beam(len-3.7,2.32,0,.91,3.66,1.74,zinc);
+      if(x===42)beam(len-3.7,1.66,0,.91,2.78,1.74,zinc);
+      else beam(len-3.7,2.32,0,.91,3.66,1.74,zinc);
       for(const side of [-1,1])beam(len-3.7,.56,side*1.05,1.28,.98,.62,ink);
       for(let j=0;j<19;j++)beam(len-2.46-.265*j,3.9-.2*j,2,.29,.21,1.05,zinc);
       for(const r of [1.53,2.5]){
@@ -374,7 +380,12 @@ function airport(g) {
   }
   for(const [n,x,v,u] of [[1,-64,-86,-102],[2,-32,-32,-45],[3,42,42,26]]) {
     bridge(x,-32,v,-53,true); bridge(v,-53,u,-74,false);
-    box(u,5,-74,3.9,3.6,3.9,ink);
+    if(n===3){
+      box(u,2.94,-74,3.3,.3,3.28,ink);
+      box(u,5.88,-74,3.27,.4,3.28,metal);
+      box(u,4.37,-75.54,3.3,2.72,.17,metal);
+      box(u+1.54,4.37,-74.86,.17,2.72,1.4,metal);
+    }else box(u,5,-74,3.9,3.6,3.9,ink);
     sign(v,7.79,-55.98,2.4,1.6,String(n),'#ffcb40','#242f37',PI);
   }
   // The street canopy is a thin wing supported by tapered, branched metal

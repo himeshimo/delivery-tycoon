@@ -99,6 +99,7 @@ const Hall16=(()=>{
    place(front,Wickets16.build(),0,.19,0);
    overhead(front,j<0?12:34,0,3.262,-5.94,4.188,2.34,.716);
   }
+  StationWalk18R.install(root);
   clock();handset();world.add(root);
   turnstiles.update(0,null,velocity);
   setTime()
@@ -116,6 +117,7 @@ const Hall16=(()=>{
  function clear(){
   walking=false;stage='ready';passed=null;turn=0;phone.visible=false;
   turnstiles.update(1,null,velocity);
+  $('continueWalk').hidden=true;
   $('walkGate').disabled=false;$('walkGate').textContent='通過する →'
  }
  function reset(){
@@ -189,6 +191,7 @@ const Hall16=(()=>{
  function finish(allowed){
   walking=false;stage=allowed?'done':'refused';
   if(allowed)note((exit?'出場':'入場')+'しました　｜　通過後、扉は自動で閉まります','ok');
+  $('continueWalk').hidden=exit||!allowed;
   $('walkGate').disabled=false;$('walkGate').textContent=allowed?'折り返す ⇄':'もう一度';
  }
  // W and the UI use this same pedestrian path. The eye slows down at the pad.
@@ -287,6 +290,18 @@ const Hall16=(()=>{
   if(k==='KeyD'||k==='ArrowRight')pick(slot+(exit?-1:1))
  }
  function controls(){
+  const next=document.createElement('button');
+  next.id='continueWalk';next.hidden=true;next.textContent='ホームへ歩く';
+  $('passControls').appendChild(next);
+  next.onclick=()=>{
+    if(exit||stage!=='done'||!saved)return;
+    // End the demonstration in place instead of restoring the old viewpoint.
+    clear();keys.clear();Mobility17.stop();saved=null;
+    $('hall').hidden=true;$('hud').hidden=false;$('caption').style.display='none';
+    freeMoved=true;S.yaw=axis+pi;S.pitch=.015;
+    refresh(false);
+    notify('正面は階段、反対側はエスカレーターです');
+  };
   $('gates').onclick=()=>enter();$('leaveGate').onclick=leave;
   for(const m of ['gate','hall','board','platform'])$(m+'View').onclick=()=>{mode=m;trackSide=-1;reset()};
   $('switchPanel').onclick=()=>{

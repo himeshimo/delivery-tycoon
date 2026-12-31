@@ -89,7 +89,9 @@ const assert=require('node:assert/strict');
       const hit=ray.intersectObject(group,true)[0];
       if(!hit)throw Error('no deck '+[b.en,u,v]);
       const cell=Math.floor((hit.uv.x+.001)/512);
-      if(cell!==18)throw Error('road obscured '+[b.en,u,v,cell,2-hit.distance]);
+      // These two decks are drawn as separate single-lane strips.
+      // The pavement shader repeats each lane using cell - 16.
+      if(cell!==17)throw Error('road obscured '+[b.en,u,v,cell,2-hit.distance]);
       count++;maxDelta=max(maxDelta,abs(2-hit.distance-.082))
      }
     }

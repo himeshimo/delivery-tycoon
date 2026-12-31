@@ -29,10 +29,35 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    };
    await p.goto(base,{timeout:120000});
    await p.waitForFunction(()=>window.ready,null,{timeout:120000});
-   await p.evaluate(()=>selectSpot(stops.findIndex(s=>s[0]===Air18.stops().at(-1)[0]),false));
-   await p.locator('#toKawasaki').waitFor();
+   const trip=await p.evaluate(()=>{
+     function visit(i){selectSpot(stops.findIndex(s=>s[0]===Air18.stops()[i][0]),false);draw()}
+     function go(u,v){
+       const [x,z]=Air18.point(u,v);
+       Mobility17.stop();Mobility17.key('KeyW',true);
+       for(let j=0;j<700&&Math.hypot(x-S.x,z-S.z)>.08;j++){
+         S.yaw=Math.atan2(z-S.z,x-S.x);
+         advanceTokachi17(.05);
+       }
+       Mobility17.key('KeyW',false);Mobility17.stop();
+       if(Math.hypot(x-S.x,z-S.z)>.08)throw Error(JSON.stringify({target:[u,v],actual:Air18.uv(),h:S.h}));
+     }
+     visit(6);
+     const deck=Air18.canTransfer();
+     visit(5);
+     go(42,-53);go(26,-74);go(24.76,-74);
+     const jumped=Air18.canTransfer();
+     visit(4);
+     go(42,-29.5);go(42,-43);go(42,-53);
+     const fixed=Air18.canTransfer();
+     go(26,-74);go(25.64,-74);
+     S.pitch=-.1;draw();
+     return {deck,jumped,fixed,beforeDoor:Air18.canTransfer(),loading:!document.getElementById('transferScreen').hidden}
+   });
+   assert(Object.values(trip).every(v=>v===false));
+   await shot('pbb');
    const started=Date.now();
-   await Promise.all([p.waitForURL(base+'arrival',{waitUntil:'domcontentloaded',timeout:60000}),p.click('#toKawasaki')]);
+   await Promise.all([p.waitForURL(base+'arrival',{waitUntil:'domcontentloaded',timeout:60000}),p.keyboard.down('w')]);
+   await p.keyboard.up('w');
    assert((await p.title()).includes('京急川崎'));
    await shot('connection');
    await p.waitForFunction(()=>document.body.dataset.arrival,null,{timeout:260000});
@@ -49,7 +74,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
        stationMenu:doc.contentDocument.getElementById('jump')?.selectedOptions[0]?.textContent,
        staleHint:doc.contentDocument.getElementById('message')?.textContent.includes('エスカレーター')}
    });
-   console.log(JSON.stringify({edge:browser.version(),loadMs:Date.now()-started,result,remote,issues}));
+   console.log(JSON.stringify({edge:browser.version(),loadMs:Date.now()-started,trip,result,remote,issues}));
    assert.equal(result.station,'京急川崎');assert(result.walk&&result.view==='walk'&&result.ready==='1'&&result.focus);
    assert(Math.abs(result.fromCenter-95)<2&&Math.abs(result.offset+2.8)<1&&Math.abs(result.relativeY+.36)<1.2);
    assert.equal(result.staleHint,false);assert.match(result.stationMenu,/京急川崎駅/);

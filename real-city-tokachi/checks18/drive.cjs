@@ -7,7 +7,7 @@ const {createHash}=require('node:crypto');
  const errors=[],requests=[],runs=[];
  const rate=Number(process.argv[3]||16);
  assert([1,16].includes(rate));
- for(const version of [process.argv[2].endsWith('8.html')?'0.1.8':process.argv[2].endsWith('7-R.html')?'0.1.7-R':'0.1.7']){
+ for(const version of [process.argv[2].endsWith('8-R.html')?'0.1.8-R':process.argv[2].endsWith('8.html')?'0.1.8':process.argv[2].endsWith('7-R.html')?'0.1.7-R':'0.1.7']){
   const name=process.argv[2];
   const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--enable-precise-memory-info']});
   try{
@@ -28,7 +28,7 @@ const {createHash}=require('node:crypto');
     mode12(true);beginTour(0,false);S.rate=rate;
     for(let i=0;i<100&&(queue.length||i<5);i++)await tick();
     let old=performance.now(),begin=old,at=0,peak=0,peakGeo=0,init=heap(),lod=new Set(),tiles=0,maxQueue=0,missing=0;
-    const frames=[],events=[],everyKm=[],lastGrade=new Set();
+    const times=['movement','blocks','terrain','facilities','render','other','outside'].map(name=>({name,sum:0,max:0})),frames=[],events=[],everyKm=[],lastGrade=new Set();
     let step=0,world=0,drawMs=0;
     engine17.metrics.probe=(a,b,c)=>{step=a;world=b;drawMs=c};
     S.run=true;
@@ -36,7 +36,10 @@ const {createHash}=require('node:crypto');
       await tick();
       const now=performance.now(),ms=now-old;
       frames.push(ms);old=now;
-      if(ms>50)events.push([+S.s.toFixed(2),+ms.toFixed(1),queue.length,...[step,world,drawMs,ms-step-world-drawMs].map(v=>+v.toFixed(2))]);
+      const {blocks=0,facilities=0,submit=0}=engine17.metrics;
+      const phases=[step,blocks,world-blocks,facilities,submit,drawMs-facilities-submit,ms-step-world-drawMs];
+      for(let i=0;i<phases.length;i++){times[i].sum+=phases[i];times[i].max=max(times[i].max,phases[i])}
+      if(ms>50)events.push([+S.s.toFixed(2),+ms.toFixed(1),queue.length,...[step,world,drawMs,ms-step-world-drawMs,blocks,facilities,submit,heap()].map(v=>+v.toFixed(2))]);
       if(!Number.isFinite(S.s)||now-begin>420000)throw Error('route stalled');
       const id=key(S.x,S.z);
       if(!active.has(id)&&![...active.keys()].some(k=>abs(k-id)<2||abs(abs(k-id)-2000)<2))missing++;
@@ -53,7 +56,7 @@ const {createHash}=require('node:crypto');
     }
     frames.sort((a,b)=>a-b);
     const percentile=n=>frames[floor(frames.length*n/100)];
-    return {gpu,rate,programs:engine17.metrics.programs,visibility:renderer.rcVisibility,stats:engine17.city.stats,distance:S.s,frames:frames.length,seconds:(old-begin)/1000,fps:frames.length*1000/(old-begin),
+    return {gpu,rate,times,programs:engine17.metrics.programs,visibility:renderer.rcVisibility,stats:engine17.city.stats,distance:S.s,frames:frames.length,seconds:(old-begin)/1000,fps:frames.length*1000/(old-begin),
       p50:percentile(50),p95:percentile(95),p99:percentile(99),max:frames.at(-1),
       over50:events.length,over100:events.filter(e=>e[1]>100).length,
       worst:events.sort((a,b)=>b[1]-a[1]).slice(0,12),tiles,missing,maxQueue,peakGeo,heap:[init,peak,heap()],everyKm,

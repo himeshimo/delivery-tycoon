@@ -9,10 +9,28 @@ const Seiryu18=(()=>{
  function coordinates(X,Z){return [(X-x)*c+(Z-z)*s-lead,(Z-z)*c-(X-x)*s]}
  const ends=[53.48,57.61];
  function grade(u){const t=clamp((u+lead)/len,0,1);return mix(ends[0],ends[1],t)+3.7*t*(1-t)+.97*(1-Math.exp(-t*36))*(1-t)}
+ // Continuous movement enters from either side at river level, or along
+ // the bearing at deck level. Never use a turn of the head to switch storeys.
+ let layer=null;
+ function follow(X,Z){
+  if(X<1210||X>1790||Z<1880||Z>2280){layer=null;return}
+  const [u,v]=coordinates(X,Z);
+  if(abs(v)>21||u< -lead-4||u>run+4){layer=null;return}
+  const continuous=layer&&hypot(X-layer.x,Z-layer.z)<5;
+  let low;
+  if(continuous)low=layer.low;
+  else if(abs(v)>16.4)low=true;
+  else if(u< -lead||u>run)low=false;
+  else low=abs(elevation(X,Z)-ground(X,Z))<.2;
+  layer={x:X,z:Z,low}
+ }
  function elevation(X,Z,id){
   if(X<1240||X>1765||Z<1905||Z>2250||id!=null&&!ids.has(id))return;
   const [u,v]=coordinates(X,Z);
   if(u< -lead-1.65||u>run+1.65||abs(v)>16.4)return;
+  if(id==null&&layer&&typeof S!=='undefined'&&!S.air&&!S.drive&&
+    hypot(X-layer.x,Z-layer.z)<5&&hypot(S.x-layer.x,S.z-layer.z)<5)
+   return layer.low?ground(X,Z):grade(u);
   // Pedestrians and vehicles on the transverse riverside road stay below.
   if(id==null&&typeof S!=='undefined'&&!S.drive&&!S.air&&
      (u<15||u>406)&&abs(sin(S.yaw-angle))>.71&&overRoad(X,Z,.74,1)){
@@ -29,7 +47,7 @@ const Seiryu18=(()=>{
  function model(g){
   const old=g.offset,F=local(g,...point(0),angle),box=F.box;
   g.offset=(x,z)=>grade(coordinates(x,z)[0]);
-  const sea=0x487969,light=0xbfd6c9,steel=0x76948e,white=0xe5e3d5,rc=0xbebdb1;
+  const sea=0x93a987,light=0xbfd6c9,steel=0x76948e,white=0xe5e3d5,rc=0xbebdb1;
   const P=(u,h,v)=>{let [x,z]=point(u,v);return [x,h,z]};
   const span=(a,b,f)=>{for(let u=a;u<b-.0001;u+=4.5)f(u,min(b,u+4.5))};
   const line=(u,v,U,V,w,h,col,t)=>g.line(...point(u,v),...point(U,V),w,h,col,t);
@@ -43,7 +61,7 @@ const Seiryu18=(()=>{
    }
    box(u,.075,0,d+.008,.25,5.55,0x9c9e96,11);
    for(let k of [-1,1]){
-    line(l,7.175*k,r,7.175*k,8.75,.082,0x636972,0);
+    line(l,7.175*k,r,7.175*k,8.75,.082,0x676e76,18);
     for(let v of [3.14,11.17])line(l,v*k,r,v*k,.155,.105,white,25);
     box(u,.16,2.69*k,d,.32,.28,rc,11);
     box(u,.14,13.67*k,d,.28,4.17,0xb7b3a7,11);
@@ -74,10 +92,10 @@ const Seiryu18=(()=>{
   }
   // A short transition slab closes the skew between the mapped paired
   // carriageway endpoints and the perpendicular deck abutments.
-  for(const [u,k] of [[-lead,-1],[run,1]]){
+  for(const [u,k] of [[run,1]]){
    box(u+k*.8,-.179,0,1.74,.368,31.6,rc,11);
    for(const side of [-1,1]){
-    line(u-k*.05,7.175*side,u+k*1.69,7.175*side,8.75,.078,0x636972,0);
+    line(u,7.175*side,u+k*1.69,7.175*side,8.75,.082,0x676e76,18);
     box(u+k*.8,.14,13.67*side,1.67,.28,4.17,0xb7b3a7,11)
    }
   }
@@ -100,7 +118,7 @@ const Seiryu18=(()=>{
   }
   for(let i=0;i<25;i++){
    const A=oct(i*2),B=oct(i*2+2),t=i/24;
-   const color=(round(65+129*t)<<16)+(round(121+96*t)<<8)+round(79+110*t);
+   const color=(round(129+73*t)<<16)+(round(157+60*t)<<8)+round(103+75*t);
    for(let k=0;k<8;k++){
     const j=(k+1)%8;
     g.face([A[k],B[k],B[j],A[j]],color)
@@ -128,15 +146,29 @@ const Seiryu18=(()=>{
    const J=local(g,...point(u,v),angle-k*pi/2);
    J.box(0,1.89,0,.104,3.27,.104,steel);
    J.box(0,3.12,0,3.98,1.224,.1,0xc2d4d6);
-   J.sign(0,3.12,.068,3.91,1.16,'札内清柳大橋\nSatsunai Seiryu Bridge',0x174f83)
+   J.sign(0,3.12,.068,3.91,1.16,'@bridge16:seiryu',0x174f83)
   }
-  // Westbound lane guide. The symbols are independently drawn lettering.
-  for(const v of [2.25,12.31])box(-lead+36,3.46,v,.22,6.87,.22,steel);
-  box(-lead+36,6.72,7.26,.25,.31,10.3,steel);
-  for(let i=0;i<3;i++){
-   const J=local(g,...point(-lead+36,10.41-3.16*i),angle-pi/2);
-   J.box(0,6.24,0,3,1.92,.128,0xbac7cc);
-   J.sign(0,6.24,.081,2.92,1.83,['帯広空港\n↰','帯広市街\n↑','札内橋\n↱'][i],0x0c4788)
+  // Westbound steel lattice and four independently addressable reflectors.
+  const signU=-lead+32,sign=local(g,...point(signU,0),angle-pi/2);
+  g.offset=()=>grade(signU);
+  for(const v of [-12.28,12.28]){
+   box(signU,.41,v,.68,.34,.68,rc,11);
+   g.pole(...point(signU,v),.52,6.62,.148,0x70807e,12);
+   for(const h of [5.84,6.07,6.62,6.84])g.pole(...point(signU,v),h,.092,.193,0x4c585d,12)
+  }
+  for(const d of [-.235,.235]){
+   for(const y of [6.04,6.84])sign.box(0,y,d,24.7,.101,.095,0x85928f,10);
+   for(let j=0;j<28;j++){
+    const x=-12.32+j*.88;
+    const vertex=(v,t)=>{const p=sign.point(x+v,d);return [p[0],6.04+(j%2?1-v/.88:v/.88)*.8+t,p[1]]};
+    g.face([vertex(0,0),vertex(.88,0),vertex(.88,.081),vertex(0,.081)],0x596868)
+   }
+  }
+  for(let i=0;i<4;i++){
+   const v=[10.33,7.04,3.75,1.18][i],w=i===3?1.62:3.16,h=i===3?1.56:2.21,y=6.31;
+   sign.box(-v,y,.36,w,h,.12,0x8a999b,10);
+   for(const dy of [-.48,.48])sign.box(-v,y+dy,.275,w-.04,.073,.088,0x535f61);
+   for(let j=0;j<2;j++)sign.sign(-v,y+h*(.25-.5*j),.428,w-.021,h/2,'@bridge16:west'+i+':'+j,0x0c4788)
   }
   g.offset=old
  }
@@ -157,5 +189,5 @@ const Seiryu18=(()=>{
    p.push(a,y,b,c,Y,e,c,Y+1.6,e,a,y,b,c,Y+1.6,e,a,y+1.6,b)
   }
  }
- return {walls,ids,grade,angle,point,coordinates,elevation,stops,lead,run}
+ return {walls,ids,grade,angle,point,coordinates,elevation,stops,lead,run,follow,reset:()=>{layer=null}}
 })();

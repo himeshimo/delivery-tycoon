@@ -52,17 +52,17 @@ const East16=(()=>{
   // the paid areas, ending before the existing vertical circulation shafts.
   box(37.7,4.696,V,17.71,1.02,8.5,0xd9dbdd);
   for(const s of [-1,1]){
-   box(37.15,4.696,V+s*7.86,14.28,1.02,7.22,0xd9dbdd);
-   for(const u of [30.47,43.86]){
+   box(37.86,4.696,V+s*7.86,12.86,1.02,7.22,0xd9dbdd);
+   for(const u of [31.58,43.86]){
     box(u,4.142,V+s*7.82,.12,.106,6.99,0xfffce8);
     box(u,4.11,V+s*7.82,.034,.086,6.99,metal)
    }
    box(Q,4.128,V+s*11.11,13.98,.119,.46,0xe7e9e6);
    box(Q,4.036,V+s*10.908,14.02,.085,.07,0xfff9dc);
-   for(let u=30.05;u<44.2;u+=1.57)
+   for(let u=31.58;u<44.2;u+=1.57)
     box(u,4.18,V+s*7.86,.011,.014,7.21,0xa7a9a9);
    for(let d=5.61;d<10.8;d+=1.57)
-    box(37.15,4.18,V+s*d,14.27,.014,.011,0xadb0b3);
+    box(37.86,4.18,V+s*d,12.86,.014,.011,0xadb0b3);
    for(let u=29.7;u<46;u+=1.57)
     box(u,4.18,V+s*2.125,.011,.014,4.237,0xa2a6aa);
    for(const u of [30.73,33.3,36.2,42.48,45.31]){

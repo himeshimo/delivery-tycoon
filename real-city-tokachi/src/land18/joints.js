@@ -44,32 +44,6 @@ const Joints18=(()=>{
   const w=slip((R-d)/(R-r-3));
   return mix(h,y,w)
  }
- function patch(g,n){
-  const [cx,cz,base,r,R,A,name]=n,F=local(g,cx,cz,A),old=g.offset;
-  g.offset=()=>base;
-  // Underlay clips the corner voids where the divided carriageways meet.
-  const w=r*.81;
-  F.box(0,-.055,0,w*2,.282,w*2,0x696e73,0);
-  F.box(0,-2,0,w*2-.1,3.74,w*2-.1,0xa59f8b,11);
-  const branches=n===nodes[3]?[0,pi/2,pi,-pi/2]:[0,pi,pi/2,-pi/2];
-  for(const angle of branches){
-   const a=A+angle,f=local(g,cx,cz,a),u=w+.54;
-   const [x,z]=f.point(u+3,0);
-   if(!overRoad(x,z,1.2,2))continue;
-   let half=abs(cos(angle))>.5?min(w-.33,9):min(w-.54,7);
-   // Use the same construction plane for stop bars, markings, the
-   // pedestrian landing and the root of each Nambu signal.
-   for(let v=-half+.65;v<half-.3;v+=.95)street16.mark(g,f,u-1.54,v,u+1.54,v,.46,.138,ivory);
-   street16.mark(g,f,u+2.45,.3,u+2.45,half,.38,.147,ivory);
-   let deck=f.point(u,half+1.08);
-   if(!overRoad(...deck,-.73,3)){
-    f.box(u,.178,half+1.08,3.85,.25,2.02,0xc1bfb6,11);
-    f.box(u,.308,half+.72,2.69,.034,.40,0xe5ba58);
-    junction13.place(g,...deck,a-pi/2,abs(cos(a))>abs(sin(a)))
-   }
-  }
-  g.offset=old
- }
- function install(){for(const n of nodes)staticAreas.push({x:n[0],z:n[1],r:810,fn:g=>patch(g,n)})}
+ function install(){Pavement18R.install()}
  return {nodes,fit,install,hub,plaza}
 })();

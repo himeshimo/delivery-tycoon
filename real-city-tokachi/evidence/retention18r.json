@@ -1,0 +1,477 @@
+{
+  "edge": "159.0.4402.78",
+  "sha256": "6c6bdb6ab99cad19f46f06b2cb756982d64225e2c1618e588109726870d3f905",
+  "initial": {
+    "js": 513627154,
+    "geometries": 222,
+    "textures": 63,
+    "programs": 45,
+    "jobs": 0,
+    "gl": 0
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "visits": [
+        {
+          "idx": 55,
+          "firstFrame": 66.90000003576279,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 565231284
+        },
+        {
+          "idx": 101,
+          "firstFrame": 10.5,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 566661609
+        },
+        {
+          "idx": 102,
+          "firstFrame": 12.899999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 567048874
+        },
+        {
+          "idx": 103,
+          "firstFrame": 11.899999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 567654244
+        },
+        {
+          "idx": 90,
+          "firstFrame": 270.10000002384186,
+          "programDelta": 1,
+          "textureDelta": 11,
+          "js": 567138435
+        },
+        {
+          "idx": 92,
+          "firstFrame": 267,
+          "programDelta": 2,
+          "textureDelta": 0,
+          "js": 559483303
+        },
+        {
+          "idx": 93,
+          "firstFrame": 9.899999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 563080378
+        },
+        {
+          "idx": 94,
+          "firstFrame": 11.699999988079071,
+          "programDelta": 0,
+          "textureDelta": 1,
+          "js": 566544686
+        }
+      ],
+      "before": {
+        "js": 566581346,
+        "geometries": 450,
+        "textures": 75,
+        "programs": 48,
+        "jobs": 0,
+        "gl": 0
+      },
+      "after": {
+        "js": 513297613,
+        "geometries": 450,
+        "textures": 75,
+        "programs": 48,
+        "jobs": 0,
+        "gl": 0
+      }
+    },
+    {
+      "pass": 2,
+      "visits": [
+        {
+          "idx": 55,
+          "firstFrame": 47.40000003576279,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 594950413
+        },
+        {
+          "idx": 101,
+          "firstFrame": 10,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 593981441
+        },
+        {
+          "idx": 102,
+          "firstFrame": 22.19999998807907,
+          "programDelta": 1,
+          "textureDelta": 0,
+          "js": 572527904
+        },
+        {
+          "idx": 103,
+          "firstFrame": 12.300000011920929,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 571440496
+        },
+        {
+          "idx": 90,
+          "firstFrame": 8.799999952316284,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 575931820
+        },
+        {
+          "idx": 92,
+          "firstFrame": 8.399999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 578549716
+        },
+        {
+          "idx": 93,
+          "firstFrame": 8.199999988079071,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 575571320
+        },
+        {
+          "idx": 94,
+          "firstFrame": 9.300000011920929,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 578660530
+        }
+      ],
+      "before": {
+        "js": 578696598,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      },
+      "after": {
+        "js": 514059576,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      }
+    },
+    {
+      "pass": 3,
+      "visits": [
+        {
+          "idx": 55,
+          "firstFrame": 46.700000047683716,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 593844304
+        },
+        {
+          "idx": 101,
+          "firstFrame": 9.100000023841858,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 569236168
+        },
+        {
+          "idx": 102,
+          "firstFrame": 11.899999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 574739642
+        },
+        {
+          "idx": 103,
+          "firstFrame": 12,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 574175679
+        },
+        {
+          "idx": 90,
+          "firstFrame": 9.299999952316284,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 578223435
+        },
+        {
+          "idx": 92,
+          "firstFrame": 7.900000035762787,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 580808779
+        },
+        {
+          "idx": 93,
+          "firstFrame": 8.100000023841858,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 577604451
+        },
+        {
+          "idx": 94,
+          "firstFrame": 9.899999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 580663689
+        }
+      ],
+      "before": {
+        "js": 580699125,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      },
+      "after": {
+        "js": 514150725,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      }
+    },
+    {
+      "pass": 4,
+      "visits": [
+        {
+          "idx": 55,
+          "firstFrame": 44.10000002384186,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 595198605
+        },
+        {
+          "idx": 101,
+          "firstFrame": 8.600000023841858,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 593276065
+        },
+        {
+          "idx": 102,
+          "firstFrame": 11.400000035762787,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 573420069
+        },
+        {
+          "idx": 103,
+          "firstFrame": 13.699999988079071,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 570777773
+        },
+        {
+          "idx": 90,
+          "firstFrame": 9,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 575531123
+        },
+        {
+          "idx": 92,
+          "firstFrame": 8.599999964237213,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 578134887
+        },
+        {
+          "idx": 93,
+          "firstFrame": 7.900000035762787,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 581313247
+        },
+        {
+          "idx": 94,
+          "firstFrame": 9.300000011920929,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 578014605
+        }
+      ],
+      "before": {
+        "js": 578050041,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      },
+      "after": {
+        "js": 514337859,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      }
+    },
+    {
+      "pass": 5,
+      "visits": [
+        {
+          "idx": 55,
+          "firstFrame": 43.39999997615814,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 594972583
+        },
+        {
+          "idx": 101,
+          "firstFrame": 9.600000023841858,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 593322903
+        },
+        {
+          "idx": 102,
+          "firstFrame": 12.600000023841858,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 570623683
+        },
+        {
+          "idx": 103,
+          "firstFrame": 11.5,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 575562587
+        },
+        {
+          "idx": 90,
+          "firstFrame": 9,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 578002751
+        },
+        {
+          "idx": 92,
+          "firstFrame": 7.800000011920929,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 580575543
+        },
+        {
+          "idx": 93,
+          "firstFrame": 9.199999988079071,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 577220699
+        },
+        {
+          "idx": 94,
+          "firstFrame": 10.800000011920929,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 580289773
+        }
+      ],
+      "before": {
+        "js": 580324677,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      },
+      "after": {
+        "js": 514399699,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      }
+    },
+    {
+      "pass": 6,
+      "visits": [
+        {
+          "idx": 55,
+          "firstFrame": 44.09999996423721,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 593559123
+        },
+        {
+          "idx": 101,
+          "firstFrame": 8.900000035762787,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 593060455
+        },
+        {
+          "idx": 102,
+          "firstFrame": 11.800000011920929,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 595007639
+        },
+        {
+          "idx": 103,
+          "firstFrame": 11.199999988079071,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 569932867
+        },
+        {
+          "idx": 90,
+          "firstFrame": 10.100000023841858,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 575145197
+        },
+        {
+          "idx": 92,
+          "firstFrame": 8.700000047683716,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 577764717
+        },
+        {
+          "idx": 93,
+          "firstFrame": 8.899999976158142,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 580936133
+        },
+        {
+          "idx": 94,
+          "firstFrame": 11,
+          "programDelta": 0,
+          "textureDelta": 0,
+          "js": 576025151
+        }
+      ],
+      "before": {
+        "js": 576061255,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      },
+      "after": {
+        "js": 514388847,
+        "geometries": 444,
+        "textures": 75,
+        "programs": 49,
+        "jobs": 0,
+        "gl": 0
+      }
+    }
+  ],
+  "issues": []
+}

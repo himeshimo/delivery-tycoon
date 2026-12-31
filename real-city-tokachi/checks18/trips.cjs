@@ -36,8 +36,9 @@ const {pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
   await p.selectOption('#route18','0');
   assert(await p.evaluate(()=>Math.abs(pathLength-24772.16)<.01));
   await p.evaluate(()=>selectSpot(stops.findIndex(s=>s[0]===Air18.stops().at(-1)[0]),false));
-  await p.click('#toKawasaki');
-  assert(await p.isVisible('#connectHelp'));
+  assert.equal(await p.locator('#toKawasaki').count(),0);
+  assert(!await p.isVisible('#connectHelp'));
+  assert(await p.evaluate(()=>!Air18.canTransfer()&&$('transferScreen').hidden));
   console.log(JSON.stringify({trips,net,issues}));
   assert.deepEqual(net,[]);assert.deepEqual(issues,[]);
  }finally{await b.close()}
