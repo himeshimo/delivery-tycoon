@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>REAL CITY — TOKACHI 0.1.6-station</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dcebf0;color:#f9faf6;font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;user-select:none;--a:#9ff1c5;--panel:rgba(15,34,43,.92)}
+#world{position:fixed;inset:0;touch-action:none;cursor:grab}#world:active{cursor:grabbing}
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
+.panel{background:var(--panel);box-shadow:0 5px 25px #06212929;border:1px solid #ffffff24;border-radius:14px;backdrop-filter:blur(14px)}
+button,select{font:inherit;font-size:13px;font-weight:650;color:inherit;border:none;background:none;cursor:pointer;border-radius:8px;outline-offset:3px}
+button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;white-space:nowrap}
+button:hover,select:hover{background:#ffffff20}button.on{background:#eaf6ef;color:#173c3c}
+svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#placeBox{position:absolute;left:22px;top:21px;padding:13px 16px 12px;width:268px}
+#brand{display:flex;white-space:nowrap;gap:7px;align-items:center;font-size:11px;letter-spacing:2px;font-weight:720}
+#brand i{font-style:normal;color:var(--a);font-family:Consolas,monospace;font-size:11px;letter-spacing:1px;margin-left:auto}
+#brand svg{width:29px;height:19px;color:var(--a);stroke-width:2.25}
+#place{margin-top:10px;border-radius:0;border-top:1px solid #ffffff26;display:flex;justify-content:space-between;padding:9px 0 0;width:100%;text-align:left}
+#current{font-size:20px;letter-spacing:.5px;display:block}#english{display:block;color:#bfced0;font-size:10px;letter-spacing:1.6px;margin-top:2px;font-weight:550}
+#places{position:absolute;top:148px;left:22px;padding:7px;width:282px;max-height:calc(100vh - 179px);overflow:auto;z-index:4}
+#places button{justify-content:flex-start;width:100%;padding:9px 12px}#places button span{font:11px Consolas,monospace;opacity:.8;margin-right:9px}
+#tools{position:absolute;top:21px;right:22px;display:flex;gap:9px}.group{display:flex;gap:2px;padding:5px;align-items:center}
+#mapCard{position:absolute;bottom:32px;left:22px;padding:6px;width:230px}
+#map{display:block;border-radius:9px;cursor:crosshair;width:100%;height:auto}
+#mapMeta{font-size:11px;display:flex;align-items:center;justify-content:space-between;padding:8px 6px 2px;font-variant-numeric:tabular-nums}
+#latlon{opacity:.75;font-family:Consolas,monospace;letter-spacing:.3px}
+#tourCard{position:absolute;bottom:32px;right:22px;display:flex;gap:14px;align-items:center;padding:10px 13px}
+#go{background:var(--a);color:#163d39;height:42px;padding:0 16px;font-size:13px;border-radius:9px}#go:hover{background:white}
+#travel{display:none;min-width:min(365px,31vw)}
+#travel div{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:12px;font-weight:650}
+#travel b{font:12px Consolas,monospace;white-space:nowrap}
+#tourCard.running #travel{display:block}#tourCard:not(.running) .addon{display:none}
+input{cursor:pointer;accent-color:var(--a);margin:7px 0 0;width:100%;height:12px}
+#rate{border:1px solid #ffffff3d;padding:7px 9px;font-size:13px}#exit{padding:7px}
+#hint{font-size:12px;font-weight:550;color:#f9fcf7;letter-spacing:.25px}#hint span{display:block;color:#afd0ce;font-size:10px;margin-top:3px;letter-spacing:1px}
+#credit{position:fixed;bottom:0;left:0;padding:4px 11px;background:#14272dbd;font-size:10px;line-height:1.3;color:#f5f8f9;border-radius:0 5px 0 0}
+a{color:inherit}#credit a{text-decoration:none}#credit a:hover{text-decoration:underline}
+#caption{display:none;position:fixed;left:26px;top:24px;padding:13px 18px;border-left:4px solid #8fedb9;background:#0d222cdc;letter-spacing:1px;font-weight:700;font-size:20px}
+#caption small{display:block;font-size:10px;letter-spacing:2px;color:#bcefd5;margin-bottom:6px}
+#speed{position:absolute;bottom:105px;right:22px;font:600 14px Consolas,monospace;padding:9px 14px}
+#msg{position:fixed;left:50%;top:27%;transform:translateX(-50%);padding:12px 19px;font-size:13px}
+dialog{width:min(520px,92vw);padding:24px;border:1px solid #ffffff2e;background:#102932f7;color:#f8fcf8;box-shadow:0 10px 44px #00151b54;border-radius:17px;overflow:auto;max-height:90vh}
+dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-size:20px;margin:0 0 14px}dialog h3{font-size:14px;color:var(--a);margin:19px 0 8px}dialog p{font-size:12px;line-height:1.8;color:#d0e0df;margin:6px 0}
+.close{float:right;border:1px solid #ffffff2e;padding:5px 9px}table{width:100%;font-size:13px;border-collapse:collapse}td{border-bottom:1px solid #ffffff1f;padding:8px 0}td:first-child{color:var(--a);width:43%}
+#atlas{width:min(780px,95vw)}#atlas canvas{width:100%;max-height:65vh;object-fit:contain;cursor:crosshair;border-radius:10px}#atlas .group{justify-content:center}
+#loading{position:fixed;inset:0;background:#102c37;display:grid;place-content:center;z-index:6;letter-spacing:4px;text-align:center;font-weight:bold}
+#loading output{font-size:12px;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+#loading .loadbar{width:min(325px,85vw);height:3px;background:#395562;margin:7px auto 14px}
+.loadbar::before{display:block;content:"";height:100%;width:100%;background:var(--a);transform-origin:left;transform:scaleX(var(--done,.02));transition:transform .15s}
+#loading p{font-weight:500;font-size:12px;letter-spacing:1px;color:var(--a);line-height:2}
+[hidden]{display:none!important}
+@media(max-width:840px){#hint{display:none}#mapCard{width:170px}#travel{min-width:195px}#latlon{display:none}#tools button{padding:8px 10px}#placeBox{width:236px}#current{font-size:17px}}
+@media(max-width:620px){#tools{top:129px;left:10px;right:auto}#placeBox{top:10px;left:10px}#places{left:10px;top:121px}#tourCard{right:10px;bottom:40px;gap:8px;padding:7px}#mapCard{left:10px;bottom:115px;width:145px}#travel{min-width:0;width:38vw}#travel b{display:none}#go{padding:0 9px}#credit{font-size:9px}#speed{bottom:117px}}
+#mapCard{width:265px}
+#height{white-space:nowrap}#latlon{font-size:10px;letter-spacing:0}
+#directory{width:min(578px,94vw)}#directory h2{margin-bottom:6px}
+#directory input,#filter{font:inherit;font-size:13px;color:#132b31;background:#f4f9fa;border-radius:8px;padding:10px;border:none;min-width:0}
+#directory input{flex:1}#directory header{display:flex;gap:8px;margin:14px 0 8px}
+#found{color:var(--a);font-size:12px;margin-left:14px}
+#shoplist{max-height:50vh;overflow:auto}
+#shoplist button{display:grid;width:100%;padding:12px 10px;grid-template-columns:1fr auto;justify-items:start;gap:4px;text-align:left;border-bottom:1px solid #ffffff1c;border-radius:0}#shoplist button span{grid-column:2;grid-row:1/3;color:var(--a)}
+#shoplist small{font-size:11px;font-weight:400;color:#b0c4c5}
+@media(max-width:840px){#mapCard{width:170px}#current{font-size:15px}}
+#current{font-size:17px;white-space:normal}#english{font-size:10px;letter-spacing:.8px}
+#places{top:134px;scrollbar-color:#668081 #1f3036}
+#places button:nth-child(26){border-top:1px solid #71e0b4;margin-top:5px}
+.riding #speed,.riding #hint{display:none}.riding #mapCard{width:185px}.riding #latlon{display:none}
+.riding #mapMeta{justify-content:center}.riding #tourCard.running{bottom:28px}.riding #travel{min-width:min(20vw,260px)}
+@media(max-width:1000px){#tools{gap:3px;right:10px}#tools button{padding:7px 8px;font-size:12px}#placeBox{left:10px}#tools .group{padding:3px}}
+@media(max-width:830px){#tools button svg{display:none}#help svg{display:block!important}#placeBox{width:218px}#tools button{gap:2px;padding:7px 6px}#tools{flex-wrap:wrap}#brand{letter-spacing:1px}#hint{display:none}#placeBox{padding-inline:11px}#mapCard{width:138px}}
+@media(max-width:660px){#tools{top:130px;left:10px}.riding #mapCard{width:112px}#tourCard.running #travel{width:32vw}#travel div{display:none}}
+#gates{color:#baffd8}
+#hall{position:fixed;inset:0;pointer-events:none;z-index:2}
+#hall button{font-size:13px;letter-spacing:.01em;padding:9px 12px}
+#hall .panel{pointer-events:auto;background:rgba(13,32,40,.93);border-radius:12px;padding:5px}
+.rail-top,.rail-heading,.rail-tools,.rail-bottom,#passControls,#lanes{display:flex;gap:4px;align-items:center}
+.rail-top{justify-content:space-between;margin:20px;flex-wrap:wrap}
+.rail-heading b{font-size:16px;margin-left:10px;letter-spacing:.06em}
+#railClock{color:#a5eac5;font:14px Consolas,monospace;margin:0 10px 0 4px}
+#railAudio{border-left:1px solid #ffffff33;border-radius:0;width:65px}
+#leaveGate{color:#fff}
+#hall .rail-bottom{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);flex-direction:column;padding:10px 12px;gap:8px;max-width:97%;width:max-content}
+#railNote{font-size:13px;font-weight:550;letter-spacing:.035em;text-align:center;color:#ecf7f8}
+#railNote[data-state=warn]{color:#ffbd91}
+#railNote[data-state=ok]{color:#a1ffd1}
+#reverseGate,#lanes{background:#091c23;border-radius:9px}
+#hall #lanes{padding:3px}
+#hall #lanes button{padding:8px 10px;font-size:12px}
+#walkGate{background:#a2f4c5;color:#0d2e2b;min-width:115px}
+#hall button:disabled{opacity:.66;cursor:default}
+#hall .on{background:#e6f2ec;color:#123735}
+@media(max-width:1024px){#brand{gap:4px;font-size:10px;letter-spacing:1px}#brand svg{width:18px}#tools{gap:4px}#tools button{padding-inline:7px}#tools svg{display:none}}
+@media(max-width:770px){.rail-top{margin:8px;justify-content:center}#hall button,#hall #lanes button{padding:7px;font-size:11px}.rail-heading b{font-size:13px}
+#passControls{flex-wrap:wrap;justify-content:center}#lanes{justify-content:center}#hall .rail-bottom{bottom:32px}#railClock{margin:0 3px}#railNote{font-size:12px}
+#tools{max-width:calc(100% - 245px);justify-content:end}}
+@media(max-width:718px){#tools{top:120px;left:10px;max-width:calc(100% - 20px);justify-content:start;flex-wrap:wrap}}
+@media(max-width:660px){#tools button{padding-inline:5px;font-size:11px}#lanes{order:-1;flex-basis:100%}#hall #lanes button{flex-grow:1}#hall .rail-bottom{width:340px}}
+@media(max-width:370px){#hall .rail-top button{padding-inline:5px}.rail-top{gap:2px;margin:5px}.rail-heading b{margin-left:4px}#hall #lanes button{padding-inline:4px}}
+</style>
+</head><body>
+<div id="hud">
+<section id="placeBox" class="panel">
+<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.6</i></div>
+<button id="place" aria-label="地区を選ぶ"><div><b id="current"></b><span id="english"></span></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></section>
+<div id="places" class="panel" hidden></div>
+<div id="tools">
+ <div class="group panel"><button id="air"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5"/></svg>俯瞰</button><button id="road"><svg viewBox="0 0 24 24"><path d="M3 18V12l3-7h12l3 7v6H3zM4 11h16M5 18v2m14-2v2M6 14h2m8 0h2"/></svg>地上</button><button id="cab" title="運転席 C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 10 10 12 12 21 14 12 21 10"/></svg>運転席</button></div><div class="panel group"><button id="gates" title="帯広駅の改札を体験 G"><svg viewBox="0 0 24 24"><path d="M2 20V7h4v13M18 20V7h4v13M12 16V3m-4 4 4-4 4 4"/></svg>駅改札</button><button id="nextView" title="次の見どころへ N">見どころ <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+ <div class="group panel"><button id="openStores" title="店舗・施設を探す"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6 6-6"/></svg>店舗</button><button id="openMap" title="広域地図 (M)"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地図</button><button id="help" title="操作と出典" aria-label="操作と出典"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2M12 17h.01"/></svg></button></div>
+</div>
+<div id="mapCard" class="panel"><canvas id="map" width="432" height="264" title="クリックで移動"></canvas><div id="mapMeta"><span id="height"></span><span id="latlon"></span></div></div>
+<div id="tourCard" class="panel">
+<div id="hint">帯広駅 → とかち帯広空港<span>24.77 KM　/　R236・道道109号</span></div>
+<button id="go"></button><div id="travel"><div><span id="roadName"></span><b id="km"></b></div><input aria-label="経路上の位置" type="range" id="seek" min="0" max="24772" step="1" value="0"></div>
+<button class="addon" id="rate" title="再生倍率を変更">4×</button><button class="addon" id="exit" title="自由移動に戻る">✕</button>
+</div>
+<div id="speed" class="panel" hidden></div><div id="msg" class="panel" hidden></div>
+</div>
+<section id="hall" aria-label="帯広駅の改札体験" hidden>
+ <div class="rail-top">
+  <div class="panel rail-heading"><b>帯広駅</b><span id="railClock"></span><button id="north" aria-label="北改札 1・2番線">1・2 釧路方面</button><button id="south" aria-label="南改札 3・4番線">3・4 札幌方面</button></div>
+  <div class="panel rail-tools"><button id="gateView">改札</button><button id="boardView">発車案内</button><button id="platformView">ホーム</button><button id="railAudio" aria-label="改札の効果音"></button><button id="leaveGate" title="元の場所へ Esc" aria-label="改札体験を終了">✕</button></div>
+ </div>
+ <div class="rail-bottom panel">
+   <div id="railNote" role="status" aria-live="polite"></div>
+   <div id="panelControls" hidden><button id="switchPanel" class="on"></button></div>
+   <div id="passControls"><button id="reverseGate" title="入場と出場を切替 R"></button><div id="lanes" aria-label="通路を選択"></div><button id="walkGate" title="通過 W">通過する →</button></div>
+ </div>
+</section>
+<div id="caption"></div>
+<div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>　国土地理院最適化ベクトルタイル・標高タイルを加工して作成　｜　建物の高さ・外観等は推定</div>
+<dialog id="directory"><button class="close">閉じる</button><h2>店舗・施設を探す<span id="found"></span></h2><p>選ぶと建物を俯瞰できます。館内の店舗は入居施設へ移動します。<br>公開資料に基づく位置の目安です。営業状況、入口の向きや外装は現況と異なる場合があります。</p><header><input type="search" id="query" aria-label="店舗・施設を検索" placeholder="店名・業種で検索"><select id="filter" aria-label="地区"><option value="">全地区</option></select></header><div id="shoplist"></div></dialog>
+<dialog id="guide"><button class="close">閉じる</button><h2>操作と地図データ</h2>
+<table><tr><td>G</td><td>帯広駅の改札を体験。左右で通路選択、Wで通過、Escで元の場所に戻ります。</td></tr><tr><td>1 / 2 / 3 / 4 / 5</td><td>帯広駅・北栄町・柏林台・稲田・空港</td></tr><tr><td>W A S D・矢印キー</td><td>俯瞰で平行移動、道路で前後進と操舵</td></tr><tr><td>右ドラッグ</td><td>視点を回転</td></tr><tr><td>左ドラッグ</td><td>向きを保って平行移動</td></tr><tr><td>ホイール</td><td>俯瞰の高度を調整</td></tr><tr><td>C / N</td><td>運転席と地上を切替 / 新しい見どころを順に移動</td></tr><tr><td>V / R / M</td><td>視点切替 / 地区の初期位置 / 広域地図</td></tr><tr><td>Space / H</td><td>走行の停止・再開 / 画面表示の切替</td></tr></table>
+<p>左上で地区を選べます。地図上をクリックすると付近の道路へ移動します。運転席は目線高1.36m の試作です。地下駐車場は進入部までの再現です。自由走行では衝突判定がなく、道路を外れて周囲も観察できます。</p>
+<h3>空港までの自動走行</h3><p>駅北口を出発し、大正を経て空港の降車レーンで停車します。倍率ボタンで速度を変更、バーを動かすとその地点で停止します。自動走行中のドラッグはカメラだけを動かします。停止・再開すると視点が戻ります。実際の交通規制や信号制御を反映したナビゲーションには使えません。</p>
+<button id="quality" style="border:1px solid #ffffff42;margin-top:12px">軽量表示に切替</button>
+<h3>地理資料と推定範囲</h3><p>道路・鉄道・公園・空港は <a href="https://download.geofabrik.de/asia/japan/hokkaido.html" target="_blank">Geofabrik 北海道</a> 収録の <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL 1.0</a>）。市街地の建物外形・水域等は <a href="https://github.com/gsi-cyberjapan/optimal_bvmap" target="_blank">国土地理院最適化ベクトルタイル</a>を加工。北栄町の範囲は <a href="https://geoshape.ex.nii.ac.jp/ka/resource/01/016430260.html" target="_blank">CODH 国勢調査町丁・字等別境界データセット</a>（令和2年国勢調査、e-Stat、<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>）を加工。</p>
+<p>建物の階数・屋根・店舗正面・看板、道路幅と路面標示、植栽・駐車区画・車両は推定を含みます。国土地理院の標高タイルを10m格子に補間し、駅前や空港の整地と橋・高架の高さは推定しました。道路の線形を優先した技術試作です。市街地外は空港への沿道を中心に簡略化しています。</p>
+<p>南武線シミュレーターの描画基盤、空と環境光、露出と陰影、樹木、電柱、歩道、店舗内装、壁面と窓の視差描画、店舗帯、信号機、標識、車両表示、建物小物、駅設備を許可の下で改変。砕石とコンクリートの色・法線も使用。駅の発車案内は運行情報と無関係な表示例です。QR通過はゲーム内の演出です。案内板の文言・設置位置と店舗の内外装には推定を含みます。駐車車両の原形は Mint（CC0）。信号は景観用の固定表示です。駅北地下駐車場はスロープまで、空港は供用済み施設を基にした概略再現です。</p>
+<button id="data" style="border:1px solid #ffffff42">OSM 加工データを保存</button></dialog>
+<dialog id="atlas"><button class="close">閉じる</button><h2>十勝広域地図</h2><div class="group"><button id="city">市街地</button><button id="corridor">空港ルート</button></div><canvas id="big" width="1300" height="840"></canvas><p>橙の線は空港ルート。地図をクリックして近くの道路へ移動できます。</p></dialog>
+<div id="loading" role="progressbar" aria-label="十勝の準備" aria-valuemin="0" aria-valuemax="100">REAL CITY　 TOKACHI<p id="loadtext">地図を読み込んでいます</p><div class="loadbar"></div><output>0%</output></div>
+<script>window.addEventListener('error',e=>{let t=document.getElementById('loadtext');if(t)t.textContent='起動に失敗しました。WebGL 2 対応の Edge / Chrome で開いてください。 '+e.message})</script>
+<script src="bootstrap.js"></script>
+</body></html>
