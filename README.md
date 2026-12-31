@@ -1,4 +1,35 @@
-# DELIVERY TYCOON 0.7.3a
+# DELIVERY TYCOON
+
+**街を走り、働き、暮らす。**
+
+DELIVERY TYCOON は、フードデリバリーの仕事と日常生活を題材にした個人開発のゲームプロジェクトです。経済・生活シミュレーションのゲーム本体に加え、実在する街の3D再現と車両開発を並行して進めています。
+
+## REAL CITY — 3D都市を試遊
+
+[**川崎・十勝の公開試遊ページを開く**](https://himeshimo.github.io/delivery-tycoon/)
+
+PCのChrome / Edge（WebGL 2対応）を推奨します。初回は読み込みに時間がかかる場合があります。
+
+| 開発プロジェクト | 内容 | 開発ブランチ |
+| --- | --- | --- |
+| [REAL CITY 川崎](https://github.com/himeshimo/delivery-tycoon/tree/dev/kawasaki/real-city-kawasaki) | 登戸・向ヶ丘遊園を中心とする川崎広域の街並み、道路・駅・鉄道 | `dev/kawasaki` |
+| [REAL CITY 十勝](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) | 帯広・十勝の街並み、橋、駅、空港への運転 | `dev/tokachi` |
+| [DELIVERY TYCOON 本体](https://github.com/himeshimo/delivery-tycoon/tree/dev/tycoon) | 配達員としての収益・疲労・生活・経済を管理するゲーム | `dev/tycoon` |
+| [VEHICLE STUDIO](https://github.com/himeshimo/delivery-tycoon/tree/dev/vehicle-studio/vehicle-studio) | ゲーム用車両の3Dモデル・運転席・動作検証 | `dev/vehicle-studio` |
+
+公開試遊は川崎 0.3 Stations と十勝 0.1.6 駅設備版です。川崎の Rail Direct 版はローカル原本を必要とするため、試遊公開対象外です。各版は開発中のプロトタイプで、現実の施設案内や経路案内には使えません。
+
+## 出典・素材
+
+- [川崎版の素材台帳](https://github.com/himeshimo/delivery-tycoon/blob/dev/kawasaki/real-city-kawasaki/docs/ASSET-REGISTER.md)
+- [十勝版の素材台帳](https://github.com/himeshimo/delivery-tycoon/blob/dev/tokachi/real-city-tokachi/ASSETS.md)
+- [車両素材・ライセンス](https://github.com/himeshimo/delivery-tycoon/blob/dev/vehicle-studio/vehicle-studio/docs/licenses.md)
+
+OpenStreetMap、国土地理院、PLATEAU、Three.js、および Himeyama 氏の南武線シミュレーターの出典・利用条件は各開発室の資料を参照してください。公開リポジトリであること自体は、すべての素材について自由な再利用・再配布を許諾するものではありません。店舗や交通事業者等の公認を示すものではありません。
+
+---
+
+## ゲーム本体 — main（0.7.3a）
 
 dist/index.html を PC のブラウザで開きます。0.7.3 と保存形式を共用します。別ファイルの保存領域が分かれる場合は、旧版の「設定・セーブ」から JSON を書き出し、新版に読み込んでください。
 
