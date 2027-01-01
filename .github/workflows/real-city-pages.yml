@@ -1,0 +1,78 @@
+name: Publish REAL CITY demos
+on:
+  push:
+    branches: [gh-pages]
+    paths:
+      - '.github/workflows/real-city-pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: real-city-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout published site
+        uses: actions/checkout@v4
+        with:
+          ref: 95d049cdb2af6bfa4e1a3731e8bc31a80ccfeba8
+          path: site
+          persist-credentials: false
+      - name: Checkout pinned Tokachi source
+        uses: actions/checkout@v4
+        with:
+          ref: e3475d531be57390cfb865d63ba6741e77016ca0
+          path: development
+          persist-credentials: false
+          sparse-checkout: real-city-tokachi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and verify official standalone HTML
+        working-directory: development/real-city-tokachi
+        run: |
+          python -B assemble.py final
+          python -B verify.py
+          python -B engine17/verify.py
+          python -B gate3/verify.py
+      - name: Stage public site
+        run: |
+          mkdir -p public/kawasaki public/tokachi
+          cp -a site/kawasaki/. public/kawasaki/
+          cp site/.nojekyll public/
+          cp site/index.html public/index.html
+          cp development/real-city-tokachi/REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html public/tokachi/index.html
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          path = Path('public/index.html')
+          html = path.read_text('utf8')
+          assert '北海道帯広市・十勝 · 0.1.6' in html
+          html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.1.9-R2 Gate3')
+          html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。街路・運転席・座席・搭乗口3を体験。')
+          html = html.replace('本展示は非公式','川崎は公開可能な0.3 Stationsを維持しています。十勝の川崎への接続はローカル配布版向けです。</p><p>本展示は非公式')
+          path.write_text(html,encoding='utf8')
+          expected='4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995'
+          assert hashlib.sha256(Path('public/tokachi/index.html').read_bytes()).hexdigest()==expected
+          print('Verified exact Tokachi release:',expected)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified static site
+        id: deployment
+        uses: actions/deploy-pages@v4
