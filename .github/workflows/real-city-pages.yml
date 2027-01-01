@@ -25,7 +25,7 @@ jobs:
       - name: Checkout pinned Tokachi source
         uses: actions/checkout@v4
         with:
-          ref: 2c867353446adce90670ae86d9731c7221d1c47f
+          ref: f7af96897abb3d824179365954539cbf22152b6d
           path: development
           persist-credentials: false
           sparse-checkout: real-city-tokachi
@@ -76,7 +76,7 @@ jobs:
           rm public/kawasaki/.gitattributes
           cp site/.nojekyll public/
           cp site/index.html public/index.html
-          cp development/real-city-tokachi/REAL-CITY-TOKACHI-0.2.0.html public/tokachi/index.html
+          cp development/real-city-tokachi/REAL-CITY-TOKACHI-0.2.1.html public/tokachi/index.html
           cp development/real-city-tokachi/connect18/arrival.html public/tokachi/arrival.html
           python - <<'PY'
           from pathlib import Path
@@ -84,8 +84,8 @@ jobs:
           path = Path('public/index.html')
           html = path.read_text('utf8')
           assert '北海道帯広市・十勝 · 0.1.6' in html
-          html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.2.0')
-          html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。乗り物メニュー（T）で十勝バス、鉄道、航空機、自動車・二輪車を体験。')
+          html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.2.1')
+          html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。帯広駅でキハ261系に乗車。空港の展望ホールで離陸を観察できます。乗り物の切替は T キー。')
           assert '神奈川県川崎市 · 0.3 Stations' in html
           html = html.replace('神奈川県川崎市 · 0.3 Stations','神奈川県川崎市 · 0.4-DURVAN.1 Public Preview')
           html = html.replace('駅設備、街歩き、道路と鉄道の探索。','右ハンドルのDURVANとPCX 125で街を走り、徒歩で駅から列車へ。')
@@ -95,9 +95,9 @@ jobs:
           html = html.replace('本展示は非公式','川崎は公開用に一部看板等を代替しています。初回読み込みは通信環境によって時間がかかります。十勝の搭乗口3で E を押してゲートを通り、搭乗橋の先の機体ドアで「移動する」を選ぶと京急川崎駅に着きます。</p><p>本展示は非公式')
           entry = 'href="tokachi/">十勝を試遊</a>'
           assert html.count(entry) == 1
-          html = html.replace(entry,entry+'<a href="tokachi/#gate3=left">搭乗口3から川崎へ</a>')
+          html = html.replace(entry,entry+'<a href="tokachi/#gate3=left">搭乗口3から川崎へ</a><a href="tokachi/#vehicle=railBoard">帯広駅から乗車</a><a href="tokachi/#vehicle=airDeck">展望ホールへ</a>')
           path.write_text(html,encoding='utf8')
-          expected='7c25c94a3c932f7a2ad76219a1b7ae6f428310e74c4435b9fdcf16b60cdc35a5'
+          expected='16b4942717b62b5688a6da3b14aad17ac3bcded28f35164c73f8114bac962f6e'
           assert hashlib.sha256(Path('public/tokachi/index.html').read_bytes()).hexdigest()==expected
           assert hashlib.sha256(Path('public/tokachi/arrival.html').read_bytes()).hexdigest()=='4bbdb688281512a83508e2b16f2b592bfb79fb40a8844491cb28804f25250704'
           assert Path('public/kawasaki/index.html').is_file()
