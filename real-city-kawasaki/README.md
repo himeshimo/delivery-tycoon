@@ -1,3 +1,7 @@
+# REAL CITY 川崎 0.4-PCX.1　車両連携の初回試作
+
+[個人用試遊版の組立と操作](native04pcx/README.md) ・ [接地と視点の実測](native04pcx/REPORT.md)。0.3.3-R2 の個人版を別フォルダに復元し、VEHICLE STUDIO の PCX 125 を接続。従来の開発・公開版は以下の履歴と別ブランチに保全。
+
 # REAL CITY 川崎 0.3.3-R2　Road Final Adjustment
 
 **個人試遊用・ユーザー受入待ち。** [起動・検証手順](native033r2/README.md) ｜ [修正と実機試験](native033r2/REPORT.md) ｜ [固定コースの計測](native033r2/performance.md) ｜ [参照資料](native033r2/SOURCES.md)

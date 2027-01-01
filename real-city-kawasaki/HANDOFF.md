@@ -1,3 +1,7 @@
+# 川崎 0.4-PCX.1　個人試遊・受入待ち
+
+dev/kawasaki の 5f959aac1978151e55f3b1d4ff73b72c7daf0ab7 と車両室 0.4-R3 のローカル成果から [専用手順](native04pcx/README.md) で組み立てる。work/native04pcx/REAL-CITY-0.4-PCX.1 が試遊出力。Studio の3スクリプトとGLBを手で編集せず、川崎の接続は native04pcx/pcx.js と assemble.py で管理。0.3.3-R2 の道路、歩行、鉄道を継承。公開用 publish/kawasaki には反映しない。車両室の成果に変更なし。[試験記録](native04pcx/REPORT.md)。
+
 # 川崎 0.3.3-R2　引き継ぎ
 
 専用枝 `dev/kawasaki`、基準 `1cee5c66b3174af4216c23d2bbadcffb3a32e841`。独立出力は `work/native033r2/fused`。前版と混ぜず [組立手順](native033r2/README.md) で復元する。試遊提出はユーザー受入待ち。統合・タグ発行は行わない。
