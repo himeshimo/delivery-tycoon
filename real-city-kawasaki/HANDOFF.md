@@ -1,3 +1,9 @@
+# 川崎 0.4-PCX.2-R　個人試遊・受入待ち
+
+基点は dev/kawasaki の 91385494a7b1ebb8644e1c4fad5e8f0471fb3927。pcx2r/ が今回の正本。組立元の個人用 PCX.2 は work/pcx2/REAL-CITY-0.4-PCX.2、出力は work/pcx2r/REAL-CITY-0.4-PCX.2-R。サーバーはRが9103、PCX.2は9102、PCX.1は9098。再現は [試遊手順](pcx2r/README.md)、試験データは work/pcx2r/tests/。--quick は差分確認時のみ。
+
+[性能報告](pcx2r/REPORT.md) の比較条件と [車両仕様](pcx2r/CONTRACT.md) を次期開発前に確認する。動画、HTMLレポート、個人用ZIPは作業場所直下の outputs。正式承認、共通仕様の確定、他室の更新、一般公開は未実施。
+
 # 0.4-PCX.2　川崎個人用・受入待ち
 
 dev/kawasaki の PCX.1 基点 3d07927c496142521b96f59ed73e2186e3dd5a10 を保全。正本は pcx2/。既存の個人用 PCX.1 完成フォルダが入力で、出力は work/pcx2/REAL-CITY-0.4-PCX.2。ローカル試遊ポート9102、旧版9098。[組立と操作](pcx2/README.md) の順で復元する。配布用に --quick を使用しない。

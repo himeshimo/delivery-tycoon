@@ -1,3 +1,9 @@
+# REAL CITY 川崎 0.4-PCX.2-R　Riding Performance Optimization
+
+[試遊と復元](pcx2r/README.md) ｜ [描画性能と試走の記録](pcx2r/REPORT.md) ｜ [共通車両接続仕様](pcx2r/CONTRACT.md)
+
+運転席は5、音と鏡は走行設定で変更。PCXの上限はゲーム内98 km/h。個人試遊・受入待ち。川崎の開発ブランチのみの変更。従来の個人版と公開版は別に保管。
+
 # REAL CITY 川崎 0.4-PCX.2　Riding Experience
 
 [個人試遊版の起動・操作と復元](pcx2/README.md) ｜ [実測報告](pcx2/REPORT.md) ｜ [車両と共通接続仕様](pcx2/CONTRACT.md) ｜ [音源と権利](pcx2/SOUND.md)
