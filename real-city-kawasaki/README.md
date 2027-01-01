@@ -1,4 +1,10 @@
-# REAL CITY 川崎 0.3.2-R　Urban Refinement & Performance
+# REAL CITY 川崎 0.3.2-U　Upstream Update
+
+[試遊・取込と検証報告](native032u/README.md) ｜ [宿河原の比較](native032u/SHOPS.md) ｜ [移植元と許諾](native032u/SOURCES.md) ｜ [実機結果](native032u/results.json) ｜ [十勝への手順](engine-prep/MIGRATION.md)
+
+0.3.2-Rに南武の9コミットを統合した個人試遊版。宿河原の駅前広場、店舗と窓越しの室内、JR駅名標、非常停止ボタン、道路の白線を更新した。配布版の「地点選択」から「宿河原駅前」へ移動する。許諾素材はGitの外で管理する。
+
+## 0.3.2-R　Urban Refinement & Performance
 
 [試遊方法・開発報告](native032r/README.md) ｜ [登戸陸橋](native032r/CROSSING.md) ｜ [鉄道案内](native032r/RAIL.md) ｜ [店舗の看板](native032r/SHOPS.md) ｜ [実機記録](native032r/results.json)
 

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宿河原駅前 ｜ REAL CITY 川崎 0.3.2-U</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#202d34;font:15px/1.65 system-ui,'Yu Gothic UI',sans-serif;--navy:#15323b;--ink:#075c50;--line:#d5d7d2;--mint:#a8f3d6}main{margin:auto;max-width:1680px;padding:0 clamp(12px,3vw,56px) 26px}header,nav,.row,.tools,.options,figcaption,.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.top{justify-content:space-between}header{color:white;background:var(--navy);padding:12px 3vw;border-bottom:4px solid #f6c042}header span,small{font-size:13px}header strong{font:800 19px/1.5 system-ui;letter-spacing:.055em}
+header em{color:var(--mint);font-size:12px;letter-spacing:.14em;font-style:normal;margin-left:12px}button,select{background:#fff;font-weight:600;font-family:inherit;font-size:14px;line-height:1.6;padding:7px 15px;border:1px solid #c3cdc9;border-radius:6px;color:var(--navy);cursor:pointer}
+nav{border-bottom:1px solid var(--line);gap:25px;margin-bottom:19px}nav button{border:none;border-radius:0;background:none;padding:13px 2px 10px;border-bottom:3px solid transparent;font-weight:700;color:#54646a}nav [aria-pressed=true]{color:var(--ink);border-color:#07866a}
+.tools{gap:7px}.options{gap:4px}.options [aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}.options button{padding:5px 14px}
+button:hover,select:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ec9a31;outline-offset:3px}
+h1{font-size:clamp(22px,2.1vw,34px);letter-spacing:.02em;margin:0 0 4px}h2{font-size:18px;margin:20px 0 8px}p{margin:8px 0 13px}small,footer{color:#52666b}#category{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:13px 0 8px}figure{margin:0;border-radius:6px;overflow:hidden;background:white;box-shadow:0 0 0 1px var(--line)}figcaption{justify-content:space-between;font-weight:700;font-size:15px;padding:8px 12px;border-left:5px solid #859197}
+.updated figcaption{border-color:#0d987b;color:var(--ink)}figcaption small{font-weight:500}img,video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#122934}
+#grid.wipe{display:block;position:relative;overflow:hidden;border-radius:6px;background:#162c39}#grid.wipe figure{border-radius:0;box-shadow:none}#grid.wipe figure:first-child{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#grid.wipe figcaption{display:none}#grid.wipe:after{position:absolute;content:"";left:var(--cut);top:0;bottom:0;width:2px;background:white;pointer-events:none;z-index:2}
+#lens{margin-top:13px}#lens input{flex:1;accent-color:var(--ink);min-width:80px}#controls .tools{margin-bottom:15px}#controls img{max-height:64vh}video{max-height:60vh}footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--line);font-size:12px}a{color:var(--ink);text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;background:white}td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{background:#e3eae6}.scroll{overflow:auto}td b{color:var(--ink)}.note{background:#e7ece6;border-left:3px solid #198668;padding:11px 18px}
+[hidden]{display:none!important}@media(max-width:830px){#grid{grid-template-columns:1fr}header{gap:5px}header span{font-size:11px}nav{gap:13px}nav button{font-size:13px}select{max-width:calc(100vw - 135px);text-overflow:ellipsis}.options button{padding:6px 10px;font-size:13px}.tools{max-width:100%}.row{gap:8px}#lens small{font-size:11px}body{font-size:14px}}
+</style></head><body>
+<header><strong>REAL CITY<em>KAWASAKI</em></strong><span>0.3.2-U　／　宿河原駅前　・　個人試遊用</span></header>
+<main>
+<nav aria-label="記録の種類"><button data-panel="views">景観の比較</button><button data-panel="controls">操作・回帰試験</button><button data-panel="perf">描画性能</button></nav>
+<section id="views">
+<div class="top"><div><div id="category"></div><h1 id="title"></h1></div>
+<div class="tools"><button id="prev" aria-label="前の地点">←</button><select id="point" aria-label="比較地点"></select><button id="next" aria-label="次の地点">→</button></div></div>
+<p id="desc" aria-live="polite"></p>
+<div class="row"><div class="options" aria-label="比較の組み合わせ"><button data-mode="city">川崎 新旧</button><button data-mode="native">南武 新旧</button><button data-mode="mix">南武 → 川崎</button><button data-mode="all">4版一覧</button></div><button id="split" aria-pressed="false">重ねて比較</button></div>
+<div id="lens" class="row" hidden><small id="left"></small><input id="cut" type="range" min="0" max="100" aria-label="比較境界" value="50"><small id="right"></small></div>
+<div id="grid"></div>
+<small>画像を選ぶと原寸で開きます。撮影位置・画角・詳細設定を揃えました。車両や通行人、日照の一部は撮影ごとに変わります。夜間の比較は川崎版のみです。</small>
+</section>
+<section id="controls" hidden>
+<h1>川崎版の操作と駅へのアクセス</h1>
+<p id="walk"></p>
+<div class="tools"><select id="route" aria-label="操作の記録"></select><small id="address"></small></div>
+<a id="large" target="_blank" rel="noopener"><img alt="川崎版の操作試験" id="capture"></a>
+<video id="film" src="controls.mp4" controls playsinline muted preload="metadata" hidden></video>
+<p>動画はWindows実機でのブラウザ操作を記録した無音映像です。陸橋の通過と駅の連続歩行は独立した試験です。</p>
+</section>
+<section id="perf" hidden><h1>詳細描画での計測結果</h1><p id="start"></p>
+<div class="scroll"><table><thead><tr><th>場面</th><th>平均 FPS</th><th>1% Low</th><th>最長 ms</th><th>100ms 超</th><th>描画呼出</th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p>各行とも左が0.3.2-R、右が0.3.2-U。Windows 11、Core i5-13400F、RTX 4060、16GB、Edge、表示領域1600×900、影あり。各地点で50フレームの準備後、360フレームを記録しました。1% Lowは時間が長い4区間の平均から換算しました。</p>
+<p class="note" id="limits"></p>
+</section>
+<footer>南武線シミュレーター © Himeyama　<a href="https://github.com/Himeyama/nambu-simulator/compare/f55cace443171e3b6fa390d719c99397c9f08187...af340cc3f68aa757d06a76080041c7ba3a898880" target="_blank" rel="noopener">原版の変更履歴</a>　／　© OpenStreetMap contributors　／　PLATEAU・地理院タイルを加工。写真・図柄・商標は各権利者に帰属します。個人用の比較資料です。第三者への配布はお控えください。</footer>
+</main>
+<script>
+const report=/*DATA*/{},points=report.views,$=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
+const names={old:'南武　旧版',up:'南武　更新版',r:'REAL CITY　0.3.2-R',u:'REAL CITY　0.3.2-U'}
+const captions={old:'f55cace4',up:'af340cc3',r:'更新前',u:'更新後'}
+let index=0,mode='city',split=false
+const pairs={city:['r','u'],native:['old','up'],mix:['up','u'],all:['old','up','r','u']}
+function tab(panel){for(const b of all('[data-panel]')){const active=b.dataset.panel===panel;b.setAttribute('aria-pressed',active);$(b.dataset.panel).hidden=!active}if(panel!=='controls')$('film').pause()}
+for(const b of all('[data-panel]'))b.onclick=()=>tab(b.dataset.panel)
+for(const b of all('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;draw(index)}
+points.forEach(({label,group},i)=>$('point').add(new Option(group+'　'+label,i)))
+function draw(i){
+ index=(i+points.length)%points.length
+ const p=points[index],active=p.night?'city':mode,tags=pairs[active],swipe=split&&tags.length===2
+ $('point').value=index;$('title').textContent=p.label;$('desc').textContent=p.note
+ $('category').textContent=p.group+'　／　'+String(index+1).padStart(2,'0')+'  —  '+points.length
+ for(const b of all('[data-mode]')){b.disabled=p.night&&b.dataset.mode!=='city';b.setAttribute('aria-pressed',active===b.dataset.mode)}
+ $('split').disabled=tags.length!==2;$('split').setAttribute('aria-pressed',swipe);$('split').textContent=swipe?'並べて比較':'重ねて比較'
+ $('lens').hidden=!swipe;$('left').textContent=names[tags[0]];$('right').textContent=names[tags[1]]
+ const grid=$('grid');grid.className=swipe?'wipe':'';grid.replaceChildren()
+ for(const key of tags){
+  const f=document.createElement('figure'),cap=document.createElement('figcaption'),small=document.createElement('small'),a=document.createElement('a'),img=new Image()
+  if(['u','up'].includes(key))f.className='updated'
+  cap.textContent=names[key];small.textContent=captions[key];cap.append(small)
+  img.alt=p.label+'　'+names[key];a.href=img.src=key+'-'+p.key+'.jpg';a.target='_blank';a.rel='noopener';a.append(img);f.append(cap,a);grid.append(f)
+ }
+}
+$('cut').oninput=()=>$('grid').style.setProperty('--cut',$('cut').value+'%')
+$('cut').oninput()
+$('split').onclick=()=>{split=!split;draw(index)}
+$('prev').onclick=()=>draw(index-1);$('next').onclick=()=>draw(index+1)
+$('point').onchange=()=>draw(+$('point').value)
+document.addEventListener('keydown',e=>{if(!$('views').hidden&&!e.altKey&&!e.ctrlKey&&!['SELECT','INPUT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();draw(index+(e.key==='ArrowLeft'?-1:1))}})
+for(const [key,label] of report.routes)$('route').add(new Option(label,key))
+$('route').onchange=()=>{
+ const k=$('route').value,video=k==='movie'
+ $('film').pause();$('film').hidden=!video;$('large').hidden=video
+ $('address').textContent=report.addresses[k]||''
+ if(!video)$('capture').src=$('large').href=k+'.jpg'
+}
+$('walk').textContent=report.access
+$('start').textContent='操作可能になるまで '+(report.r.readyMs/1000).toFixed(2)+'秒 → '+(report.u.readyMs/1000).toFixed(2)+'秒'
+$('limits').textContent=report.limits
+for(const [k,label] of Object.entries({shuku:'宿河原駅前',post:'郵便局',grocery:'まいばすけっと',station:'登戸駅前',road:'道路定点',inside:'改札内',wide:'俯瞰',ride:'スクーター走行'})){
+ const tr=$('numbers').insertRow();tr.insertCell().textContent=label
+ for(const f of ['fps','low','maxMs','over100','calls']){
+  const cell=tr.insertCell(),b=document.createElement('b');cell.textContent=report.r[k][f]+' → ';b.textContent=report.u[k][f];cell.append(b)
+ }
+}
+$('route').onchange();tab('views');draw(0)
+</script></body></html>

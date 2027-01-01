@@ -1,0 +1,20 @@
+[
+  {"key":"square","label":"駅舎と交通広場","group":"宿河原駅前","night":false,"eye":[-36.9,7.1,10.5],"target":[-24.8,2.65,10.3],"fov":54},
+  {"key":"paving","label":"広場の舗装・車止め","group":"宿河原駅前","night":false,"eye":[-29,1.65,4.4],"target":[-37.4,0.85,-10.9],"fov":56},
+  {"key":"bank","label":"信用金庫と商店街の角","group":"宿河原駅前","night":false,"eye":[-38.2,1.68,1.5],"target":[-30.7,2.6,-5.9],"fov":55},
+  {"key":"grocery","label":"まいばすけっとの正面","group":"宿河原の店舗","night":false,"eye":[-29.25,1.63,-18.1],"target":[-26.75,2.12,-26.6],"fov":54,"room":"mybasket"},
+  {"key":"shelves","label":"窓越しの陳列棚","group":"宿河原の店舗","night":false,"eye":[-27.27,1.58,-25.8],"target":[-27.48,1.34,-31.3],"fov":65,"room":"mybasket"},
+  {"key":"row","label":"広場に面するテナント","group":"宿河原の店舗","night":false,"eye":[-31.4,1.66,7],"target":[-42.1,2.9,2.7],"fov":60,"room":"lawson"},
+  {"key":"post","label":"川崎宿河原郵便局の正面","group":"宿河原の店舗","night":false,"eye":[-59.65,1.64,-2.8],"target":[-63.32,2.2,-10.46],"fov":54,"room":"shukupost"},
+  {"key":"counter","label":"ガラス扉越しの郵便窓口","group":"宿河原の店舗","night":false,"eye":[-65.27,1.59,-8.81],"target":[-65.6,1.4,-13.9],"fov":64,"room":"shukupost"},
+  {"key":"street","label":"駅から続く商店街","group":"宿河原の店舗","night":false,"eye":[-54.8,1.68,-7.5],"target":[-76.1,2.1,-1.6],"fov":53},
+  {"key":"name","label":"宿河原駅のホーム駅名標","group":"鉄道と道路","night":false,"eye":[-0.45,3.12,-12],"target":[3.52,3.55,-12],"rail":true,"fov":42},
+  {"key":"cross","label":"登戸寄りの踏切設備","group":"鉄道と道路","night":false,"eye":[-8391.08,1.64,-6780.9],"target":[-8382.1,2.15,-6794.6],"world":true,"fov":47},
+  {"key":"line","label":"踏切北側の白線のつながり","group":"鉄道と道路","night":false,"eye":[-8359.6,4.6,-6832.8],"target":[-8367.85,0.4,-6818.7],"world":true,"fov":48},
+  {"key":"squareDark","label":"夜の駅舎と広場","group":"川崎版の夜景","night":true,"eye":[-36.9,7.1,10.5],"target":[-24.8,2.65,10.3],"fov":54},
+  {"key":"groceryDark","label":"夜のまいばすけっと","group":"川崎版の夜景","night":true,"eye":[-29.25,1.63,-18.1],"target":[-26.75,2.12,-26.6],"fov":54,"room":"mybasket"},
+  {"key":"postDark","label":"夜の郵便局","group":"川崎版の夜景","night":true,"eye":[-59.65,1.64,-2.8],"target":[-63.32,2.2,-10.46],"fov":54,"room":"shukupost"},
+  {"key":"stopButton","label":"宿河原駅ホームの非常停止ボタン","group":"鉄道と道路","night":false,"eye":[4.49,2.67,-3.25],"target":[4.9,2.74,-4.83],"rail":true,"fov":48},
+  {"key":"crossHigh","label":"登戸寄りの踏切と警報機","group":"鉄道と道路","night":false,"eye":[-8387.3,5.3,-6779.1],"target":[-8383.7,1.65,-6791.9],"world":true,"fov":46},
+  {"key":"lineHigh","label":"区間境界を通る白線","group":"鉄道と道路","night":false,"eye":[-8360.5,13.1,-6831.7],"target":[-8366.3,0.14,-6821.32],"world":true,"fov":50}
+]

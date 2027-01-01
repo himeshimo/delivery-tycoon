@@ -1,0 +1,541 @@
+{
+  "browser": "159.0.4402.78",
+  "setup": {
+    "size": [
+      1600,
+      901
+    ],
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "mode": "walk",
+    "shadow": true
+  },
+  "frames": 66,
+  "error": 1.8189894035458565e-12,
+  "initial": {
+    "r": {
+      "readyMs": 42698,
+      "requests": 352,
+      "station": {
+        "fps": 27.66,
+        "low": 3.53,
+        "maxMs": 599.9,
+        "over100": 2,
+        "p95": 50.2,
+        "calls": 2228,
+        "triangles": 4407308,
+        "moveM": 0,
+        "renderMs": 25.41,
+        "jsMiB": 406.2,
+        "mainBusy": 99.75,
+        "gpuPct": 83.4,
+        "maxVideoMiB": 7273
+      },
+      "road": {
+        "fps": 37.83,
+        "low": 4.71,
+        "maxMs": 516.6,
+        "over100": 2,
+        "p95": 33.5,
+        "calls": 1740,
+        "triangles": 3680693,
+        "moveM": 0,
+        "renderMs": 20.88,
+        "jsMiB": 420.61,
+        "mainBusy": 97.62,
+        "gpuPct": 92.2,
+        "maxVideoMiB": 7057
+      },
+      "inside": {
+        "fps": 41.38,
+        "low": 18.41,
+        "maxMs": 66.8,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2321,
+        "triangles": 4519368,
+        "moveM": 0,
+        "renderMs": 31.37,
+        "jsMiB": 408.35,
+        "mainBusy": 99.81,
+        "gpuPct": 98.25,
+        "maxVideoMiB": 7574
+      },
+      "wide": {
+        "fps": 29.43,
+        "low": 8.27,
+        "maxMs": 150,
+        "over100": 5,
+        "p95": 66.5,
+        "calls": 2913,
+        "triangles": 6069774,
+        "moveM": 0,
+        "renderMs": 31.39,
+        "jsMiB": 459.96,
+        "mainBusy": 99.83,
+        "gpuPct": 78.4,
+        "maxVideoMiB": 6814
+      },
+      "ride": {
+        "fps": 36.61,
+        "low": 6.49,
+        "maxMs": 250.1,
+        "over100": 3,
+        "p95": 50,
+        "calls": 2137,
+        "triangles": 4146606,
+        "moveM": 111.47,
+        "renderMs": 19.58,
+        "jsMiB": 440.22,
+        "mainBusy": 99.2,
+        "gpuPct": 76.75,
+        "maxVideoMiB": 7157
+      }
+    },
+    "u": {
+      "readyMs": 76225,
+      "requests": 455,
+      "station": {
+        "fps": 28.99,
+        "low": 14.99,
+        "maxMs": 66.9,
+        "over100": 0,
+        "p95": 50.1,
+        "calls": 2335,
+        "triangles": 4709967,
+        "moveM": 0,
+        "renderMs": 34.29,
+        "jsMiB": 508.11,
+        "mainBusy": 99.62,
+        "gpuPct": 91.17,
+        "maxVideoMiB": 6352
+      },
+      "road": {
+        "fps": 31.95,
+        "low": 18.39,
+        "maxMs": 66.6,
+        "over100": 0,
+        "p95": 34.1,
+        "calls": 1947,
+        "triangles": 4411162,
+        "moveM": 0,
+        "renderMs": 30.41,
+        "jsMiB": 537.01,
+        "mainBusy": 99.57,
+        "gpuPct": 95.17,
+        "maxVideoMiB": 6318
+      },
+      "inside": {
+        "fps": 25.68,
+        "low": 18.29,
+        "maxMs": 66.6,
+        "over100": 0,
+        "p95": 50.3,
+        "calls": 2563,
+        "triangles": 5333549,
+        "moveM": 0,
+        "renderMs": 38.08,
+        "jsMiB": 624.38,
+        "mainBusy": 99.67,
+        "gpuPct": 93,
+        "maxVideoMiB": 6323
+      },
+      "wide": {
+        "fps": 27.1,
+        "low": 18.37,
+        "maxMs": 66.7,
+        "over100": 0,
+        "p95": 50.1,
+        "calls": 3086,
+        "triangles": 6423496,
+        "moveM": 0,
+        "renderMs": 37.33,
+        "jsMiB": 452.97,
+        "mainBusy": 99.76,
+        "gpuPct": 76,
+        "maxVideoMiB": 6342
+      },
+      "ride": {
+        "fps": 26.02,
+        "low": 4.07,
+        "maxMs": 633.3,
+        "over100": 4,
+        "p95": 50.2,
+        "calls": 2319,
+        "triangles": 4588112,
+        "moveM": 172.39,
+        "renderMs": 24.89,
+        "jsMiB": 470.06,
+        "mainBusy": 99.76,
+        "gpuPct": 70.5,
+        "maxVideoMiB": 6660
+      }
+    }
+  },
+  "walks": {
+    "jr": {
+      "passed": true,
+      "distance": 203.534,
+      "checks": {
+        "outsideUpCarry": {
+          "horizontal": 0.571,
+          "rise": 0.2
+        },
+        "entry": true,
+        "insideDownCarry": {
+          "horizontal": 0.564,
+          "rise": -0.4
+        },
+        "boarded": {
+          "car": 4,
+          "z": 7.408,
+          "auto": true
+        },
+        "insideUpCarry": {
+          "horizontal": 0.571,
+          "rise": 0.4
+        },
+        "exit": true
+      }
+    },
+    "west": {
+      "passed": true,
+      "distance": 35.672,
+      "checks": {}
+    },
+    "north": {
+      "passed": true,
+      "distance": 52.074,
+      "checks": {}
+    },
+    "shuku": {
+      "passed": true,
+      "distance": 46.324,
+      "checks": {
+        "entry": true,
+        "exit": true
+      }
+    }
+  },
+  "controls": {
+    "moved": 31.78,
+    "lift": 65.18,
+    "frames": 198,
+    "addresses": {
+      "ground": "川崎市多摩区登戸",
+      "district": "川崎市多摩区登戸",
+      "free": "川崎市多摩区登戸",
+      "wide": "川崎市多摩区登戸",
+      "driver": "川崎市多摩区登戸",
+      "follow": "川崎市多摩区登戸",
+      "map": "川崎市多摩区登戸",
+      "north": "川崎市多摩区登戸",
+      "south": "川崎市多摩区登戸",
+      "night": "川崎市多摩区登戸",
+      "shuku": "川崎市多摩区宿河原三丁目",
+      "arcade": "川崎市多摩区登戸",
+      "hall": "川崎市多摩区登戸"
+    },
+    "assets": {
+      "fonts": [
+        [
+          "Noto Sans JP",
+          1,
+          true
+        ],
+        [
+          "Noto Sans KR",
+          1,
+          true
+        ],
+        [
+          "Noto Sans SC",
+          1,
+          true
+        ]
+      ],
+      "interfaces": [
+        7,
+        4,
+        2,
+        "ready"
+      ],
+      "rooms": [
+        "lawson",
+        "mybasket",
+        "shukupost"
+      ],
+      "grade": 0,
+      "shadow": true,
+      "revision": "170",
+      "prep": {
+        "total": 11243,
+        "unique": 1043,
+        "parallel": true,
+        "extra": 0,
+        "remaining": 0,
+        "ms": 13013.199999988079
+      }
+    }
+  },
+  "bridge": {
+    "segments": 12,
+    "gates": 0,
+    "blocked": 0,
+    "deckM": 29.597011372852897,
+    "railM": 21.7772,
+    "sharedFrames": 47,
+    "travel": 109.73,
+    "otherCar": 105.68,
+    "maxGap": 0.0009247677051966718
+  },
+  "paired": {
+    "r": {
+      "readyMs": 29698,
+      "requests": 381,
+      "station": {
+        "fps": 42.19,
+        "low": 7.74,
+        "maxMs": 183.3,
+        "over100": 3,
+        "p95": 33.5,
+        "calls": 2102,
+        "triangles": 4142891,
+        "moveM": 0,
+        "renderMs": 17.66,
+        "jsMiB": 526.08,
+        "mainBusy": 99.68,
+        "gpuPct": 93.75,
+        "maxVideoMiB": 6127
+      },
+      "road": {
+        "fps": 58.86,
+        "low": 29.99,
+        "maxMs": 33.4,
+        "over100": 0,
+        "p95": 16.8,
+        "calls": 1684,
+        "triangles": 3598472,
+        "moveM": 0,
+        "renderMs": 11.59,
+        "jsMiB": 549.06,
+        "mainBusy": 87,
+        "gpuPct": 93,
+        "maxVideoMiB": 4915
+      },
+      "inside": {
+        "fps": 54.14,
+        "low": 26.61,
+        "maxMs": 50,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2162,
+        "triangles": 4256760,
+        "moveM": 0,
+        "renderMs": 17.43,
+        "jsMiB": 617,
+        "mainBusy": 98.47,
+        "gpuPct": 98.33,
+        "maxVideoMiB": 5036
+      },
+      "wide": {
+        "fps": 43.11,
+        "low": 6.32,
+        "maxMs": 183.3,
+        "over100": 3,
+        "p95": 33.4,
+        "calls": 2815,
+        "triangles": 5923288,
+        "moveM": 0,
+        "renderMs": 19.57,
+        "jsMiB": 683.98,
+        "mainBusy": 99.82,
+        "gpuPct": 92,
+        "maxVideoMiB": 6215
+      },
+      "ride": {
+        "fps": 44.63,
+        "low": 26.61,
+        "maxMs": 49.9,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2134,
+        "triangles": 4167232,
+        "moveM": 85.89,
+        "renderMs": 19.05,
+        "jsMiB": 721.84,
+        "mainBusy": 86.17,
+        "gpuPct": 99,
+        "maxVideoMiB": 6167
+      },
+      "shuku": {
+        "fps": 54.55,
+        "low": 6,
+        "maxMs": 616.7,
+        "over100": 1,
+        "p95": 16.8,
+        "calls": 990,
+        "triangles": 2719147,
+        "moveM": 0,
+        "renderMs": 8.87,
+        "jsMiB": 425.5,
+        "mainBusy": 78.96,
+        "gpuPct": 88.33,
+        "maxVideoMiB": 6049
+      },
+      "post": {
+        "fps": 47.89,
+        "low": 29.92,
+        "maxMs": 33.5,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2380,
+        "triangles": 4979705,
+        "moveM": 0,
+        "renderMs": 18.76,
+        "jsMiB": 445.21,
+        "mainBusy": 86.48,
+        "gpuPct": 99,
+        "maxVideoMiB": 6084
+      },
+      "grocery": {
+        "fps": 52.56,
+        "low": 26.56,
+        "maxMs": 50.1,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2451,
+        "triangles": 4443696,
+        "moveM": 0,
+        "renderMs": 15.15,
+        "jsMiB": 490.46,
+        "mainBusy": 98.43,
+        "gpuPct": 99,
+        "maxVideoMiB": 6108
+      }
+    },
+    "u": {
+      "readyMs": 31147,
+      "requests": 479,
+      "station": {
+        "fps": 48.54,
+        "low": 29.87,
+        "maxMs": 33.6,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2162,
+        "triangles": 4348805,
+        "moveM": 0,
+        "renderMs": 17.22,
+        "jsMiB": 851.17,
+        "mainBusy": 99.79,
+        "gpuPct": 89,
+        "maxVideoMiB": 5235
+      },
+      "road": {
+        "fps": 43.2,
+        "low": 6.32,
+        "maxMs": 183.4,
+        "over100": 4,
+        "p95": 33.5,
+        "calls": 1828,
+        "triangles": 4186143,
+        "moveM": 0,
+        "renderMs": 15.8,
+        "jsMiB": 881.64,
+        "mainBusy": 99.63,
+        "gpuPct": 81.25,
+        "maxVideoMiB": 6583
+      },
+      "inside": {
+        "fps": 46.96,
+        "low": 21.8,
+        "maxMs": 50,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2367,
+        "triangles": 4949021,
+        "moveM": 0,
+        "renderMs": 23.25,
+        "jsMiB": 946.33,
+        "mainBusy": 99.85,
+        "gpuPct": 94.33,
+        "maxVideoMiB": 5272
+      },
+      "wide": {
+        "fps": 39.2,
+        "low": 6,
+        "maxMs": 233.3,
+        "over100": 4,
+        "p95": 33.4,
+        "calls": 2979,
+        "triangles": 6180337,
+        "moveM": 0,
+        "renderMs": 27.28,
+        "jsMiB": 1012.65,
+        "mainBusy": 99.84,
+        "gpuPct": 69.5,
+        "maxVideoMiB": 6525
+      },
+      "ride": {
+        "fps": 41.14,
+        "low": 4.71,
+        "maxMs": 333.2,
+        "over100": 3,
+        "p95": 33.4,
+        "calls": 2248,
+        "triangles": 4615973,
+        "moveM": 88.97,
+        "renderMs": 17.37,
+        "jsMiB": 1028.12,
+        "mainBusy": 99.85,
+        "gpuPct": 94.75,
+        "maxVideoMiB": 6533
+      },
+      "shuku": {
+        "fps": 58.38,
+        "low": 29.94,
+        "maxMs": 33.4,
+        "over100": 0,
+        "p95": 16.8,
+        "calls": 1003,
+        "triangles": 3787600,
+        "moveM": 0,
+        "renderMs": 10.15,
+        "jsMiB": 460.48,
+        "mainBusy": 89.18,
+        "gpuPct": 82.33,
+        "maxVideoMiB": 5437
+      },
+      "post": {
+        "fps": 51.43,
+        "low": 29.92,
+        "maxMs": 33.5,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2443,
+        "triangles": 6033825,
+        "moveM": 0,
+        "renderMs": 20.04,
+        "jsMiB": 644.16,
+        "mainBusy": 96.73,
+        "gpuPct": 97,
+        "maxVideoMiB": 6464
+      },
+      "grocery": {
+        "fps": 48.76,
+        "low": 29.87,
+        "maxMs": 33.5,
+        "over100": 0,
+        "p95": 33.4,
+        "calls": 2616,
+        "triangles": 5610648,
+        "moveM": 0,
+        "renderMs": 17.96,
+        "jsMiB": 910.99,
+        "mainBusy": 99.8,
+        "gpuPct": 99,
+        "maxVideoMiB": 6349
+      }
+    }
+  }
+}
