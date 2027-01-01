@@ -1,3 +1,12 @@
+# 0.4-DURVAN.1　引き継ぎ
+
+ユーザー受入待ち。川崎版のみ変更。main・承認タグ・PR・十勝原本には触れない。[実機試験](durvan1/REPORT.md)・[車両仕様](durvan1/CONTRACT.md)・[Studio比較](durvan1/STUDIO.md)・[表記](durvan1/BRAND.md) を参照。
+
+1. 開発基準は 11f09318bd506e7156efd5f8305a5abf2bf4c7dc。個人用は Git 外で保持した work/pcx2r/REAL-CITY-0.4-PCX.2-R-camera のチェックサムを確認。VEHICLE STUDIO から照合済みの詳細 DURVAN.glb を読み出す。川崎モジュールから `python -B durvan1/build.py <DURVAN.glb>`、`python -B durvan1/package.py`。既存の作業階層で使う。個人用 PCX 承認保管庫の有無と銘板採用ログも確認する。成果は work/durvan1/REAL-CITY-0.4-DURVAN.1 とローカル outputs。端末内専用ポートは 9105。
+2. 配信用は a9147f09db2f5ab6c17dd1c8f518bfa895e28ddc 時点の独立した公開ツリーを入力にする。川崎側から `python -B durvan1/build.py <DURVAN.glb> --public <公開リポジトリ>`、`python -B durvan1/public_docs.py <公開リポジトリ>/kawasaki-web`。個人版の複製は禁止。再現試験には当時のツリーの隔離コピーを使う。ステージ後に `python -B durvan1/verify-web.py <公開リポジトリ>`。過去の配信を戻すときは上書きせず新しいコミットで川崎の参照・件数・表示を戻す。
+3. `node durvan1/van-test.mjs`、Edge と Playwright で `node durvan1/sound-test.cjs`、`node durvan1/course-test.cjs`、`node durvan1/check.cjs`。各スクリプトは引数で市街地の末尾スラッシュ付き URL を指定可（音声単体を除く）。負荷は `node durvan1/performance.cjs`、収録は `node durvan1/movie.cjs <URL> release`、FFmpeg と FFprobe を使い `python -B durvan1/encode.py`。動画は WebGL の最終描画とアプリの音声のみ。生データは Git 外。レポート作成には調整中の比較ログも必要。
+4. 共通処理は川崎内で検証。十勝適用は正式受入と担当間調整後。承認保留項目は [バックログ](BACKLOG.md) に記載。
+
 # 川崎 0.4-PCX.2-R　車両統合共通仕様・カメラ検証版
 
 開発基点 a407e0180062e517adbcc5c3e9a0bd1627c2387d。正本は pcx2r/。[車両統合共通仕様](pcx2r/CONTRACT.md)・[試遊手順](pcx2r/README.md)・[検証結果](pcx2r/CAMERA.md) を参照。従来の個人試遊版は9103に保全し、今回は work/pcx2r/REAL-CITY-0.4-PCX.2-R-camera と9104を使う。旧版を再構成する場合は基点の組立処理を使用する。

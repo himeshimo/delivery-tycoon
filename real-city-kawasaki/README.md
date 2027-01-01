@@ -1,3 +1,9 @@
+# REAL CITY 川崎 0.4-DURVAN.1　試遊版
+
+[公開試遊](https://himeshimo.github.io/delivery-tycoon/kawasaki/) ｜ [運転方法](durvan1/PLAY.md) ｜ [試験結果](durvan1/REPORT.md) ｜ [車両接続仕様](durvan1/CONTRACT.md) ｜ [Studio比較](durvan1/STUDIO.md) ｜ [表記台帳](durvan1/BRAND.md)
+
+カメラ設定対応版 PCX.2-R を引き継ぎ、軽ワゴン DURVAN を追加。登戸駅南側の車道で 5 を押すと右ハンドルの運転席に入る。停車中に上部の車種設定から PCX と切り替えられる。D と R はクリープあり。見回しはドラッグ、ブレーキは Space。車両の受入は未確定。以下は過去版の記録。
+
 ## 車両統合共通仕様とPCXカメラ検証版
 
 [視点・車種・地域の共通仕様](pcx2r/CONTRACT.md) ｜ [試遊と組立](pcx2r/README.md) ｜ [カメラ検証](pcx2r/CAMERA.md)
