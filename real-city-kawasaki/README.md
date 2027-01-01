@@ -1,4 +1,10 @@
-# REAL CITY 川崎 0.3.3　Urban Finalization
+# REAL CITY 川崎 0.3.3-R　Performance Stabilization & Road Refinement
+
+[試遊と検証](native033r/README.md) ｜ [堰の実景照合](native033r/seki.md) ｜ [道路監査](native033r/terrain.md) ｜ [交互走行比較](native033r/final.md) ｜ [処理別診断](native033r/diagnostics.md) ｜ [車両接続仕様](native033r/VEHICLE.md) ｜ [十勝への引き継ぎ](engine-prep/MIGRATION.md)
+
+個人試遊での受入待ち。許諾済みの南武を継続し、0.3.3から堰交差点、勾配、接地、路面の事前生成と視界外の描画を変更した。過去の性能目標をすべて満たした段階には至っていない。下記は前版の履歴。
+
+## REAL CITY 川崎 0.3.3　Urban Finalization
 
 [試遊・検証報告](native033/README.md) ｜ [道路面と勾配](native033/ROADS.md) ｜ [高架](native033/BRIDGE.md) ｜ [性能対策](native033/PERF.md) ｜ [車両接続仕様](native033/VEHICLE.md) ｜ [十勝向け手順](engine-prep/MIGRATION.md)
 
