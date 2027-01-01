@@ -1,3 +1,11 @@
+# VEHICLE STUDIO 0.4　公共交通ライブラリ
+
+**ユーザー受入待ち。** Windows・Mac共通ZIPをすべて展開し、[Library.html](Library.html)をWebGL 2対応ブラウザで開く。Windowsは Start-VEHICLE-STUDIO-0.4.bat からでも起動できる。試遊はオフライン対応。ROADで0.3の3車種、BUS・RAIL・AIRで公共交通の3車種を選ぶ。
+
+[乗降・自動運行・接続仕様](transit/INTEGRATION.md) ／ [BUS](transit/bus.md) ／ [RAIL](transit/rail.md) ／ [AIR](transit/air.md) ／ [試験結果](transit/REPORT.md)。配布ZIPの review/compare.html で実車資料と試作の比較を開く。新規モデルは assets/transit/、実行時の生成器は transit/ にある。Mac実機は今後の試験対象。
+
+## 以下は0.3提出時の記録
+
 # VEHICLE STUDIO 0.3
 
 Git用派生版の復元・承認原本との差分は [初回移行記録](HANDOFF.md) を参照。以下は提出時の説明。

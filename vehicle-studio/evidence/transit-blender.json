@@ -1,0 +1,29 @@
+[
+  {
+    "mode": "bus",
+    "meshes": 77,
+    "objects": 138,
+    "packedImages": 9,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail",
+    "meshes": 61,
+    "objects": 134,
+    "packedImages": 3,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "air",
+    "meshes": 129,
+    "objects": 147,
+    "packedImages": 2,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  }
+]

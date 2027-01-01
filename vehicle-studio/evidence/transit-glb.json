@@ -1,0 +1,81 @@
+[
+  {
+    "id": "bus-high",
+    "bytes": 6502076,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-lite",
+    "bytes": 2634060,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "rail-high",
+    "bytes": 9052208,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "rail-lite",
+    "bytes": 733508,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-high",
+    "bytes": 910172,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-lite",
+    "bytes": 269084,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "NODE_EMPTY"
+    ]
+  }
+]
