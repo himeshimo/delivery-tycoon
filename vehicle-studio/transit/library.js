@@ -28,8 +28,18 @@
  context.fillStyle=gradient;context.fillRect(0,0,128,128);
  const contact=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(contactCanvas),transparent:true,depthWrite:false}));
  contact.rotation.x=-Math.PI/2;world.add(contact);
- function getVehicle(key,level){
-  const id=key+Number(level);if(!cache.has(id)){const obj=TransitModels[key](level);obj.root.rotation.order='YXZ';cache.set(id,obj)}
+ const variants={bus:'',air:'',rail:''};
+ const choices={bus:[['','十勝バス 1601'],...Object.entries(TransitFleet.buses).map(([id,s])=>[id,s.name+' '+s.number])],air:[['','AIRDO 737-700'],['jal','JAL 737-800'],['ana','ANA 737-800']],rail:[['','キハ261系1000番台']]};
+ const formationCache=new Map();
+ let consist=[];
+ function removeConsist(){for(const car of consist)world.remove(car.root);consist=[]}
+ function buildConsist(){
+  removeConsist();
+  if(!formationCache.has(low))formationCache.set(low,TransitFleet.tokachiConsist.slice(1).map(car=>TransitModels.rail(low,car.kind)));
+  consist=formationCache.get(low);for(const car of consist)world.add(car.root)
+ }
+ function getVehicle(key,level,variant=variants[key]){
+  const id=[key,variant,level].join("/");if(!cache.has(id)){const obj=TransitModels[key](level,variant);obj.root.rotation.order='YXZ';cache.set(id,obj)}
   return cache.get(id)
  }
  function buttons(){
@@ -52,6 +62,9 @@
   for(const id of ['scene','panel','note'])$(id).hidden=legacy;
   $('legacy').hidden=!legacy;
   if(legacy){if(!$('legacy').getAttribute('src'))$('legacy').src='index.html';buttons();return}
+  $('fleet').replaceChildren(...choices[key].map(([id,name])=>new Option(name,id)));$('fleet').value=variants[key];$('fleet-choice').hidden=key==='rail';
+  if(key==='bus')$('monitor-profile').value=variants.bus;
+  removeConsist();formation.hidden=key!=='rail';formation.setAttribute('aria-pressed','false');
   if(previous==='road')$('legacy').removeAttribute('src');
   if(vehicle)world.remove(vehicle.root);
   if(second)world.remove(second.root);second=null;paired=false;
@@ -62,15 +75,15 @@
   const air=key==='air';camera.far=air?20000:4000;camera.updateProjectionMatrix();world.fog.density=air?.00015:.0013;
   route=routeFor(key);time=distance=velocity=doors=0;run=manualDoor=false;paint=dest=0;
   const colors=vehicle.meta.liveries||vehicle.meta.liveryNames||['実車参考色','試験塗装'];
-  colors.forEach((label,i)=>$('paint').options[i].textContent=label);$('paint').selectedIndex=0;angle=-.99;elev=.17;zoom=1;
-  $('caption').textContent={bus:'BUS  /  TOKACHI',rail:'RAIL  /  HOKKAIDO',air:'AIR  /  OBIHIRO'}[key];$('name').textContent=vehicle.meta.name;
+  $('paint').replaceChildren(...colors.map(label=>new Option(label)));$('paint').selectedIndex=0;angle=-.99;elev=.17;zoom=1;
+  $('caption').textContent={bus:'BUS  /  '+(variants.bus||'tokachi').toUpperCase(),rail:'RAIL  /  HOKKAIDO',air:'AIR  /  OBIHIRO'}[key];$('name').textContent=vehicle.meta.name;
   $('ref').href='transit/'+key+'.md';
   document.querySelector('[data-view="platform"]').textContent=air?'展望デッキ':key==='rail'?'ホーム':'停留所';
   for(const v of ['driver','passenger'])document.querySelector('[data-view="'+v+'"]').hidden=air;
   for(const v of ['aisle','marking'])document.querySelector('[data-view="'+v+'"]').hidden=!vehicle.meta.cameras[v];
   $('door').hidden=$('dest').hidden=air;
   $('board').hidden=$('leave').hidden=air;$('pair').hidden=key!=='rail';$('pair').setAttribute('aria-pressed','false');$('seek').hidden=false;
-  board.textContent=key==='bus'?'中扉から乗車':'乗車実演';leave.textContent=key==='bus'?'前扉から降車':'降車実演';
+  const front=key==='bus'&&TransitFleet.buses[variants.bus]?.frontEntry;board.textContent=key==='bus'?(front?'前扉から乗車':'中扉から乗車'):'乗車実演';leave.textContent=key==='bus'?(front?'中扉から降車':'前扉から降車'):'降車実演';
   setView('outside');resize();advance(0);render()
  }
  function reset(){time=distance=velocity=0;run=manualDoor=false;doors=0;boardStart=null;ride.reset();walkPose=null;if(mode==='bus')setView('platform');buttons()}
@@ -103,8 +116,8 @@
    const m=groundMotion(time);distance=m.distance;velocity=m.speed;pose=mode==='rail'?railPose(distance):route.sample(distance);phase=m.phase;
   const target=run?m.door:manualDoor&&velocity<.05?1:0;
    doors=run?m.door:damping(doors,target,dt,1.6);
-   if(mode==='bus'){ride.tick(dt,m,run,manualDoor,dest);const d=ride.state;doors=Math.max(d.frontDoor,d.middleDoor)}
-   steer=Math.atan((mode==='bus'?6:7.2)*pose.curve);
+   if(mode==='bus'){ride.tick(dt,m,run,manualDoor,dest,TransitFleet.buses[variants.bus]);const d=ride.state;doors=Math.max(d.frontDoor,d.middleDoor)}
+   steer=Math.atan((mode==='bus'?vehicle.meta.wheelbase:7.2)*pose.curve);
   }
   vehicle.root.position.set(pose.x,pose.y||0,pose.z);vehicle.root.rotation.set(pose.pitch||0,pose.yaw,pose.roll||0,'YXZ');
   const inputs={time,speed:velocity,distance,steer:-steer,doors,lights:night,livery:paint,destination:dest,gear,platformSide:-1};
@@ -123,6 +136,15 @@
    second.root.rotation.y=tail.yaw+Math.PI;
    second.update({...inputs,distance:-distance,steer:Math.atan(7.2*tail.curve),platformSide:1})
   }
+  let preceding=pose,along=distance,precedingHalf=vehicle.meta.length/2;
+  consist.forEach((car,i)=>{
+   const half=car.meta.length/2,reversed=TransitFleet.tokachiConsist[i+1].reverse;along-=precedingHalf+half;const tail=railPose(along);
+   tail.x=preceding.x+precedingHalf*Math.sin(preceding.yaw)+half*Math.sin(tail.yaw);
+   tail.z=preceding.z+precedingHalf*Math.cos(preceding.yaw)+half*Math.cos(tail.yaw);
+   car.root.position.set(tail.x,0,tail.z);car.root.rotation.y=tail.yaw+(reversed?Math.PI:0);
+   car.update({...inputs,distance:reversed?-distance:distance,steer:(reversed?1:-1)*Math.atan(7.2*tail.curve),platformSide:reversed?1:-1});preceding=tail;precedingHalf=half;
+  });
+  bridge.visible=mode==='air';if(bridge.visible)bridge.userData.place(time,pose,vehicle.meta);
   contact.position.set(pose.x,mode==='rail'?.015:.018,pose.z);contact.rotation.z=pose.yaw;
   contact.scale.set(vehicle.meta.width*1.65,vehicle.meta.length*1.22,1);contact.material.opacity=mode==='air'?Math.max(0,.86-(pose.y||0)/18):.85;
   vehicle.root.updateMatrixWorld(true);
@@ -158,8 +180,9 @@
   const m=vehicle.meta,r=vehicle.root,air=mode==='air',centreY=m.height*(air?.39:.49);
   r.localToWorld(aim.set(0,centreY,0));
   if(view==='outside'){
-   const radius=overviewDistance(m,centreY)*zoom;
+   const radius=overviewDistance(consist.length?{...m,length:m.length*4}:m,centreY)*zoom;
    r.localToWorld(pos.set(Math.sin(angle)*Math.cos(elev)*radius,centreY+Math.sin(elev)*radius,-Math.cos(angle)*Math.cos(elev)*radius));
+   if(consist.length){const offset=point.copy(consist[2].root.position).sub(r.position).multiplyScalar(.5);pos.add(offset);aim.add(offset)}
    camera.position.copy(pos);camera.lookAt(aim)
   }else if(view==='platform'){
    pos.set(air?-123:mode==='rail'?-4:-4.6,air?12:mode==='rail'?2.53:1.77,air?155:-8);
@@ -183,7 +206,10 @@
  const board=document.createElement('button');board.id='board';board.textContent='乗車実演';$('door').after(board);
  const leave=document.createElement('button');leave.id='leave';leave.textContent='降車実演';board.after(leave);
  const pair=document.createElement('button');pair.id='pair';pair.textContent='2両連結試験';$('reset').after(pair);
- pair.onclick=()=>{shadowDoors=-1;paired=!paired;if(paired){if(!trailers.has(low))trailers.set(low,TransitModels.rail(low));second=trailers.get(low);world.add(second.root)}else{world.remove(second.root);second=null}pair.setAttribute('aria-pressed',String(paired));advance(0)};
+ const formation=document.createElement('button');formation.id='formation';formation.textContent='とかち 基本4両';pair.after(formation);
+ formation.onclick=()=>{if(paired)pair.click();if(consist.length)removeConsist();else buildConsist();formation.setAttribute('aria-pressed',String(!!consist.length));advance(0);render()};
+ const bridge=TransitFleet.createBridge();world.add(bridge);
+ pair.onclick=()=>{removeConsist();formation.setAttribute('aria-pressed','false');shadowDoors=-1;paired=!paired;if(paired){if(!trailers.has(low))trailers.set(low,TransitModels.rail(low));second=trailers.get(low);world.add(second.root)}else{world.remove(second.root);second=null}pair.setAttribute('aria-pressed',String(paired));advance(0)};
  const seek=document.createElement('button');seek.id='seek';seek.textContent='次の運行区間';$('reset').after(seek);
  function walk(exit){if(mode==='bus'){if(ride.start(exit,vehicle.meta.layout)){manualDoor=false;setView('passenger')}return}if(velocity>.05||run)return;manualDoor=true;setView('passenger');
   const entry=new T.Vector3(-vehicle.meta.width/2,0,-vehicle.meta.length*.32);
@@ -197,6 +223,7 @@
  seek.onclick=()=>{if(mode==='bus'&&(ride.walking||doors>.035||ride.hold(groundMotion(time))))return;const getPhase=mode==='air'?TransitFlight:groundMotion,old=getPhase(time).phase;let t=time;while(t<time+1200&&getPhase(t).phase===old)t+=.25;time=t;advance(0)};
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode));
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+ $('fleet').onchange=e=>{variants[mode]=e.target.value;select(mode)};
  $('monitor-profile').onchange=()=>{if(mode==='bus'&&!ride.walking){setView('passenger');advance(0);render()}};
  $('inspect').onchange=e=>{if(e.target.value)setView(e.target.value)};
  function pressStop(id){
@@ -213,6 +240,7 @@
  $('detail').onchange=e=>{
   low=!!e.target.selectedIndex;world.remove(vehicle.root);
   vehicle=getVehicle(mode,low);world.add(vehicle.root);
+  if(consist.length)buildConsist();
   if(paired){world.remove(second.root);if(!trailers.has(low))trailers.set(low,TransitModels.rail(low));second=trailers.get(low);world.add(second.root)}
   shadowDoors=-1;advance(0);render()
  };$('play').onclick=()=>{run=!run;manualDoor=false;if(!run&&doors>.5)manualDoor=true;buttons()};$('reset').onclick=reset;

@@ -1,6 +1,13 @@
-# VEHICLE STUDIO 0.5 開発中
+# VEHICLE STUDIO 0.5　Fleet Expansion 試遊版
 
-[Library.html](Library.html) の BUS で「案内表示の比較」を選ぶ。承認基点の十勝バス客室で、川崎市バス、東急バス、小田急バス、北海道拓殖バスの案内表示を比較できる。停留所は十勝の試験路を使用する。運賃・時刻は表示試験用の値。小田急はLEDの仮仕様。車種別の完成度と資料の範囲は [開発記録](transit/FLEET-05.md) を参照。
+Windows・Macとも共通ZIPを展開し、[Library.html](Library.html) をブラウザで開く。Windowsでは Start-VEHICLE-STUDIO-0.5.bat でも起動できる。ネット接続やサーバーは不要。
+
+- **BUS** の「車両」で十勝、川崎市、東急、小田急、北海道拓殖を選ぶ。乗車ボタンで歩道から乗り、着席して「自動運行」「降車ボタン」「降車」を試す。事業者ごとの案内表示をさらに個別に比較できる。
+- **RAIL** の「とかち 基本4両」で先頭車・中間車2両・反対向きのグリーン先頭車を組む。「塗装」で編成全体の年代を替える。「客席・車窓」は普通先頭車内。
+- **AIR** でAIRDO 737-700、JAL・ANA 737-800を選ぶ。「自動運行」を開始すると搭乗橋が前方左ドアに付き、出発前に離れる。「次の運行区間」で飛行や進入も確認できる。
+- **ROAD** でPCX 125・GYRO CANOPY・DURVANの展示とテストコースを開く。
+
+[0.5の検証と制約](transit/FLEET-05-REPORT.md) ／ [車両の接続仕様](transit/FLEET-05-API.md) ／ [資料台帳](transit/FLEET-05-SOURCES.md)。ユーザー受入待ち。
 
 # VEHICLE STUDIO 0.4-R3　十勝バスの客室と乗降
 

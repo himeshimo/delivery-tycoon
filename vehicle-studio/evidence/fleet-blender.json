@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "bus-kawasaki",
+    "meshes": 213,
+    "objects": 299,
+    "packedImages": 21,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-tokyu",
+    "meshes": 213,
+    "objects": 299,
+    "packedImages": 21,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-odakyu",
+    "meshes": 213,
+    "objects": 297,
+    "packedImages": 21,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-takushoku",
+    "meshes": 222,
+    "objects": 311,
+    "packedImages": 23,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "air-jal",
+    "meshes": 157,
+    "objects": 175,
+    "packedImages": 6,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "air-ana",
+    "meshes": 157,
+    "objects": 175,
+    "packedImages": 6,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-middle1200",
+    "meshes": 67,
+    "objects": 144,
+    "packedImages": 8,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-middle1100",
+    "meshes": 67,
+    "objects": 144,
+    "packedImages": 8,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-green",
+    "meshes": 81,
+    "objects": 138,
+    "packedImages": 9,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-middle1200-old",
+    "meshes": 66,
+    "objects": 143,
+    "packedImages": 8,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-middle1100-old",
+    "meshes": 66,
+    "objects": 143,
+    "packedImages": 8,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-green-old",
+    "meshes": 80,
+    "objects": 137,
+    "packedImages": 9,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  }
+]

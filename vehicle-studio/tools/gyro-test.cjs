@@ -1,6 +1,9 @@
 'use strict';
 const fs=require('fs'),{chromium}=require('playwright'),path=require('path'),{pathToFileURL}=require('url'),assert=require('assert/strict');
-const pilot=process.argv.includes('--preview'),dest=pilot?'../../work/vs3/':'evidence/',target=pilot?'index.html':'../VEHICLE-STUDIO-0.3-Play.html';
+const pilot=process.argv.includes('--preview'),fleet=process.argv.includes('--fleet');
+const dest=fleet?path.resolve(process.argv[process.argv.indexOf('--fleet')+1])+path.sep:pilot?'../../work/vs3/':'evidence/';
+const target=(pilot||fleet)?'index.html':'../VEHICLE-STUDIO-0.3-Play.html';
+if(fleet)fs.mkdirSync(dest,{recursive:true});
 const r={at:new Date(),checks:[],shots:[],errors:[],external:[],geometry:[]};
 function ok(v,s){assert(v,s);r.checks.push(s)}
 (async()=>{
@@ -8,7 +11,7 @@ function ok(v,s){assert(v,s);r.checks.push(s)}
  try{
  const p=await b.newPage({offline:true,viewport:{width:1600,height:900},deviceScaleFactor:1});
  p.on('pageerror',e=>{r.errors.push(String(e));console.error(e.stack?.slice(0,560))});p.on('request',e=>{if(/^https?:/.test(e.url()))r.external.push(e.url())});
- const wait=t=>p.waitForTimeout(t),click=s=>p.locator(s).click({timeout:2800}),cam=k=>click('[data-cam='+k+']'),update=(k,v,op='input')=>p.locator('#'+k).evaluate((e,[v,op])=>{e.value=v;e.dispatchEvent(new Event(op))},[v,op]);
+ const wait=t=>p.waitForTimeout(t),click=s=>p.locator(s).click({timeout:fleet?30000:2800}),cam=k=>click('[data-cam='+k+']'),update=(k,v,op='input')=>p.locator('#'+k).evaluate((e,[v,op])=>{e.value=v;e.dispatchEvent(new Event(op))},[v,op]);
  const shot=async(n,full=false)=>{
   const name='gyro-'+n;await p.mouse.move(0,0);await wait(pilot?130:260);
   if(full)await p.screenshot({path:dest+name+'.jpg',quality:96});
@@ -35,7 +38,7 @@ function ok(v,s){assert(v,s);r.checks.push(s)}
  await click('#reset');await cam('driver');await shot('driver-ui',true);
 
  if(!pilot){
-  for(let [n,name,span] of [['badge','BadgeGyroRight',.208],['plate','PlateMountR',.25]]){
+  for(let [n,name,span] of (fleet?[['plate','PlateMountR',.25]]:[['badge','BadgeGyroRight',.208],['plate','PlateMountR',.25]])){
    const data=await p.evaluate(([name,span])=>{
     const {active,renderer,scene,camera}=Studio,part=active.model.getObjectByName(name);part.updateWorldMatrix(true,true);
     const lens=new THREE.PerspectiveCamera(21,camera.aspect,.003,20);

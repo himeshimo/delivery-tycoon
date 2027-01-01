@@ -28,11 +28,12 @@ window.TransitBusRide=function busRide(){
   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.075,t+.035);gain.gain.exponentialRampToValueAtTime(.0001,t+.37);
   src.connect(filter).connect(gain).connect(audio.destination);src.start(t);
  }
- function tick(dt,m,run,manual,dest){
+ function tick(dt,m,run,manual,dest,spec){
   index=m.index;atStop=m.atStop;
-  const selected=i=>stops[dest?3-fold(i):fold(i)];
-  const here=selected(index),next=selected(index+1),outward=stops.indexOf(next)>stops.indexOf(here);
+  const selected=i=>(spec?.stops||stops)[dest?3-fold(i):fold(i)];
+  const here=selected(index),next=selected(index+1),outward=(spec?.stops||stops).indexOf(next)>(spec?.stops||stops).indexOf(here);
   service={routeNumber:'60',via:outward?['中札内','大樹']:['大樹','中札内'],destination:outward?stops[3]:stops[0],nextStop:next,currentStop:here};
+  if(spec)service={routeNumber:'試',via:outward?spec.stops.slice(1,3):spec.stops.slice(1,3).reverse(),destination:spec.stops[outward?3:0],nextStop:next,currentStop:here};
   if(berth!==index){berth=index;if(!muted&&window.speechSynthesis){const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^ja/i.test(v.lang));
    if(voice){const u=new SpeechSynthesisUtterance('次は、'+next+'です');u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u)}}}
   const requestedHere=requested!==null&&index>=requested;
@@ -43,6 +44,7 @@ window.TransitBusRide=function busRide(){
    else if(run){b=m.local>=6.75?0:m.door;f=requestedHere?b:0}
    if(requestedHere&&passenger==='seated')f=1;
   }
+  if(spec?.frontEntry)[f,b]=[b,f];
   front=approach(front,f,dt);middle=approach(middle,b,dt);
   const level=Math.max(front,middle);if(level>.1&&lastDoor===0){sound(true);lastDoor=1}else if(level<.075&&lastDoor===1){sound(false);lastDoor=0}
  }
@@ -53,11 +55,11 @@ window.TransitBusRide=function busRide(){
   if(!canWalk(exit))return false;
   const points=(exit?layout.exitPath:layout.boardPath).map(p=>new THREE.Vector3(...p));
   const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+points[i].distanceTo(points[i-1]));
-  walking={exit,points,lengths,progress:0};passenger=exit?'alighting':'boarding';curb=null;return true;
+  walking={exit,front:layout.frontEntry?!exit:exit,points,lengths,progress:0};passenger=exit?'alighting':'boarding';curb=null;return true;
  }
  function pose(dt,root,layout){
   if(!walking)return null;
-  const w=walking;if((w.exit?front:middle)>.96)w.progress=Math.min(1,w.progress+dt/(w.exit?6.1:4.0));
+  const w=walking;if((w.front?front:middle)>.96)w.progress=Math.min(1,w.progress+dt/(w.exit?6.1:4.0));
   const distance=w.progress*w.lengths.at(-1);
   function pointAt(d){let j=1;while(j<w.lengths.length-1&&d>w.lengths[j])j++;
    const a=w.lengths[j-1],b=w.lengths[j];return w.points[j-1].clone().lerp(w.points[j],THREE.MathUtils.clamp((d-a)/(b-a),0,1))}

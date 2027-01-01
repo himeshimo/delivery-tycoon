@@ -1,0 +1,54 @@
+{
+  "name": "Boeing 737-800 · ANA",
+  "operator": "ANA",
+  "category": "AIR",
+  "length": 39.5,
+  "width": 35.8,
+  "height": 12.5,
+  "identifier": "air.boeing737-800.ana",
+  "capacity": 166,
+  "cameras": {
+    "passenger": [
+      -38,
+      10,
+      -16
+    ],
+    "deck": [
+      -38,
+      10,
+      -16
+    ],
+    "marking": [
+      13.5,
+      5.6,
+      -12.4
+    ],
+    "markingLook": [
+      1.65,
+      4.08,
+      -7.45
+    ]
+  },
+  "markingFov": 33,
+  "liveryNames": [
+    "ANA 通常塗装（試作）"
+  ],
+  "boarding": [
+    "Boarding_L1",
+    "Boarding_L2"
+  ],
+  "forward": "-Z",
+  "anchors": {
+    "boardingLeftFront": [
+      -1.83,
+      2.72,
+      -14.85
+    ],
+    "boardingLeftRear": [
+      -1.62,
+      2.86,
+      14.27
+    ]
+  },
+  "seatPositions": []
+}

@@ -53,9 +53,9 @@ window.TransitGrounds=(()=>{
     for(const off of [-3.7,3.7])strip(.09,0,.003,0xd6dad1,off);
     for(let s=0;s<route.total;s+=9){const a=route.sample(s);box(0xecead9,a.x+1.65*Math.cos(a.yaw),.003,a.z-1.65*Math.sin(a.yaw),.12,.012,4,a.yaw)}
    }
-   const p=rail?-4.1:-4.8,deck=rail?.92:.16,zlen=rail?67:36,w=rail?5:6.3;
-   box(0xb5b9ae,p,deck/2-.012,rail?0:6,w,deck,zlen);
-   box(0xe4c965,p+w/2-.31,deck+.001,rail?0:6,.22,.014,zlen-.4);
+   const p=rail?-4.1:-4.8,deck=rail?.92:.16,zlen=rail?122:36,w=rail?5:6.3;
+   box(0xb5b9ae,p,deck/2-.012,rail?32:6,w,deck,zlen);
+   box(0xe4c965,p+w/2-.31,deck+.001,rail?32:6,.22,.014,zlen-.4);
    if(!rail){const stop=route.sample(route.total/2),x=stop.x-p;
     box(0xb5b9ae,x,deck/2-.012,0,w,deck,zlen);box(0xe4c965,x-w/2+.31,deck+.001,0,.22,.014,zlen-.4);
     box(0x54645d,x,1.25,4,.085,2.5,.085);box(0xdde8dd,x,2.42,4,.14,.52,.55)}

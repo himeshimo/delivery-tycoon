@@ -1,6 +1,6 @@
 /* Original, estimated interior fit-out for the Tokachi long-wheelbase Q1.
    The N4 plan informs zoning only. Coordinates describe this model in metres. */
-window.TransitBusLayout=function createTokachiLayout(){
+window.TransitBusLayout=function createTokachiLayout(spec){
   const seats=[];
   const round=n=>Math.round(n*1000)/1000;
   function place(x,z,floorY,kind,group,facing='-Z'){
@@ -13,10 +13,11 @@ window.TransitBusLayout=function createTokachiLayout(){
     return id;
   }
   place(.836,-3.12,1.0925,'wheelPerch','frontAxle_R');
-  place(-.872,-2.02,.35,'single','low_L1');
-  place(.856,-2.04,.35,'single','low_R1');
+  if(!spec?.short&&spec?.number!=='60')place(-.872,-2.02,.35,'single','low_L1');
+  if(!spec?.short)place(.856,-2.04,.35,'single','low_R1');
   const boardingSeat=place(-.872,-1.14,.35,'prioritySingle','low_L2');
-  for(const x of [.493,.935])place(x,-1.13,.35,'double','low_R2');
+  if(spec?.number==='60'){for(const x of [-.49,-.935])place(x,-2.04,.35,'double','suburban_L')}
+  for(const x of (spec?.frontEntry?[.935]:[.493,.935]))place(x,-1.13,.35,spec?.frontEntry?'single':'double','low_R2');
   place(-.872,-.37,.35,'prioritySingle','low_L3');
   for(const z of [-.04,.49])place(1.042,z,.35,'folded','chairBay_R','-X');
   for(const [row,z,y] of [[1,1.93,.861],[2,2.78,1.085],[3,3.68,.948],[4,4.37,1.002]]){
@@ -32,7 +33,7 @@ window.TransitBusLayout=function createTokachiLayout(){
   const floorProfile=[[-5.52,.35],[1.32,.518],[1.63,.686],[3.78,.848],[4.66,.998],[5.44,.998]].map(([z,y])=>({z,y}));
   const wheelhouses=[];
   for(const z of [-3.18,2.82])for(const side of [-1,1])wheelhouses.push({side,axleZ:z,center:[side*.878,.70,z],size:[.626,.724,1.42],top:1.074});
-  return {version:'0.4-R3',units:'m',seats,boardingSeat,boardPath,exitPath,floorProfile,wheelhouses,
+  return {frontEntry:!!spec?.frontEntry,version:'0.4-R3',units:'m',seats,boardingSeat,boardPath:spec?.frontEntry?[...exitPath].reverse():boardPath,exitPath:spec?.frontEntry?[...boardPath].reverse():exitPath,floorProfile,wheelhouses,
     modelClearance:{frontSingleRows:1.23,rearDoubleRows:.54},
     entrance:middle,exit:front,zones:{wheelchair:{min:[.356,.35,-.34],max:[1.09,.35,1.235],foldedSeats:seats.filter(s=>s.folded).map(s=>s.id)},
       nonStep:{from:-5.52,to:1.32,floorY:.35},rearBench:{from:4.66,to:5.44,floorY:.998}},

@@ -16,16 +16,18 @@ async function main(){
   const p=await browser.newPage({offline:true,viewport:{width:960,height:620}});
   await p.goto(pathToFileURL(path.resolve('Library.html')).href);await p.waitForFunction(()=>!!window.TransitStudio);
   await p.addScriptTag({content:code});
-  for(const asset of ['bus','rail','rail-old','air'])for(const low of [false,true]){
+  const fleet=["bus-kawasaki","bus-tokyu","bus-odakyu","bus-takushoku","air-jal","air-ana","rail-middle1200","rail-middle1100","rail-green","rail-middle1200-old","rail-middle1100-old","rail-green-old"];
+  const only=process.argv.includes('--fleet-only');
+  for(const asset of only?fleet:['bus','rail','rail-old','air',...fleet])for(const low of [false,true]){
    if(process.argv.includes('--bus-only')&&asset!=='bus'){
     const id=asset+(low?'-lite':'-high'),bytes=fs.readFileSync(path.join(output,id+'.glb'));
     const result=await validator.validateBytes(new Uint8Array(bytes),{uri:id+'.glb',maxIssues:64});
     const j=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
     records.push({id,bytes:bytes.length,clips:j.animations.map(a=>a.name),numErrors:result.issues.numErrors,numWarnings:result.issues.numWarnings,issues:[...new Set(result.issues.messages.map(x=>x.code))]});continue;
    }
-   const mode=asset==='rail-old'?'rail':asset,livery=Number(asset==='rail-old');
-   const id=asset+(low?'-lite':'-high'),data=await p.evaluate(async({mode,low,livery})=>{
-    const T=THREE,v=TransitModels[mode](low),root=v.root;
+   const [mode,kind='']=asset.split('-'),variant=kind==='old'?'':kind,livery=Number(asset.endsWith('-old'));
+   const id=asset+(low?'-lite':'-high'),data=await p.evaluate(async({mode,low,livery,variant})=>{
+    const T=THREE,v=TransitModels[mode](low,variant),root=v.root;
     const rest={time:0,speed:0,distance:0,steer:0,doors:0,lights:false,livery,destination:0,gear:1,platformSide:-1};
     v.update(rest);root.updateMatrixWorld(true);const nodes=[];
     await transitExport.MikkTSpace.ready;
@@ -67,17 +69,17 @@ async function main(){
     const bytes=new Uint8Array(result);let str='';
     for(let i=0;i<bytes.length;i+=16384)str+=String.fromCharCode(...bytes.subarray(i,i+16384));
     return {bytes:btoa(str),clips:clips.map(c=>c.name),meta:v.meta}
-   },{mode,low,livery});
+   },{mode,low,livery,variant});
    const buffer=Buffer.from(data.bytes,'base64');
    const result=await validator.validateBytes(new Uint8Array(buffer),{uri:id+'.glb',maxIssues:64});
    const {numErrors,numWarnings,messages}=result.issues;
    records.push({id,bytes:buffer.length,clips:data.clips,numErrors,numWarnings,issues:[...new Set(messages.map(x=>x.code))]});
    console.log(id,buffer.length,'errors',numErrors,'warnings',numWarnings,records.at(-1).issues);
    fs.writeFileSync(path.join(output,id+'.glb'),buffer);
-   if(!low&&!livery)fs.writeFileSync(path.join(output,mode+'.json'),JSON.stringify(data.meta,null,2)+'\n')
+   if(!low&&!livery)fs.writeFileSync(path.join(output,asset+'.json'),JSON.stringify(data.meta,null,2)+'\n')
   }
  }finally{await browser.close()}
- fs.writeFileSync('evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');
+ fs.writeFileSync(process.argv.includes('--fleet-only')?'evidence/fleet-glb.json':'evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');
  if(records.some(x=>x.numErrors))throw Error('GLB validation failed')
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
