@@ -1,5 +1,11 @@
 # REAL CITY 十勝版　0.2.0 引き継ぎ
 
+## 今後の車両開発の引き継ぎ
+
+[開発分担](AGENTS.md) を更新。0.2.0 速度・川崎接続更新版（2e118f060e61ac1be0319e504bf5b18bb6b57390）を保全し、今回は方針のみ変更した。以下の移植は未着手。
+
+自動車・二輪車・バスは川崎版で検証済みの物理・操作・視点・音・乗降・描画最適化を直接移植する。次回は川崎版の対象コミットと試験条件を確認し、十勝の道路・路線・運行データを分けて接続する。モデルは VEHICLE STUDIO の管理原本を使用する。航空機・空港機能は十勝版が先行し、鉄道は南武の技術を両版の共通基盤とする。[次の検証](BACKLOG.md) を参照。
+
 ## 0.2.0　速度・川崎接続 更新版
 
 [初版 5cd5aa96](https://github.com/himeshimo/delivery-tycoon/commit/5cd5aa96fb102eeb0be448b64f5f46ee68d938ca) と outputs/TOKACHI-0.2.0 を保全。更新版も正式受入前。十勝だけなら単体 HTML、接続試遊は [起動ファイル](connect18/Start-Kawasaki.cmd)。Windows で `connect18\Start-Kawasaki.cmd --check` を実行すると、ブラウザを開かずに両都市のファイルを検査できる。[検証報告](vehicle20/REPORT.md) の更新版の節から再試験する。
