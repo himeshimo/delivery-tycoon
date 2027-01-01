@@ -1,3 +1,15 @@
+## 車両統合共通仕様とPCXカメラ検証版
+
+[視点・車種・地域の共通仕様](pcx2r/CONTRACT.md) ｜ [試遊と組立](pcx2r/README.md) ｜ [カメラ検証](pcx2r/CAMERA.md)
+
+川崎版の個人試遊で「走行設定」→「運転席のバンク連動」を選ぶ。初回はON。OFFは車体を傾けたまま視界の水平を保つ。専用試験路でも同じ設定を利用できる。今回の設定変更は開発版で先行検証中。
+
+# REAL CITY 川崎 0.4-PCX.2-R　Riding Performance Optimization
+
+[試遊と復元](pcx2r/README.md) ｜ [描画性能と試走の記録](pcx2r/REPORT.md) ｜ [共通車両接続仕様](pcx2r/CONTRACT.md)
+
+運転席は5、音と鏡は走行設定で変更。PCXの上限はゲーム内98 km/h。個人試遊・受入待ち。川崎の開発ブランチのみの変更。従来の個人版と公開版は別に保管。
+
 # REAL CITY 川崎 0.4-PCX.2　Riding Experience
 
 [個人試遊版の起動・操作と復元](pcx2/README.md) ｜ [実測報告](pcx2/REPORT.md) ｜ [車両と共通接続仕様](pcx2/CONTRACT.md) ｜ [音源と権利](pcx2/SOUND.md)

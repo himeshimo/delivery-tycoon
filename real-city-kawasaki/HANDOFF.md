@@ -1,3 +1,15 @@
+# 川崎 0.4-PCX.2-R　車両統合共通仕様・カメラ検証版
+
+開発基点 a407e0180062e517adbcc5c3e9a0bd1627c2387d。正本は pcx2r/。[車両統合共通仕様](pcx2r/CONTRACT.md)・[試遊手順](pcx2r/README.md)・[検証結果](pcx2r/CAMERA.md) を参照。従来の個人試遊版は9103に保全し、今回は work/pcx2r/REAL-CITY-0.4-PCX.2-R-camera と9104を使う。旧版を再構成する場合は基点の組立処理を使用する。
+
+公開中のPCX.2-Rは publish/kawasaki の a9147f09db2f5ab6c17dd1c8f518bfa895e28ddc。バンク設定は個人試遊のみ。公開用に加工した車両を維持し、個人用原本を公開フォルダに持ち込まない。十勝移行は川崎の実機試験とユーザー受入後。受入・統合待ち。
+
+# 川崎 0.4-PCX.2-R　個人試遊・受入待ち
+
+基点は dev/kawasaki の 91385494a7b1ebb8644e1c4fad5e8f0471fb3927。pcx2r/ が今回の正本。組立元の個人用 PCX.2 は work/pcx2/REAL-CITY-0.4-PCX.2、出力は work/pcx2r/REAL-CITY-0.4-PCX.2-R。サーバーはRが9103、PCX.2は9102、PCX.1は9098。再現は [試遊手順](pcx2r/README.md)、試験データは work/pcx2r/tests/。--quick は差分確認時のみ。
+
+[性能報告](pcx2r/REPORT.md) の比較条件と [車両仕様](pcx2r/CONTRACT.md) を次期開発前に確認する。動画、HTMLレポート、個人用ZIPは作業場所直下の outputs。正式承認、共通仕様の確定、他室の更新、一般公開は未実施。
+
 # 0.4-PCX.2　川崎個人用・受入待ち
 
 dev/kawasaki の PCX.1 基点 3d07927c496142521b96f59ed73e2186e3dd5a10 を保全。正本は pcx2/。既存の個人用 PCX.1 完成フォルダが入力で、出力は work/pcx2/REAL-CITY-0.4-PCX.2。ローカル試遊ポート9102、旧版9098。[組立と操作](pcx2/README.md) の順で復元する。配布用に --quick を使用しない。
