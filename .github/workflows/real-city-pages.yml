@@ -29,6 +29,36 @@ jobs:
           path: development
           persist-credentials: false
           sparse-checkout: real-city-tokachi
+      - name: Checkout pinned Kawasaki public package
+        uses: actions/checkout@v4
+        with:
+          ref: 1626419f142c97beabaebab47bebe296a5f79648
+          path: kawasaki-release
+          persist-credentials: false
+          sparse-checkout: kawasaki-web
+      - name: Verify Kawasaki public package
+        working-directory: kawasaki-release/kawasaki-web
+        run: |
+          sha256sum --strict -c docs/SHA256SUMS.txt > /tmp/kawasaki-checks.txt
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path('docs/SHA256SUMS.txt').read_text('utf8').splitlines()
+          assert len(manifest) == 2547
+          expected = set()
+          for line in manifest:
+              match = re.fullmatch(r'[0-9a-f]{64}  (.+)', line)
+              assert match, line
+              path = Path(match[1])
+              assert not path.is_absolute() and '..' not in path.parts
+              assert path.as_posix() not in expected
+              expected.add(path.as_posix())
+          assert not any(p.is_symlink() for p in Path('.').rglob('*'))
+          actual = {p.as_posix() for p in Path('.').rglob('*') if p.is_file()}
+          assert actual == expected | {'.gitattributes','docs/SHA256SUMS.txt'}, (actual - expected, expected - actual)
+          assert '0.3.3-R2 · 川崎 ｜ Public Preview' in Path('index.html').read_text('utf8')
+          print('Verified Kawasaki:', len(expected), 'checksums;', len(actual), 'files')
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -42,7 +72,8 @@ jobs:
       - name: Stage public site
         run: |
           mkdir -p public/kawasaki public/tokachi
-          cp -a site/kawasaki/. public/kawasaki/
+          cp -a kawasaki-release/kawasaki-web/. public/kawasaki/
+          rm public/kawasaki/.gitattributes
           cp site/.nojekyll public/
           cp site/index.html public/index.html
           cp development/real-city-tokachi/REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html public/tokachi/index.html
@@ -54,11 +85,20 @@ jobs:
           assert '北海道帯広市・十勝 · 0.1.6' in html
           html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.1.9-R2 Gate3')
           html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。街路・運転席・座席・搭乗口3を体験。')
-          html = html.replace('本展示は非公式','川崎は公開可能な0.3 Stationsを維持しています。十勝の川崎への接続はローカル配布版向けです。</p><p>本展示は非公式')
+          assert '神奈川県川崎市 · 0.3 Stations' in html
+          html = html.replace('神奈川県川崎市 · 0.3 Stations','神奈川県川崎市 · 0.3.3-R2 Public Preview')
+          html = html.replace('駅設備、街歩き、道路と鉄道の探索。','道路改修、駅構内、車両走行と列車への乗降を体験。')
+          html = html.replace('https://github.com/himeshimo/delivery-tycoon/tree/dev/kawasaki/real-city-kawasaki','https://github.com/himeshimo/delivery-tycoon/tree/1626419f142c97beabaebab47bebe296a5f79648/kawasaki-web')
+          html = html.replace('https://github.com/himeshimo/delivery-tycoon/blob/dev/kawasaki/real-city-kawasaki/docs/ASSET-REGISTER.md','kawasaki/docs/CREDITS.txt')
+          html = html.replace('川崎の素材台帳','川崎の出典・利用条件')
+          html = html.replace('本展示は非公式','川崎は公開用に一部看板等を代替しています。初回読み込みは通信環境によって時間がかかります。十勝の川崎への接続はローカル配布版向けです。</p><p>本展示は非公式')
           path.write_text(html,encoding='utf8')
           expected='4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995'
           assert hashlib.sha256(Path('public/tokachi/index.html').read_bytes()).hexdigest()==expected
           print('Verified exact Tokachi release:',expected)
+          size = sum(p.stat().st_size for p in Path('public').rglob('*') if p.is_file())
+          assert size < 1_000_000_000, size
+          print('Public site size:',size,'bytes')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
