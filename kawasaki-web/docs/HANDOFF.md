@@ -1,4 +1,16 @@
-# GitHub統合管理室へ　川崎 0.3.3-R2 Public Preview
+# 川崎 0.4-PCX.2-R　公開試遊
+
+[川崎市街](https://himeshimo.github.io/delivery-tycoon/kawasaki/) と [専用試験路](https://himeshimo.github.io/delivery-tycoon/kawasaki/course.html) を同じ公開ディレクトリへ配置する。[操作案内](README.md)・[出典](CREDITS.txt)・[変更点](CHANGELOG.md)・[未検証事項](BACKLOG.md)。
+
+- 川崎の開発基準は a407e0180062e517adbcc5c3e9a0bd1627c2387d。配信パッケージの前版は 1626419f142c97beabaebab47bebe296a5f79648。前版に車両差分と変更モジュールのキャッシュ対策を適用し、既存の公開用素材を保持。登録番号板と標章4組を除いた派生GLBのSHA-256は f9cba222141f3c8e220e5d91892c9064f663fa2d0fd9f24c96e74928922c4ba3。
+- publish/kawasaki の kawasaki-web で sha256sum --strict -c docs/SHA256SUMS.txt を実施。目録2,557件と目録自身、.gitattributes のみを許容。配信には .gitattributes を除いた中身を使う。地理データ8片、書体、クレジットを維持。Pythonサーバーは不要。
+- gh-pages の既存配信で川崎の参照コミット、照合件数、タイトル、案内を更新。十勝の版・検証値、公開設定、権限は保持。配信成功後に通常URLの起動と試験路、出典を確認。切り戻し時は前版の参照と照合値を新しいコミットで復元。
+
+## 公開用ビルドのローカル検証
+
+Windows、Edge 159、1440×900、/delivery-tycoon/kawasaki/ の静的配信で検証。試験路で発進、制動、98 km/h、終端停止を確認。市街地で地図・住所、運転席、音声出力、登戸陸橋の走行、ウインカー、上向き灯、左右の標準ミラー、OFF、高品質、夜間、追従と徒歩へ切替。初回の更新操作では旧画面の陰影1件が中断。転送の安定を待った再検査で初回31.72秒、再読込46.43秒、HTTPエラー・ページ例外・コンソールエラー・通信中断なし。既知のシェーダー警告 X3595 あり。本番配信の速度は回線やキャッシュによって変わる。
+
+## 旧版の記録　川崎 0.3.3-R2 Public Preview（以下は前版の条件）
 
 [登録先](https://github.com/himeshimo/delivery-tycoon/tree/publish/kawasaki/kawasaki-web) の publish/kawasaki、kawasaki-web/index.html が入口。基準コミット 5f959aac1978151e55f3b1d4ff73b72c7daf0ab7。公開パッケージの引渡し段階。開発版・個人版から作り直す必要はない。
 

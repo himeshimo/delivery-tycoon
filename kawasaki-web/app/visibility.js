@@ -81,12 +81,23 @@ export function shadowSchedule(T,csm,camera){
   return {shadow,last:-1e6,eye:new T.Vector3(),rot:new T.Quaternion(),turn:NaN,fov:0,near:0}
  })
  return (time,turn)=>{
+  let scheduled=false
   for(let i=1;i<4;i++){
    const s=runs[i], d=[0,1.25,4,11][i]
    const force=!Number.isFinite(s.turn)||Math.abs(turn-s.turn)>.0001||s.fov!==camera.fov||s.near!==camera.near
    const due=force||camera.position.distanceToSquared(s.eye)>d*d||
      1-Math.abs(camera.quaternion.dot(s.rot))>[0,.0010,.0023,.005][i]||
      time-s.last>[0,.080,.235,.52][i]
+   // Keep the nearest map live. Spread the outer updates across frames.
+   if(camera.rcRiding && due && !force){
+    const age=time-s.last,delta=camera.position.distanceToSquared(s.eye)
+    const jump=delta>4*d*d || 1-Math.abs(camera.quaternion.dot(s.rot))>.01
+    if(!jump && (age<[0,.105,.30,.65][i]&&delta<d*d || scheduled&&age<[0,.17,.40,.85][i])){
+     s.shadow.needsUpdate=false
+     continue
+    }
+    scheduled=true
+   }
    s.shadow.needsUpdate=due
    if(due){
     s.fov=camera.fov;s.near=camera.near;s.turn=turn

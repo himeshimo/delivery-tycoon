@@ -4,7 +4,8 @@ import * as THREE from "three";
 import { loadAvatar } from "./avatar.js?v=90";
 import { helmet } from "./helmet.js?v=90";
 import { FLOOR, RING, SEAT } from "./cabin.js?v=90";
-import { BASE, GRIPS, SADDLE, Scooter } from "./scooter.js?v=90";
+import { loadPCX } from "./vehicle/pcx.js";
+export const vehicle=await loadPCX();
 import { Solid } from "./solid.js?v=90";
 
 const GRAVITY = 9.80665; // 地球の標準重力 (m/s²)
@@ -12,7 +13,7 @@ const LEAP = 2.97; // 踏み切る速さ (m/s)。人の垂直跳びと同じ、�
 const WALK = 6 / 3.6, RUN = 25 / 3.6; // 歩きは 6 km/h、走りは 25 km/h (m/s)
 const RADIUS = 0.27, TALL = 1.62; // 体の半径と背の高さ (m)
 const STEP = 0.42; // 跳ばずに上がれる段の高さ (m)
-const ROLL = 0.24; // スクーターで越えられる段の高さ (m)
+const ROLL = 0.095; // スクーターで越えられる段の高さ (m)
 const EYES = 1.4; // カメラが見る高さ (m)
 const { clamp, lerp } = THREE.MathUtils;
 const MOVES = { KeyW: [1, 0], KeyS: [-1, 0], KeyA: [0, -1], KeyD: [0, 1] };
@@ -73,7 +74,7 @@ export class Walker {
   /** スクーターに乗る。false なら降りる。 */
   mount(on) {
     if (on && !this.scooter) {
-      this.scooter = new Scooter();
+      this.scooter = vehicle;
       this.helmet = helmet();
       this.avatar.wear(this.helmet.root);
       this.adopt(...this.scooter.materials, ...this.helmet.materials);
@@ -81,6 +82,7 @@ export class Walker {
     }
     if (this.riding === on) return;
     this.riding = on;
+    vehicle.drive.reset();vehicle.contact.grade=0;
     this.pace = this.bend = this.lean = this.tilt = 0;
     this.velocity.set(0, 0, 0);
     this.scooter.root.visible = this.helmet.root.visible = on;
@@ -247,12 +249,21 @@ export class Walker {
     if (this.windup) { this.windup -= dt; if (this.windup <= 0) { this.windup = 0; velocity.y = LEAP; this.grounded = false; } }
     this.avatar.ready = this.windup ? 1 : 0;
     const carry = this.grounded && !this.riding ? this.escalators.under(at) : null; // エスカレーターが運ぶ速さ
-    const speed = Math.hypot(velocity.x + (carry?.x ?? 0), velocity.z + (carry?.z ?? 0)), fast = Math.max(speed, Math.abs(velocity.y)), parts = clamp(Math.ceil((fast * dt) / 0.12), 1, 40), t = dt / parts;
+    const speed = Math.hypot(velocity.x + (carry?.x ?? 0), velocity.z + (carry?.z ?? 0)), fast = Math.max(speed, Math.abs(velocity.y)), parts = clamp(Math.ceil((fast * dt) / 0.12), 1, this.riding ? 64 : 40), t = dt / parts;
     for (let i = 0; i < parts; i++) {
       const [x, z] = [at.x, at.z];
       at.x += (velocity.x + (carry?.x ?? 0)) * t;
       at.z += (velocity.z + (carry?.z ?? 0)) * t;
       this.#collide();
+      if(this.riding){
+        const dir=this.pace<0?-1:1;
+        const dx=dir*.63*Math.sin(this.face),dz=dir*.63*Math.cos(this.face)
+        const probe=this.body.set(at.x+dx,at.y+.5,at.z+dz);
+        const curb=Math.max(this.ground(probe.x,probe.z),solid.floor(probe.x,probe.z,at.y+.32));
+        if(curb>at.y+ROLL&&curb<at.y+.33||solid.push(probe,.33)>.001){
+          at.x=x;at.z=z;this.pace=velocity.x=velocity.z=0;this.braking=true;
+        }
+      }
       if (this.pending) {
         const { car, x: side, y: up, z: along } = this.pending;
         this.board(car, side, along);
@@ -297,40 +308,18 @@ export class Walker {
 
   /** スクーターの速さと向き。ahead は進む・止まる、right は右左。 */
   #steer(dt, ahead, right, slow, brake) {
-    const top = (slow ? 30 : 60) / 3.6, { velocity } = this;
-    const toward = (to, rate) => { this.pace += clamp(to - this.pace, -rate * dt, rate * dt); };
-    this.braking = brake || (ahead < 0 && this.pace > 0.1);
-    if (this.braking) toward(0, 6);
-    else if (ahead > 0) toward(top, this.pace > top ? 2 : 2.8);
-    else if (ahead < 0) toward(-1.2, 1.5); // 足で押して下がる
-    else toward(0, 1.1);
-    // 速いほど、ハンドルを切る角度を小さくする。横にかかる力を、体を倒して支えられる 4 m/s² までにする
-    if(this.rcFrontLimit && this.pace>0){
-      const safe=this.rcFrontLimit(this,dt)
-      if(safe<this.pace){this.pace=safe;this.braking=true}
-    }
-    const v = Math.abs(this.pace), most = Math.min(0.62, Math.atan((4 * BASE) / Math.max(0.1, v * v)));
-    this.bend = lerp(this.bend, clamp(-right, -1, 1) * most, 1 - Math.exp(-dt * 6));
-    const spin = (this.pace * Math.tan(this.bend)) / BASE;
-    if (this.grounded) this.face += spin * dt;
-    this.lean = lerp(this.lean, Math.atan((spin * this.pace) / GRAVITY), 1 - Math.exp(-dt * 8));
-    velocity.x = Math.sin(this.face) * this.pace;
-    velocity.z = Math.cos(this.face) * this.pace;
+    vehicle.control(this,dt,ahead,right,slow,brake);
+    const v=Math.abs(this.pace);
     // 見回していなければ、カメラが進む向きの後ろへ回る
     if (!this.drag) this.yaw += Math.atan2(Math.sin(this.face - this.yaw), Math.cos(this.face - this.yaw)) * (1 - Math.exp(-dt * 2.6 * clamp(v / 3, 0, 1)));
   }
   /** スクーターと、乗っている人の姿。went は、壁に止められた分を引いた、実際に進んだ距離。 */
   #roll(dt, went) {
-    const { at, scooter, face } = this, { root } = this.avatar, sin = Math.sin(face), cos = Math.cos(face);
-    if (dt > 0 && this.grounded && Math.abs(went) < Math.abs(this.pace) * dt * 0.7) this.pace = went / dt; // 壁に当たった
-    const height = (d) => { const y = this.#ground(at.x + sin * d, at.z + cos * d, at.y + 0.5); return Math.abs(y - at.y) < 0.6 ? y : at.y; };
-    this.tilt = lerp(this.tilt, this.grounded ? -Math.atan2(height(0.7) - height(-0.5), 1.2) : this.tilt, 1 - Math.exp(-dt * 9));
-    for (const o of [scooter.root, root]) {
-      o.position.set(at.x, this.shown, at.z);
-      o.rotation.set(this.tilt, face, -this.lean, "YXZ");
-    }
-    scooter.update(went, this.bend, this.braking);
-    this.avatar.update(dt, 0, true, 0, SADDLE, null, false, GRIPS);
+    const {at,scooter} = this;
+    if (dt > 0 && this.grounded && Math.abs(went) < Math.abs(scooter.drive.distance) * 0.7) this.pace = went / dt; // 壁に当たった
+    const floor=(x,z)=>Math.max(this.ground(x,z),this.solid.floor(x,z,at.y+.24));
+    scooter.step(this,dt,went,floor);
+    if(!scooter.riderHidden)this.avatar.update(dt,0,true,0,scooter.seat,null,false,scooter.grips);
     this.#film(dt);
   }
 

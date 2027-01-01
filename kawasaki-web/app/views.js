@@ -66,7 +66,7 @@ export function createViews(r) {
     }else{
       offset.set(0,0,0)
       w.far=w.near=id==='follow'?(w.riding?5.8:4.2):.35
-      if(id==='driver'){w.yaw=w.face;w.pitch=.32}
+      if(id==='driver'){w.yaw=w.face;w.pitch=w.scooter.pitch}
       else if(previous!==id)w.pitch=id==='follow'?.22:.1
     }
     mode=id;lastRide=w.riding;label()
@@ -113,14 +113,14 @@ export function createViews(r) {
     else if(mode==='driver' && w.riding){
       // Rider's eye behind the original handlebar. Keep the moving front assembly and mirrors.
       const a=w.yaw,b=clamp(w.pitch+w.tilt,-.7,1.18)
-      position.set(w.at.x-Math.sin(w.face)*.055,w.shown+1.34,w.at.z-Math.cos(w.face)*.055)
+      w.scooter.eye(position)
       camera.position.copy(position).applyMatrix4(world.matrixWorld)
       target.set(Math.sin(a)*Math.cos(b),-Math.sin(b),Math.cos(a)*Math.cos(b)).add(position)
       camera.lookAt(target.applyMatrix4(world.matrixWorld))
       camera.rotateZ(w.lean*.17)
       w.avatar.root.visible=false
     }
-    let fov=mode==='driver'?68:mode==='wide'?56:50
+    let fov=mode==='driver'?w.scooter.fov:mode==='wide'?56:50
     if(transition>0){
       transition=Math.max(0,transition-dt/.7)
       const t=transition*transition*(3-2*transition)
@@ -185,6 +185,6 @@ export function createViews(r) {
       altitude:detached()?height:origin.y-terrain.at(origin.x,origin.z),...atlas.state()}
   }
   label()
-  return {film,focus,reset,toggle,altitude:()=>detached()&&!transition?height:0,
+  return {mode:()=>mode,film,focus,reset,toggle,altitude:()=>detached()&&!transition?height:0,
     api:{set,state,openMap:atlas.open,closeMap:atlas.close,pick:atlas.pick,visit:atlas.visit}}
 }
