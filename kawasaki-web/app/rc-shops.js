@@ -157,11 +157,23 @@ window.Signage=(()=>{
  const source={"seven": 1, "family": 1, "lawson": 1, "kfc": 1, "mcd": 1, "yoshi": 1, "matsu": 1, "gusto": 1, "life": 1, "bamiyan": 1, "coffee": 1, "lifeMark": 1, "familyMark": 1, "lawsonMark": 1, "sevenMark": 1, "matsuMark": 1, "mcdMark": 1};
  const ready=Promise.resolve();
  function paint(c,key,w,h){
-  const style=specs[key.replace(/Mark$/,'')];if(!style)return false;
-  const [name,bg,fg]=style;
-  c.save();c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;
-  c.font='bold '+Math.min(.65*h,1.15*w/name.length)+'px sans-serif';
-  c.textAlign='center';c.textBaseline='middle';c.fillText(name,w/2,h/2,w*.93);c.restore();return true
+  const id=key.replace(/Mark$/,''),style=specs[id]
+  if(!style)return false
+  const [name,bg,fg,top,bottom]=style
+  c.save()
+  const band=(ink,y,span)=>{c.fillStyle=ink;c.fillRect(0,h*y,w,h*span)}
+  band(bg,0,1)
+  band(top||fg,0,top?.13:.045)
+  band(bottom||fg,bottom?.87:.955,bottom?.13:.045)
+  if(id==='seven')band('#d1342d',.793,.061)
+  c.fillStyle=fg
+  c.textAlign='center';c.textBaseline='middle'
+  const sub=({yoshi:'YOSHINOYA',life:'LIFE',matsu:'MATSUYA',gusto:'GUSTO'})[id]
+  c.font='bold '+Math.min((sub?.53:.63)*h,1.44*w/name.length)+'px Arial,sans-serif'
+  c.fillText(name,w/2,h*(sub?.39:.49),w*.9)
+  if(sub){c.font='bold '+(.165*h)+'px Arial,sans-serif';c.fillText(sub,w/2,h*.765,w*.73)}
+  c.restore()
+  return true
  }
  function stationKey(name,prefix,bg){
   if(/宿河原/.test(name))return 'jrShuku';

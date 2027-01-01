@@ -6,9 +6,48 @@ import {VehicleLibrary} from './studio.js'
 
 const Y=new T.Vector3(0,1,0), flip=new T.Quaternion().setFromAxisAngle(Y,Math.PI)
 const RAD=180/Math.PI
+
+function rcLettering(T, name, ink, ratio=5, italic=false){
+  const canvas=document.createElement('canvas')
+  canvas.width=512
+  canvas.height=Math.round(512/ratio)
+  const g=canvas.getContext('2d')
+  g.textAlign='center'
+  g.textBaseline='middle'
+  g.font=(italic?'italic ':'')+'bold '+Math.floor(canvas.height*.84)+'px Arial, sans-serif'
+  g.fillStyle=ink
+  g.fillText(name,256,canvas.height*.52,492)
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const mat=new T.MeshStandardMaterial({map,alphaTest:.34,roughness:.46,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})
+  mat.name='rc-lettering-'+name
+  return mat
+}
+
+function rcBikeNames(root){
+  const pcx=rcLettering(T,'PCX','#edf2f7',5,true)
+  const honda=rcLettering(T,'HONDA','#f6f4ed',5)
+  function mount(node,mat,w,h,x,y,z,rotation){
+    if(!node)throw Error('Missing PCX badge mount')
+    const plate=new T.Mesh(new T.PlaneGeometry(w,h),mat)
+    plate.name='BadgeText-'+mat.name
+    plate.position.set(x,y,z)
+    plate.quaternion.set(...rotation).normalize()
+    plate.userData.control=true
+    node.add(plate)
+  }
+  const body=root.getObjectByName('Bodywork')
+  for(const side of [-1,1])mount(body,pcx,.159,.031,side*.214,.752,.558,[-.05263,side*.70515,-side*.05263,.70515])
+  mount(body,honda,.076,.016,0,.813,-.714,[0,.927734,.373241,0])
+  mount(root.getObjectByName('PlateTail').parent,honda,.07,.014,0,.6717,.895,[-.13954,0,0,.99022])
+  mount(root.getObjectByName('DashFrame'),pcx,.029,.005,0,-.0303,.0006,[0,0,0,1])
+}
+
 export async function loadPCX(){
   const gltf=await new GLTFLoader().loadAsync(new URL('PCX-125.glb',import.meta.url).href)
   const studio=VehicleLibrary.fromGLB(gltf)
+  rcBikeNames(studio.model)
   // Bake transforms only inside rigid, opaque groups. Keep all controls, UVs,
   // lighting roles, tyres and both separately addressable glass surfaces.
   const stats=()=>{let meshes=0,triangles=0

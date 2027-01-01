@@ -1,3 +1,4 @@
+import {cameraRoll} from './vehicle/camera-bank.js'
 import { createAtlas } from './views-map.js'
 
 // Keep station walking, rail boarding, avatar collision and movement in Walker.
@@ -65,7 +66,7 @@ export function createViews(r) {
       if(!detached())position.y+=2
     }else{
       offset.set(0,0,0)
-      w.far=w.near=id==='follow'?(w.riding?5.8:4.2):.35
+      w.far=w.near=id==='follow'?(w.riding?(w.scooter.van?6.6:5.8):4.2):.35
       if(id==='driver'){w.yaw=w.face;w.pitch=w.scooter.pitch}
       else if(previous!==id)w.pitch=id==='follow'?.22:.1
     }
@@ -117,10 +118,14 @@ export function createViews(r) {
       camera.position.copy(position).applyMatrix4(world.matrixWorld)
       target.set(Math.sin(a)*Math.cos(b),-Math.sin(b),Math.cos(a)*Math.cos(b)).add(position)
       camera.lookAt(target.applyMatrix4(world.matrixWorld))
-      camera.rotateZ(w.lean*.17)
+      camera.rotateZ(cameraRoll(w.lean,.17))
       w.avatar.root.visible=false
     }
     let fov=mode==='driver'?w.scooter.fov:mode==='wide'?56:50
+    const cabin=w.riding&&w.scooter.van&&mode==='driver'
+    const clip=cabin?.04:.2
+    if(camera.near!==clip){camera.near=clip;camera.updateProjectionMatrix()}
+    if(cabin)transition=0
     if(transition>0){
       transition=Math.max(0,transition-dt/.7)
       const t=transition*transition*(3-2*transition)

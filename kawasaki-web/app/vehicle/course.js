@@ -1,9 +1,16 @@
+import {cameraRoll,mountBankSetting} from './camera-bank.js'
 import * as T from 'three'
-import {loadPCX} from './pcx.js'
+import {getVehicle} from './fleet.js'
 import {RideAudio} from './ride-audio.js'
 const $=id=>document.getElementById(id)
+const bankPanel=document.createElement('div')
+bankPanel.style.marginTop='10px'
+$('sound').after(bankPanel)
+mountBankSetting(bankPanel)
 const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true})
-const bike=await loadPCX(),drive=bike.drive,camera=new T.PerspectiveCamera(bike.fov,1,.04,850)
+const bike=await getVehicle(),drive=bike.drive,camera=new T.PerspectiveCamera(bike.fov,1,.04,850)
+bankPanel.hidden=!!bike.van
+document.querySelector('aside small').textContent='REAL CITY　/　'+bike.label+'　専用試験路'
 document.body.append(renderer.domElement)
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
 resize();addEventListener('resize',resize)
@@ -65,7 +72,7 @@ function draw(){
  bike.eye(eye);camera.position.copy(eye)
  const pitch=bike.pitch+w.tilt
  camera.lookAt(eye.x+Math.sin(w.face),eye.y-Math.tan(pitch),eye.z+Math.cos(w.face))
- camera.rotateZ(.16*w.lean);renderer.render(scene,camera)
+ camera.rotateZ(cameraRoll(w.lean,.16));renderer.render(scene,camera)
  $('speed').textContent=Math.round(w.pace*3.6);$('rpm').textContent=Math.round(drive.rpm)
  $('run').textContent=w.at.z.toFixed(1)+' m　／　最高 '+peak.toFixed(1)+' km/h　／　'+elapsed.toFixed(1)+' 秒'
  $('msg').textContent=blocked?'試験路の端に到達':brakeEnd!==null?'制動距離 '+(brakeEnd-brakeAt).toFixed(1)+' m':''
@@ -79,7 +86,7 @@ $('sound').onclick=async()=>{
  }else if(audio.ctx.state==='running')await audio.ctx.suspend();else await audio.ctx.resume()
  $('sound').textContent=audio.ctx.state==='running'?'音を切る':'音を入れる'
 }
-addEventListener('keydown',e=>{if(e.code==='KeyR')reset();held.add(e.code);if(e.code==='Space')e.preventDefault()})
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'&&e.code==='Space')return;if(e.code==='KeyR')reset();held.add(e.code);if(e.code==='Space')e.preventDefault()})
 addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',()=>held.clear())
 let last=performance.now()
 addEventListener('visibilitychange',()=>{last=performance.now();held.clear()})

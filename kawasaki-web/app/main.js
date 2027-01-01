@@ -433,8 +433,48 @@ function tune(train, stock = JR) {
   });
 }
 /** 受け取った車両を、自分の電車とほかの列車に使う。 */
+
+function rcLettering(T, name, ink, ratio=5, italic=false){
+  const canvas=document.createElement('canvas')
+  canvas.width=512
+  canvas.height=Math.round(512/ratio)
+  const g=canvas.getContext('2d')
+  g.textAlign='center'
+  g.textBaseline='middle'
+  g.font=(italic?'italic ':'')+'bold '+Math.floor(canvas.height*.84)+'px Arial, sans-serif'
+  g.fillStyle=ink
+  g.fillText(name,256,canvas.height*.52,492)
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const mat=new T.MeshStandardMaterial({map,alphaTest:.34,roughness:.46,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})
+  mat.name='rc-lettering-'+name
+  return mat
+}
+
+function rcRailNames(root, fleet){
+  const jr=fleet==='e233'||fleet==='e235'
+  if(!jr && fleet!=='odakyu')return
+  const mat=rcLettering(THREE,jr?'JR':'odakyu',jr?'#195237':'#145c99',jr?1.6:3.6,true)
+  for(const end of [1,6]){
+    const car=root.getObjectByName('Car'+end)
+    if(!car)continue
+    for(const side of [-1,1]){
+      const geometry=new THREE.PlaneGeometry(jr?.38:.65,jr?.24:.18)
+      geometry.rotateY(side*Math.PI/2)
+      // The rear cab already has a half-turn. Follow the tapered lower shell.
+      geometry.rotateZ(-side*(jr?.134:.01))
+      geometry.translate(side*(jr?1.451:1.39),1.345,8.25)
+      const label=new THREE.Mesh(geometry,mat)
+      label.name='Operator '+fleet
+      car.add(label)
+    }
+  }
+}
+
 async function dressTrains(gltf) {
   const train = gltf.scene;
+  rcRailNames(train,"e233");
   tune(train);
   await stage(0.56, "車両を組み立てています");
   others.dress(train);
@@ -472,6 +512,7 @@ async function fetchTrain(ride) {
   try {
     const { scene: train } = await new GLTFLoader().loadAsync(ride.model);
     let original = null;
+    rcRailNames(train, ride.fleet);
     tune(train, ride.stock);
     train.traverse((o) => { if (o.isMesh && o.material.name === "display") original = o.material; });
     light.adopt(...rails.dress(train, route, ride.fleet)); // すれ違う列車
@@ -724,22 +765,23 @@ function showDeeds() {
   const { riding } = walker;
   if (document.body.classList.toggle("scooting", riding)) $("#pace").textContent = `${Math.round(Math.abs(walker.pace) * 3.6)} km/h`;
   $("#scooter").setAttribute("aria-pressed", riding);
-  label("#scooter", walker.ride ? "" : riding ? "PCX 125を降りる" : "PCX 125に乗る");
+  label("#scooter", walker.ride ? "" : riding ? ""+vehicle.label+"を降りる" : ""+vehicle.label+"に乗る");
   label("#gate", walker.ride ? (cabin.side(walker.ride.car) ? "降りる" : "") : platformNow() ? "" : "駅のホームに入る");
 }
 /** 街歩き中に、PCX 125に乗り降りする。ホームでは乗れない。 */
 import { frontLimit } from "./traffic-follow.js";
 walker.rcFrontLimit=frontLimit(streetcars,overpasses.chains.find(c=>c.rcFlare));
 const rcZone=[-7089,-6389.5,90]
+const vanReach=[0,0,Infinity]
 const rcCorridors=[rcZone,[-9745,-7303,118],[-9658,-7376,90],[-9316.9,-7662.3,112]]
 for(const area of rcCorridors)walker.rcFrontLimit=followTraffic(streetcars,walker.rcFrontLimit,area);
 function rideScooter() {
   if (view !== "walk" || busy) return;
-  if (walker.ride) return say("電車を降りると、PCX 125に乗れます");
-  if (walker.riding) { walker.mount(false); return say("PCX 125を降りました"); }
-  if (platformNow()) return say("駅の外へ歩いて出ると、PCX 125に乗れます", 4);
+  if (walker.ride) return say("電車を降りると、"+vehicle.label+"に乗れます");
+  if (walker.riding) { walker.mount(false); return say(""+vehicle.label+"を降りました"); }
+  if (platformNow()) return say("駅の外へ歩いて出ると、"+vehicle.label+"に乗れます", 4);
   walker.mount(true);
-  say("PCX 125に乗りました。W で進み、S で止まります");
+  say(""+vehicle.label+"に乗りました。W で進み、S で止まります");
 }
 $("#scooter").onclick = (e) => { e.currentTarget.blur(); openPopup(null); rideScooter(); };
 $("#act").onclick = (e) => { e.currentTarget.blur(); act(0); };
@@ -1594,7 +1636,7 @@ function makeMap() {
 function showMap() {
   map ??= makeMap();
   const { ride } = walker, p = ride ? cabin.toMap(ride.car, new THREE.Vector3(ride.at.x, 0, ride.at.z)) : walker.at;
-  map.update(p, walker.yaw);
+  map.update(p, walker.yaw);walker.rcCockpitMap=map;
 }
 /** 降りて歩いている人に聞こえる音。電車も踏切も車も、人からの距離と向きで決まる。 */
 function listen() {
@@ -1662,7 +1704,9 @@ function frame(now) {
   shops.update(at.here, view === "walk" ? walker.at : null, now);
   rcRetail(at.here);
   streetcars.rcRear=null
-  if(view==='walk' && walker.riding) for(const area of rcCorridors){
+  if(view==='walk' && walker.riding && vehicle.van){
+    streetcars.rcRear=rearRoom(streetcars,walker,vanReach)
+  }else if(view==='walk' && walker.riding) for(const area of rcCorridors){
     streetcars.rcRear=rearRoom(streetcars,walker,area)
     if(streetcars.rcRear)break
   }
@@ -1681,9 +1725,15 @@ function frame(now) {
     if(walker.ride)world.updateMatrixWorld();else world.updateWorldMatrix(true,false);
     turnstiles.update(dt, walker.ride ? null : walker.at, walker.velocity);
     vehicle.time=START+clock;
-    vehicle.riderHidden=rcViews?.mode()==="driver";
+    vehicle.riderHidden=!!vehicle.van||rcViews?.mode()==="driver";
     walker.update(dt, now);
+    if(walker.riding&&vehicle.van){
+      const label='走行　'+Math.round(Math.abs(vehicle.drive.speed)*3.6)+' km/h　'+vehicle.drive.gear;
+      const status=rcEl('travel');
+      if(status.textContent!==label)status.textContent=label;
+    }
     rcViews?.film(dt, now);
+    if(walker.riding&&vehicle.van)walker.avatar.root.visible=false;
     if(now-rcMapPaint>65){showMap();rcMapPaint=now}
     showDeeds();
     showGuide();
@@ -1693,6 +1743,8 @@ function frame(now) {
   town.hide(camera);
   showMessage(dt);
   if (now - told > 300) { told = now; showPlace(); townLight.halls([...town.platforms.values()].flatMap((g) => g?.userData?.rooms ?? []), at.here); if (view === "walk") { watchStation(); watchAcross(); } watchHailed(); }
+  const inVan=view==="walk"&&walker.riding&&vehicle.van&&rcViews?.mode()==="driver";
+  if(!!inVan!==document.body.classList.contains("van-driver"))document.body.classList.toggle("van-driver",!!inVan);
   camera.rcRiding=view==="walk" && walker.riding;
   light.update(clock, world.rotation.y);
   townLight.update(at.here, world, camera);
@@ -1848,9 +1900,9 @@ function rcRefresh(){
  if(busy)return
  rcEl('noise').textContent=sound.on?'音を切る':'音を入れる'
  rcEl('eye').textContent=walker.far>.6?'一人称視点':'追従視点'
- rcEl('motor').textContent=walker.riding?'降りる':'PCX 125'
+ rcEl('motor').textContent=walker.riding?'降りる':vehicle.label
  rcEl('motor').disabled=!!walker.ride
- rcEl('travel').textContent=walker.ride?'乗車中　'+stations[next].name+'方面':walker.riding?'走行　'+Math.round(Math.abs(vehicle.drive.speed)*3.6)+' km/h':'徒歩'
+ rcEl('travel').textContent=walker.ride?'乗車中　'+stations[next].name+'方面':walker.riding?'走行　'+Math.round(Math.abs(vehicle.drive.speed)*3.6)+' km/h'+(vehicle.van?'　'+vehicle.drive.gear:''):'徒歩'
 }
 async function rcVisit(key,initial=false){
  if(busy)return

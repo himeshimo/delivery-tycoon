@@ -4,8 +4,9 @@ import * as THREE from "three";
 import { loadAvatar } from "./avatar.js?v=90";
 import { helmet } from "./helmet.js?v=90";
 import { FLOOR, RING, SEAT } from "./cabin.js?v=90";
-import { loadPCX } from "./vehicle/pcx.js";
-export const vehicle=await loadPCX();
+import {getVehicle} from "./vehicle/fleet.js";
+import {vanBlocked} from "./vehicle/van-drive.module.js";
+export let vehicle=await getVehicle();
 import { Solid } from "./solid.js?v=90";
 
 const GRAVITY = 9.80665; // 地球の標準重力 (m/s²)
@@ -72,11 +73,18 @@ export class Walker {
     this.grounded = true;
   }
   /** スクーターに乗る。false なら降りる。 */
+  selectVehicle(next) {
+    const riding=this.riding;
+    if(riding)this.mount(false);
+    if(this.scooter)this.world.remove(this.scooter.root);
+    this.scooter=null;
+    vehicle=next;
+    if(riding){this.mount(true);this.pitch=next.pitch}
+  }
   mount(on) {
     if (on && !this.scooter) {
       this.scooter = vehicle;
-      this.helmet = helmet();
-      this.avatar.wear(this.helmet.root);
+      if(!this.helmet){this.helmet=helmet();this.avatar.wear(this.helmet.root)}
       this.adopt(...this.scooter.materials, ...this.helmet.materials);
       this.world.add(this.scooter.root);
     }
@@ -85,7 +93,7 @@ export class Walker {
     vehicle.drive.reset();vehicle.contact.grade=0;
     this.pace = this.bend = this.lean = this.tilt = 0;
     this.velocity.set(0, 0, 0);
-    this.scooter.root.visible = this.helmet.root.visible = on;
+    this.scooter.root.visible=on;this.helmet.root.visible=on&&!vehicle.van;
     this.avatar.root.rotation.set(0, this.face, 0, on ? "YXZ" : "XYZ");
     if (on) { this.yaw = this.face; this.far = Math.max(this.far, 4.8); }
   }
@@ -255,7 +263,11 @@ export class Walker {
       at.x += (velocity.x + (carry?.x ?? 0)) * t;
       at.z += (velocity.z + (carry?.z ?? 0)) * t;
       this.#collide();
-      if(this.riding){
+      if(this.riding&&vehicle.van){
+        if(vanBlocked(this,x,z)){
+          at.x=x;at.z=z;this.pace=velocity.x=velocity.z=0;this.braking=vehicle.drive.braking=true;
+        }
+      }else if(this.riding){
         const dir=this.pace<0?-1:1;
         const dx=dir*.63*Math.sin(this.face),dz=dir*.63*Math.cos(this.face)
         const probe=this.body.set(at.x+dx,at.y+.5,at.z+dz);
@@ -317,7 +329,7 @@ export class Walker {
   #roll(dt, went) {
     const {at,scooter} = this;
     if (dt > 0 && this.grounded && Math.abs(went) < Math.abs(scooter.drive.distance) * 0.7) this.pace = went / dt; // 壁に当たった
-    const floor=(x,z)=>Math.max(this.ground(x,z),this.solid.floor(x,z,at.y+.24));
+    const floor=(x,z)=>Math.max(this.ground(x,z),this.solid.floor(x,z,at.y+(scooter.van?.35:.24)));
     scooter.step(this,dt,went,floor);
     if(!scooter.riderHidden)this.avatar.update(dt,0,true,0,scooter.seat,null,false,scooter.grips);
     this.#film(dt);

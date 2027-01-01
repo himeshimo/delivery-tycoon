@@ -1,6 +1,35 @@
 // Local preview vehicles. Original generic bodies, no imported images or vehicle branding.
 'use strict';
 window.PlazaVehicles=(()=>{
+
+function rcLettering(T, name, ink, ratio=5, italic=false){
+  const canvas=document.createElement('canvas')
+  canvas.width=512
+  canvas.height=Math.round(512/ratio)
+  const g=canvas.getContext('2d')
+  g.textAlign='center'
+  g.textBaseline='middle'
+  g.font=(italic?'italic ':'')+'bold '+Math.floor(canvas.height*.84)+'px Arial, sans-serif'
+  g.fillStyle=ink
+  g.fillText(name,256,canvas.height*.52,492)
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const mat=new T.MeshStandardMaterial({map,alphaTest:.34,roughness:.46,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})
+  mat.name='rc-lettering-'+name
+  return mat
+}
+
+function rcBusName(T,root){
+  const mat=rcLettering(T,'川崎市バス','#174a75',6)
+  for(const side of [-1,1]){
+    const placard=new T.Mesh(new T.PlaneGeometry(1.15,.18),mat)
+    placard.position.set(side*1.148,.70,-1.25)
+    placard.rotation.y=side*Math.PI/2
+    root.add(placard)
+  }
+}
+
  function model(T,bus){
   const b=[{v:[],c:[],i:[]},{v:[],c:[],i:[]}],root=new T.Group;
   const glass=0x273d4d,white=0xf1efea,black=0x162535,tyre=0x202225,trim=0x697a80,steel=0xb4c1c3;
@@ -72,6 +101,7 @@ window.PlazaVehicles=(()=>{
    const opts={side:T.DoubleSide,vertexColors:true};
    const m=new T.Mesh(g,i?new T.MeshBasicMaterial(opts):new T.MeshStandardMaterial({...opts,roughness:.59,metalness:.13}));root.add(m)
   }
+  if(bus)rcBusName(T,root)
   return root
  }
  return {model};

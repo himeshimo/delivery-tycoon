@@ -1,3 +1,5 @@
+import {mountBankSetting} from './camera-bank.js'
+import {selector} from './selector.js'
 import * as T from 'three'
 import {RearViews} from './rear.js'
 import {RideAudio} from './ride-audio.js'
@@ -12,12 +14,13 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
     if(['off','light','standard','high'].includes(raw?.quality))settings.quality=raw.quality
     for(const k of ['engine','road','ambient'])if(raw?.[k]>=0&&raw[k]<=1)settings[k]=+raw[k]
   }catch{}
-  const mirrors=new RearViews(bike.bike,bike.drive.spec.mirrors)
+  let mirrors=new RearViews(bike.bike,bike.drive.spec.mirrors)
   const panel=document.createElement('dialog')
   panel.id='ride-settings'
   panel.innerHTML=`<form method="dialog">
     <header><div><small>PCX 125</small><h2>走行設定</h2></div><button aria-label="閉じる">×</button></header>
     <label>ミラー画質<select name="quality"><option value="high">高品質</option><option value="standard">標準</option><option value="light">軽量</option><option value="off">OFF</option></select></label>
+    <div data-bank></div>
     <section>音量 <span>上部の音声ボタンで一括切替</span></section>
     <label>エンジン<input type="range" name="engine"><output></output></label>
     <label>走行音<input type="range" name="road"><output></output></label>
@@ -40,7 +43,7 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
   const btn=document.createElement('button')
   btn.id='ride-menu';btn.textContent='走行設定';document.querySelector('#noise').after(btn)
   btn.onclick=()=>{w.keys.clear();bike.drive.horn=false;btn.blur();panel.showModal()}
-  for(const el of panel.querySelectorAll('input,select')){
+  for(const el of panel.querySelectorAll('input[type=range],select[name=quality]')){
     const isQ=el.name==='quality'
     el.value=isQ?settings.quality:Math.round(settings[el.name]*100)
     const label=()=>{if(!isQ)el.nextElementSibling.value=el.value+'%'}
@@ -51,9 +54,28 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
       try{localStorage.setItem(storeKey,JSON.stringify(settings))}catch{}
     }
   }
-  const d=bike.drive
+  mountBankSetting(panel.querySelector('[data-bank]'))
+  let d=bike.drive
+  w.rcTraffic=streetcars
+  const mirrorSets=new Map([[bike,mirrors]])
+  const vanKey=selector(panel,btn,w,()=>bike,next=>{
+    const newSet=mirrorSets.get(next)||new RearViews(next.bike,next.drive.spec.mirrors)
+    mirrorSets.set(next,newSet)
+    mirrors.update(renderer,scene,performance.now(),'off',d,camera)
+    newSet.town=mirrors.town
+    bike.pause=false
+    w.selectVehicle(next)
+    bike=next;bike.pause=true
+    d=api.drive=bike.drive;mirrors=api.mirrors=newSet
+    lastY=null;scan=surfaceAt=-1
+  })
   const key=e=>{
     if(panel.open){e.stopPropagation();return}
+    if(w.riding&&bike.van&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['KeyJ','KeyK','KeyY','KeyO','KeyI'].includes(e.code)){
+      e.preventDefault();e.stopImmediatePropagation()
+      if(e.type==='keydown'&&!e.repeat)vanKey(d,e.code)
+      return
+    }
     if(!w.riding||e.altKey||e.ctrlKey||e.metaKey||!['KeyZ','KeyX','KeyC','KeyB','KeyL'].includes(e.code))return
     e.stopPropagation();e.preventDefault()
     if(e.code==='KeyB')d.horn=e.type==='keydown'
@@ -89,7 +111,7 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
   }
   const api={settings,mirrors,drive:d,audio:null,muteTest:false,disconnected:false,
     update(mode,now){
-      mirrors.update(renderer,scene,now,mode==='driver'&&w.riding?settings.quality:'off',d)
+      mirrors.update(renderer,scene,now,mode==='driver'&&w.riding?settings.quality:'off',d,camera)
       if(api.muteTest!==api.disconnected){
         api.audio?.setMuted(api.muteTest)
         api.disconnected=api.muteTest
