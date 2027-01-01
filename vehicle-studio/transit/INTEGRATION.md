@@ -1,4 +1,17 @@
-# 公共交通車両の接続仕様　0.4-R2
+# 公共交通車両の接続仕様　0.4-R3
+
+## BUSの客室と乗車状態
+
+`TransitModels.bus(low)` の `meta.layout` は車体座標（メートル、+Y上、−Z前、左側の扉は−X）で記述する。独立した前・中扉の開度を `update({frontDoor,middleDoor,...})` に0～1で渡す。両扉を同時に扱う既存呼出しは `doors` を使う。高精細と軽量で同じ座標・IDを使用する。
+
+- `seats[]` の id / node / position / eye / look / floorY / facing / group と usable / folded を参照する。Seat_04 は乗降実演に使う前方優先席。収納中の席は着席対象から外す。車椅子区画・車輪覆い・床プロファイル・運賃機器の値は `zones / wheelhouses / floorProfile / equipment` にある。
+- `boardPath / exitPath` は歩道と席を結ぶ**目線**の配列。車体のワールド変換を各点に適用する。扉が十分に開いてから歩行を進める。`views` は車体内の確認視点で、eye・look・垂直画角 fov を持つ。
+- `busService={routeNumber,via,destination,currentStop,nextStop}` をモデルに渡す。via は経由地配列。必要に応じて destinationEn / nextStopEn / fare / fares を渡せる。前・側・後の行先板と車内モニターが同じ状態を参照する。`stopRequested` はボタン・車内表示灯・モニターのラッチ状態。`pressedStopButton` は押下の短い時間だけボタン名を渡す。表示データの変更はGLBを焼き直さず試遊用生成器で反映できる。GLB単体には書き出し時の表示が含まれる。
+- 外部入力例は `bus.update({time:12,speed:7,distance:45,steer:0,frontDoor:0,middleDoor:0,lights:true,destination:0,busService:{routeNumber:'60',via:['中札内','大樹'],destination:'広尾営業所前',currentStop:'帯広駅バスターミナル',nextStop:'中札内'},stopRequested:true})`。ボタンの親ノードは `userData.role === 'stopRequest'`。試遊画面は車内クリックと画面の操作ボタンを同じ降車要求につなぐ。
+
+停留所名は広尾線の例、試験路は同一オーバル上の2か所の乗降場を交互に使う。実路線の距離・運行時分・運賃は都市側の管轄。[十勝バス・広尾線路線図](https://www.tokachibus.jp/route/ROSEN/R_PDF/R_60.pdf)
+
+## 0.4-R2までの共通仕様
 
 BUS・RAILの `meta.cameras.aisle` と `aisleLook`、BUS・AIRの `marking` と `markingLook` はいずれも車両ローカル座標の目と注視点。垂直画角は `meta.aisleFov`（既定53度）と `meta.markingFov`（既定36度）。位置・回転が変わる走行中も両点に車体のワールド変換を適用する。従来の `cameras.passenger` は着席と乗降経路の終点として使う。モデル表面の文字や布地はGLBに画像として埋め込む。
 
@@ -51,8 +64,10 @@ const worldEntrance = entrance.getWorldPosition(new THREE.Vector3());
 WindowsでNode.js、Python 3、Edge、Blenderまたはbpyを使う。試遊にはこれらの開発依存は不要。開発コピーで `npm.cmd install --prefix tools` を実行し、車両室直下から次を実行する。
 
 ```powershell
-node tools/transit-export.cjs
-python -B -X utf8 tools/transit-blender.py
+node tools/transit-export.cjs --bus-only
+python -B -X utf8 tools/transit-blender.py --bus-only
+node tools/bus-interior-audit.cjs . path-to-layout-check.json
+node tools/bus-signs-test.cjs . path-to-local-signs
 node tools/transit-test.cjs . path-to-local-results
 node tools/refinement-test.cjs . path-to-fixed-views-and-timings
 ```

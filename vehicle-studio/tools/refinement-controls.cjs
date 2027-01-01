@@ -17,7 +17,7 @@ function inspectGlb(file){
   let pivots;
   if(bus){
     has('Boarding_Middle','Alighting_Front','Camera_driver','Camera_passenger','Door_Middle_Slide','Door_Front_Fore','Door_Front_Aft');
-    pivots=count(/^Wheel_[FR][LR]$/);assert.equal(pivots,4);assert.equal(seats,36);assert.equal(boarding,2);
+    pivots=count(/^Wheel_[FR][LR]$/);assert.equal(pivots,4);assert.equal(seats,30);assert.equal(boarding,2);
   }else if(air){
     has('Boarding_L1','Boarding_L2','BaggageHold_Fwd','Camera_Deck','NoseHinge','MainLHinge','MainRHinge');
     pivots=count(/^(Main[LR]|Nose)Wheel[LR]$/);assert.equal(pivots,6);assert.equal(seats,0);assert.equal(boarding,2);
@@ -88,7 +88,7 @@ async function main(){
       const seated=snap();
       click('leave');await new Promise(r=>setTimeout(r,1400));await frames();
       rows.push(check('bus-alighting-lite-to-high',0));
-      await new Promise(r=>setTimeout(r,4900));await frames();
+      while(s.state.passenger!=='outside')await frames();await frames();
       return {rows,seated,afterAlighting:snap()};
     });
     for(const {label,before,after} of browserChecks.rows){
@@ -110,7 +110,7 @@ async function main(){
     assert(browserChecks.seated.cameraDistanceFromSeatM<.001);
     assert.equal(browserChecks.afterAlighting.view,'platform');
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-    const result={release:'0.4-R2',browser:browser.version(),offline:true,platform:'Windows / Edge',
+    const result={release:'0.4-R3',browser:browser.version(),offline:true,platform:'Windows / Edge',
       method:'Actual GLB JSON chunks parsed from both levels of detail. Browser samples are taken synchronously immediately before and after changing the ordinary LOD selector.',
       stagedTestMediaAtCheck:media,stagedPathCountAtCheck:staged.length,glb,browserChecks,errors,external};
     const out=process.argv[2]||path.join(here,'evidence/refinement-controls.json');

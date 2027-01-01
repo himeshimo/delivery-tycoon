@@ -4,6 +4,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
   const T = THREE, PI = Math.PI;
   const root = new T.Group();
   root.name = 'BUS_KV290Q1';
+  const layout=TransitBusLayout();
   const wheelZ = [-3.18,2.82], radius = 0.49;
   function group(name, parent = root, x=0,y=0,z=0) {
     const g = new T.Group(); g.name=name; g.position.set(x,y,z); parent.add(g); return g;
@@ -22,7 +23,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
   const floor=mat('Flooring',0x434b56,.04,.82), amber=mat('Safety_Rails',0xe77e27,.11,.34);
   const seat=mat('Moquette_Blue',0x234b9f,.025,.88), bolster=mat('Seat_Frame',0x202a35,0,.79);
   const seatPanel=mat('Seat_Back_Shell',0xbac4c6,0,.61),headrest=mat('Blue_Head_Cover',0x254daa,.025,.76);
-  const yellow=mat('Step_Nosing',0xeec22e,0,.62),red=mat('Stop_Button',0xe03625,0,.44);
+  const yellow=mat('Step_Nosing',0xeec22e,0,.62);
   const lamp=mat('Headlamps',0xe1ebe5,.18,.25,{emissive:0xffeed2}),tail=mat('Tail_Lamps',0xb83325,.13,.28,{emissive:0xd82616});
   const signal=mat('Indicator',0xf19831,.06,.35),light=mat('Cabin_Light',0xeae7dc,0,.33,{emissive:0xffe5b2});
   const bumper=mat('Bumper_Finish',0xa0a5a5,.48,.35), reveal=mat('Panel_Reveal',0x55513c,0,.68);
@@ -124,7 +125,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     });
   }
   const structure=group('Coachwork'),interior=group('Passenger_Saloon'),front=group('Front_Mask'),rear=group('Rear_Mask');
-  const anchors=group('Passenger_Attachments'), entrance=[-1.24,.35,.59],exit=[-1.24,.35,-4.84];
+  const anchors=group('Passenger_Attachments'), entrance=layout.entrance,exit=layout.exit;
   group('Boarding_Middle',anchors,...entrance);group('Alighting_Front',anchors,...exit);
   // The waist panels have actual openings for both axles and doors.
   function skirt(a,b,side){
@@ -137,6 +138,8 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     s.lineTo(b,bottom);s.lineTo(b,1.28);s.lineTo(a,1.28);s.closePath();
     const g=new T.ExtrudeGeometry(s,{depth:.038,bevelEnabled:false,curveSegments:low?5:12});
     add(structure,paint,g,V(side<0?-1.20:1.242,0,0),quat(0,-PI/2),V(1,1,1));
+    // The same arch and door cutouts continue through the interior waist lining.
+    add(interior,partition,g,V(side<0?-1.161:1.199,0,0),quat(0,-PI/2),V(1,1,1));
     for(const z of wheelZ) if(z-.57>a&&z+.57<b){
       const arc=new T.TorusGeometry(.572,.018,5,low?12:28,PI);
       add(structure,ink,arc,V(side*1.246,.51,z),quat(0,-PI/2),V(1,1,1));
@@ -181,7 +184,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     for(const [index,[a,b]] of ranges.entries()){
       let mid=(a+b)/2,len=b-a;
       // Glued large panes at the front, hopper vents and split sliders at the rear.
-      const fixed=side<0?index===1||index===2:index===1||index===3;
+      const fixed=side<0?[1,2,3].includes(index):index===1||index===3;
       const sill=index>=ranges.length-2?1.35:1.28;
       windowSeal(structure,side*1.223,(sill+2.664)/2,mid,len+.04,2.664-sill,.048,.069,.054,side*PI/2);
       face(structure,fixed?windshield:glass,side*1.222,(sill+2.664)/2,mid,len-.075,2.664-sill-.076,side*PI/2);
@@ -211,16 +214,33 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     for(const [a,b,w] of [[zMin,axle-skin,2.39],[axle-skin,axle+skin,1.53],[axle+skin,zMax,2.39]])
       box(interior,floor,0,y,(a+b)/2,w,h,b-a);
   }
-  deck(.292,.10,-5.52,1.58,wheelZ[0]);
-  box(interior,floor,0,.46,1.47,2.38,.218,.32);
-  box(interior,floor,0,.58,1.725,2.38,.212,.32);
-  deck(.68,.43,1.835,5.445,wheelZ[1]);
-  for(const [y,z] of [[.569,1.31],[.686,1.565],[.895,1.835]]){
-    box(interior,metal,0,y-.006,z,1.11,.032,.052);box(interior,yellow,0,y+.007,z-.018,1.09,.011,.014);
-    if(!low)for(const dx of [-.007,.006])box(interior,floor,0,y+.012,z+dx+.012,1.08,.005,.003);
+  deck(.30,.10,-5.52,1.91,wheelZ[0]);
+  const riser=mat('Step_riser_graphite',0x303a43,.075,.74);
+  const treadEdge=mat('Antislip_bronze',0xcab15f,.40,.47);
+  // Walkable steps finite in width, independently of the higher right and left seat risers.
+  for(let i=1;i<layout.floorProfile.length-1;i++){
+    const {z,y}=layout.floorProfile[i],next=layout.floorProfile[i+1].z;
+    const width=i===1?.82:i===2?.749:i<4?.733:.77;
+    box(interior,riser,0,(y+.35)/2,(z+next)/2,width,y-.35,next-z);
+    box(interior,floor,0,y-.010,(z+next)/2,width,.020,next-z);
+    box(interior,treadEdge,0,y-.008,z+.015,width,.024,.037);
+    box(interior,yellow,0,y+.006,z+.016,width-.015,.004,.011);
   }
+  for(const [a,b,y] of [[1.48,2.155,.861],[2.155,3.477,1.085],[3.477,3.89,.948],[3.89,4.65,1.002],[4.65,5.44,1.115]]){
+    for(const side of [-1,1]){
+      const width=.762,cx=side*.807,sec=b-a,h=y-.335;
+      // Wheelhouse encloses the tyre volume. A slab over the axle would slice into the rubber.
+      if(a>2&&b<3.48){box(interior,riser,side*.530,.674,(a+b)/2,.19,.652,sec);box(interior,floor,cx,y-.018,(a+b)/2,width,.036,sec);}
+      else box(interior,floor,cx,y-h/2,(a+b)/2,width,h,sec);
+    }
+  }
+  const caution=textured('Step_caution_triangle',256,196,(c,w,h)=>{
+    c.clearRect(0,0,w,h);c.fillStyle='#f2b329';c.beginPath();c.moveTo(128,10);c.lineTo(235,167);c.lineTo(20,167);c.closePath();c.fill();
+    c.strokeStyle='#30281e';c.lineWidth=9;c.stroke();c.fillStyle='#232629';c.textAlign='center';c.font='bold 103px sans-serif';c.fillText('!',128,148);
+  },{transparent:true,alphaTest:.4});
+  face(interior,caution,0,.441,1.314,.18,.138,PI);
   for(const z of [-2.78,-1.63,-.39,.33,2.27,3.96])for(const side of [-1,1]){
-    const y=z>2?.898:.345;
+    const y=z>3.78?.850:z>1.63?.688:.352;
     box(interior,metal,side*.216,y,z,.072,.006,.10);
     box(interior,ink,side*.216,y+.004,z,.046,.003,.064);
     box(interior,chrome,side*.216,y+.006,z-.018,.032,.0015,.018);
@@ -231,6 +251,14 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     shell.absarc(0,0,.565,0,PI,false);shell.absarc(0,0,.528,PI,0,true);shell.closePath();
     const arch=new T.ExtrudeGeometry(shell,{depth:.405,bevelEnabled:false,curveSegments:low?8:16});
     add(interior,bolster,arch,V(side<0?-1.209:.804,.49,z),quat(0,PI/2),V(1,1,1));
+    const housing=group('Wheelhouse_'+(z<0?'Front':'Rear')+(side<0?'Left':'Right'),root,side*.889,0,z);
+    trim(housing,z<0?seatPanel:floor,0,1.054,0,.583,.055,1.328,.022);
+    trim(housing,partition,-side*.302,.751,0,.065,.61,1.307,.024);
+    for(const end of [-1,1])trim(housing,partition,0,.747,end*.665,.596,.594,.047,.02);
+    if(z<0){
+      trim(housing,bolster,0,1.086,0,.474,.013,1.029,.006);
+      bend(housing,amber,[[side*.171,1.086,-.499],[side*.171,1.153,-.492],[side*.171,1.167,-.44],[side*.171,1.167,.43],[side*.171,1.153,.491],[side*.171,1.086,.498]],.015);
+    }
   }
   // Across the front the fascia wraps around the two corner pillars; adjacent profile rows also lean backwards.
   function coachPanel(p,m,w,y0,y1,sign,station,bow,rake=0){
@@ -386,48 +414,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
   face(front,operator,0,.884,-5.626,1.135,.32,PI);
   face(rear,operator,0,1.414,5.603,1.213,.327,0);
   for(const side of [-1,1])face(structure,operator,side*1.253,.806,-1.43,2.06,.527,side*PI/2);
-  // Sample glyph-shaped masks at the LED pitch; all optics, including unlit cells, are drawn individually.
-  function destinationPixels(w,h,page,isRear){
-    const dotsX=isRear?106:174,dotsY=26;
-    const mask=document.createElement('canvas');mask.width=dotsX;mask.height=dotsY;
-    const mc=mask.getContext('2d',{willReadFrequently:true});
-    mc.fillStyle='white';mc.strokeStyle='white';mc.textAlign='center';mc.textBaseline='middle';mc.lineWidth=1.1;
-    const boxW=isRear?22:30;mc.strokeRect(1.5,2.5,boxW,21);mc.font='bold 17px monospace';mc.fillText('60',boxW/2+2,14,boxW-3);
-    if(!isRear){
-      mc.font='bold 9px "Yu Gothic",sans-serif';mc.fillText(page?'大樹・中札内経由':'中札内・大樹経由',65,8,53);
-      mc.font='bold 7px Arial,sans-serif';mc.fillText(page?'OBIHIRO STA.':'HIROO',65,19,48);
-    }
-    const left=isRear?boxW+4:93;
-    mc.font='bold 21px "Yu Gothic","Hiragino Sans",sans-serif';
-    mc.fillText(page?'帯広駅':'広　尾',(left+dotsX)/2,14,dotsX-left-3);
-    const pixels=mc.getImageData(0,0,dotsX,dotsY).data;
-    return c=>{
-      c.fillStyle='#0b0e0d';c.fillRect(0,0,w,h);const sx=w/dotsX,sy=h/dotsY;
-      for(let y=0;y<dotsY;y++)for(let x=0;x<dotsX;x++){
-        const a=pixels[(y*dotsX+x)*4+3]/255;
-        c.fillStyle=a>.24?(a>.61?'#ffad48':'#ad651f'):'#241e15';
-        c.beginPath();c.ellipse((x+.5)*sx,(y+.5)*sy,.407*sx,.416*sy,0,0,PI*2);c.fill();
-      }
-    };
-  }
-  function display(labelName,x,y,z,w,h,angle,caption,type='outside'){
-    const mount=group(labelName,root,x,y,z);mount.rotation.y=angle;
-    box(mount,ink,0,0,-.01,w+.07,h+.04,.032);
-    const maps=caption.map((txt,i)=>textured(labelName+'_Page_'+i,720,144,(ctx,W,H)=>{
-      if(type==='outside'){destinationPixels(W,H,i,labelName.startsWith('Rear'))(ctx);return}
-      ctx.fillStyle='#122326';ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#ffbe60';ctx.font='bold 30px "Yu Gothic",sans-serif';ctx.fillText('60　広尾線　　 次の停留所',17,40);
-      ctx.fillStyle='#d9ede2';ctx.font='bold 68px "Yu Gothic",sans-serif';ctx.fillText(txt.replace('次は　',''),20,115,W*.9);
-    }).map);
-    const m=mat(labelName+'_Face',0xffffff,0,.76,{map:maps[0],emissive:0xffffff,emissiveMap:maps[0],emissiveIntensity:.45});
-    face(mount,m,0,0,.014,w,h,0);return {m,maps};
-  }
-  const displays=[
-    display('Front_Destination',0,2.67,-5.617,1.81,.222,PI,['60　広 尾','60　帯広駅']),
-    display('Side_Destination',-1.249,2.35,1.91,1.25,.238,-PI/2,['60　広尾営業所','60　帯広駅前']),
-    display('Rear_Destination',0,2.38,5.589,.965,.168,0,['60　広尾','60　帯広駅']),
-    display('Cabin_Information',.03,2.38,-4.10,.87,.184,0,['次は　中札内','次は　帯広駅'],'inside')
-  ];
+  const serviceSigns=TransitBusSigns({T,root,group,box,trim,face,mat,low});
   const access=textured('Accessibility_Pictogram',112,144,(c,w,h)=>{
     c.fillStyle='#16578b';c.fillRect(0,0,w,h);c.strokeStyle=c.fillStyle='#eff8fa';c.lineWidth=7;c.lineCap='round';c.lineJoin='round';
     c.beginPath();c.arc(50,39,9,0,PI*2);c.fill();
@@ -504,7 +491,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     }
     wheelParts.push({mount,spin,axle});
   }
-  const seats=[];
+  const seats=layout.seats.map(s=>s.position);
   const cushionProfile=new T.Shape();
   cushionProfile.moveTo(-.40,-.48);
   cushionProfile.quadraticCurveTo(-.49,-.48,-.49,-.34);
@@ -517,7 +504,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
   cushionProfile.closePath();
   const cushion=new T.ExtrudeGeometry(cushionProfile,{depth:.83,bevelEnabled:true,bevelThickness:.085,bevelSize:.018,bevelSegments:low?1:2,curveSegments:low?2:4});
   cushion.translate(0,0,-.415);
-  function pad(m,x,y,z,w,h,l,a=0){add(interior,m,cushion,V(x,y,z),quat(a),V(w,h,l));}
+  function pad(p,m,x,y,z,w,h,l,a=0){add(p,m,cushion,V(x,y,z),quat(a),V(w,h,l));}
   function upholsteredFace(){
     // Lateral rolls project forward; a softer lumbar bulge varies with height.
     const cols=low?6:12,rows=low?5:10,pos=[],idx=[],uv=[];
@@ -537,59 +524,121 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
   }
   const upholstered=upholsteredFace();
-  function chair(x,z,base,driver=false){
-    const y=base+.43, w=driver?.48:.39;
-    box(interior,seatPanel,x,base+.049,z,.174,.035,.204);
-    box(interior,metal,x,base+.218,z,.065,.341,.087);
-    box(interior,bolster,x,y-.122,z,.265,.065,.082);
-    box(interior,bolster,x,y-.01,z,w+.03,.12,.435);
-    pad(driver?ink:seat,x,y+.046,z-.025,w,.419,.103,PI/2);
-    add(interior,driver?ink:seat,upholstered,V(x,y+.089,z-.025),quat(PI/2),V(w*.978,.405,.024));
-    pad(bolster,x,y+.39,z+.163,w+.03,.75,.116,.096);
-    pad(driver?ink:seat,x,y+.367,z+.096,w-.012,.564,.086,.098);
-    add(interior,driver?ink:seat,upholstered,V(x,y+.359,z+.056),quat(.098),V(w-.025,.54,.041));
-    pad(driver?ink:headrest,x,y+.649,z+.194,w+.006,.169,.139,.096);
-    if(!driver)add(interior,headrest,upholstered,V(x,y+.645,z+.129),quat(.096),V(w-.012,.154,.027));
-    if(!driver)pad(seatPanel,x,y+.333,z+.227,w-.065,.475,.025,.096);
+  const priority=mat('Priority_weave_cobalt',0xa3c2ea,0,.85,{map:seat.map});
+  const shellSkin=mat('Moulded_seat_back',0x9eacaa,.03,.50);
+  // Cross sections describe the pelvis pocket, lumbar curve and narrower shoulders.
+  // The rear face of this single-piece shell and the front cushion have different geometry.
+  function moldedShell(){
+    const profile=[[0,.75,.02],[.07,.94,.018],[.25,1,.022],[.47,.94,.098],[.69,.88,.153],[.87,.93,.207],[.965,.865,.226],[1,.752,.236]];
+    const points=[],ix=[],uv=[];
+    for(const [h,w,zz] of profile){
+      const ring=[[-.50*w,zz+.009],[-.458*w,zz-.040],[-.32*w,zz-.064],[.32*w,zz-.064],[.458*w,zz-.040],[.50*w,zz+.009],[.443*w,zz+.059],[.27*w,zz+.077],[-.27*w,zz+.077],[-.443*w,zz+.059]];
+      for(const [index,[xx,z]] of ring.entries()){points.push(xx,h,z);uv.push(index/10,h)}
+    }
+    for(let j=0;j<profile.length-1;j++)for(let i=0;i<10;i++){const a=j*10+i,b=j*10+(i+1)%10;ix.push(a,a+10,b,b,a+10,b+10)}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g;
+  }
+  const backShell=moldedShell();shellSkin.side=T.DoubleSide;
+  const madeGroups=new Set();
+  function chair(s,driver=false){
+    const [x,,z]=s.position,base=s.floorY,y=base+.435,w=s.width;
+    const selectable=s.id===layout.boardingSeat;
+    const assembly=selectable?group('SeatInspection_'+s.id,root,x,base,z):interior;
+    const cx=selectable?0:x,cz=selectable?0:z,cy=selectable?.435:y,fy=selectable?0:base;
     if(!driver){
-      bend(interior,bolster,[[x-.142,y+.676,z+.192],[x-.138,y+.758,z+.197],[x-.102,y+.792,z+.197],[x+.102,y+.792,z+.197],[x+.139,y+.758,z+.196],[x+.143,y+.676,z+.192]],.016);
-      if(!low)for(const side of [-1,1])bend(interior,headrest,[[x+side*(w*.38),y+.119,z+.031],[x+side*(w*.448),y+.147,z+.026],[x+side*(w*.454),y+.346,z+.059],[x+side*(w*.438),y+.534,z+.076],[x+side*(w*.365),y+.578,z+.102]],.0055);
-      if(!low)box(interior,ink,x,y+.464,z+.252,.158,.013,.009);
-      if(!low&&(x<0?x>-.6:x<.6)){
-        const arm=x+(x<0?.205:-.205);
-        bend(interior,metal,[[arm,y+.02,z+.12],[arm,y+.19,z+.12],[arm,y+.227,z+.085],[arm,y+.222,z-.14]],.015);
-        trim(interior,ink,arm,y+.225,z-.043,.043,.043,.240,.018);
+      const marker=group(s.id,anchors,...s.position);
+      marker.userData={role:'passenger',kind:s.kind,group:s.group,facing:s.facing,floorY:base,usable:s.usable};
+      if(selectable)assembly.userData={role:'seatInspection',seatAnchor:s.id};
+    }
+    if(s.folded){
+      // Both pads are latched vertically. The clear patch of floor remains available for a wheelchair.
+      trim(assembly,bolster,1.048,.935,cz,.419,.454,.117,.052,0,PI/2);
+      pad(assembly,priority,1.011,1.226,cz,.134,.362,.422,.02);
+      trim(assembly,shellSkin,.934,.877,cz,.422,.408,.072,.045,0,PI/2);
+      for(const dz of [-.143,.143]){diskX(assembly,metal,.922,.683,cz+dz,.038,.04);box(assembly,metal,1.054,.687,cz+dz,.216,.045,.057)}
+      box(assembly,yellow,.892,.967,cz+.117,.028,.052,.064);return;
+    }
+    const paired=s.kind==='double',bench=s.kind==='bench',single=!paired&&!bench;
+    const tall=paired||s.kind==='wheelPerch'||driver;
+    const backH=tall?.735:bench?.651:.579,cloth=driver?bolster:s.kind==='prioritySingle'?priority:seat;
+    if(single){
+      // Front singles use a welded wall-side cantilever and bolted feet instead of a square pedestal.
+      const sign=x>=0?1:-1,leg=cx+sign*w*.29;
+      box(assembly,bolster,cx,cy-.044,cz,.317,.050,.359);
+      for(const dz of [-.123,.145]){
+        trim(assembly,metal,leg,fy+.014,cz+dz,.117,.029,.115,.012);
+        bend(assembly,chrome,[[leg,fy+.024,cz+dz],[leg,cy-.136,cz+dz],[leg-sign*.019,cy-.07,cz+dz],[cx-sign*.115,cy-.055,cz+dz]],.020);
+      }
+    }else if(paired&&!madeGroups.has(s.group)){
+      madeGroups.add(s.group);const sign=cx<0?-1:1,mid=sign*.708;
+      box(assembly,bolster,mid,cy-.065,cz,.87,.087,.085);
+      for(const dz of [-.105,.149]){
+        trim(assembly,metal,mid,fy+.0135,cz+dz,.169,.028,.103,.012);
+        bend(assembly,metal,[[mid,fy+.02,cz+dz],[mid,cy-.155,cz+dz],[mid+sign*.032,cy-.095,cz+dz],[mid+sign*.246,cy-.080,cz+dz]],.024);
       }
     }
-    if(!driver){
-      const pos=[x,y+.14,z-.032];seats.push(pos);
-      const anchor=group('Seat_'+String(seats.length).padStart(2,'0'),anchors,...pos);
-      anchor.userData={role:'passenger',facing:'-Z',floorY:base};
+    pad(assembly,bolster,cx,cy+.008,cz,w+.016,.453,.070,PI/2);
+    pad(assembly,cloth,cx,cy+.052,cz-.035,w,.452,.090,PI/2);
+    add(assembly,cloth,upholstered,V(cx,cy+.090,cz-.037),quat(PI/2),V(w*.963,.422,.023));
+    add(assembly,shellSkin,backShell,V(cx,cy+.034,cz+.151),quat(),V(w+.016,tall?backH*.855:backH,.74));
+    pad(assembly,cloth,cx,cy+.315,cz+.131,w-.011,backH*.81,.103,.140);
+    add(assembly,cloth,upholstered,V(cx,cy+.31,cz+.088),quat(.140),V(w-.02,backH*.775,.044));
+    if(tall||bench){
+      pad(assembly,driver?bolster:headrest,cx,cy+backH*.878,cz+.282,w+.008,backH*.244,.146,.146);
+      if(!driver)add(assembly,headrest,upholstered,V(cx,cy+backH*.884,cz+.209),quat(.146),V(w-.024,backH*.183,.021));
     }
+    const top=cy+backH+.059,grab=single?.16:.133;
+    bend(assembly,bolster,[[cx-grab,top-.144,cz+.236],[cx-grab,top-.038,cz+.255],[cx-grab+.034,top,cz+.256],[cx+grab-.035,top,cz+.256],[cx+grab,top-.038,cz+.255],[cx+grab,top-.139,cz+.237]],.018);
+    if(!driver&&(!paired||Math.abs(x)<.55)&&!bench){
+      const arm=cx+(x<0?1:-1)*(w*.505);
+      bend(assembly,metal,[[arm,cy-.006,cz+.12],[arm,cy+.16,cz+.141],[arm,cy+.216,cz+.094],[arm,cy+.216,cz-.142]],.016);
+      trim(assembly,bolster,arm,cy+.220,cz-.045,.045,.041,.22,.018);
+    }
+    if(!low&&tall&&!bench)trim(assembly,ink,cx,cy+.442,cz+.243,.119,.028,.017,.009);
   }
-  for(const [z,side] of [[-2.11,-1],[-1.38,-1],[-.65,-1],[-2.1,1],[-1.32,1],[-.54,1],[.24,1],[1.0,1]]){
-    for(const a of [.47,.91])chair(side*a,z,.36);
+  const rearBase=group('Bench_base',root);
+  trim(rearBase,riser,0,1.320,5.055,2.307,.411,.447,.049);
+  trim(rearBase,metal,0,1.405,4.832,2.212,.043,.027,.010);
+  layout.seats.forEach(s=>chair(s));
+  const bay=group('WheelchairBay',root);bay.userData={role:'wheelchair',bounds:layout.zones.wheelchair};
+  const bayFloor=mat('Wheelchair_floor_inset',0x53616a,.055,.86,{map:floor.map});
+  box(bay,bayFloor,.704,.352,.445,.722,.005,1.5);
+  for(const z of [-.23,1.12])for(const x of [.419,.978]){
+    trim(bay,metal,x,.357,z,.112,.076,.011,.014,PI/2);
+    box(bay,ink,x,.364,z,.071,.007,.032);
   }
-  for(const z of [2.01,2.81,3.61,4.41,5.12]){
-    for(const x of [-.91,-.47,.47,.91])chair(x,z,.905);
-  }
+  for(const s of [-1,1])box(bay,metal,.704+s*.361,.355,.445,.013,.005,1.5);
+  for(const z of [-.30,1.193])box(bay,metal,.704,.355,z,.723,.005,.014);
+  const chairSign=textured('Wheelchair_Bay_Notice',384,116,(c,w,h)=>{
+    c.fillStyle='#1e5789';c.fillRect(0,0,w,h);c.fillStyle='#f3f7fa';c.textAlign='center';
+    c.font='bold 41px "Yu Gothic",sans-serif';c.fillText('車いすスペース',w*.5,54,w*.94);
+    c.font='21px Arial,sans-serif';c.fillText('WHEELCHAIR SPACE',w*.5,94);
+  });
+  face(bay,chairSign,1.151,1.306,1.034,.354,.108,-PI/2);
+  for(const z of [-.307,1.215]){box(bay,ink,1.077,1.028,z,.095,.092,.136);box(bay,chrome,1.013,1.028,z,.036,.041,.062)}
+  bend(bay,amber,[[1.122,.947,.813],[1.038,.955,.813],[.999,.995,.813],[.994,1.205,.813],[.994,1.251,.873],[.994,1.251,1.158],[1.015,1.232,1.190],[1.106,1.232,1.190]],.018);
+  const prioritySign=label('Priority_Seat_Sign','優先席　 PRIORITY SEAT','#314c68','#ffffff',540,116);
+  face(interior,prioritySign,-1.146,1.262,-.810,.451,.094,PI/2);
+  serviceSigns.stopButton(bay,.994,1.183,.813,-PI/2,true);
   // Aisle grab rails, straps and stop requests.
   for(const s of [-1,1]){
-    const x=s*.242;
-    rod(interior,metal,[x,2.38,-2.51],[x,2.38,4.63],.021);
-    for(const z of [-2.46,-.62,1.54,3.82]){
-      const baseY=.36+(z>1.9?.535:0);
+    rod(interior,metal,[s*.517,2.381,-2.64],[s*.517,2.381,1.395],.022);
+    bend(interior,metal,[[s*.517,2.381,1.395],[s*.502,2.381,1.475],[s*.260,2.381,1.779],[s*.223,2.381,1.868],[s*.223,2.381,1.953]],.022);
+    rod(interior,metal,[s*.223,2.381,1.953],[s*.223,2.381,4.63],.022);
+    for(const z of [-2.43,-.61,1.54,3.82]){
+      const x=s*(z===-2.43&&s<0?.68:z<1?.54:z<3?.44:.255);
+      const baseY=z<1?.35:z<3?.861:.848;
       rod(interior,amber,[x,baseY+.02,z],[x,2.05,z],.024);
       bend(interior,amber,[[x,2.05,z],[x,2.128,z],[x+s*.043,2.218,z],[x+s*.195,2.435,z],[x+s*.247,2.512,z],[x+s*.25,2.55,z]],.024);
       rod(interior,metal,[x+s*.25,2.53,z],[x+s*.25,2.69,z],.024);
       box(interior,chrome,x,baseY+.016,z,.106,.028,.112);
       rod(interior,metal,[x,baseY+.016,z],[x,baseY+.094,z],.033);
       rod(interior,metal,[x,1.482,z],[x,1.535,z],.031);
-      trim(interior,yellow,x,1.31,z,.08,.136,.079,.02);
-      trim(interior,red,x,1.32,z-.046,.054,.070,.024,.016);
-      box(interior,lining,x,1.30,z-.060,.028,.007,.005);
+      serviceSigns.stopButton(interior,x,baseY+.97,z,-s*PI/2);
+
     }
     for(const z of [-2,-1.22,-.30,.63,1.37,2.32,3.15,4.09]){
+      const x=s*(z>1.9?.223:.517);
       box(interior,bolster,x,2.304,z,.025,.151,.016);
       const rim=[[x,2.23,z-.017],[x,2.23,z+.017],[x,2.132,z+.080],[x,2.106,z+.069],[x,2.106,z-.069],[x,2.132,z-.080]];
       for(let i=0;i<rim.length;i++)rod(interior,lining,rim[i],rim[(i+1)%rim.length],.013);
@@ -627,7 +676,19 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     for(const side of [-1,1])for(let j=0;j<(low?4:9);j++)box(interior,ink,side*.103,2.594,z-.168+j*(low?.108:.041),.097,.013,.015);
     if(!low)for(const x of [-.58,.58])box(interior,partition,x,2.676,z-.522,.884,.013,.011);
   }
-  chair(.67,-4.38,.42,true);
+  chair({id:'Driver',position:[.682,.981,-4.306],width:.484,floorY:.432,kind:'driver'},true);
+  const cab=group('Driver_enclosure',root),fare=group('Farebox',root,.035,0,-4.630),issue=group('TicketDispenser',root,-.979,0,-.074);
+  group('FareboxMount',anchors,.035,1.32,-4.63);group('TicketMachineMount',anchors,-.979,1.079,-.074);
+  trim(cab,partition,-.505,.787,-5.438,1.268,.855,.077,.036);
+  trim(cab,bolster,-.506,1.197,-5.406,1.271,.080,.159,.023);
+  trim(cab,floor,.729,.404,-4.577,.864,.113,1.275,.037);
+  trim(cab,partition,.241,.708,-4.515,.091,.613,1.095,.040);
+  bend(cab,amber,[[.242,.974,-3.988],[.242,1.128,-3.988],[.242,1.203,-4.040],[.242,1.210,-4.735],[.242,1.185,-4.812]],.019);
+  // Driver screen behind the right-hand seat. Lower fascia protects the forward passenger section.
+  trim(cab,partition,.741,.996,-3.802,.917,.420,.065,.040);
+  trim(cab,windshield,.745,1.669,-3.795,.885,.940,.016,.031);
+  for(const x of [.290,1.180])rod(cab,metal,[x,.440,-3.802],[x,2.192,-3.802],.020);
+  bend(cab,metal,[[.290,2.160,-3.802],[.295,2.222,-3.802],[.341,2.249,-3.802],[1.14,2.249,-3.802],[1.18,2.219,-3.802],[1.18,2.172,-3.802]],.019);
   box(interior,ink,.65,.88,-4.99,1.07,.37,.48);
   box(interior,floor,.64,1.085,-5.009,.88,.12,.46,-.13);
   const instruments=textured('Dashboard_Instruments',512,160,(c,w,h)=>{
@@ -646,20 +707,43 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
   const steering=new T.TorusGeometry(.205,.025,8,low?16:32);
   add(interior,ink,steering,V(.68,1.185,-4.76),quat(1.07),V(1,1,1));
   box(interior,ink,.68,1.183,-4.76,.36,.048,.065);
-  trim(interior,bolster,-.005,.826,-4.39,.374,.92,.43,.054);
-  trim(interior,metal,-.005,1.292,-4.39,.39,.068,.452,.028);
-  trim(interior,ink,-.005,1.333,-4.38,.24,.027,.18,.011);
-  box(interior,lining,-.028,1.351,-4.37,.134,.009,.017);
-  trim(interior,seatPanel,.055,1.009,-4.161,.140,.094,.031,.011);
-  box(interior,ink,.055,1.021,-4.139,.095,.019,.013);
-  face(interior,label('Fare','運賃','#43636a','#ffffff'),-.005,1.13,-4.152,.263,.084,0);
-  trim(interior,amber,-.91,.984,-.075,.248,.326,.245,.034);
-  box(interior,ink,-.91,1.02,.053,.164,.026,.018);
-  box(interior,lining,-.91,1.006,.068,.066,.041,.018);
-  face(interior,label('Ticket_Label','整理券','#263a41','#fff5e1'),-.91,1.086,.053,.176,.043,0);
-  rod(interior,amber,[-.90,.36,-.08],[-.90,1.2,-.08],.03);
-  box(interior,glass,.75,1.61,-3.91,.79,.86,.024);
-  rod(interior,metal,[.345,.39,-3.91],[.345,2.66,-3.91],.025);
+  const equipmentFinish=mat('Fare_equipment_enamel',0xa8bfc6,.13,.42),faceplate=mat('Fare_reader_graphite',0x293842,.22,.39);
+  const reader=mat('Reader_LCD',0x74c0be,.02,.24,{emissive:0x397272,emissiveIntensity:.27});
+  trim(fare,ink,0,.407,0,.339,.098,.518,.035);
+  trim(fare,equipmentFinish,0,.835,0,.378,.842,.552,.050);
+  trim(fare,faceplate,0,1.187,.108,.399,.267,.366,.039,-.102);
+  trim(fare,metal,0,1.302,-.032,.405,.103,.484,.028,-.102);
+  trim(fare,ink,-.044,1.382,-.119,.221,.057,.218,.022,-.115);
+  trim(fare,reader,-.044,1.412,-.108,.145,.014,.127,.006,-.115);
+  trim(fare,bolster,.074,1.344,.084,.126,.028,.157,.012);
+  box(fare,chrome,.074,1.362,.086,.082,.009,.114);
+  box(fare,ink,.074,1.369,.086,.029,.007,.100);
+  trim(fare,faceplate,.002,.937,.284,.297,.157,.032,.017);
+  trim(fare,ink,.003,.957,.306,.219,.054,.014,.006);
+  trim(fare,chrome,-.115,.742,.279,.054,.096,.024,.008);
+  face(fare,label('Fare_customer','運賃・整理券','#233d4a','#fdf5dd'),.006,1.204,.308,.286,.081,0);
+  face(fare,label('Fare_exchange','両 替','#637579','#f3f4e1'),.037,.873,.289,.148,.042,0);
+  // Inclined ticket delivery face beside the middle door, including the throat and paper tongue.
+  rod(issue,chrome,[0,.361,0],[0,1.028,0],.042);
+  trim(issue,metal,0,.366,0,.159,.026,.164,.011);
+  trim(issue,faceplate,0,1.067,0,.257,.358,.256,.052);
+  trim(issue,equipmentFinish,0,1.109,.041,.281,.348,.227,.043);
+  trim(issue,amber,0,1.242,.146,.258,.100,.043,.019);
+  trim(issue,faceplate,0,1.088,.159,.208,.084,.032,.017);
+  box(issue,ink,0,1.099,.178,.151,.029,.015);
+  box(issue,lining,0,1.084,.197,.073,.040,.060,-.55);
+  face(issue,label('Ticket_Label','整 理 券','#8b5129','#fff5e1'),0,1.242,.171,.223,.052,0);
+  face(issue,label('Ticket_hint','お取りください','#d8e2dd','#26393b'),0,.990,.160,.219,.038,0);
+  for(const z of [-5.201,-4.457])bend(cab,amber,[[-1.126,.474,z],[-1.022,.505,z],[-.947,.625,z],[-.947,1.196,z],[-.972,1.276,z],[-1.104,1.284,z]],.019);
+  trim(cab,faceplate,.693,1.158,-5.059,.771,.209,.222,.062,-.095);
+  for(const x of [.278,1.061]){
+    trim(cab,faceplate,x,1.022,-4.892,.179,.089,.396,.033,-.12);
+    for(let j=0;j<3;j++)box(cab,bolster,x,1.073,-5.007+j*.076,.093,.020,.044,-.12);
+  }
+  rod(cab,metal,[.816,.594,-4.813],[.816,.786,-4.721],.014);
+  trim(cab,bolster,.816,.786,-4.721,.093,.025,.151,.011,-.63);
+  trim(cab,gasket,.254,2.278,-4.902,.276,.144,.048,.025,0,-.220);
+  trim(cab,chrome,.254,2.278,-4.872,.240,.112,.013,.006,0,-.220);
   function doorNotice(enter){
     return textured(enter?'Board_Green':'Exit_Red',256,144,(c,w,h)=>{
       c.fillStyle='#f5f2dd';c.fillRect(0,0,w,h);c.fillStyle=enter?'#235d4c':'#ab392f';
@@ -675,18 +759,19 @@ window.TransitModels.bus = function buildTokachiBus(low = false) {
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(a.pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(a.norm,3));geo.setAttribute('uv',new T.Float32BufferAttribute(a.uv,2));geo.setIndex(a.idx);geo.computeBoundingSphere();
     const mesh=new T.Mesh(geo,m);mesh.name=parent.name+'_'+m.name;mesh.castShadow=!m.transparent;mesh.receiveShadow=true;parent.add(mesh);
   }
-  const cameras={driver:[.67,1.772,-4.39],passenger:[-.88,2.15,3.55],aisle:[-.075,1.762,-3.43],aisleLook:[.048,1.709,3.92],marking:[-6.30,1.21,-1.43],markingLook:[-1.22,1.44,-.71]};
+  const cameras={driver:[.67,1.772,-4.39],passenger:layout.views.seated.eye,aisle:layout.views.aisle.eye,aisleLook:layout.views.aisle.look,marking:[-6.30,1.21,-1.43],markingLook:[-1.22,1.44,-.71]};
   for(const k of ['driver','passenger','aisle','marking'])group('Camera_'+k,anchors,...cameras[k]);
-  const meta={id:'hino-kv290q1-tokachi',category:'BUS',name:'日野ブルーリボン',operator:'十勝バス',variant:'QPG-KV290Q1 / 1601号車参考',length:11.28,width:2.49,height:3.185,wheelbase:6,cameras,passengerLook:[-2.04,2.06,2.07],aisleFov:65,markingFov:32,seats,boarding:entrance,alighting:exit,doors:[entrance,exit],destinations:['60 広尾','60 帯広駅'],liveries:['1601 復刻色','一般色参考（試作）'],lod:low?'game':'high'};
+  const meta={id:'hino-kv290q1-tokachi',category:'BUS',name:'日野ブルーリボン',operator:'十勝バス',variant:'QPG-KV290Q1 / 1601号車参考',length:11.28,width:2.49,height:3.185,wheelbase:6,cameras,passengerLook:layout.views.seated.look,aisleFov:layout.views.aisle.fov,markingFov:32,seats,layout,boarding:entrance,alighting:exit,doors:[entrance,exit],destinations:['60 広尾','60 帯広駅'],liveries:['1601 復刻色','一般色参考（試作）'],lod:low?'game':'high'};
+  meta.stopButtons=serviceSigns.positions;
   root.userData={...meta,units:'m',forward:'-Z',up:'+Y'};
-  let lastDest=-1,lastPaint=-1;
+  let lastPaint=-1;
   function update(state={}){
-    const door=T.MathUtils.clamp(state.doors||0,0,1);
-    frontDoors[0].rotation.y=door*1.46;frontDoors[1].rotation.y=-door*1.46;
-    midDoor.position.x=-1.221+.106*Math.min(door*5,1);midDoor.position.z=.59+door*1.16;
+    const frontOpening=T.MathUtils.clamp(state.frontDoor??state.doors??0,0,1);
+    const middleOpening=T.MathUtils.clamp(state.middleDoor??state.doors??0,0,1);
+    frontDoors[0].rotation.y=frontOpening*1.46;frontDoors[1].rotation.y=-frontOpening*1.46;
+    midDoor.position.x=-1.221+.106*Math.min(middleOpening*5,1);midDoor.position.z=.59+middleOpening*1.16;
     for(const w of wheelParts){w.mount.rotation.y=w.axle?0:state.steer||0;w.spin.rotation.x=-(state.distance||0)/radius;}
-    const dest=state.destination?1:0;
-    if(dest!==lastDest){for(const {m,maps} of displays){m.map=maps[dest];m.emissiveMap=maps[dest];m.needsUpdate=true;}lastDest=dest;}
+    serviceSigns.update(state);
     const code=state.livery?1:0;
     if(code!==lastPaint){
       paint.color.setHex(code?0xffc51c:0xf6c72b);band.color.setHex(code?0xffc51c:0x2188b7);

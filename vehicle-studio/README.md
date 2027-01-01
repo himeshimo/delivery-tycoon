@@ -1,3 +1,16 @@
+# VEHICLE STUDIO 0.4-R3　十勝バスの客室と乗降
+
+**ユーザー受入待ち。** 共通ZIPを展開し、Windowsでは Start-VEHICLE-STUDIO-0.4-R3.bat、Macでは [Library.html](Library.html) を開く。サーバーは不要。
+
+1. BUSで「中扉から乗車」を押す。整理券機の横を通り、前方の優先席に着く。
+2. 「自動運行」で発車する。「降車ボタン」または車内の押しボタンをクリックし、赤い表示と次停留所を確認する。
+3. 次の停留所で「前扉から降車」を押す。運賃箱の横を抜けて歩道に降りる。「停車位置へ」で初期状態に戻る。
+4. 「客室を詳しく見る」で前輪付近、段床、優先席、車椅子スペース、側面表示を確認できる。「照明」「行先」「モデル」で昼夜・方面・LODを切り替える。「音声・ドア音」は任意。日本語の端末内音声がある場合に停留所名を読み上げる。
+
+[今回の検証と再現範囲](transit/BUS-R3-REPORT.md) ／ [資料・車両差](transit/BUS-R3-REFERENCES.md) ／ [接続仕様](transit/INTEGRATION.md)。配布版の review/compare.html に同一画角の比較、平面図、乗降動画を収録。
+
+## 0.4-R2の記録
+
 # VEHICLE STUDIO 0.4-R2　車体表記と客室の改修版
 
 **ユーザー受入待ち。** Windows・Mac共通ZIPをすべて展開し、[Library.html](Library.html)をWebGL 2対応ブラウザで開く。Windowsでは同じ場所の Start-VEHICLE-STUDIO-0.4-R2.bat からも起動できる。ROADでPCX・DURVAN・GYRO CANOPY、BUS・RAIL・AIRで公共交通の3車種を選ぶ。

@@ -1,17 +1,17 @@
 {
-  "release": "0.4-R2",
+  "release": "0.4-R3",
   "browser": "159.0.4402.78",
   "offline": true,
   "platform": "Windows / Edge",
   "method": "Actual GLB JSON chunks parsed from both levels of detail. Browser samples are taken synchronously immediately before and after changing the ordinary LOD selector.",
   "stagedTestMediaAtCheck": [],
-  "stagedPathCountAtCheck": 0,
+  "stagedPathCountAtCheck": 37,
   "glb": [
     {
       "file": "bus-high.glb",
-      "bytes": 12587512,
-      "nodes": 163,
-      "seats": 36,
+      "bytes": 13411824,
+      "nodes": 307,
+      "seats": 30,
       "boardingOrAlightingAnchors": 2,
       "wheelOrWheelsetPivots": 4,
       "animations": [
@@ -25,9 +25,9 @@
     },
     {
       "file": "bus-lite.glb",
-      "bytes": 4724620,
-      "nodes": 162,
-      "seats": 36,
+      "bytes": 5272464,
+      "nodes": 304,
+      "seats": 30,
       "boardingOrAlightingAnchors": 2,
       "wheelOrWheelsetPivots": 4,
       "animations": [
@@ -184,7 +184,7 @@
           "time": 0,
           "distance": 0,
           "velocity": 0,
-          "doors": 0.9921599999999997,
+          "doors": 0.9953599999999987,
           "phase": "停車・乗降",
           "night": true,
           "paint": 1,
@@ -196,7 +196,7 @@
               "x": 0,
               "z": 0,
               "selectedDoorZ": [
-                -6.08073808,
+                -6.077579680000001,
                 -7.06
               ]
             },
@@ -206,7 +206,7 @@
               "z": 21.67,
               "selectedDoorZ": [
                 -7.06,
-                -6.08073808
+                -6.077579680000001
               ]
             }
           ]
@@ -219,7 +219,7 @@
           "time": 0,
           "distance": 0,
           "velocity": 0,
-          "doors": 0.9921599999999997,
+          "doors": 0.9953599999999987,
           "phase": "停車・乗降",
           "night": true,
           "paint": 1,
@@ -231,7 +231,7 @@
               "x": 0,
               "z": 0,
               "selectedDoorZ": [
-                -6.08073808,
+                -6.077579680000001,
                 -7.06
               ]
             },
@@ -241,7 +241,7 @@
               "z": 21.67,
               "selectedDoorZ": [
                 -7.06,
-                -6.08073808
+                -6.077579680000001
               ]
             }
           ]
@@ -254,8 +254,8 @@
           "view": "passenger",
           "low": true,
           "run": true,
-          "time": 13.0487,
-          "distance": 51.8279,
+          "time": 13.083400000000001,
+          "distance": 52.417800000000014,
           "velocity": 17,
           "doors": 0,
           "phase": "走行",
@@ -267,7 +267,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -51.8279,
+              "z": -52.41779999999994,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -276,7 +276,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -30.157899999999998,
+              "z": -30.74779999999994,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -289,8 +289,8 @@
           "view": "passenger",
           "low": false,
           "run": true,
-          "time": 13.0487,
-          "distance": 51.8279,
+          "time": 13.083400000000001,
+          "distance": 52.417800000000014,
           "velocity": 17,
           "doors": 0,
           "phase": "走行",
@@ -302,7 +302,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -51.8279,
+              "z": -52.41779999999994,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -311,7 +311,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -30.157899999999998,
+              "z": -30.74779999999994,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -335,7 +335,24 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 3.227191369378582,
+          "passenger": "boarding",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 0,
+          "middleDoor": 1,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 1.8394088806383588,
           "units": []
         },
         "after": {
@@ -351,7 +368,24 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 3.1968755582821236,
+          "passenger": "boarding",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 0,
+          "middleDoor": 1,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 1.8394088806383588,
           "units": []
         }
       },
@@ -370,7 +404,24 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 0.9106692460870083,
+          "passenger": "alighting",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 1,
+          "middleDoor": 0,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 0.7972735174293929,
           "units": []
         },
         "after": {
@@ -386,7 +437,24 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 0.9125305997905439,
+          "passenger": "alighting",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 1,
+          "middleDoor": 0,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 0.7972735174293929,
           "units": []
         }
       }
@@ -399,11 +467,28 @@
       "time": 0,
       "distance": 0,
       "velocity": 0,
-      "doors": 1,
+      "doors": 0,
       "phase": "停車・乗降",
       "night": true,
       "paint": 1,
       "dest": 0,
+      "passenger": "seated",
+      "stopRequested": false,
+      "requested": null,
+      "index": 0,
+      "atStop": true,
+      "frontDoor": 0,
+      "middleDoor": 0,
+      "busService": {
+        "routeNumber": "60",
+        "via": [
+          "中札内",
+          "大樹"
+        ],
+        "destination": "広尾営業所前",
+        "nextStop": "中札内",
+        "currentStop": "帯広駅バスターミナル"
+      },
       "cameraDistanceFromSeatM": 0,
       "units": []
     },
@@ -415,12 +500,29 @@
       "time": 0,
       "distance": 0,
       "velocity": 0,
-      "doors": 1,
+      "doors": 0.9886149999999976,
       "phase": "停車・乗降",
       "night": true,
       "paint": 1,
       "dest": 0,
-      "cameraDistanceFromSeatM": 12.140234758850424,
+      "passenger": "outside",
+      "stopRequested": false,
+      "requested": null,
+      "index": 0,
+      "atStop": true,
+      "frontDoor": 0.9886149999999976,
+      "middleDoor": 0,
+      "busService": {
+        "routeNumber": "60",
+        "via": [
+          "中札内",
+          "大樹"
+        ],
+        "destination": "広尾営業所前",
+        "nextStop": "中札内",
+        "currentStop": "帯広駅バスターミナル"
+      },
+      "cameraDistanceFromSeatM": 4.026989446224065,
       "units": []
     }
   },

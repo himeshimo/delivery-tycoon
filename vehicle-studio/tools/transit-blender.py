@@ -1,12 +1,21 @@
 """Import the three high-detail transit models, pack resources and verify through a fresh read."""
 from pathlib import Path
 import json
+import sys
 import bpy
 
 root = Path(__file__).resolve().parents[1]
 assets = root / "assets" / "transit"
 results = []
 for mode in ("bus", "rail", "rail-old", "air"):
+    if "--bus-only" in sys.argv and mode != "bus":
+        bpy.ops.wm.open_mainfile(filepath=str(assets / (mode + ".blend")), load_ui=False, use_scripts=False)
+        objects = bpy.context.scene.objects
+        images = [im for im in bpy.data.images if im.type == "IMAGE" and im.source == "FILE"]
+        assert len(objects) and all(im.packed_file for im in images)
+        results.append(dict(mode=mode, meshes=sum(o.type == "MESH" for o in objects), objects=len(objects),
+                            packedImages=len(images), actions=len(bpy.data.actions), version=bpy.app.version_string, reopened=True))
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(assets / (mode + "-high.glb")), import_pack_images=True)
     scene = bpy.context.scene

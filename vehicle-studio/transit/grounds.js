@@ -56,6 +56,9 @@ window.TransitGrounds=(()=>{
    const p=rail?-4.1:-4.8,deck=rail?.92:.16,zlen=rail?67:36,w=rail?5:6.3;
    box(0xb5b9ae,p,deck/2-.012,rail?0:6,w,deck,zlen);
    box(0xe4c965,p+w/2-.31,deck+.001,rail?0:6,.22,.014,zlen-.4);
+   if(!rail){const stop=route.sample(route.total/2),x=stop.x-p;
+    box(0xb5b9ae,x,deck/2-.012,0,w,deck,zlen);box(0xe4c965,x-w/2+.31,deck+.001,0,.22,.014,zlen-.4);
+    box(0x54645d,x,1.25,4,.085,2.5,.085);box(0xdde8dd,x,2.42,4,.14,.52,.55)}
    const shelter=rail?22:14;
    for(const z of [shelter-3,shelter+3])box(0x54645d,p-1,deck+1.55,z,.12,3.1,.12);
    box(0xb8c9bd,p-.45,deck+3.14,shelter,2.7,.13,7.4);

@@ -1,3 +1,7 @@
+# 0.4-R3　十勝バス客室／ユーザー受入待ち
+
+開発先は dev/vehicle-studio の vehicle-studio/。比較原本はR2コミット `6e6dd0d1ed1bd6f7f65222bce27bb60e5c42e4e6`。配布版は Library.html から起動。床面・座席・乗降経路は transit/bus-layout.js、筐体・表示面・案内は transit/bus-signs.js、乗客・停車状態は transit/bus-ride.js に集約した。REAL CITYにはメートル単位のローカル座標と路線表示入力を渡す。[試遊結果](transit/BUS-R3-REPORT.md) と [車種別の根拠](transit/BUS-R3-REFERENCES.md) を確認して再開する。
+
 # 0.4-R2 引き継ぎ
 
 ユーザー受入待ち。比較元は 0.4-R の `b766debfb7511c0f9d5bf8277121247823b063f3`。[試遊画面](Library.html)の「客室通路」「車体表記」、配布ZIPの review/compare.html、[改修・検証記録](transit/CABIN-REPORT.md) で確認する。提供写真は個人用別冊で照合する。車軸・座席・乗降口と自動運行の入力は0.4-Rを継承した。

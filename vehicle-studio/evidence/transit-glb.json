@@ -1,7 +1,7 @@
 [
   {
     "id": "bus-high",
-    "bytes": 12587512,
+    "bytes": 13411824,
     "clips": [
       "Open passenger doors",
       "Rolling"
@@ -14,7 +14,7 @@
   },
   {
     "id": "bus-lite",
-    "bytes": 4724620,
+    "bytes": 5272464,
     "clips": [
       "Open passenger doors",
       "Rolling"

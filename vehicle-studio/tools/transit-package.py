@@ -19,6 +19,8 @@ if args.gallery:
     if '<meta name="vehicle-studio-review" content="public">' not in gallery.read_text(encoding="utf-8"):
         raise ValueError("Select the distribution gallery generated without reference photos")
     members["review/compare.html"] = gallery
+    for name in ("floor-plan-r2.svg", "floor-plan-r3.svg", "boarding.webm"):
+        members["review/" + name] = args.gallery / name
 if args.shots:
     for f in args.shots.iterdir():
         if f.name == "results.json" or f.suffix.lower() == ".jpg":
@@ -26,7 +28,7 @@ if args.shots:
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-base = "VEHICLE-STUDIO-0.4-R2/"
+base = "VEHICLE-STUDIO-0.4-R3/"
 manifest = []
 args.zip.parent.mkdir(parents=True, exist_ok=True)
 target = args.zip.with_suffix(".partial")

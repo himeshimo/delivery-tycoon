@@ -17,6 +17,12 @@ async function main(){
   await p.goto(pathToFileURL(path.resolve('Library.html')).href);await p.waitForFunction(()=>!!window.TransitStudio);
   await p.addScriptTag({content:code});
   for(const asset of ['bus','rail','rail-old','air'])for(const low of [false,true]){
+   if(process.argv.includes('--bus-only')&&asset!=='bus'){
+    const id=asset+(low?'-lite':'-high'),bytes=fs.readFileSync(path.join(output,id+'.glb'));
+    const result=await validator.validateBytes(new Uint8Array(bytes),{uri:id+'.glb',maxIssues:64});
+    const j=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
+    records.push({id,bytes:bytes.length,clips:j.animations.map(a=>a.name),numErrors:result.issues.numErrors,numWarnings:result.issues.numWarnings,issues:[...new Set(result.issues.messages.map(x=>x.code))]});continue;
+   }
    const mode=asset==='rail-old'?'rail':asset,livery=Number(asset==='rail-old');
    const id=asset+(low?'-lite':'-high'),data=await p.evaluate(async({mode,low,livery})=>{
     const T=THREE,v=TransitModels[mode](low),root=v.root;

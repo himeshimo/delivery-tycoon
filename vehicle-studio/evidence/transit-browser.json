@@ -11,36 +11,36 @@
     {
       "mode": "bus",
       "low": false,
-      "fps": 143.98848092152602,
+      "fps": 143.95393474088317,
       "p95ms": 7.099999999998545,
-      "worstMs": 7.100000000000364,
-      "triangles": 193826,
-      "drawCalls": 125
+      "worstMs": 7.100000000002183,
+      "triangles": 192836,
+      "drawCalls": 246
     },
     {
       "mode": "bus",
       "low": true,
-      "fps": 143.98848092152633,
+      "fps": 144.00576023040873,
       "p95ms": 7.099999999998545,
       "worstMs": 7.100000000002183,
-      "triangles": 70482,
-      "drawCalls": 124
+      "triangles": 79436,
+      "drawCalls": 242
     },
     {
       "mode": "rail",
       "low": false,
-      "fps": 144.00576023040873,
+      "fps": 143.98848092152602,
       "p95ms": 7.099999999998545,
-      "worstMs": 7.100000000002183,
+      "worstMs": 7.100000000005821,
       "triangles": 137281,
       "drawCalls": 105
     },
     {
       "mode": "rail",
       "low": true,
-      "fps": 143.98848092152602,
+      "fps": 144.02304368698915,
       "p95ms": 7.099999999998545,
-      "worstMs": 7.100000000002183,
+      "worstMs": 8,
       "triangles": 55185,
       "drawCalls": 96
     },
