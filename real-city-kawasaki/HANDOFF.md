@@ -1,3 +1,15 @@
+# 0.4-PCX.2　川崎個人用・受入待ち
+
+dev/kawasaki の PCX.1 基点 3d07927c496142521b96f59ed73e2186e3dd5a10 を保全。正本は pcx2/。既存の個人用 PCX.1 完成フォルダが入力で、出力は work/pcx2/REAL-CITY-0.4-PCX.2。ローカル試遊ポート9102、旧版9098。[組立と操作](pcx2/README.md) の順で復元する。配布用に --quick を使用しない。
+
+検証は [計測報告](pcx2/REPORT.md) と work/pcx2/tests。動画・音声・ZIPは作業場所直下の outputs に保管し、公開版へ流用しない。[共通接続仕様](pcx2/CONTRACT.md) の境界を守り、十勝・車両原本の変更は担当室と調整する。正式承認・main 統合・公開は未実施。
+
+## 旧版の引き継ぎ
+
+# 川崎 0.4-PCX.1　個人試遊・受入待ち
+
+dev/kawasaki の 5f959aac1978151e55f3b1d4ff73b72c7daf0ab7 と車両室 0.4-R3 のローカル成果から [専用手順](native04pcx/README.md) で組み立てる。work/native04pcx/REAL-CITY-0.4-PCX.1 が試遊出力。Studio の3スクリプトとGLBを手で編集せず、川崎の接続は native04pcx/pcx.js と assemble.py で管理。0.3.3-R2 の道路、歩行、鉄道を継承。公開用 publish/kawasaki には反映しない。車両室の成果に変更なし。[試験記録](native04pcx/REPORT.md)。
+
 # 川崎 0.3.3-R2　引き継ぎ
 
 専用枝 `dev/kawasaki`、基準 `1cee5c66b3174af4216c23d2bbadcffb3a32e841`。独立出力は `work/native033r2/fused`。前版と混ぜず [組立手順](native033r2/README.md) で復元する。試遊提出はユーザー受入待ち。統合・タグ発行は行わない。
