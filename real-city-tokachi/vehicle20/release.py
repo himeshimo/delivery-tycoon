@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-name = 'REAL-CITY-TOKACHI-0.2.0'
+name = 'REAL-CITY-TOKACHI-0.2.1'
 root = Path(__file__).resolve().parents[1]
 target = Path(sys.argv[1]).resolve()
 target.mkdir(exist_ok=True, parents=True)

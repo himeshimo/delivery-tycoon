@@ -103,6 +103,13 @@ function obihiro(g){
       S.box(j,11.53,v,.23,4.26,.23,iron);
       S.box(j,13.49,v,.19,.24,7.9,iron);
       S.box(j,9.63,v,.48,.48,.48,concrete);
+      S.box(j,9.895,v,.43,.05,.43,iron);
+      S.box(j,9.43,v,.64,.054,.64,0x74736e);
+      for(const side of [-1,1]){
+        S.box(j,10.14,v+side*.122,.18,.32,.018,0xe6b64d);
+        S.box(j,13.36,v+side*.6,.17,.09,1.22,iron);
+        S.box(j,13.19,v+side*.31,.15,.27,.52,iron);
+      }
     }
     for(let j of [-33,0,67,124]){
       // Use the suspended K31 board at u=73.55 near the escalators.

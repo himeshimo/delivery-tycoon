@@ -1,4 +1,12 @@
-# REAL CITY 十勝版　0.2.0 引き継ぎ
+# REAL CITY 十勝版　0.2.1 引き継ぎ
+
+## 0.2.1　試遊・公開の手順
+
+更新前の十勝は 2c867353446adce90670ae86d9731c7221d1c47f。旧 HTML の SHA-256 は 7c25c94a3c932f7a2ad76219a1b7ae6f428310e74c4435b9fdcf16b60cdc35a5。別フォルダでこのコミットから復元する。0.2.1 は dev/tokachi の real-city-tokachi で python -B assemble.py final → python verify.py → python -B vehicle20/verify.py。新規配布先へ python -B vehicle20/release.py <空の出力先>。旧 ZIP は上書きしない。
+
+[再試験と観察結果](experience21/REPORT.md) を参照。航空・鉄道の共通部品は vehicle20/studio、地域の経路・停車・乗降判定は src/v20/air.js と rail.js。空港と鉄道は各1組の試験運行。機体と列車は利用地点で生成し、乗り物メニューから切り替える。道路系は川崎先行のまま。空港内装・市街地・道路データ・駅構内動線は既存版を維持した。
+
+公開は既存の gh-pages 手順で十勝のコミット・HTML の名前と検証値を揃える。arrival.html と川崎の固定参照を維持。公開後 node connect18/check.cjs --live を実行。タグ、main 統合、正式承認は今回の範囲外。
 
 ## 0.2.0　Pages 接続
 

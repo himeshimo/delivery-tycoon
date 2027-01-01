@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空港と根室本線 ｜ REAL CITY — TOKACHI 0.2.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1190px;padding:24px clamp(18px,4vw,60px) 50px;background:#f7f7f2;color:#132f37;font:16px/1.7 system-ui,sans-serif}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{letter-spacing:.08em;font-size:13px;font-weight:700}
+a{color:#075a5b;text-underline-offset:4px}h1,h2{letter-spacing:-.035em;line-height:1.25}h1{font-size:clamp(30px,4.5vw,54px);margin:1.1em 0 .3em}
+h2{border-top:1px solid #c2cfce;padding-top:32px;margin-top:42px}p{max-width:49em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px 14px}
+.grid>a,figure{display:block;margin:0;text-decoration:none}img{width:100%;display:block;border-radius:7px;aspect-ratio:1366/768;object-fit:cover}
+.grid a:hover img{outline:3px solid #d88638}.grid strong,figcaption{display:block;margin-top:6px}.grid strong:after{content:' ↗';color:#ac551b}
+nav{justify-content:flex-start;margin:20px 0}nav a,header a{background:#12434a;color:white;text-decoration:none;padding:9px 16px;border-radius:6px}
+footer{border-top:1px solid #c2cfce;padding-top:20px;margin-top:42px;font-size:14px}small{font-size:14px;color:#415e60}kbd{background:white;border:1px solid #bbc9ca;border-radius:4px;padding:1px 5px}
+</style>
+<header>REAL CITY　 /　 TOKACHI　0.2.1<a href="../REAL-CITY-TOKACHI-0.2.1.html">街から始める ↗</a></header>
+<main><h1>十勝の空港と根室本線</h1>
+<p>写真を選ぶと、その場面から試遊できます。試遊中は <kbd>T</kbd> で車両や観察位置を変更できます。音は乗り物メニューでオンにしてください。</p>
+<h2>とかち帯広空港</h2>
+<p>スポット3には搭乗橋に接続した機体がいます。隣のスポット2から出発する別の機体を、ターミナルの窓や滑走路脇から観察できます。視点を動かすと自動追尾が解除されます。</p>
+<div id="air" class="grid"></div>
+<nav><a href="../REAL-CITY-TOKACHI-0.2.1.html#vehicle=airStudio">STUDIO 04</a><a href="../REAL-CITY-TOKACHI-0.2.1.html#vehicle=airDoor">搭乗橋と乗降口</a><a href="../REAL-CITY-TOKACHI-0.2.1.html#gate3=left">搭乗口3で認証</a></nav>
+<small>ゲートで E → 搭乗橋を歩いて左の機体ドアへ。京急川崎駅への移動は <a href="https://himeshimo.github.io/delivery-tycoon/tokachi/#gate3=left">公開版</a> または <a href="../connect18/README.md">川崎接続環境</a> で利用できます。</small>
+<h2>帯広駅から札内駅まで</h2>
+<p>ホームで開いた扉の前から <kbd>E</kbd> で乗車。<kbd>W</kbd> と <kbd>S</kbd> で通路を歩き、<kbd>E</kbd> で着席・離席します。札内に着き、扉が開いたら <kbd>F</kbd> で降りてください。</p>
+<div id="rail" class="grid"></div>
+<nav><a href="../REAL-CITY-TOKACHI-0.2.1.html#vehicle=railFast">試験特急</a><a href="../REAL-CITY-TOKACHI-0.2.1.html#vehicle=railOld">旧塗装の特別展示</a></nav>
+<small>試験編成はキハ261系の先頭車2両です。実際の営業運行とダイヤは異なります。</small>
+<h2>帯広駅の点字ブロック</h2><p>同じカメラで撮影しました。写真を選ぶと原寸で確認できます。</p>
+<div class="grid"><figure><a href="before-edge.jpg"><img alt="従来のホーム端" src="before-edge.jpg"></a><figcaption>0.2.0　従来の表面</figcaption></figure><figure><a href="after-edge.jpg"><img alt="突起の根元の陰影" src="after-edge.jpg"></a><figcaption>0.2.1　突起周りの陰影をベイク</figcaption></figure></div>
+</main>
+<footer><span>正式受入前の試遊版</span><a href="../vehicle20/index.html">バス・自動車・二輪車</a><a href="REPORT.md">性能と検証範囲</a><a href="../ASSETS.md">出典・利用条件</a></footer>
+<script>
+function cards(id,rows){
+ document.getElementById(id).innerHTML=rows.map(([img,label,to=img])=>'<a href="../REAL-CITY-TOKACHI-0.2.1.html#vehicle='+to+'"><img src="'+img+'.jpg" alt=""><strong>'+label+'</strong></a>').join('')
+}
+cards('air',[['airJal','737-800　JAL'],['airAna','737-800　ANA'],['air','737-700　AIRDO 参考配色'],['airPush','プッシュバック'],['airTaxi','誘導路走行'],['airRise','離陸滑走'],['airDeck','展望ホールから離陸を観察'],['airLounge','搭乗待合室から着陸を観察'],['airReturn','スポット2へ帰着']]);
+cards('rail',[['platform','ホームから乗車','railBoard'],['aisle','車内通路','railCab'],['seat','車窓の席','railSeat']])
+</script></html>

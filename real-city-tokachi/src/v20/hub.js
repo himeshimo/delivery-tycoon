@@ -4,8 +4,8 @@ const V20=window.V20=(()=>{
  const fleet=[Bus20,Rail20,Air20,Road20];
  const groups=[
   ['01　BUS','十勝バス','中扉で E → 着席後に B で降車予約 → 停車後に E で前扉へ。ほかの4地点は展示です。'],
-  ['02　RAIL','根室本線','4駅に停車する試験編成。客室では E で着席・離席、右ドラッグで見渡し、Esc で最寄り駅に戻ります。'],
-  ['03　AIR','とかち帯広空港','駐機中の機体と周回機を表示。搭乗口3の認証と川崎への移動は従来の徒歩ルートから。'],
+  ['02　RAIL','根室本線','ホームの開いた扉で E → W/S で通路を歩く → E で着席・離席。停車中 F で降車。Esc は最寄り駅へ戻ります。'],
+  ['03　AIR','とかち帯広空港','機体を選ぶと駐機と周回の両方に反映。展望ホールから滑走路を観察できます。搭乗口3の認証と川崎への移動は従来の徒歩ルートから。'],
   ['04　ROAD','道路車両','WASD で運転、C で降車・再乗車。追従／運転席は車種を選んだ後に切り替えます。']
  ];
  let time=0,last='',tab=0,selected='',timer=0,audioChoice=false;
@@ -33,15 +33,19 @@ const V20=window.V20=(()=>{
  }
  function hint(){
    if(!enabled||!$('vTray'))return;
-   const rail=Rail20.following(),b=Bus20.status(),aboard=Bus20.onboard();
+   const rail=Rail20.following(),entry=!rail&&!Hall16.active&&!Bus20.onboard()&&Rail20.boarding(),b=Bus20.status(),aboard=Bus20.onboard();
    const tray=$('vTray');
-   tray.hidden=!b.near&&!aboard&&!rail;
+   tray.hidden=!b.near&&!aboard&&!rail&&!entry;
    if(tray.hidden)return;
    let text,button='',stop='';
    if(rail){
      const a=Rail20.status();
-     text='キハ261系　'+(a.speed>.05?'次は '+a.next:a.station)+'　'+round(a.speed*3.6)+' km/h　E 着席／通路';
-     button='駅に戻る　Esc'
+     text=(a.express?'試験特急':'各停試験')+'　'+(a.station||'次は '+a.next)+'　'+round(a.speed*3.6)+' km/h';
+     button=a.leaving?'降車中':a.seated?'立つ　E':Math.abs(a.aisle)>6.62?'通路へ　W / S':'座る　E';
+     if(a.doors>.98&&a.left>1.5&&!a.leaving)stop='降車　F'
+   }else if(entry){
+     text='キハ261系　'+Rail20.status().station+' → '+Rail20.status().next;
+     button='乗車　E'
    }else if(b.near){
      text='1601　'+b.current+'　試験循環';
      button='中扉から乗る　E'
@@ -55,7 +59,7 @@ const V20=window.V20=(()=>{
    if(key===last)return;
    last=key;
    $('vTrip').textContent=text;$('vAct').textContent=button;$('vAct').hidden=!button;
-   $('vBell').textContent=stop;$('vBell').hidden=!stop;$('vBell').disabled=b.requested!==null
+   $('vBell').textContent=stop;$('vBell').hidden=!stop;$('vBell').disabled=!rail&&b.requested!==null
  }
  function step(dt){
    if(!enabled)return;
@@ -69,8 +73,12 @@ const V20=window.V20=(()=>{
    const k=e.code;
    if(k==='KeyT'){if(!e.repeat)$('vehicles').click();return true}
    if(Hall16.active)return false;
-   if(Rail20.following()&&k==="KeyE"){if(!e.repeat)Rail20.action?.();return true}
-   if(Rail20.following()&&/^(Key[WASDEVCG]|Escape|Arrow.*)$/.test(k)){leave();return true}
+   if(k==='KeyE'&&!Bus20.onboard()&&(Rail20.following()||Rail20.boarding())){if(!e.repeat)Rail20.action?.();return true}
+   if(Rail20.following()){
+     if(k==='Escape'){leave();return true}
+     if(k==='KeyF'){if(!e.repeat)Rail20.alight();return true}
+     if(/^(Key[WASDVCG]|Arrow.*)$/.test(k)){Rail20.held.add(k);return true}
+   }
    if(k==='KeyE'&&(Bus20.onboard()||Bus20.stopSide())){
      if(!e.repeat)Bus20.action();return true
    }
@@ -106,13 +114,13 @@ const V20=window.V20=(()=>{
  function install(){
    if(!enabled){$('vehicles').hidden=true;return}
    $on('vehicles',()=>{
-     keys.clear();Bus20.held.clear();$('places').hidden=true;
+     keys.clear();Bus20.held.clear();Rail20.held.clear();$('places').hidden=true;
      renderTab(tab);$('vMenu').showModal()
    });
    $on('vSound',()=>{audioChoice=true;Studio20.toggle();renderTab(tab)});
    dom.addEventListener('click',Bus20.push);
-   $on('vBell',()=>{Bus20.request();$('vBell').blur()});
-   $on('vAct',()=>{if(Rail20.following())leave();else Bus20.action();$('vAct').blur()});
+   $on('vBell',()=>{if(Rail20.following())Rail20.alight();else Bus20.request();$('vBell').blur()});
+   $on('vAct',()=>{if(Rail20.following()||Rail20.boarding())Rail20.action();else Bus20.action();$('vAct').blur()});
    $('vMenu').onclose=()=>{$('vehicles').blur();dirty=true}
  }
  function start(){

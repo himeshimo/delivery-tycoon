@@ -33,7 +33,7 @@ if len(sys.argv)>1:
 # to compile representative materials. Check the active call and its target.
 require('preparePrograms(renderer, scene, camera, post.color, THREE.REVISION)' in read('engine17/main.js'),'render prep')
 require('renderer.compileAsync(group,camera,scene)' in read('engine17/programs18.js'),'compile')
-html=(root/'REAL-CITY-TOKACHI-0.2.0.html').read_text('utf8')
+html=(root/'REAL-CITY-TOKACHI-0.2.1.html').read_text('utf8')
 for name in ['seats19r2','air18/library','air18/radiance','air18/baked','air18/boarding','air18/boardingAudio','air18/gateHardware','air18/gateHall','air18/design','homes19','shops19','edge19','junction','traffic14','street16','objects','station16/walk','lift18r/main','air18/pier','air18/finishes','land18/pavement','air18/link', 'air18/main', 'cuts18/main', 'engine17/programs18', 'land18/banks', 'land18/joints', 'land18/seiryu', 'routes18/data', 'routes18/main',
              'engine17/entry','engine17/visibility','relief17r/data','relief17r/main','address17/atlas','engine17/city','engine17/main','engine17/roads','engine16/post',
              'engine16/light','engine16/loading','address17/main','address17/data',

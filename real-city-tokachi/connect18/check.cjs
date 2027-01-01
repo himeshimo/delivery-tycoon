@@ -27,7 +27,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
      if(!/^https?:/.test(url))return r.continue();
      if(stage){
        const u=new URL(url),key=u.origin+u.pathname;
-       if(key===base)return r.fulfill({path:'REAL-CITY-TOKACHI-0.2.0.html'});
+       if(key===base)return r.fulfill({path:'REAL-CITY-TOKACHI-0.2.1.html'});
        if(key===base+'arrival.html')return r.fulfill({path:'connect18/arrival.html'});
        const prefix=site+'kawasaki/';
        if(key.startsWith(prefix)){
@@ -43,7 +43,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    const shot=async name=>{
      if(process.env.PREVIEW)await p.screenshot({path:path.join(process.env.PREVIEW,name+'.jpg'),quality:93})
    };
-   const launch=base+"#gate3=left";
+   const launch=base+(pages&&!stage?"?v=021":"")+"#gate3=left";
    await p.goto(launch,{timeout:180000});
    console.log('Tokachi',stage?'staged':pages?'Pages':'local');
    await p.waitForFunction(()=>window.ready,null,{timeout:120000});

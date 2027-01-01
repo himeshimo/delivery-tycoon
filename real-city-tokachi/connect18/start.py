@@ -11,7 +11,7 @@ import sys
 import webbrowser
 
 BASE = Path(__file__).resolve().parent
-TOKACHI = BASE.parent / 'REAL-CITY-TOKACHI-0.2.0.html'
+TOKACHI = BASE.parent / 'REAL-CITY-TOKACHI-0.2.1.html'
 KAWASAKI = Path('REAL-CITY-0.3.3-R2')
 TYPES = {
     '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',

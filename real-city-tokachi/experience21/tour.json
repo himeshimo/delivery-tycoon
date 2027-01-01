@@ -1,0 +1,571 @@
+[
+  [
+    "airJal",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "JAL",
+      "paint": "JAL 通常塗装（試作）",
+      "x": 1096.906902564449,
+      "z": 20781.230821011908,
+      "phase": "駐機",
+      "speed": 0,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "airAna",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "ANA",
+      "paint": "ANA 通常塗装（試作）",
+      "x": 1096.906902564449,
+      "z": 20781.230821011908,
+      "phase": "駐機",
+      "speed": 0,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "air",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "x": 1096.906902564449,
+      "z": 20781.230821011908,
+      "phase": "駐機",
+      "speed": 0,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "airDoor",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "x": 1096.906902564449,
+      "z": 20781.230821011908,
+      "phase": "駐機",
+      "speed": 0,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "airPush",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airPush",
+      "x": 1110.801008905038,
+      "z": 20775.994990497533,
+      "phase": "プッシュバック",
+      "speed": 1.245864842844284,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "airTaxi",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airTaxi",
+      "x": 1196.0433878570618,
+      "z": 20626.02100884207,
+      "phase": "地上滑走",
+      "speed": 9.987142919483365,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "airRise",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airRise",
+      "x": 1309.9830955081757,
+      "z": 20406.586280277534,
+      "phase": "離陸滑走",
+      "speed": 68.61878010471125,
+      "height": 0.06956253596681662,
+      "gear": 1
+    }
+  ],
+  [
+    "airLand",
+    {
+      "stand": false,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airLand",
+      "x": 1041.9588675303446,
+      "z": 19695.341499692462,
+      "phase": "最終進入",
+      "speed": 62.03723522895905,
+      "height": 1.2920070734983724,
+      "gear": 1
+    }
+  ],
+  [
+    "airReturn",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airReturn",
+      "x": 1122.509071408832,
+      "z": 20771.58294488489,
+      "phase": "帰着",
+      "speed": 1.7572747806000328,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "airDeck",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airDeck",
+      "x": 1364.8187457406812,
+      "z": 20552.10137162623,
+      "phase": "上昇",
+      "speed": 69.07362392250961,
+      "height": 1.1135669395159982,
+      "gear": 1
+    }
+  ],
+  [
+    "airLounge",
+    {
+      "stand": true,
+      "flight": true,
+      "anchor": [
+        24.530000000000207,
+        2.8249999999999886,
+        -74.00000000000007
+      ],
+      "operator": "AIRDO",
+      "paint": "AIRDO 参考配色",
+      "preview": "airLounge",
+      "x": 1431.6052530532347,
+      "z": 20729.32995688491,
+      "phase": "着陸滑走",
+      "speed": 28.14142746295896,
+      "height": 0,
+      "gear": 1
+    }
+  ],
+  [
+    "board",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": -0.466,
+      "leaving": false,
+      "left": 20.70019999999988,
+      "following": false,
+      "seated": false,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "帯広",
+      "next": "札内",
+      "speed": 0,
+      "doors": 1,
+      "s": 12419.391805227635,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            223.21600905527043,
+            49.815001525878905,
+            256.4017691450071
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            204.78399392914804,
+            49.81500152587891,
+            245.00660708427625
+          ],
+          "detail": true
+        }
+      ]
+    }
+  ],
+  [
+    "entry",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 7.22,
+      "leaving": false,
+      "left": 20.63349999999997,
+      "following": true,
+      "seated": false,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "帯広",
+      "next": "札内",
+      "speed": 0,
+      "doors": 1,
+      "s": 12419.391805227635,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            223.21600905527043,
+            49.815001525878905,
+            256.4017691450071
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            204.78399392914804,
+            49.81500152587891,
+            245.00660708427625
+          ],
+          "detail": false
+        }
+      ]
+    }
+  ],
+  [
+    "aisle",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 0.14239000000001267,
+      "leaving": false,
+      "left": 16.03339999999895,
+      "following": true,
+      "seated": false,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "帯広",
+      "next": "札内",
+      "speed": 0,
+      "doors": 1,
+      "s": 12419.391805227635,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            223.21600905527043,
+            49.815001525878905,
+            256.4017691450071
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            204.78399392914804,
+            49.81500152587891,
+            245.00660708427625
+          ],
+          "detail": false
+        }
+      ]
+    }
+  ],
+  [
+    "seat",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 0.5999999999999996,
+      "leaving": false,
+      "left": 15.617199999998945,
+      "following": true,
+      "seated": true,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "帯広",
+      "next": "札内",
+      "speed": 0,
+      "doors": 1,
+      "s": 12419.391805227635,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            223.21600905527043,
+            49.815001525878905,
+            256.4017691450071
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            204.78399392914804,
+            49.81500152587891,
+            245.00660708427625
+          ],
+          "detail": false
+        }
+      ]
+    }
+  ],
+  [
+    "moving",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 0.5999999999999996,
+      "leaving": false,
+      "left": 0,
+      "following": true,
+      "seated": true,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "",
+      "next": "札内",
+      "speed": 7.944304000004862,
+      "doors": 0,
+      "s": 12465.797662613291,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            263.154822345865,
+            49.815001525878905,
+            280.0154397726593
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            244.34812935438555,
+            49.815001525878905,
+            269.253145814976
+          ],
+          "detail": false
+        }
+      ]
+    }
+  ],
+  [
+    "locked",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 0.5999999999999996,
+      "leaving": false,
+      "left": 0,
+      "following": true,
+      "seated": true,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "",
+      "next": "札内",
+      "speed": 8.216236000004862,
+      "doors": 0,
+      "s": 12469.028962586293,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            265.98894350215414,
+            49.815001525878905,
+            281.56682573977116
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            247.12801626587418,
+            49.815001525878905,
+            270.89927056099384
+          ],
+          "detail": false
+        }
+      ]
+    }
+  ],
+  [
+    "station",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 0.5999999999999996,
+      "leaving": false,
+      "left": 13.847669935994645,
+      "following": true,
+      "seated": true,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "札内",
+      "next": "帯広",
+      "speed": 0,
+      "doors": 1,
+      "s": 17079.5996379349,
+      "dir": -1,
+      "cars": [
+        {
+          "position": [
+            4503.636952699035,
+            31.884999618530273,
+            746.0685237475092
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            4486.3619516776735,
+            31.884999618530273,
+            732.9855930398846
+          ],
+          "detail": false
+        }
+      ]
+    }
+  ],
+  [
+    "exit",
+    {
+      "visible": true,
+      "express": false,
+      "aisle": 7.22,
+      "leaving": false,
+      "left": 7.847669936000102,
+      "following": false,
+      "seated": false,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "札内",
+      "next": "帯広",
+      "speed": 0,
+      "doors": 1,
+      "s": 17079.5996379349,
+      "dir": -1,
+      "cars": [
+        {
+          "position": [
+            4503.636952699035,
+            31.884999618530273,
+            746.0685237475092
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            4486.3619516776735,
+            31.884999618530273,
+            732.9855930398846
+          ],
+          "detail": true
+        }
+      ]
+    }
+  ],
+  [
+    "fast",
+    {
+      "visible": true,
+      "express": true,
+      "aisle": -0.466,
+      "leaving": false,
+      "left": 20.283699999999726,
+      "following": false,
+      "seated": false,
+      "livery": 0,
+      "model": "KiHa261-1200",
+      "station": "帯広",
+      "next": "札内",
+      "speed": 0,
+      "doors": 1,
+      "s": 12419.391805227635,
+      "dir": 1,
+      "cars": [
+        {
+          "position": [
+            223.21600905527043,
+            49.815001525878905,
+            256.4017691450071
+          ],
+          "detail": true
+        },
+        {
+          "position": [
+            204.78399392914804,
+            49.81500152587891,
+            245.00660708427625
+          ],
+          "detail": true
+        }
+      ]
+    }
+  ]
+]

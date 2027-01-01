@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 const dir=process.argv[2]||'../../t020/qa';fs.mkdirSync(dir,{recursive:true});
-const url=require('url').pathToFileURL(path.resolve('REAL-CITY-TOKACHI-0.2.0.html')).href;
+const url=require('url').pathToFileURL(path.resolve('REAL-CITY-TOKACHI-0.2.1.html')).href;
 let browser,page;const log=(...args)=>console.log(...args),errors=[];
 const wait=ms=>page.waitForTimeout(ms), ev=(f,a)=>page.evaluate(f,a),press=key=>page.keyboard.press(key);
 async function open(hash=''){

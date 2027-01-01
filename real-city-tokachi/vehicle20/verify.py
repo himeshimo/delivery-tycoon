@@ -11,7 +11,7 @@ def data(f):return json.loads((v/'results'/f).read_bytes())
 def check(ok,label):
     if not ok:raise ValueError(label)
 
-html=root/'REAL-CITY-TOKACHI-0.2.0.html'
+html=root/'REAL-CITY-TOKACHI-0.2.1.html'
 tests=data('checks.json')
 speed=data('speeds.json')
 check(sha(html)==speed['sha256'] and speed['baseline']==tests['versions'][2],'updated release')
@@ -28,7 +28,7 @@ check(all(tests['boarding'][k] for k in ('cancel','escape','holdSuppressed','off
 check(not tests['stairs']['failures'] and tests['airport']['returnTrips']==2,'indoor')
 check(len(tests['routes'])==2,'routes')
 check(len(json.loads((v/'exchange.json').read_bytes()))==14,'exchange')
-check(len(list(source()))==7,'admission')
+check(len(list(source()))==8,'admission')
 page=html.read_text('utf8')
 check('VehicleCabin20' in page and 'TransitBusRide' in page and 'Rail20.prime()' in page and 'Boarding_L1' in page,'modules')
 check(len(re.findall('renderer.setAnimationLoop\\(frame\\)',page))==1,'single engine')
@@ -62,4 +62,13 @@ for k in ('pcx','van','gyro'):
 check(ride['garage']['road']['parked']==3,'parking')
 p=ride['airDoor']['air']
 check(p['stand'] and max(abs(a-b) for a,b in zip(p['anchor'],[24.53,2.825,-74]))<.001,'737-700')
-print('Verified 0.2.0, vehicle source hashes, 29 views, six profiles, 15 regressions, passenger trips')
+e=root/'experience21'
+tour=dict(json.loads((e/'tour.json').read_bytes()))
+check(tour['board']['station']=='帯広' and tour['entry']['following'] and tour['seat']['seated'],'Obihiro ride')
+check(tour['locked']['speed']>0 and not tour['locked']['leaving'] and not tour['exit']['following'] and tour['exit']['station']=='札内','alight')
+check(tour['fast']['express'] and tour['airLounge']['phase']=='着陸滑走' and tour['airDeck']['phase']=='上昇','modes')
+for key,operator in [('airJal','JAL'),('airAna','ANA'),('air','AIRDO')]:
+    s=tour[key]
+    check(s['operator']==operator and s['stand'] and s['flight'] and max(abs(a-b) for a,b in zip(s['anchor'],[24.53,2.825,-74]))<.001,key)
+check((e/'k31.ao').stat().st_size==128*128,'platform AO')
+print('Verified 0.2.1 vehicle source hashes and road limits. Archived 0.2.0 evidence: 29 views, six profiles, 15 regressions, passenger trips')

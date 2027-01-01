@@ -22,10 +22,10 @@ const Studio20=(()=>{
      }).catch(e=>console.warn('Moquette',e.message));
    return texture
  }
- function make(kind,lite){
+ function make(kind,lite,variant=""){
    const start=performance.now();
-   const unit=TransitModels[kind](!!lite),root=unit.root;
-   const geoKey=kind+':'+!!lite;
+   const unit=TransitModels[kind](!!lite,variant),root=unit.root;
+   const geoKey=kind+':'+variant+':'+!!lite;
    if(!pool.has(geoKey))pool.set(geoKey,new Map());
    const library=pool.get(geoKey);
    let count=0,triangles=0,reused=0;

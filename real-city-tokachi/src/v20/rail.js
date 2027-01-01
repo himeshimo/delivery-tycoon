@@ -3,6 +3,8 @@
 const Rail20=(()=>{
 const choices=[
  ['rail','帯広駅　キハ261系'],
+ ['railBoard','帯広駅　ホームから乗車'],
+ ['railFast','特急試験　柏林台通過'],
  ['railCab','キハ261系　客室通路'],
  ['railSeat','キハ261系　座席 7B'],
  ['railOld','帯広駅　旧塗装（特別）'],
@@ -91,24 +93,24 @@ function runningLine(j){
  });
  return {at,stations,joins:[start,back,cross]}
 }
-function diagram(route){
- const events=[0,1,2,3,2,1,0].map((id,k)=>({id,dwell:id===2?24:16,s:0}));
+function diagram(route,fast=false){
+ const events=(fast?[0,2,3,2,0]:[0,1,2,3,2,1,0]).map((id,k)=>({id,dwell:id===2?24:16,s:0}));
  for(let k=1;k<events.length;k++){
    const prev=events[k-1],here=events[k];
    here.s=prev.s+Math.abs(route.stations[here.id].s-route.stations[prev.id].s);
  }
  // The first departure follows the previous cycle's dwell at Nishi-Obihiro.
- const service=new Journey(events,{top:22,rate:.68});
+ const service=new Journey(events,{top:fast?28:22,rate:.68});
  function at(t){
    const c=service.at(t),k=c.stop<0?service.legs.find(l=>l.arrive>t).index:c.stop;
-   const stop=c.stop<0?-1:events[k].id,dir=(c.stop<0?k<=3:k<3||k===6)?1:-1;
+   const stop=c.stop<0?-1:events[k].id,dir=(c.stop<0?events[k].id>events[k-1].id:stop<3&&(stop===0||events[k+1].id>stop))?1:-1;
    const since=c.since??0;
    const gate=stop<0?0:Math.min(1,Math.max(0,Math.min(since-.45,c.left-1)/1.42));
    const s=route.stations[events[k].id].s+(c.s-events[k].s)*dir;
-   return {s,stop,next:stop<0?events[k].id:stop+dir,dir,v:c.v,left:c.left??0,
+   return {s,stop,next:stop<0?events[k].id:events[(k+1)%events.length||1].id,dir,v:c.v,left:c.left??0,
      doors:gate*gate*(3-2*gate)}
  }
- function moveTo(id){return service.legs[id?id-1:5].arrive+2.25}
+ function moveTo(id){return service.legs[events.findIndex((e,k)=>k>0&&e.id===id)-1].arrive+2.25}
  return {at,moveTo,period:service.end,legs:service.legs}
 }
 
@@ -140,6 +142,8 @@ function place(route,center){
 
 let route,plan,t=0,state,visible=false,viewing=false,livery=0,skip=0,lead=0;
 const follow=()=>viewing;
+let express=false,aisle=-.466,leaving=false;
+const held=new Set();
 let seated=false,sit=0,animationWait=0;
 function ready(){
  if(!plan){
@@ -198,7 +202,7 @@ function prepare(far,i){
  return Object.assign(model,{boards,tail});
 }
 function signs(model,head){
- const key=livery+':'+state.dir+':'+state.next+':'+Number(state.stop>=0);
+ const key=express+':'+livery+':'+state.dir+':'+state.next+':'+Number(state.stop>=0);
  if(model.railKey===key)return;
  model.railKey=key;
  const destination=route.stations[state.dir===1?3:0],next=route.stations[state.next];
@@ -210,7 +214,7 @@ function signs(model,head){
    const inside=board.name.startsWith('Saloon');
    const cn=map.image,ctx=cn.getContext('2d');
    const station=inside?next:destination;
-   const lines=[(inside?'次は　':'試運転　')+station.name,(inside?'NEXT  ':'TEST  ')+station.en.toUpperCase()];
+   const lines=[(inside?'次は　':express?'試験特急　':'各停試験　')+station.name,(inside?'NEXT  ':express?'EXP TEST  ':'LOCAL TEST  ')+station.en.toUpperCase()];
    // Transit Studio rail.js board, scriptable destination canvas.
    ctx.fillStyle='#19201f';ctx.fillRect(0,0,cn.width,cn.height);
    ctx.fillStyle=inside?'#ff835d':livery?'#ffc781':'#f6d981';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -254,8 +258,61 @@ function bellows(a,b){
  xyz.needsUpdate=true
 }
 const seatedAxis=new T.Vector3();
+// Door and passenger positions use the same articulated car frame as the Studio rig.
+function doorway(car,z,x){
+ const node=car.model.root;
+ return new T.Vector3(x,2.61,z).applyQuaternion(node.quaternion).add(node.position)
+}
+function boarding(){
+ if(!visible||viewing||S.air||S.drive||S.cab||state?.stop<0||state?.doors<.98||state?.left<2)return null;
+ for(const [i,car] of cars.entries()){
+   for(const z of car.model.meta.doorCentres){
+     const p=doorway(car,z,i?-2.55:2.55);
+     if(Math.hypot(S.x-p.x,S.z-p.z)<1.32&&Math.abs(S.h+roadElevation(S.x,S.z)-p.y)<1.15)return {i,z}
+   }
+ }
+ return null
+}
+function focusDoor(i,z){
+ const car=cars[i],side=i?-1:1,p=doorway(car,z,side*3.2),b=doorway(car,z,0);
+ Mobility17.stop();
+ pose(p.x,p.y-roadElevation(p.x,p.z),p.z,b.x,b.y-roadElevation(b.x,b.z),b.z);
+ S.v=0;dirty=freeMoved=true
+}
+function alight(){
+ if(!viewing||state.stop<0||state.doors<.98||state.left<1.5)return false;
+ seated=false;leaving=true;held.clear();return true
+}
 function action(){
- if(viewing)seated=!seated;
+ if(!viewing){
+   const enter=boarding();
+   if(!enter)return false;
+   lead=enter.i;aisle=enter.z;seated=leaving=false;sit=0;
+   Mobility17.stop();held.clear();viewing=true;step(0);followCab(true);
+   if(aisle<0)S.yaw+=Math.PI;
+   return true
+ }
+ if(Math.abs(aisle)>6.62)return alight();
+ leaving=false;seated=!seated;
+ if(seated)aisle=-6.12+Math.max(0,Math.min(13,Math.round((aisle+6.12)/.96)))*.96;
+ return true
+}
+function walk(dt){
+ if(!viewing||seated||sit>.06)return;
+ const side=aisle<0?-1:1;
+ if(leaving){
+   if(state.stop<0||state.doors<.98){leaving=false;return}
+   const door=cars[lead].model.meta.doorCentres[side<0?0:1];
+   aisle+=T.MathUtils.clamp(door-aisle,-2*dt,2*dt);
+   if(Math.abs(door-aisle)<.01){
+     viewing=leaving=false;held.clear();focusDoor(lead,door);refresh(true,true)
+   }
+ }else{
+   const up=held.has('KeyW')||held.has('ArrowUp'),down=held.has('KeyS')||held.has('ArrowDown');
+   const axis=front.set(0,0,1).applyQuaternion(cars[lead].model.root.quaternion);
+   const sign=axis.x*Math.cos(S.yaw)+axis.z*Math.sin(S.yaw)>=0?1:-1;
+   aisle=T.MathUtils.clamp(aisle+(Number(up)-Number(down))*sign*dt*1.55,-7.06,7.22)
+ }
 }
 function followCab(first,dt=0){
  const model=cars[lead].model,root=model.root,c=model.meta.cameras;
@@ -265,7 +322,7 @@ function followCab(first,dt=0){
  sit=T.MathUtils.lerp(sit,seated?1:0,ease);
  if(sit>.982&&seated)sit=1;
  if(sit<.018&&!seated)sit=0;
- const [x,y,z]=c.passenger;
+ const [x,y]=c.passenger,z=aisle;
  eye.set(T.MathUtils.lerp(c.aisle[0],x,sit),T.MathUtils.lerp(c.aisle[1],y,sit),z)
    .applyQuaternion(root.quaternion).add(root.position);
  seatedAxis.fromArray(model.meta.passengerLook).sub(front.fromArray(c.passenger)).normalize();
@@ -320,7 +377,8 @@ function step(dt){
      platformSide:i?-1:1,doors:state.doors,livery,lights:head,destination:0});
    signs(car.model,head)
  }
- if(viewing){followCab(false,dt);dirty=freeMoved=true}
+ if(viewing){walk(dt);if(viewing)followCab(false,dt);dirty=freeMoved=true}
+ if(distance<400)dirty=true
  Studio20.sound('rail',x,z,state.v,state.doors);
 }
 function platform(i){
@@ -335,6 +393,7 @@ function platform(i){
  pose(X,y+2.61-g,Z,a,h+2.14-g,b);
 }
 function leave(){
+ held.clear();leaving=false;
  if(!viewing)return;
  viewing=false;
  const d=station=>Math.abs(station.s-state.s);
@@ -345,10 +404,12 @@ function leave(){
 function visit(id){
  if(!ready())return;
  const station=({railNishi:0,railHaku:1,railSatsu:3})[id]??2;
- viewing=false;livery=Number(id==='railOld');
+ viewing=false;livery=Number(id==='railOld');aisle=-.466;leaving=false;held.clear();
+ express=id==='railFast';plan=diagram(route,express);
  jump(route.stations[station].place,false,true);
  t=plan.moveTo(station);
  platform(station);skip=0;step(0);
+ if(id==='railBoard'||id==='railFast')focusDoor(0,7.22);
  if(id==='railCab'||id==='railSeat'){
    lead=0;viewing=true;seated=id==='railSeat';sit=Number(seated);
    followCab(true)
@@ -357,14 +418,20 @@ function visit(id){
 }
 function status(){
  if(!state)return {visible:false};
- return {visible,following:viewing,seated:viewing&&seated,livery,model:'KiHa261-1200',station:route.stations[state.stop]?.name||'',
+ return {visible,express,aisle,leaving,left:state.left,following:viewing,seated:viewing&&seated,livery,model:'KiHa261-1200',station:route.stations[state.stop]?.name||'',
     next:route.stations[state.next]?.name||'',speed:state.v,doors:state.doors,s:state.s,dir:state.dir,
     cars:visible?cars.map(c=>({position:c.model.root.position.toArray(),detail:c.model===c.near})):[]};
+}
+function departure(){
+ if(!visible||state?.stop!==2)return null;
+ const dest=route.stations[state.dir>0?3:0],sec=Math.ceil(state.left);
+ return {key:[express,state.dir,sec].join('/'),to:dest.name,en:dest.en.toUpperCase(),track:state.dir>0?1:4,
+   remaining:'0:'+String(sec).padStart(2,'0'),express}
 }
 function prime(){
  if(!ready())return;
  step(0);
  for(let i=0;i<cars.length;i++)cars[i].far??=prepare(true,i)
 }
-return {choices,step,visit,leave,action,prime,status,following:follow};
+return {choices,step,departure,held,boarding,alight,visit,leave,action,prime,status,following:follow};
 })();

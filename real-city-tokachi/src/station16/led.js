@@ -137,9 +137,16 @@ const trips = Object.entries(lines).flatMap(([number, [to, en, train, name, offs
 const east = id => id === "east" || id === 12 || id < 3;
 const vision = id => id === "east" || id === "west";
 const paired = id => vision(id) || id === 12 || id === 34;
-const coming = id => trips.filter(t => t.minutes > minute &&
+// A real trial movement takes precedence over the illustrative timetable.
+let service='',currentTrain=null;
+const coming = id => {
+ const rows=trips.filter(t => t.minutes > minute &&
   (paired(id) ? east(id) === east(t.track) : id === t.track))
   .sort((a, b) => a.minutes - b.minutes).slice(0, 2);
+ if(currentTrain&&(paired(id)?east(id)===east(currentTrain.track):id===currentTrain.track))
+   return [currentTrain,rows[0]];
+ return rows
+};
 
 // Each half of the twin departure display suspended over the public passage.
 // The fixed enamel header, status windows and three LED strips share one atlas.
@@ -180,7 +187,9 @@ function drawVision(g, id, first) {
     const y = 145 + i * 102;
     if (i === 0 && boarding(first))
       label(english ? "Boarding" : "改札中", 88, y, english ? 44 : 55, 160, orange);
-    if (trip.express) {
+    if(trip.live){
+      label(english?(trip.express?'Test Express':'Local trial'):(trip.express?'試験特急':'各停試験'),458,y,73,499,orange);
+    }else if (trip.express) {
       const number = (trip.track === 1 ? 3 : 6) + 2 * lines[trip.track][4].indexOf(trip.minutes - epoch);
       box(194, y - 39, 559, 78, "#651a0c");
       box(197, y - 36, 553, 72, "#46140b");
@@ -191,7 +200,7 @@ function drawVision(g, id, first) {
     label(english ? trip.en : trip.to, 1191, y, 78, 264, green);
     label(String(trip.track), 1391, y, 88, 77, gold);
   });
-  const note = east(id) ?
+  const note = first[0]?.live ? (english?['TEST','Time left','to departure']:['試験運行','発車まで','の残り時間']) : east(id) ?
     (english ? ["Please", "mind the gap", "when boarding"] : ["ご乗車の際は", "足もと", "にご注意ください"]) :
     (english ? ["All seats", "reserved", "on express trains"] : ["特急列車は", "全車指定席", "です"]);
   const widths = east(id) ? (english ? [260, 460, 513] : [428, 235, 570]) :
@@ -264,12 +273,16 @@ function update(seconds) {
   const changed = en !== english, tick = Math.floor(minute) !== Math.floor(next);
   minute = next;
   english = en;
-  if (!changed && !tick) return false;
+  const train=Rail20.departure();
+  const change=service!==train?.key;
+  if(!change&&!changed&&!tick)return false;
+  service=train?.key;
+  currentTrain=train?{...train,live:true,minutes:minute+.1,time:train.remaining}:null;
   let redraw = false;
   for (const [id, material] of panels) {
     const list = coming(id);
     const open = vision(id) && boarding(list);
-    if (!changed && open === material.userData.boarding && list[0] === material.userData.list[0]) continue;
+    if (!change && !changed && open === material.userData.boarding && list[0] === material.userData.list[0]) continue;
     paint(material.map.image.getContext("2d"), id, list);
     Object.assign(material.userData, { list, english, boarding: open });
     material.map.needsUpdate = true;

@@ -4,7 +4,7 @@ const fs=require('node:fs'),crypto=require('node:crypto');
 const {run,open,ev,visit,shot,save}=qa;
 run(async()=>{
  await open();
- const evidence={sha256:crypto.createHash('sha256').update(fs.readFileSync('REAL-CITY-TOKACHI-0.2.0.html')).digest('hex'),
+ const evidence={sha256:crypto.createHash('sha256').update(fs.readFileSync('REAL-CITY-TOKACHI-0.2.1.html')).digest('hex'),
    baseline:require('./results/checks.json').versions[2],step:1/60,cases:[]};
  for(const [id,max] of [['van',140],['pcx',98],['gyro',60],['stock',60]]){
    await visit(id,250);

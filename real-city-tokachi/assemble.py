@@ -72,6 +72,7 @@ js+=inline('const OBO_R3='+json.dumps(collect(),separators=(',',':'))+';')
 views=json.loads(Path('air19r/poses.json').read_bytes())
 js+=inline('const TERMINAL_VIEWS='+json.dumps([[v['name'],v['camera']] for v in views],ensure_ascii=False)+';')
 js+=inline('const INTERIOR19R='+json.dumps(compile_glb('air19r/studio/interior.glb'),separators=(',',':'))+';')
+js+=inline("const K31AO=atob('"+base64.b64encode(Path('experience21/k31.ao').read_bytes()).decode()+"');")
 for s in ['contact','surfaces','objects','geometry','lift18r/main','junction','traffic14','avenue15','street16','relief17r/data','relief17r/main','relief17r/poses','terrain','fleet','edge19','world','land18/banks','routes18/data','routes18/main','cuts18/main','land18/joints','land18/pavement','railwater17/main','rail011','bridges15','land18/seiryu','sites15','districts','stations011','clearance','streets','homes19','hokuei','front16','facades14','urban','detail','shops19','retail14','stores','obihiro','station16/east','station16/platform','station16/walk','concourse15','airport','air18/baked','air18/radiance','air18/finishes','air18/pier','air18/library','air18/design','air18/boardingAudio','air18/boarding','air18/gateHardware','air18/gateHall','air18/main','air18/link','cabin','vendor/addons160','engine17/visibility','engine16/light','engine16/post','engine16/loading','engine17/roads','engine17/city','engine17/programs18','engine17/main','address17/data','address17/main','address17/atlas','view','mobility17/motion','finder','station16/wickets','station16/audio','station16/led','station16/passage','station16/hall','seats19r2','ui','v20/cabin','v20/studio','v20/bus','v20/rail','v20/air','v20/road','v20/hub','engine17/entry']:
  # Keep the shader block at the line number used in the Edge captures.
  if s=='air18/baked':js+=inline(read(s+'.js')+'\n')
@@ -79,6 +80,6 @@ for s in ['contact','surfaces','objects','geometry','lift18r/main','junction','t
  elif 'final' in sys.argv:raise ValueError(s)
  elif s=='rail011':js+=inline('const rail011=()=>{},bridge011=()=>false,roadElevation=ground;')
  elif s=='stores':js+=inline('const extraSkip=()=>false')
-out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.2.0.html' if 'final'in sys.argv else 'test.html'))
+out=Path(os.getenv('OUT') or ('REAL-CITY-TOKACHI-0.2.1.html' if 'final'in sys.argv else 'test.html'))
 out.write_bytes(html.replace('<!--scripts-->',js).replace('\n','\r\n').encode('utf8'))
 print(out,out.stat().st_size)

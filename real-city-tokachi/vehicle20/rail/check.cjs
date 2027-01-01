@@ -74,6 +74,13 @@ assert(rail.status().seated&&Math.abs(S.h-seatedY)<.001);
 rail.visit('railCab');assert(rail.following());assert.equal(rail.status().livery,0);
 const origin=S.x;rail.step(60);assert(S.x>origin+200&&Number.isFinite(S.h));
 rail.leave();assert(!rail.following());S.x=30000;rail.step(1);assert(!rail.status().visible);
+const fast=rail.diagram(route,true),calling=[];
+for(let sec=0;sec<fast.period;sec+=.25){
+ const event=fast.at(sec);
+ assert(event.v>=0&&event.v<=28.001&&(!event.doors||event.v===0));
+ if(event.stop>=0&&calling.at(-1)!==event.stop)calling.push(event.stop)
+}
+assert.deepEqual(calling,[2,3,2,0]);
 let maxCoupler=0,maxBogie=0;
 for(let s=route.stations[0].s;s<=route.stations[3].s;s+=1){
  rail.place(route,s);

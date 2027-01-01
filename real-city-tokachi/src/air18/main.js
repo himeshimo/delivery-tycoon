@@ -680,7 +680,10 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
  }
  function update(){
    const nearby=S.z>20000&&Math.hypot(S.x-1024,S.z-20860)<650;
-   if(nearby&&!S.air){
+   // From the apron, keep the bridge and terminal shell. Prepare indoor
+   // batches only at the glazed facade or on a valid pedestrian approach.
+   const apron=nearby&&uv()[1]<-42&&!inPlan(...uv());
+   if(nearby&&!S.air&&!apron){
      BakeR3.load();
      if(!drained)prepare();
      else if(S.drive||S.cab){
@@ -688,7 +691,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        if(!rooms[i]){rooms[i]=build(i);rooms[i].visible=false}
      }
    }
-   const show=!S.air&&!S.drive&&S.z>20725&&S.z<21010&&Math.hypot(S.x-1024,S.z-20860)<126;
+   const show=!apron&&!S.air&&!S.drive&&S.z>20725&&S.z<21010&&Math.hypot(S.x-1024,S.z-20860)<126;
    const [x,z]=show?uv():[0,0],h=show&&inPlan(x,z)?S.h-eye:0;
    // Separate batches so the apron and the automatic tour pay no interior
    // draw cost. On stairs both rooms are present, including the landing.

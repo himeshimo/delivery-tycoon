@@ -1,9 +1,12 @@
-// OBO, airport-local metres. VEHICLE STUDIO 0.4-R3 transit/air.js
+// OBO, airport-local metres. VEHICLE STUDIO 0.5-R2 transit/air.js
 // add() and flight() are direct imports. Only the bank sign changes for
 // a left-hand circuit. Keep the original independent TransitFlight intact.
 const Air20=(()=>{
   const choices=[
     ['air','737-700　AIRDO 参考配色'],['airStudio','737-700　STUDIO 04'],
+    ['airJal','737-800　JAL'],['airAna','737-800　ANA'],
+    ['airPush','スポット2　プッシュバック'],['airReturn','スポット2　帰着'],
+    ['airDeck','展望ホール　離陸を眺める'],['airLounge','搭乗待合室　着陸を眺める'],
     ['airDoor','搭乗橋3　前方乗降口'],['airTaxi','誘導路走行'],
     ['airRise','離陸　RWY 17'],['airLand','着陸　RWY 17']
   ];
@@ -13,7 +16,7 @@ const Air20=(()=>{
   // Existing runway centreline z=-427.5 and parallel taxiway z=-243.5.
   // The R55 fillets, timing, airborne path and altitude are illustrative.
   const phases=[];
-  let X=0,Z=-243.5,H=-pi/2,elapsed=0,travel=0;
+  let X=-48,Z=-96,H=-pi,elapsed=0,travel=0;
   function add(name,length,v0,v1,turn=0,opts={}){
     const duration=opts.hold||2*length/(v0+v1);
     const p={name,length,v0,v1,turn,duration,at:elapsed,from:travel,x:X,z:Z,h:H,opts};
@@ -22,7 +25,14 @@ const Air20=(()=>{
     else{X+=length*Math.sin(H);Z-=length*Math.cos(H);}
     H+=turn;elapsed+=duration;travel+=length;
   }
-  add('誘導路走行',1184.7,10,6);
+  // Stand 3 stays connected. Back out of stand 2 along the OSM lead-in.
+  // Signed distances keep wheel spin and orientation continuous in reverse.
+  add('駐機',0,0,0,0,{hold:18});
+  add('プッシュバック',-109.5,0,-3);
+  add('機首転向',-38*pi/2,-3,0,pi/2);
+  add('出発待機',0,0,0,0,{hold:5});
+  add('誘導路走行',104,0,10);
+  add('地上滑走',1070.7,10,6);
   add('取付誘導路へ',55*pi/2,6,6,pi/2);
   add('滑走路へ',74,6,6);
   add('滑走路へ進入',55*pi/2,6,6,pi/2);
@@ -37,8 +47,10 @@ const Air20=(()=>{
   add('滑走路を離脱',55*pi/2,6,6,pi/2);
   add('平行誘導路へ',74,6,6);
   add('誘導路へ旋回',55*pi/2,6,6,pi/2);
-  add('誘導路復帰',682.3,6,10);
-  if(Math.hypot(X,Z+243.5)>1e-5)throw Error('OBO path does not close');
+  add('誘導路復帰',692.3,6,5);
+  add('スポット進入',38*pi/2,5,3,-pi/2);
+  add('帰着',109.5,3,0);
+  if(Math.hypot(X+48,Z+96)>1e-5)throw Error('OBO path does not close');
   function flight(seconds){
     const t=((seconds%elapsed)+elapsed)%elapsed;
     const p=phases.find(s=>t<s.at+s.duration)||phases[phases.length-1];
@@ -70,6 +82,22 @@ const Air20=(()=>{
   flight.phases=phases.map(p=>({name:p.name,time:p.at,duration:p.duration}));
 
   let stand,traffic,paint=0,clock=0,shot=null,anchor=null,latest=null;
+  const variants=['','','jal','ana'],names=['AIRDO','STUDIO','JAL','ANA'];
+  const fleet=new Map();
+  function plane(lite){
+    const type=variants[paint],key=type+Number(lite);
+    if(!fleet.has(key)){
+      const m=Studio20.make('air',lite,type);shadow(m);fleet.set(key,m)
+    }
+    return fleet.get(key)
+  }
+  function select(i){
+    if(variants[i]!==variants[paint]){
+      for(const m of fleet.values())m.contact.visible=m.root.visible=false;
+      traffic=stand=null;standPaint=-1;latest=null
+    }
+    paint=i
+  }
   let nextTraffic=0,nextIdleFrame=0,standPaint=-1,occlusion;
   // Shared contact mask. Local X right, nose -Z. Wing shadows and six tyres.
   function shadow(unit){
@@ -110,13 +138,13 @@ const Air20=(()=>{
   // World position of the L1 threshold is fixed by the boarding bridge.
   // The parked nose faces +Z so both horizontal offsets change sign.
   function park(){
-    stand=Studio20.make('air',false);
+    stand=plane(false);
     const [dx,dy,dz]=stand.meta.anchors.boardingLeftFront;
     const [x,z]=Air18.point(24.53+dx,-74+dz);
     const root=stand.root;
     root.position.set(x,ground(x,z)+apron,z);
     root.rotation.y=pi-a;root.updateMatrix();
-    shadow(stand);
+    stand.contact.visible=true;
     stand.contact.position.set(x,root.position.y+.013,z);
     stand.contact.rotation.y=pi-a;
     const v=new T.Vector3(dx,dy,dz).applyMatrix4(root.matrix);
@@ -125,21 +153,28 @@ const Air20=(()=>{
   }
   function blocked(x,z,car){
     if(!Studio20.enabled)return false;
-    const w=Math.abs(x-22.7),l=z+85.85,k=car?1.15:.29;
-    return w<1.95+k&&Math.abs(l)<15+k ||
+    const w=Math.abs(x-22.7),l=z+85.85+(variants[paint]?3:0),k=car?1.15:.29;
+    return w<1.95+k&&Math.abs(l)<(variants[paint]?18:15)+k ||
       Math.hypot(w-2.86,l+2.4)<.71+k || Math.hypot(w-5.1,l-1.4)<1.48+k
   }
   function leave(){shot=null}
   function visit(id){
-    const moving={airTaxi:['誘導路走行',3],airRise:['上昇',-1.4],airLand:['着陸滑走',-1.65]}[id];
+    const moving={airPush:['プッシュバック',32],airReturn:['帰着',32],airTaxi:['地上滑走',3],airRise:['上昇',-1.4],airLand:['着陸滑走',-1.65]}[id];
     if(!choices.some(row=>row[0]===id))return false;
     // V20 has already stopped the previous mode. Stream just the final pose,
     // not the terminal followed immediately by a second runway jump.
     Object.assign(S,{area:4,cab:false,air:false,drive:false,run:false});
     if(typeof freeMoved!=='undefined')freeMoved=true;
     leave();
-    if(id==='air'||id==='airStudio')paint=Number(id==='airStudio');
-    if(moving){
+    const scheme=['air','airStudio','airJal','airAna'].indexOf(id);
+    if(scheme>=0)select(scheme);
+    if(id==='airDeck'||id==='airLounge'){
+      const deck=id==='airDeck';
+      clock=phases.find(p=>p.name===(deck?'上昇':'着陸滑走')).at+(deck?1:20.6);
+      const [x,z]=Air18.point(deck?3.95:15.92,deck?-31.2:-32.95),[u,w]=Air18.point(-80,-427);
+      pose(x,deck?13.16:6.29,z,u,6,w);
+      shot={id,x,z,h:S.h,yaw:S.yaw,pitch:S.pitch,age:0}
+    }else if(moving){
       const [name,shift]=moving;
       clock=phases.find(p=>p.name===name).at+shift;
       const p=flight(clock);
@@ -195,7 +230,7 @@ const Air20=(()=>{
       shot.pitch=S.pitch=Math.atan2(p.y+3.8-S.h,d);
       dirty=true
     }
-    latest={x,z,phase:p.phase,speed:p.speed,height:p.y,gear:p.gear};
+    latest={x,z,phase:p.phase,speed:Math.abs(p.speed),height:p.y,gear:p.gear};
     nextTraffic=time+(d>650?.1:d>300?.046:0);
     if(d>1550){
       if(traffic?.root.visible){traffic.root.visible=traffic.contact.visible=false;dirty=true}
@@ -206,7 +241,7 @@ const Air20=(()=>{
     if(time>=nextIdleFrame&&(S.air||(x-S.x)*Math.cos(S.yaw)+(z-S.z)*Math.sin(S.yaw)>-.18*d)){
       dirty=true;nextIdleFrame=time+(d<280?1/30:1/16)
     }
-    if(!traffic){traffic=Studio20.make('air',true);shadow(traffic)}
+    if(!traffic)traffic=plane(true);
     traffic.root.visible=true;
     // Do not follow DEM undulations in flight. Hold the field datum aloft.
     const field=ground(1024,20860),t=smooth(p.y/30);
@@ -217,7 +252,7 @@ const Air20=(()=>{
     const pavement=base+.105+.023*smooth((-p.z-397)/12);
     traffic.root.position.set(x,pavement+p.y,z);
     traffic.root.rotation.set(p.pitch+slope,yaw,p.roll,'YXZ');
-    traffic.update({time,distance:p.distance,gear:p.gear,lights:true,livery:paint});
+    traffic.update({time,distance:p.distance,gear:p.gear,lights:p.phase!=='駐機',livery:paint});
     const contact=traffic.contact;
     contact.visible=d<275&&p.y<6;
     if(contact.visible){
@@ -229,7 +264,8 @@ const Air20=(()=>{
   }
   function status(){
     return {stand:!!stand?.root.visible,flight:!!traffic?.root.visible,anchor,
-      paint:stand?.meta.liveryNames[paint],preview:shot?.id,...latest}
+      operator:names[paint],paint:stand?.meta.liveryNames[variants[paint]?0:paint],preview:shot?.id,...latest}
   }
-  return {step,visit,leave,choices,status,blocked}
+  return {step,visit,leave,choices,status,blocked,
+    scope:()=>shot&&(shot.id==='airLounge'||shot.id==='airDeck')}
 })();

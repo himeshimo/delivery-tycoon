@@ -1,4 +1,11 @@
-# 十勝 0.2.0　収録物と出典
+# 十勝 0.2.1　収録物と出典
+
+## 0.2.1　航空・鉄道
+
+- [共有版受入記録](vehicle20/studio/source.json)。VEHICLE STUDIO 0.5-R2 の e9c5547a0041eccc16f799101cdac8b9a71304eb から transit/air.js、airline-marks.js、rail.js を直接移植。原本と LF 正規化後の個別ハッシュを記載。乗用車・二輪・バスは 0.4-R3。共有用 737-800 の JAL・ANA はユーザーが今回の試遊・公開を承認。個人専用ロゴを取り込まない。737-700 の AIRDO 参考色・STUDIO 04、キハ261系の新塗装・特別旧塗装を使用。非公式の試験表現であり、各社公認や素材単体の再配布許可を示さない。
+- [南武](https://github.com/Himeyama/nambu-simulator/tree/af340cc3f68aa757d06a76080041c7ba3a898880) を照合。制作者許諾済みの app/motion.js Journey、編成配置、駅の表示・点字ブロック生成等の直接移植を継続。src/v20/rail.js が十勝の停車パターン、乗降、視点を接続。src/station16/led.js が試験便を反映。電化設備は追加しない。src/v20/air.js は Studio の区間積分を十勝の曲線・後退・周回に適合。
+- [空港施設](https://www.hokkaido-airports.com/ja/obihiro/service/)・[バス](https://www.hokkaido-airports.com/ja/obihiro/access/bus/)・[タクシー](https://www.hokkaido-airports.com/ja/obihiro/access/taxi/) は配置の参照。既存 OSM 平面線形・地理院標高・提供写真を基準とした。航空機経路・標示細部・時刻・誘導灯・支援機材は試験用推定。計画図や写真・動画の直接収録なし。
+- experience21/K31.blend、k31.ao は bake.py による自作。画像と動画は十勝版の実行画面。動画は配布先に別置きし、生成手順を Git に保管。
 
 ## 0.2.0　公開版の接続
 - 接続先は [川崎 0.4-PCX.2-R Public Preview](https://github.com/himeshimo/delivery-tycoon/tree/a9147f09db2f5ab6c17dd1c8f518bfa895e28ddc/kawasaki-web)。既存の公開ページを同一サイトのフレームで起動し、試遊用の RC031 を使用する。川崎版の素材の複製・再加工・十勝への同梱はない。個人用版は公開対象外。

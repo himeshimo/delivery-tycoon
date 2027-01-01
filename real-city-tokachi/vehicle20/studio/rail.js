@@ -1,8 +1,9 @@
 /* KiHa 261-1200 driving car. Metres; -Z leads. All shapes and signage drawn here. */
 window.TransitModels = window.TransitModels || {};
-window.TransitModels.rail = function buildRail(low = false) {
+window.TransitModels.rail = function buildRail(low = false, variant = '') {
+  const middle=variant.startsWith('middle'),greenCar=variant==='green';
   const T = THREE, root = new T.Group();
-  root.name = 'KiHa261_1200';
+  root.name = middle?'KiHa260_'+variant.slice(-4):greenCar?'KiRo261_1100':'KiHa261_1200';
   const pi = Math.PI;
   function material(name, colour, metalness = 0, roughness = .55, extras = {}) {
     const m = new T.MeshStandardMaterial({color:colour, metalness, roughness,...extras});
@@ -187,7 +188,7 @@ window.TransitModels.rail = function buildRail(low = false) {
       wall(edgePaint,a,b,1.65,1.678,1.430,.016);
       box(floor,side*1.288,1.112,(a+b)/2,.18,.076,b-a);
     }
-    wall(nose,-7.76,-6.55,3.00,3.31);wall(body,-6.55,10.44,3.00,3.31);
+    wall(middle?body:nose,-7.76,-6.55,3.00,3.31);wall(body,-6.55,10.44,3.00,3.31);
     wall(body,-7.76,10.44,3.31,3.45,1.37);
     // Broad fixed picture windows alternate with narrow reveal pillars.
     for(let j=0;j<7;j++){
@@ -216,7 +217,7 @@ window.TransitModels.rail = function buildRail(low = false) {
       }
     }
     wall(body,6.655,6.74,1.94,3.006);
-    wall(nose,-7.76,-7.54,1.94,3.006);
+    wall(middle?body:nose,-7.76,-7.54,1.94,3.006);
     wall(body,7.7,10.44,1.94,3.006);
     // The end saloon walls carry the passenger door pockets; sliding leaves are independent.
     for(let i=0;i<2;i++){
@@ -372,9 +373,10 @@ window.TransitModels.rail = function buildRail(low = false) {
   seatGeom.setIndex([...blueFaces,...linenFaces]);seatGeom.computeVertexNormals();
   const clothGeom=seatGeom.clone();seatGeom.setIndex(blueFaces);clothGeom.setIndex(linenFaces);
   const tip=new T.SphereGeometry(1,low?8:14,low?5:9),seats=[];
-  for(let row=1;row<=14;row++){
-    const z=-6.12+(row-1)*.96;
-    for(const [idx,x] of [-1.025,-.553,.553,1.025].entries()){
+  if(greenCar){fabric.color.setHex(0x795948);fabric.roughness=.64;}
+  for(let row=1;row<=(greenCar?11:14);row++){
+    const z=-6.12+(row-1)*(greenCar?1.145:.96);
+    for(const [idx,x] of (greenCar?[-.81,.53,1.02]:[-1.025,-.553,.553,1.025]).entries()){
       if(idx>=2&&(row===1||row===14))continue;
       marker('Seat_'+'ABCD'[idx]+row,x,1.59,z,'passengerSeat');seats.push([x,1.59,z]);
       box(darkMetal,x,1.32,z,.163,.34,.239);
@@ -414,6 +416,23 @@ window.TransitModels.rail = function buildRail(low = false) {
   }
   for(const side of sides)box(darkMetal,side*1.40,3.323,1.35,.035,.034,18.2);
 
+  if(middle){
+    for(const side of sides){
+      box(body,side*carHalf,2.17,-9.10,.055,2.32,2.68);
+      box(band,side*1.431,1.733,-9.10,.018,.085,2.68);
+      box(frame,side*1.433,2.48,-8.99,.02,.92,1.15);
+      box(glass,side*1.447,2.48,-8.99,.012,.84,1.07);
+      box(rubber,side*.512,2.07,-10.55,.087,1.87,.20);
+    }
+    for(let i=1;i<roofSect.length;i++){
+      const [a,b]=roofSect[i-1],[c,d]=roofSect[i];
+      quad(body,[a,b,-10.44],[a,b,-7.76],[c,d,-7.76],[c,d,-10.44]);
+    }
+    box(body,0,2.18,-10.406,2.76,2.36,.077);
+    box(frame,0,2.1,-10.459,.952,1.85,.027);
+    box(rubber,0,3.02,-10.55,1.11,.080,.20);
+    box(darkMetal,0,.831,-10.55,.347,.176,.20);
+  }else{
   // Height-dependent horizontal sections keep the gangway flat and roll smoothly into
   // the curved shoulders. The shared analytical normal spans glazing, steel and paint.
   const lerp=T.MathUtils.lerp;
@@ -539,12 +558,13 @@ window.TransitModels.rail = function buildRail(low = false) {
       cyl(steel,s*.226,.565,-10.598,.030,.054,root,.23,s*.18);
     }
   }
+  }
   marker('CouplerFront',0,.83,-10.835,'coupler');
   box(body,0,2.18,10.406,2.76,2.36,.077);
   for(const x of [-.512,.512])box(rubber,x,2.07,10.553,.087,1.87,.187);
   box(rubber,0,3.02,10.553,1.11,.080,.187);
   box(frame,0,2.10,10.459,.952,1.85,.027);
-  box(darkMetal,0,.831,10.62,.347,.176,.430);
+  box(darkMetal,0,.831,middle?10.55:10.62,.347,.176,middle?.20:.430);
   marker('CouplerRear',0,.83,10.835,'coupler');
   // Axles pivot in each two-axle bogie. Real train wheel diameter is 810 mm.
   for(const s of sides){
@@ -593,6 +613,12 @@ window.TransitModels.rail = function buildRail(low = false) {
     length:21.67,width:2.915,height:3.97,railGauge:1.067,bogieCentres:[-7.2,7.2],wheelRadius:.405,
     seats,doorCentres:doorZ,cameras:cameraPos,passengerLook:[-2.08,2.30,-4.1],couplers:[[0,.83,-10.835],[0,.83,10.835]],
     liveries:finishes.map(f=>f.name),liveryData:finishes,destinations:['とかち　帯広','おおぞら　釧路']};
+  if(middle||greenCar){meta.id=root.name;meta.variant=middle?'キハ260形'+variant.slice(-4)+'番台':'キロ261形1100番台';}
+  if(middle){
+    meta.length=21.30;meta.couplers[0][2]=-10.65;meta.couplers[1][2]=10.65;
+    for(const key of ['Front','Rear'])root.getObjectByName('Coupler'+key).position.z=(key==='Front'?-1:1)*10.65;
+    // Short drawbars on the flat ends terminate at the two coupling planes.
+  }
   root.userData.vehicle=meta;
   let lastLivery=-1,lastDestination=-1;
   function update(state={}){

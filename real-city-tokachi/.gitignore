@@ -21,3 +21,25 @@
 
 # Only authored in-game vehicle views covered by vehicle20/preview.sha256
 !vehicle20/previews/*.jpg
+
+# Only game captures inventoried by MANIFEST.sha256, never reference photos
+!/experience21/after-edge.jpg
+!/experience21/after-station.jpg
+!/experience21/air.jpg
+!/experience21/airAna.jpg
+!/experience21/airDeck.jpg
+!/experience21/airDoor.jpg
+!/experience21/airJal.jpg
+!/experience21/airLand.jpg
+!/experience21/airLounge.jpg
+!/experience21/airPush.jpg
+!/experience21/airReturn.jpg
+!/experience21/airRise.jpg
+!/experience21/airTaxi.jpg
+!/experience21/aisle.jpg
+!/experience21/before-edge.jpg
+!/experience21/before-station.jpg
+!/experience21/exit.jpg
+!/experience21/moving.jpg
+!/experience21/platform.jpg
+!/experience21/seat.jpg

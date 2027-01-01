@@ -11,8 +11,16 @@ def original(name,key):
         raise ValueError('Source revision differs: '+name)
     return raw
 
+# Original GLB exchange inventory and road/bus code stay at the previous pin.
+# The aircraft and railway factories have their own, newer source pin.
+aviation=data['aviationRail']
+shared=Path(sys.argv[2]) if len(sys.argv)>2 and sys.argv[2]!='--record' else studio
 for file,entry in data['code'].items():
-    original(file,entry['source'])
+    if Path(file).name in aviation['files']:
+        if hashlib.sha256((shared/file).read_bytes()).hexdigest()!=entry['source']:
+            raise ValueError('Check second Studio checkout '+aviation['commit']+': '+file)
+    else:
+        original(file,entry['source'])
 for line in (here/'road/SOURCES.sha256').read_text('utf8').splitlines():
     key,_,name=line.split()
     original(name,key)
@@ -36,4 +44,4 @@ f=here/'exchange.json'
 result=json.dumps(inventory,indent=2,ensure_ascii=False)+'\n'
 if '--record' in sys.argv:f.write_bytes(result.encode())
 if f.read_text('utf8')!=result:raise ValueError('Unexpected exchange set')
-print(len(data['code'])+8,'source scripts,',len(inventory),'GLB files match Studio',data['version'])
+print(len(data['code'])+8,'source scripts,',len(inventory),'GLB files match Studio',data['version'],aviation['version'])

@@ -1,4 +1,10 @@
-# 車両アセット受入ガイド　0.2.0
+# 車両アセット受入ガイド　0.2.1
+
+[航空・鉄道の試遊](../experience21/index.html) ｜ [0.2.1 の計測](../experience21/REPORT.md)
+
+この版の航空・鉄道は 0.5-R2。実行時は [source.json](studio/source.json) の aviationRail で指定した共有用ファクトリーを利用する。exchange.json は 0.4-R3 の交換用 GLB を調べた時点の記録。再照合には python -B vehicle20/intake.py 旧版のvehicle-studio 新版のvehicle-studio と2つの固定コミットの作業先を渡す。個人用データは使わない。
+
+## 以下は 0.2.0 時点の記録
 
 ## 速度の受け渡し
 

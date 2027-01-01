@@ -171,7 +171,7 @@ function placeCamera17(camera){
  if(!S.air&&!S.cab&&!S.drive)eye+=Mobility17.eyeOffset()+Seats19R2.eyeOffset();
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
- return {height:S.h,field:S.air?50:S.cab?64:61,force:fullRender}
+ return {height:S.h,field:S.air?50:S.cab?64:Air20.scope()?21:61,force:fullRender}
 }
 // The map cartridge exposes geographic content to the Nambu runtime.
 const Tokachi17 = {

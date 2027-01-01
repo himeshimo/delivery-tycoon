@@ -398,6 +398,27 @@ function airport(g) {
     }else box(u,5,-74,3.9,3.6,3.9,ink);
     sign(v,7.79,-55.98,2.4,1.6,String(n),'#ffcb40','#242f37',PI);
   }
+  // Apron floodlights, gate-side roller curtains and stand lead-in marks.
+  for(const [x,label] of [[-106,1],[-48,2],[22.5,3],[79.8,5]]){
+    for(let j=0;j<3;j++)strip(x,-69.7-j*1.45,4.5-j*.65,.16,.149,safety);
+    for(const side of [-1,1]){
+      line(x+side*19,-113,x+side*19,-128,.18,.135,white);
+      for(let z=-117;z>=-125;z-=2)line(x+side*19,z,x+side*17,z-2,.13,.143,white);
+    }
+  }
+  for(let x=-1140;x<=1140;x+=60){
+    for(const z of [-231.7,-255.3]){
+      pole(x,z,.11,.20,.072,zinc);pole(x,z,.31,.085,.077,0x428bd7);
+    }
+  }
+  for(const [u,v] of [[-102,-74],[-45,-74],[26,-74]]){
+    for(const d of [-1,1]){
+      for(let k=0;k<8;k++)box(u-1.26+k*.157,4.21,v+d*1.47,.056,2.76,.13,0x59626b);
+      box(u,1.68,v+d*.78,.26,2.86,.23,metal);
+      box(u,.5,v+d*.78,.64,.57,.57,ink)
+    }
+    box(u,1.05,v,1.04,.24,2.23,zinc)
+  }
   // The street canopy is a thin wing supported by tapered, branched metal
   // uprights. All supports stay behind the curb of the through traffic lane.
   box(2.85,4.31,6.79,122.2,.13,4.29,0xb3b3aa);
@@ -417,6 +438,10 @@ function airport(g) {
     }
     box(x,4.208,v,.061,.079,3.97,0xd0c9b8);
     if(i<17)box(x+3.51,4.207,v,1.11,.073,.275,0xfff2cd);
+  }
+  for(const u of [-43,-17,10,42]){
+    for(let j=0;j<6;j++)strip(u-2+j*.8,10.24,.41,2.54,.157,white);
+    for(const side of [-1,1]){pole(u+side*2.42,8.25,.16,.7,.073,zinc);pole(u+side*2.42,8.25,.86,.1,.078,safety)}
   }
   // Passenger island with an open section opposite the name lintel.
   for(let [l,r] of [[-60,-24],[33,53]]){

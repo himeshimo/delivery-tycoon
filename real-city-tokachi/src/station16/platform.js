@@ -24,7 +24,8 @@ const near = (v, first, pitch, count) => first + pitch * Math.min(count - 1, Mat
  const bump=(x,y)=>Math.max(dot(x, y, near(x, 17.5, 57.5, 5), near(y, 35, 57.5, 5)), bar(x, y, 337.5, 23.5, 337.5, 276.5));
  for(let j=0;j<128;j++)for(let i=0;i<128;i++){
   const x=(j+.5)*364/128,y=(i+.5)*300/128,h=bump(x,y),dx=(bump(x+1,y)-bump(x-1,y))/2,dy=(bump(x,y+1)-bump(x,y-1))/2;
-  const rgb=tone(h,Math.hypot(dx,dy),x,y).map(c=>255*c*(1-.36*dx-.22*dy));
+  const ao=K31AO.charCodeAt(j*128+i)/255;
+  const rgb=tone(h,Math.hypot(dx,dy),x,y).map(c=>255*c*(1-.42*dx-.29*dy)*(.26+.74*ao**3));
   for(let t=0;t<4;t++)data.set([...rgb,255],(j*512+i+t*128)*4)
  }
  ink.putImageData(patch,(id%4)*512,(id>>2&15)*128);

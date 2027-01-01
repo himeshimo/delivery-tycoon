@@ -19,12 +19,16 @@
       "lf": "e761d81efbffb7b762981e4c6d38ba0a291aef8e4e44df60ee8643f1e70caf2b"
     },
     "transit/rail.js": {
-      "source": "ce9d7ee11081a9fdc26ec1b58c97d6af8e554ad2e7ee754500fe78436430c5ca",
-      "lf": "46ddc7fd37217aef0f4353b60c9e96a34af1e79d946ca0956cde592a4443ec05"
+      "source": "11028215a7311dc0887951a10a98e613153374b72c2dd64c0c29b8dfb69b4c03",
+      "lf": "11028215a7311dc0887951a10a98e613153374b72c2dd64c0c29b8dfb69b4c03"
     },
     "transit/air.js": {
-      "source": "851dabb7058d177f99e0bae7b4189c0a4e5b103ed6d3d7d33f8e3fd46e2090d0",
-      "lf": "80a9aa1d098dac8d65cf1d0e8f5ced1dc8b3dc0a797b8a3d596a8f0cb8999ed1"
+      "source": "4155b6563ff1d3cf3b9af2b6a33a8bcab62ebafd60e69c6ff9b734c755955f93",
+      "lf": "4155b6563ff1d3cf3b9af2b6a33a8bcab62ebafd60e69c6ff9b734c755955f93"
+    },
+    "transit/airline-marks.js": {
+      "source": "3e0df26f29493c7619c69e28bab1f63931f05e3a6efc9cc5933cfe490b2cfa32",
+      "lf": "3e0df26f29493c7619c69e28bab1f63931f05e3a6efc9cc5933cfe490b2cfa32"
     }
   },
   "exchange": {
@@ -46,5 +50,15 @@
     "assets/transit/rail-lite.glb": "207b1642ecb6785e4ce220d9bb968d38af517fb28cf09b6792d96727794a4605",
     "assets/transit/rail-old-high.glb": "f68a53d34a03aafbbfb1a0323044123bbbe76e68fcf4bdfb42dd541a8ff40703",
     "assets/transit/rail-old-lite.glb": "f403fe076d88e052035ab0ee4db61ad99ccff73023d9d7b6980d470603db5e2b"
+  },
+  "aviationRail": {
+    "commit": "e9c5547a0041eccc16f799101cdac8b9a71304eb",
+    "version": "0.5-R2",
+    "path": "vehicle-studio/transit",
+    "files": [
+      "rail.js",
+      "air.js",
+      "airline-marks.js"
+    ]
   }
 }

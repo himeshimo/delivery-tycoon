@@ -143,7 +143,7 @@ function hud(force=false){
  if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
   mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
  }
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.2.0</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.2.1</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
@@ -225,7 +225,8 @@ function controls(){
   if(k==='Space')pause();if(k==='Escape'){if(S.drive)leaveTour();$('places').hidden=true;hideUI(false)}
   if(!Mobility17.key(k,true))keys.add(k)
  });
- window.onkeyup=e=>{Bus20.held.delete(e.code);if(!Mobility17.key(e.code,false))keys.delete(e.code);if(S.cab)dirty=true};
+ window.addEventListener('blur',()=>Rail20.held.clear());
+ window.onkeyup=e=>{Rail20.held.delete(e.code);Bus20.held.delete(e.code);if(!Mobility17.key(e.code,false))keys.delete(e.code);if(S.cab)dirty=true};
  dom.oncontextmenu=e=>e.preventDefault();
  function endDrag(e){
   if(!drag||e&&e.pointerId!==drag.id)return;

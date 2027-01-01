@@ -7,7 +7,7 @@ from .road.pack import road_factory
 root=Path(__file__).resolve().parent/'studio'
 def source():
     spec=json.loads((root/'source.json').read_bytes())
-    files=['bus-layout','bus-signs','bus-ride','bus','rail','air']
+    files=['bus-layout','bus-signs','bus-ride','bus','rail','airline-marks','air']
     for key in files:
         name=key+'.js'
         raw=(root/name).read_bytes()
