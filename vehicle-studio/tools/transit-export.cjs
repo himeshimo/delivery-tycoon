@@ -18,7 +18,7 @@ async function main(){
   await p.addScriptTag({content:code});
   const fleet=["bus-kawasaki","bus-tokyu","bus-odakyu","bus-takushoku","air-jal","air-ana","rail-middle1200","rail-middle1100","rail-green","rail-middle1200-old","rail-middle1100-old","rail-green-old"];
   const only=process.argv.includes('--fleet-only');
-  for(const asset of only?fleet:['bus','rail','rail-old','air',...fleet])for(const low of [false,true]){
+  for(const asset of process.argv.includes('--exteriors')?fleet.filter(id=>!id.startsWith('rail')):only?fleet:['bus','rail','rail-old','air',...fleet])for(const low of [false,true]){
    if(process.argv.includes('--bus-only')&&asset!=='bus'){
     const id=asset+(low?'-lite':'-high'),bytes=fs.readFileSync(path.join(output,id+'.glb'));
     const result=await validator.validateBytes(new Uint8Array(bytes),{uri:id+'.glb',maxIssues:64});
@@ -79,7 +79,7 @@ async function main(){
    if(!low&&!livery)fs.writeFileSync(path.join(output,asset+'.json'),JSON.stringify(data.meta,null,2)+'\n')
   }
  }finally{await browser.close()}
- fs.writeFileSync(process.argv.includes('--fleet-only')?'evidence/fleet-glb.json':'evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');
+ fs.writeFileSync(process.argv.includes('--exteriors')?'evidence/exterior-glb.json':process.argv.includes('--fleet-only')?'evidence/fleet-glb.json':'evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');
  if(records.some(x=>x.numErrors))throw Error('GLB validation failed')
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

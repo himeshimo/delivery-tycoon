@@ -146,6 +146,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
       add(structure,ink,arc,V(side*1.246,.51,z),quat(0,-PI/2),V(1,1,1));
     }
     // Pinstripes across the unmoulded upper belt; blue lower skirt interrupted by wheels.
+    if(spec)return;
     for(const y of [1.19,1.12,1.05]){
       const cutWidth=Math.sqrt(Math.max(0,.591**2-(y-.51)**2));
       const ends=[a,...(cutWidth?wheelZ.filter(z=>z-.59>a&&z+.59<b).flatMap(z=>[z-cutWidth,z+cutWidth]):[]),b];
@@ -170,6 +171,10 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
   box(interior,lining,0,2.73,0,2.37,.09,10.98);
   trim(structure,ink,0,2.977,-1.43,1.54,3.23,.107,.16,PI/2);
   const hvacPath=[[-3.25,.612,2.985],[-3.16,.689,3.068],[-3.01,.753,3.138],[-2.69,.775,3.174],[-2.19,.776,3.184],[.006,.770,3.174],[.188,.73,3.147],[.294,.69,3.099],[.389,.61,3.013]];
+  if(spec){
+    const scale=operatorId==='takushoku'?.89:operatorId==='tokyu'?1.05:1;
+    for(const row of hvacPath)row[0]=-1.45+(row[0]+1.45)*scale;
+  }
   const hvPos=[],hvIdx=[];
   hvacPath.forEach(([z,w,h],i)=>{
     hvPos.push(-w,2.978,z,-w,h-.048,z,-w+.091,h,z,w-.091,h,z,w,h-.048,z,w,2.978,z);
@@ -280,7 +285,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     trim(p,paint,0,.792,sign*5.475,2.416,1.055,.253,.115);
     coachPanel(p,paint,2.40,.46,1.278,sign,5.618,.102,.004);
     trim(p,bumper,0,.41,sign*5.538,2.40,.242,.20,.077);
-    for(const y of [1.13,1.08])coachPanel(p,band,2.38,y,y+.016,sign,5.62,.100,.004);
+    if(!spec)for(const y of [1.13,1.08])coachPanel(p,band,2.38,y,y+.016,sign,5.62,.100,.004);
     for(const side of [-1,1]){
       trim(p,paint,side*1.175,1.968,sign*5.49,.12,1.53,.17,.055);
       trim(p,gasket,side*1.127,1.934,sign*5.537,.062,1.47,.08,.027);
@@ -302,7 +307,8 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
   trim(rear,reveal,0,.942,5.619,1.51,.58,.021,.042);
   trim(rear,paint,0,.94,5.634,1.484,.552,.017,.034);
   for(const x of [-.48,.48])trim(rear,ink,x,.692,5.646,.122,.032,.017,.011);
-  const rearMid=label('RearFleet_ID','1601','#f1c932','#263537',256,72);
+  const mirrorShell=spec?mat('Mirror_shell',operatorId==='takushoku'?0x24282a:0xf4f3e9,.08,.32):gasket;
+  const rearMid=label('RearFleet_ID',spec?.number||'1601',spec?'#e5e5dd':'#f1c932','#263537',256,72);
   face(rear,rearMid,.917,1.379,5.608,.23,.065,0);
   for(const side of [-1,1]){
     const x=side*.91;
@@ -330,7 +336,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     rod(front,ink,[side*.186,1.505,-5.609],[side*.102,2.118,-5.570],.013);
     rod(front,ink,[side*1.10,2.58,-5.45],[side*1.43,2.4,-5.61],.023);
     rod(front,ink,[side*1.43,2.4,-5.61],[side*1.46,2.13,-5.68],.023);
-    trim(front,gasket,side*1.46,2.08,-5.70,.152,.307,.086,.051);
+    trim(front,spec?mirrorShell:gasket,side*1.46,2.08,-5.70,.152,.307,.086,.051);
     trim(front,chrome,side*1.46,2.08,-5.655,.12,.263,.015,.036);
     if(side<0)trim(front,ink,-1.42,2.328,-5.666,.145,.10,.069,.031,0,-.26);
     trim(rear,gasket,side*.981,1.205,5.591,.331,.214,.085,.038);
@@ -360,9 +366,11 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
   trim(rear,reveal,-.956,.817,5.619,.201,.400,.024,.023);
   for(let j=0;j<(low?6:11);j++)box(rear,ink,-.956,.651+j*(low?.065:.033),5.634,.159,.015,.019);
   const plate=textured('Commercial_Plate_Demo',256,128,(c,w,h)=>{
-    c.fillStyle='#224839';c.fillRect(0,0,w,h);c.strokeStyle='#bdd1b8';c.lineWidth=3;c.strokeRect(4,4,w-8,h-8);
-    c.fillStyle='#edf2df';c.textAlign='center';c.font='600 27px sans-serif';c.fillText(spec?(spec.frontEntry?'試 作　都市':'帯 広　試 作'):'帯 広　試 作',128,37);
-    c.font='bold 64px monospace';c.fillText(spec?(spec.number.replace(/\D/g,'').slice(-4).padStart(4,'0')):'04-01',130,104);
+    const plates={kawasaki:['川崎 200','か','21-25'],tokyu:['横浜 200','か','45-56'],odakyu:['川崎 200','か','20-01'],takushoku:['帯広 230','あ','・・60']};
+    const registration=plates[operatorId],light=operatorId==='tokyu';
+    c.fillStyle=light?'#eeeee6':'#224839';c.fillRect(0,0,w,h);c.strokeStyle='#bdd1b8';c.lineWidth=3;c.strokeRect(4,4,w-8,h-8);
+    c.fillStyle=light?'#255139':'#edf2df';c.textAlign='center';c.font='600 27px sans-serif';c.fillText(registration?registration[0]:'帯 広　試 作',128,37);
+    c.font='bold 64px monospace';c.fillText(registration?registration[2]:'04-01',registration?144:130,104);if(registration){c.font='600 32px sans-serif';c.fillText(registration[1],29,91)}
     for(const x of [19,237]){c.beginPath();c.arc(x,16,5,0,2*PI);c.fill();}
   });
   face(front,plate,0,.483,-5.645,.43,.219,PI);face(rear,plate,-.36,.51,5.644,.43,.219,0);
@@ -413,20 +421,40 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     c.fill(new Path2D('M110 218L224 215H247L244 220H110Z M777 215H800L914 218V220H780Z'));
     c.restore()
   },{transparent:true,alphaTest:.22,depthWrite:false});
-  face(front,operator,0,.884,-5.626,1.135,.32,PI);
+  if(!spec){face(front,operator,0,.884,-5.626,1.135,.32,PI);
   face(rear,operator,0,1.414,5.603,1.213,.327,0);
   for(const side of [-1,1])face(structure,operator,side*1.253,.806,-1.43,2.06,.527,side*PI/2);
-  if(spec){const fleetStripe=mat('Operator_belt',spec.stripe,.11,.36);
-   for(const side of [-1,1]){
-    const spans=side<0?[[-4.19,.00],[1.24,5.44]]:[[-5.43,5.44]];
-    for(const [a,b] of spans)box(structure,fleetStripe,side*1.255,1.135,(a+b)/2,.009,spec.number==='60'?.075:.156,b-a);
-    box(structure,mat('Roof_edge_'+side,spec.roof,.12,.35),side*1.22,2.76,0,.052,.086,10.93);
-   }
-   if(operatorId==='kawasaki')for(const s of [-1,1])for(const y of [.69,.77])trim(front,lamp,s*.975,y,-5.63,.257,.032,.025,.01);
   }
-  const serviceSigns=TransitBusSigns({T,root,group,box,trim,face,mat,low});
+  if(spec){
+   const mark=(name,words,color,font='700')=>textured(name,768,112,(c,w,h)=>{
+    c.fillStyle=color;c.font=font+' 83px "Yu Gothic",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(words,w/2,h*.53,w*.96)
+   },{transparent:true,alphaTest:.3,depthWrite:false});
+   const silver=operatorId==='tokyu',city=operatorId==='kawasaki',retro=operatorId==='takushoku';
+   const title=city?'川崎市バス　KAWASAKI CITY BUS':retro?'拓 殖 バ ス':silver?'東 急 バ ス':'小 田 急 バ ス';
+   const letters=mark('Operator_lettering_'+operatorId,title,city?'#f6f2e6':silver?'#eee8ce':retro?'#f8f1df':'#8d2031');
+   for(const side of [-1,1]){
+    const placardY=city?2.805:retro?.477:silver?1.13:1.36;
+    face(structure,letters,side*1.251,placardY,city?-1.8:retro?3.93:-1.44,city?2.38:1.25,city?.100:.124,side*PI/2);
+    face(structure,mark('Side_fleet_'+side,spec.number,'#253440'),side*1.251,city?.884:.873,3.57,.55,.093,side*PI/2);
+    if(retro)face(structure,mark('Restoration_header_'+side,'T.B.K.','#a02328'),side*1.251,2.802,.7,.80,.111,side*PI/2);
+   }
+   const service=mark('Low_floor',silver?'ノンステップバス':city?'ノンステップ':'NON-STEP BUS',silver?'#f9fbff':city?'#fff6dd':'#40484a');
+   if(silver)trim(front,mat('Blue_service_panel',0x185093,.10,.37),0,.752,-5.639,.92,.147,.012,.014);
+   if(!retro)face(front,service,city?.53:0,city?1.139:.753,-5.652,city?.58:.88,.103,PI);
+   if(city||retro){
+    const emblem=textured('Front_identity',256,256,(c,w,h)=>{
+     const override=window.VehicleLocalMarks?.[operatorId];
+     if(override){c.drawImage(override,0,0,w,h);return}
+     c.fillStyle=city?'#f5f3e9':'#9d252e';c.font='bold 98px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(city?'川崎':'拓',128,132,228)
+    },{transparent:true,alphaTest:.28,depthWrite:false});
+    face(front,emblem,0,city?.999:.895,-5.65,.22,.22,PI);
+   }
+   if(silver||retro)for(let i=0;i<(retro?9:13);i++)box(rear,ink,.91,.745+i*.024,5.617,.236,.011,.019);
+   if(city)for(const side of [-1,1])for(const y of [.69,.77])trim(front,lamp,side*.975,y,-5.69,.235,.025,.015,.008);
+  }
+  const serviceSigns=TransitBusSigns({T,root,group,box,trim,face,mat,low,operatorId});
   const access=textured('Accessibility_Pictogram',112,144,(c,w,h)=>{
-    c.fillStyle='#16578b';c.fillRect(0,0,w,h);c.strokeStyle=c.fillStyle='#eff8fa';c.lineWidth=7;c.lineCap='round';c.lineJoin='round';
+    c.fillStyle='#16578b';c.fillRect(0,0,w,h);if(operatorId==='kawasaki'){c.strokeStyle='#ed6397';c.lineWidth=11;c.strokeRect(5,5,w-10,h-10)}c.strokeStyle=c.fillStyle='#eff8fa';c.lineWidth=7;c.lineCap='round';c.lineJoin='round';
     c.beginPath();c.arc(50,39,9,0,PI*2);c.fill();
     c.beginPath();c.moveTo(48,53);c.lineTo(51,80);c.lineTo(72,80);c.lineTo(82,100);c.stroke();
     c.beginPath();c.arc(48,87,22,.32,4.38);c.stroke();
@@ -443,7 +471,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     box(g,ink,0,1.05,z,.06,.045,length);
     box(g,ink,0,.351,z,.066,.068,length);
     if(sill)box(g,amber,.054,1.34,z,.022,.44,.027);
-    else for(const y of [1.19,1.12,1.05])box(g,band,-.032,y,z,.008,.014,length-.06);
+    else if(!spec)for(const y of [1.19,1.12,1.05])box(g,band,-.032,y,z,.008,.014,length-.06);
   }
   for(const [index,z] of [-5.40,-4.37].entries()){
     const pivot=group('Door_Front_'+(index?'Aft':'Fore'),root,-1.22,0,z);
@@ -770,6 +798,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(a.pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(a.norm,3));geo.setAttribute('uv',new T.Float32BufferAttribute(a.uv,2));geo.setIndex(a.idx);geo.computeBoundingSphere();
     const mesh=new T.Mesh(geo,m);mesh.name=parent.name+'_'+m.name;mesh.castShadow=!m.transparent;mesh.receiveShadow=true;parent.add(mesh);
   }
+  const inspectionPaint=spec?TransitExteriorPaint(T,root,{paint},operatorId,low):null;
   const cameras={driver:[.67,1.772,-4.39],passenger:layout.views.seated.eye,aisle:layout.views.aisle.eye,aisleLook:layout.views.aisle.look,marking:[-6.30,1.21,-1.43],markingLook:[-1.22,1.44,-.71]};
   for(const k of ['driver','passenger','aisle','marking'])group('Camera_'+k,anchors,...cameras[k]);
   const meta={id:'hino-kv290q1-tokachi',category:'BUS',name:'日野ブルーリボン',operator:'十勝バス',variant:'QPG-KV290Q1 / 1601号車参考',length:11.28,width:2.49,height:3.185,wheelbase:6,cameras,passengerLook:layout.views.seated.look,aisleFov:layout.views.aisle.fov,markingFov:32,seats,layout,boarding:entrance,alighting:exit,doors:[entrance,exit],destinations:['60 広尾','60 帯広駅'],liveries:['1601 復刻色','一般色参考（試作）'],lod:low?'game':'high'};
@@ -793,7 +822,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     if(code!==lastPaint){
       paint.color.setHex(code?0xffc51c:0xf6c72b);band.color.setHex(code?0xffc51c:0x2188b7);
       bumper.color.setHex(code?0xe8b725:0xa0a5a5);acShell.color.setHex(code?0x737c7c:0xe9bf2c);
-      if(spec){paint.color.setHex(code?0xd7d9db:spec.body);band.color.setHex(spec.stripe);bumper.color.setHex(spec.skirt);acShell.color.setHex(spec.roof)}
+      if(spec){paint.color.setHex(code?0xd7d9db:spec.body);band.color.setHex(spec.stripe);bumper.color.setHex(operatorId==='tokyu'||operatorId==='odakyu'?0x292e32:spec.skirt);acShell.color.setHex(0xe5e6e2);inspectionPaint(!!code)}
       lastPaint=code;
     }
     lamp.emissiveIntensity=state.lights?.93:.02;tail.emissiveIntensity=state.lights?.66:.07;light.emissiveIntensity=state.lights?1:.05;
