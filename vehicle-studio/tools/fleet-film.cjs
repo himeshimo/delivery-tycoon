@@ -1,23 +1,35 @@
 'use strict';
-const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),{pathToFileURL}=require('url');
+const path=require('node:path'),{pathToFileURL}=require('node:url');
+const {spawn}=require('node:child_process'),{once}=require('node:events');
+const {chromium}=require('playwright');
 (async()=>{
  const out=path.resolve(process.argv[2]),browser=await chromium.launch({channel:'msedge',headless:true});
+ const encoder=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','12','-c:v','mjpeg','-i','pipe:0','-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-b:v','1300k','-pix_fmt','yuv420p',out],{windowsHide:true,stdio:['pipe','ignore','inherit']});
+ const finished=once(encoder,'close');
  try{
-  const p=await browser.newPage({offline:true,viewport:{width:1280,height:820}});
+  const p=await browser.newPage({offline:true,viewport:{width:1120,height:740}});
   await p.goto(pathToFileURL(path.resolve('Library.html')).href);await p.waitForFunction(()=>window.TransitStudio);
-  await p.selectOption('#fleet','kawasaki');
-  const data=await p.evaluate(async()=>{
-   const canvas=document.createElement('canvas');canvas.width=960;canvas.height=480;
-   const ctx=canvas.getContext('2d'),stream=canvas.captureStream(25),rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:2200000});
-   const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);const done=new Promise(r=>rec.onstop=r);
-   let label='',raf;const view=document.querySelector('#viewport');
-   function draw(){ctx.drawImage(view,0,0,960,480);ctx.fillStyle='#13252deb';ctx.fillRect(0,433,960,47);ctx.font='600 20px sans-serif';ctx.fillStyle='#fff';ctx.fillText(label,22,464);raf=requestAnimationFrame(draw)}
-   const pause=ms=>new Promise(r=>setTimeout(r,ms)),click=id=>document.getElementById(id).click(),set=id=>document.querySelector('[data-mode='+id+']').click();
-   rec.start();draw();label='川崎市バス S-3469　前扉から乗車';await pause(800);click('board');await pause(5500);click('request-stop');label='着席と次停留所の案内';await pause(1300);
-   set('rail');click('formation');click('play');click('seek');label='特急とかち　基本4両の発車';await pause(4800);
-   set('air');const fleet=document.getElementById('fleet');fleet.value='ana';fleet.dispatchEvent(new Event('change'));click('play');label='ANA 737-800　駐機位置で搭乗橋を接続';await pause(3500);for(let i=0;i<6;i++)click('seek');label='ANA 737-800　離陸後の上昇';await pause(4200);
-   rec.stop();await done;cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());
-   return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(new Blob(chunks,{type:'video/webm'}))});
-  });fs.writeFileSync(out,Buffer.from(data,'base64'));
- }finally{await browser.close()}
+  const action=selector=>p.locator(selector).evaluate(e=>e.click());
+  const canvas=await p.evaluateHandle(()=>{const c=document.createElement('canvas');c.width=960;c.height=480;return c});
+  async function clip(label,frames){
+   for(let i=0;i<frames;i++){
+    const data=await p.evaluate(({canvas,label})=>{
+     const s=TransitStudio;s.renderer.render(s.world,s.camera);
+     const c=canvas.getContext('2d');c.drawImage(s.renderer.domElement,0,0,960,480);
+     c.fillStyle='#13252deb';c.fillRect(0,433,960,47);c.font='600 20px sans-serif';c.fillStyle='#fff';c.fillText(label,22,464);
+     return canvas.toDataURL('image/jpeg',.86).split(',')[1];
+    },{canvas,label});
+    if(!encoder.stdin.write(Buffer.from(data,'base64')))await once(encoder.stdin,'drain');
+    await p.waitForTimeout(60);
+   }
+   console.log(label,frames);
+  }
+  await p.selectOption('#fleet','kawasaki');await clip('川崎市バス S-3469　前扉から乗車',10);await action('#board');
+  await clip('前扉から客席へ',52);await p.waitForFunction(()=>TransitStudio.state.passenger==='seated');await action('#request-stop');await clip('着席と降車要求',15);
+  await action('[data-mode=rail]');await action('#formation');await action('#play');await action('#seek');await clip('特急とかち　基本4両の発車',45);
+  await action('[data-mode=air]');await p.selectOption('#fleet','ana');await action('#play');await clip('ANA 737-800　搭乗橋を接続',42);
+  while(await p.evaluate(()=>TransitStudio.state.phase!=='上昇'))await action('#seek');
+  await clip('ANA 737-800　離陸後の上昇',36);
+ }finally{encoder.stdin.end();await browser.close()}
+ const [code]=await finished;if(code!==0)throw Error('Video encoding failed '+code);
 })().catch(e=>{console.error(e);process.exitCode=1});
