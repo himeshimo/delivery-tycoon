@@ -224,5 +224,5 @@ const TerminalKit=(()=>{
     for(const name of Object.keys(INTERIOR19R.models))if(!library.has(name)){decode(name);return true}
     return false
  }
- return {variants,begin,update,warm,add,library,batches,decode}
+ return {variants,begin,update,warm,add,library,batches,decode,material}
 })();

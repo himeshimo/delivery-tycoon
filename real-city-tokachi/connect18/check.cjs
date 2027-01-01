@@ -47,7 +47,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
      go(42,-53);go(26,-74);go(24.76,-74);
      const jumped=Air18.canTransfer();
      visit(4);
-     go(42,-29.5);go(42,-43);go(42,-53);
+     // Use the right-hand lane here. The offline keyboard test uses the left.
+     go(43.28,-29.5);go(43.28,-30.6);
+     Boarding3.interact();
+     for(let j=0;j<16;j++)advanceTokachi17(.05);
+     go(43.28,-34.9);
+     if(!Pier18R.armed()||Air18.canTransfer()||$('transferChoice').open)throw Error('gate 3');
+     go(42,-43);go(42,-53);
      const fixed=Air18.canTransfer();
      go(26,-74);go(25.64,-74);
      S.pitch=-.1;draw();

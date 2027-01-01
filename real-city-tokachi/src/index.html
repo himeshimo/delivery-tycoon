@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>REAL CITY — TOKACHI 0.1.9-R2</title>
+<title>REAL CITY — TOKACHI 0.1.9-R2-Gate3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dcebf0;color:#f9faf6;font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;user-select:none;--a:#9ff1c5;--panel:rgba(15,34,43,.92)}
 #seatAction{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);padding:10px 16px;gap:10px;max-width:96vw}
@@ -152,6 +152,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 </style>
 <style>
 #airActions{display:flex;gap:12px;align-items:center;position:absolute;right:22px;bottom:154px;font-size:13px;letter-spacing:.04em;padding:9px 11px;pointer-events:auto;max-width:90vw}
+#gate3Note{color:#c4fce1;font-weight:700}#airActions:has(#gate3Note:not([hidden])) #airNote{display:none}
 #airActions button{color:#102f30;background:#b3f1cf;font-weight:700;border-radius:7px;padding:9px 14px}
 #airActions[hidden],#airActions button[hidden],#transferScreen[hidden]{display:none}
 #transferScreen{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#102730;color:white;z-index:44;font-size:20px}
@@ -161,7 +162,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 </style></head><body>
 <div id="hud">
 <section id="placeBox" class="panel">
-<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.9-R2</i></div>
+<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i title="搭乗口3 詳細版">0.1.9-R2</i></div>
 <button id="place" aria-label="地区を選ぶ"><div><b id="current"></b><span id="english"></span></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></section>
 <div id="places" class="panel" hidden></div>
 <div id="tools">
@@ -174,7 +175,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 <button id="go"></button><div id="travel"><div><span id="roadName"></span><b id="km"></b></div><input aria-label="経路上の位置" type="range" id="seek" min="0" max="24772" step="1" value="0"></div>
 <button class="addon" id="rate" title="再生倍率を変更">4×</button><button class="addon" id="exit" title="自由移動に戻る">✕</button>
 </div>
-<div class="panel" id="airActions" hidden><span id="airNote"></span><button id="airAlight" hidden>降りて歩く</button></div>
+<div class="panel" id="airActions" hidden><span id="airNote"></span><span id="gate3Note" role="status" hidden></span><button id="gate3Tap" hidden>E　読み取る</button><button id="airAlight" hidden>降りて歩く</button></div>
 <div id="speed" class="panel" hidden></div><div id="msg" class="panel" hidden></div>
 </div>
 <section id="hall" aria-label="帯広駅の改札体験" hidden>

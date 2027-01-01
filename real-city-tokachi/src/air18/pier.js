@@ -14,7 +14,8 @@ const Pier18R=(()=>{
  }
  function floor(x,z){
    if(z> -33||x<24.55||x>44.7||z< -75.6)return null;
-   if(z>=-53&&Math.abs(x-42)<(z> -34?.58:z< -51.65?.82:1.87))return H;
+   if(z< -33.75&&z> -34.41&&Math.abs(x-42)<.97)return null;
+   if(z>=-53&&Math.abs(x-42)<(z> -34?1.84:z< -51.65?.82:1.87))return H;
    const d=along(x,z),q=(z+53)*dx-(x-42)*dz;
    if(x<=26.35&&Math.abs(z+74)<(x<25.38?.52:.79))return sill;
    if(d<-.45||d>span+.5||Math.abs(q)>.78||x<25.38)return null;
@@ -24,9 +25,9 @@ const Pier18R=(()=>{
  // All transitions are registered at the movement substep, never on redraw.
  let stage=0,issued=false;
  function reset(){stage=0;issued=false}
- function step(px,pz,x,z,h){
+ function step(px,pz,x,z,h,scanned){
    if(z> -32.6||Math.abs(h-H)>.32&&z> -53){reset();return}
-   if(!stage&&pz> -33.28&&z<=-33.28&&Math.abs(x-42)<1.26)stage=1;
+   if(!stage&&scanned&&pz> -33.28&&z<=-33.28&&Math.abs(x-42)<1.84)stage=1;
    if(stage===1&&z< -53&&Math.abs(x-42)<1.05)stage=2;
    if(stage===2&&onDoor(x,z)&&Math.abs(h-sill)<.05)stage=3;
    // Leave the sill (at least 49 cm from the entry line) before a new

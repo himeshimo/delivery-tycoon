@@ -21,10 +21,10 @@ def block(file, first, last):
 
 
 def audit(origin=None):
-    # 0.1.9-R2 changes the door confirmation, not the bridge shape or path.
+    # R2-Gate3 widens the threshold for two lanes and requires a verified crossing.
     # Retain both previous hashes in source.json for auditing older packages.
     updated={
-        'air18/pier.js':'c8f5afed1a0f75582400753c52909c8d1e291f089ba3a802ebce50c762232a66',
+        'air18/pier.js':'441c56609c02ce9e105c96e3675733296006a03a302f3785d28490ecc5e10a78',
         'air18/link.js':'e7ee94a14e080d5e774609e45613dad4da0be7772957061b1a917c601903fc38',
     }
     for f, key in baseline['protected'].items():

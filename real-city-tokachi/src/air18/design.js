@@ -206,7 +206,7 @@ function TerminalDesign(kit,k,H,top,b,board,g,point){
          for(let i=0;i<9;i++)put('tube',X,1.304,-20.48+i*.139,steel,.092,1.183,.092,0,0,Math.PI/2)
        }
      }
-     for(const x of [-25,42]){
+     for(const x of [-25]){
        put('bezel',x,3.35,-32.304,graphite,5.66,1.372,.046);
        for(const d of [-1,1]){
          put('oak',x+d*2.54,.557,-31.961,oak,1.374,.982,.108);

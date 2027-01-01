@@ -1,5 +1,5 @@
 // The offline help requires an explicit choice at the end of the path.
-// Only the initial boarding lounge is a bookmark. All motion uses W and mouse turns.
+// Start at the lounge bookmark. Walk with W and mouse turns, scan with E.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url');
@@ -22,7 +22,7 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
   const stillHere=async()=>{
    assert(await p.evaluate(()=>!modal()&&$('transferScreen').hidden&&location.protocol==='file:'&&Air18.inside()&&!S.cab&&!S.drive))
   };
-  async function approach(x,z,name,pitch=-.07){
+  async function approach(x,z,name,pitch=-.07,scan=false){
     const [u,v,h,a,e,dialog]=await position();
     assert(!dialog);
     const angle=Math.atan2(z-v,x-u)-a;
@@ -33,6 +33,11 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
     await p.mouse.move(680+dx/2,384+dy/2,{steps:4});
     await p.mouse.up({button:'right'});
     if(dir&&name)await p.screenshot({path:path.join(dir,name+'.jpg'),quality:95});
+    if(scan){
+      await p.keyboard.press('e');
+      await p.waitForTimeout(800);
+      await stillHere();
+    }
     await p.keyboard.down('w');
     try{
       if(name==='door')await p.waitForFunction(()=>$('transferChoice').open,null,{timeout:6000});
@@ -46,7 +51,11 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
     assert.equal(at[5],name==='door');assert(Math.hypot(x-at[0],z-at[1])<.31)
   }
   try{
-    await approach(42,-29.5,'gate');
+    // Face the left-hand reader before scanning, then clear the flaps before turning.
+    await approach(40.72,-29.5,'gate');
+    await approach(40.72,-30.6,'reader',-.24);
+    await approach(40.72,-34.9,'lane',-.24,true);
+    assert(await p.evaluate(()=>Pier18R.armed()&&!Air18.canTransfer()));
     await approach(42,-43,'fixed');
     await approach(42,-53);
     await approach(34,-63.5,'pier',-.11);

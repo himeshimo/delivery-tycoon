@@ -1,5 +1,14 @@
 # 十勝 0.1.9-R2　収録物と出典
 
+## 0.1.9-R2　搭乗口3の追加分
+
+| 出典・原本 | 対応と利用範囲 |
+|---|---|
+| [南武 f55cace](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187/app) | 制作者許諾に基づく直接移植。[帯広駅の移植台帳](station/WICKETS16.md)から passage.js のレーン軸投影、通過・閉鎖判定、wickets.js の曲線と表示、led.js の描画、sound.js の音声出力を使用。空港の左右・透明引き戸・手動読取・独自の音に対応。第三者の素材や録音の新規収録なし。 |
+| [専用メッシュ](src/air18/gateHardware.js)・[周辺造作](src/air18/gateHall.js)・[動作](src/air18/boarding.js)・[効果音](src/air18/boardingAudio.js) | 上記移植分を含む十勝版の編集原本。形状、表示画像、サウンドは実行時に生成。既存のTerminalKitとThree.jsを使用。新規GLBやLFSファイルなし。 |
+| ご提供の帯広搭乗口3写真・[新千歳の搭乗映像](https://www.youtube.com/watch?v=XeRietVpXg8&t=455s)・[帯広の過去の写真](https://blog.livedoor.jp/takahappy/archives/23294037.html) | 位置関係、表示、動作と音を参照。過去の機器は復元しない。原写真、動画、音声、ロゴの転写は配布・Gitの対象外。提供写真を含む手元用の比較ページは再配布しない。 |
+| [検証画像の照合値](gate3/results.json) | Gitには試遊画面のハッシュと試験結果を収録。配布版の比較は自作試遊画面だけを使用。個人情報、実際の搭乗記録や認証用データは使わない。 |
+
 ## 0.1.9-R2　操作と描画
 
 | 原典 | 移植内容と調整 | 利用区分 |

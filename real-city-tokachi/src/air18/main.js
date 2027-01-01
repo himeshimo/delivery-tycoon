@@ -50,6 +50,7 @@ const Air18=(()=>{
      }
      return h>f[0]+1?null:f[0];
    }
+   if(!Boarding3.passable(x,z,h))return null;
    if(z< -33&&h>2.8&&h<5.05){
      const floor=Pier18R.floor(x,z);
      return floor!==null&&Math.abs(floor-h)<.31?floor:null;
@@ -75,13 +76,13 @@ const Air18=(()=>{
    if(k===0){
      if(!between(x,-33.85,55.3)||z< -33.03||z>.93&&!entrance(x))return null;
    }else if(k===1){
-     if(!between(x,-33.8,55.25)||z>.84||z< -32.04&&x>39.5&&x<44.5&&Math.abs(x-42)>.58)return null;
+     if(!between(x,-33.8,55.25)||z>.84)return null;
    }else if(!between(x,-5.97,25.85)||z< -33.12||z> -6.54)return null;
    if(!k&&Math.abs(z+10.9)<.63&&[-30,-20,-10,0,10,19,29,48].some(q=>Math.hypot(q-x,z+10.9)<.63))return null;
    if(blocked[k].some(([l,r,b,t])=>between(x,l,r)&&between(z,b,t)))return null;
    return f[k];
  }
- function resetTrip(){Pier18R.reset()}
+ function resetTrip(pan=false){Pier18R.reset();if(!pan)Boarding3.reset()}
  function resolve(oldX,oldZ,dt=0){
    if(dt&&carriage&&!S.air&&!S.drive&&!S.cab&&Math.abs(oldZ-20860)<29){
      const ride=Lift18R.carry(oldX,oldZ,liftBase+S.h-eye,dt);
@@ -91,7 +92,7 @@ const Air18=(()=>{
    let [x,z]=uv(oldX,oldZ);
    const [u,v]=uv();
    if(Math.abs(u)>95||v>77||v< -81||Math.hypot(x-u,z-v)>120){resetTrip();return}
-   if(!dt||S.cab)resetTrip();
+   if(!dt||S.cab)resetTrip(!dt&&!S.cab);
    const n=Math.max(1,Math.ceil(Math.hypot(x-u,z-v)/.15)),dx=(u-x)/n,dz=(v-z)/n;
    let h=inPlan(x,z)&&!S.cab?S.h-eye:f[0];
    if(h<f[0]||h>f[2]+.3)h=f[0];
@@ -101,7 +102,7 @@ const Air18=(()=>{
      if(X!==null){h=X;x+=dx}
      const Z=walk(x,z+dz,h,S.cab);
      if(Z!==null){h=Z;z+=dz}
-     if(dt&&!S.cab)Pier18R.step(px,pz,x,z,h);
+     if(dt&&!S.cab)Pier18R.step(px,pz,x,z,h,Boarding3.step(px,pz,x,z,h));
    }
    [S.x,S.z]=point(x,z);
    if(!S.cab)S.h=h+eye;
@@ -122,7 +123,7 @@ const Air18=(()=>{
    if(!near())return '';
    if(!inside())return S.cab||S.drive?'空港　降車':'空港　旅客ターミナル';
    const [x,z]=uv(),h=S.h-eye,k=level(h);
-   if(z< -33&&h>2.8&&h<5.05)return !Pier18R.armed()?'搭乗口3を通過すると川崎へ接続':z< -71?'機体乗降口　← 川崎へ':z< -51?'搭乗橋 3　↖ 機体乗降口へ':'搭乗橋 3　機体乗降口から川崎へ';
+   if(z< -33&&h>2.8&&h<5.05)return !Pier18R.armed()?'搭乗口3で認証してから機体の乗降口へ':z< -71?'機体乗降口　← 川崎へ':z< -51?'搭乗橋 3　↖ 機体乗降口へ':'搭乗橋 3　機体乗降口から川崎へ';
    if(Math.abs(h-f[k])>.15)return h<f[1]?'1F ↔ 2F　出発ロビー':'2F ↔ 3F　展望ホール';
    if(k===2)return '3F　展望ホール';
    if(k===1)return z< -33?'2F　搭乗橋 3':z< -21?'2F　搭乗待合室':'2F　出発ロビー';
@@ -557,7 +558,8 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        for(const side of [-1,1])b(x+side*2.24,.016,-26.5,.065,.008,3.72,0x8ba3ad);
        seats(x,-27.32,6,0xb29883);seats(x,-25.7,6,0x947861);
      }
-     for(const [x,text] of [[-25,'2   AIRDO'],[42,'3   JAL']]){
+     Gate3Hall.install({room,point,a,base:base+H,kit,b,picture,glowing});
+     for(const [x,text] of [[-25,'2   AIRDO']]){
        for(const side of [-1,1]){
          b(x+side*1.76,1.55,-32.74,.21,3.1,.58,chrome);
 

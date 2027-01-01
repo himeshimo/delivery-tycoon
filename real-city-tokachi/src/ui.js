@@ -140,7 +140,7 @@ function hud(force=false){
  if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
   mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
  }
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.9-R2</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.9-R2-Gate3</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
@@ -165,12 +165,13 @@ function advanceTokachi17(dt){
   Hall16.tick(dt,lastX,lastZ);
   Mobility17.tick(dt);
   Seats19R2.tick(dt);
+  Boarding3.update(dt);
  }
 
 }
 function controls(){
  Routes18.controls();AirLink18.controls();
- Hall16.controls();Seats19R2.controls();
+ Hall16.controls();Seats19R2.controls();Boarding3.controls();
  stops.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s[0];b.dataset.index=i;b.onclick=()=>selectSpot(i,i>=firstSeat19R2&&i<firstSeat19R2+2?false:S.air);$('places').appendChild(b)});
  $on('place',()=>{
   let options=$('places');options.hidden=!options.hidden;
@@ -191,6 +192,7 @@ function controls(){
  window.addEventListener('keydown',e=>{
   if(modal())return;
   let k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(k==='KeyE'&&!e.repeat&&!Seats19R2.active&&Boarding3.interact()){e.preventDefault();return}
   if(Seats19R2.key(e))return;
   if(k==='KeyG'||Hall16.active){
    if(!e.repeat)Hall16.key(k);
@@ -254,7 +256,7 @@ function controls(){
     S.z=clamp(S.z+scale*(-dx*cos(S.yaw)+dy*sin(S.yaw)),-3600,22500);
     S.v=0;freeMoved=true
    }
-   Air18.resetTrip();Hall16.pan(oldX,oldZ);
+   Air18.resetTrip(true);Hall16.pan(oldX,oldZ);
    if(!S.air&&!S.drive&&S.z>20650)Air18.resolve(oldX,oldZ);
   }else if(S.drive){
    S.look=clamp(S.look+dx*(S.air?-.004:.004),-pi,pi);

@@ -7,7 +7,7 @@ from shutil import copyfileobj
 import os
 
 BASE = Path(__file__).resolve().parent
-TOKACHI = BASE.parent / 'REAL-CITY-TOKACHI-0.1.9-R2.html'
+TOKACHI = BASE.parent / 'REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html'
 KAWASAKI = Path('REAL-CITY-0.3.2-R')
 TYPES = {
     '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',

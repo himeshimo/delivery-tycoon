@@ -1,5 +1,14 @@
 # REAL CITY 十勝版　0.1.9-R2 引き継ぎ
 
+## 正本　0.1.9-R2 搭乗口3詳細版・正式受入前
+
+- 担当は dev/tokachi の real-city-tokachi/ のみ。従来の0.1.9-R2は 4474f79b449efce076453557d47f7de6469bee29 に保存。下記の旧記録は各版のコミットで使用する。
+- OUTを指定せずに `python -B assemble.py final`、`python -B verify.py`、`python -B engine17/verify.py`、`python -B gate3/verify.py` を実行する。生成先は REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html。SHA-256 は 4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995。
+- [再現手順](gate3/README.md)と[川崎の接続](connect18/README.md)を参照。今回の画像と台帳は gate3 を使う。試遊画面は8枚に限定。比較用の提供写真は手元専用で、配布やGitへ含めない。
+- 合否は移動確認に加えて、別レーンの閉鎖、立ち止まり、引き返し、誤読取、音、キャンセルからの再接近を確認する。ゲートで移動させない。計測は搭乗口と市街地走行を区別する。
+
+## 以下は旧版ごとの保全記録
+
 ## 0.1.9-R2　正式受入前
 
 - 正本は [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の real-city-tokachi/。0.1.9-R は 753958d959f4a4a9c8ddd3d0fe182dcc12ea791f。今回の採用範囲は同版の空港内装のみ。旧版および他室の開発コピーは上書きしない。

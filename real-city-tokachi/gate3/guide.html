@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搭乗口3を試す　|　REAL CITY — TOKACHI 0.1.9-R2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ee;color:#132f37;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}
+main,header>div,footer{margin:auto;max-width:1330px;padding:0 clamp(18px,4vw,58px)}
+header{background:#102f38;color:#fafffc}
+nav,aside,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav{color:#92edcc;padding:13px 0;border-bottom:1px solid #ffffff3b;letter-spacing:1.6px;font-size:12px;font-weight:700}
+nav span:last-child,.push{margin-left:auto}
+aside{gap:22px;padding:22px 0 27px}
+aside p{color:#deedea;margin:4px 0}
+.mark{font:600 58px/.95 "Segoe UI",sans-serif;background:#fff;color:#0c3538;text-align:center;width:78px;border-radius:6px;padding:9px 0 10px}
+.mark b{display:block;font:700 11px "Segoe UI",sans-serif;letter-spacing:2px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(22px,3vw,32px);letter-spacing:.035em;line-height:1.32}
+h2{font-size:20px}
+a{color:#08624d;font-weight:650}
+button,.go{font:inherit;font-weight:650;text-decoration:none;padding:9px 15px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;border-radius:6px;border:1px solid #ced8d3;color:#153a3c;background:white}
+.go{background:#a2efcc;color:#113431;border:none}
+.go.alt{border:1px solid #8da1a5;color:#fff;background:transparent}
+.go:hover{background:#ceffe4;color:#143634}
+button:hover{background:#eef4f0}
+button[aria-pressed=true]{background:#114742;color:white;border-color:#114742}
+button:focus-visible,a:focus-visible{outline:3px solid #daa637;outline-offset:2px}
+section{background:white;border:1px solid #d7dedb;border-radius:12px;margin-top:20px;overflow:hidden}
+.bar{padding:15px 19px}
+.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:0;border-block:1px solid #eee}
+.grid img{width:100%;height:100%;display:block;object-fit:cover}
+figure{position:relative;aspect-ratio:1.6;min-width:0;overflow:hidden;background:#182e35}
+.grid figure+figure{aspect-ratio:auto}
+figcaption{position:absolute;top:14px;left:14px;padding:4px 11px;font-weight:650;border-radius:4px;background:#0b282edb;color:white;font-size:13px}
+.content{padding:17px 20px}
+.content p{margin:6px 0;color:#415957}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+small{color:#55716d;font-size:13px}
+code,kbd{font:600 14px/1.6 Consolas,monospace}
+kbd{background:#e4eee8;border-radius:4px;padding:2px 7px;color:#142f31}
+code{display:block;background:#112f37;color:#c5f8de;padding:8px 12px;border-radius:6px;overflow-wrap:anywhere}
+#sounds{margin:13px 0 6px}#sounds button{font-size:14px;padding:7px 10px}
+#sounds button:before{content:'▶';color:#107556;font-size:11px}
+footer{justify-content:space-between;padding-block:19px 26px}
+#caption{margin:0 0 6px}
+@media(max-width:950px){.pair,.grid{grid-template-columns:1fr}.grid figure+figure{aspect-ratio:1.6}.pair{gap:0}.push{margin-left:0}.mark{display:none}aside{gap:12px}.bar h2{width:100%}button,.go{font-size:14px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><span>REAL CITY　/　TOKACHI</span><span>0.1.9-R2　試遊版</span></nav>
+<aside><div class="mark"><b>GATE</b>3</div><div><h1>とかち帯広空港　搭乗口3</h1>
+<p>端末の前で <kbd>E</kbd> または「読み取る」。緑のチェックが出て扉が開いたら、<kbd>W</kbd> で前へ。</p></div>
+<div class="row push"><a class="go" href="../REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html#place=143&amp;view=d">左レーンで試す ↗</a>
+<a class="go alt" href="../REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html#place=144&amp;view=d">右レーンへ ↗</a></div></aside>
+</div></header>
+<main>
+<section>
+<div class="row bar"><h2>搭乗口を見比べる</h2><div class="row push" id="views">
+<button data-img="front" aria-pressed="true">正面</button><button data-img="before" aria-pressed="false">改修前</button>
+<button data-img="detail" aria-pressed="false">読取台</button><button data-img="open" aria-pressed="false">認証後</button>
+<button data-img="denied" aria-pressed="false">読取エラー</button><button data-img="confirm" aria-pressed="false">機体入口</button></div></div>
+<div class="grid">
+<figure><img id="scene" src="../views/gate3/front.jpg" alt="搭乗口3を正面から見たゲーム画面"><figcaption id="mode">改修後　正面</figcaption></figure>
+<figure><img id="reference" src="../views/gate3/angle.jpg" alt="搭乗口3の斜めからの試遊画面"><figcaption id="referenceLabel">改修後　待合室側</figcaption></figure>
+</div>
+<div class="content"><p id="caption" aria-live="polite">中央の係員カウンターを挟んだ2列です。右手の端末と左手のセンサー支柱が目印です。</p>
+<small>帯広の写真をもとに、通行できる搭乗中の状態に設定しました。フライト表示は撮影例です。新千歳の機器映像は開閉と発光の参考にしています。</small></div>
+</section>
+<div class="pair">
+<section class="content"><h2>認証と開閉の音</h2>
+<p>レーンの中央から外れた状態で操作するとエラーになります。正面に移動して、もう一度読み取ってください。</p>
+<div class="row" id="sounds"><button data-snd="ok">認証成功</button><button data-snd="error">エラー</button><button data-snd="open">開く</button><button data-snd="close">閉じる</button></div>
+<small id="heard" role="status">音量にご注意ください。試遊版と同じ独自合成音です。</small></section>
+<section class="content"><h2>搭乗橋から川崎へ</h2>
+<p>通路の突き当たりから左へ曲がり、機体の乗降口で行き先を選びます。キャンセル後は一歩下がってから再び近づけます。</p>
+<p>接続するには、川崎版0.3.2-Rを別に用意し、展開先で次のコマンドを実行します。</p>
+<code>python connect18/start.py --port 8019</code>
+<p><a href="http://127.0.0.1:8019/#place=143&amp;view=d">接続版の左レーン</a>　 ·　 <a href="../connect18/README.md">起動手順</a></p></section>
+</div>
+</main>
+<footer><a href="../REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html#place=142&amp;view=d">搭乗口全景から歩く ↗</a><a href="../REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html#place=141&amp;view=d">搭乗待合席へ ↗</a><a href="../REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html">帯広駅前から始める ↗</a><a href="../gate3/README.md">検証記録</a></footer>
+<script src="../src/station16/audio.js"></script><script src="../src/air18/boardingAudio.js"></script>
+<script>
+const notes={
+ front:document.querySelector('#caption').textContent,
+ before:'同じカメラ位置の0.1.9-R2改修前。中央1本の通路と旧案内板が見えます。',
+ detail:'右の読取面、発光枠、黒いセンサー、透明扉の縁と注意ラベルを確認できます。',
+ open:'左側を認証した例です。左右の透明板を筐体に引き込み、通り抜けると閉じます。',
+ denied:'カウンターの正面で操作した例です。赤い×と発光枠が点灯し、扉は開きません。',
+ confirm:'搭乗口を通過し、搭乗橋を歩き切ったときだけ表示します。単体版で「移動する」を選ぶと接続方法が表示されます。'
+};
+for(const b of document.querySelectorAll('[data-img]'))b.onclick=()=>{
+ const key=b.dataset.img;
+ for(const c of document.querySelectorAll('[data-img]'))c.setAttribute('aria-pressed',String(c===b));
+ const im=document.querySelector('#scene');
+ im.src='../views/gate3/'+key+'.jpg';im.alt=notes[key];
+ document.querySelector('#caption').textContent=notes[key];
+ document.querySelector('#mode').textContent=key==='front'?'改修後　正面':b.textContent
+};
+for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{
+ BoardingAudio.unlock();BoardingAudio.play(b.dataset.snd);
+ document.querySelector('#heard').textContent=GateAudio16.output?'試聴　'+b.textContent:'音声出力を利用できません'
+}
+</script>
+</body></html>

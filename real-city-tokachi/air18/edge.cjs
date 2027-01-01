@@ -26,9 +26,9 @@ const {lobby,gate,deck,tunnel}=require('./check.cjs');
    }
    const trips=await p.evaluate(({lobby,gate,deck,first})=>{
      const roundTrips=[];
-     const go=path=>{
+     const go=(path,direction=1)=>{
        let steps=0;
-       for(const [u,v] of path){
+       for(const [u,v,scan] of path){
          const [x,z]=Air18.point(u,v);
          Mobility17.stop();
          Mobility17.key('KeyW',true);
@@ -38,6 +38,11 @@ const {lobby,gate,deck,tunnel}=require('./check.cjs');
          }
          Mobility17.key('KeyW',false);Mobility17.stop();
          if(Math.hypot(x-S.x,z-S.z)>.08)throw Error(JSON.stringify({target:[u,v],actual:Air18.uv(),h:S.h}));
+         if(scan===direction){
+           Boarding3.interact();
+           for(let j=0;j<16;j++)advanceTokachi17(.05);
+           if(Air18.canTransfer()||$('transferChoice').open)throw Error('early transfer at gate 3');
+         }
        }
        return steps;
      };
@@ -46,7 +51,7 @@ const {lobby,gate,deck,tunnel}=require('./check.cjs');
        if(!Air18.alight()||S.cab)throw Error('alight');
        const steps=go([...lobby,...target]);
        const place=Air18.prompt(),canTransfer=Air18.canTransfer(),height=S.h;
-       const back=go([...lobby,...target].reverse());
+       const back=go([...lobby,...target].reverse(),-1);
        roundTrips.push({steps,back,place,canTransfer,height,returned:!Air18.inside()&&Math.abs(S.h-1.81)<.01});
      }
      jump(first,false);draw();

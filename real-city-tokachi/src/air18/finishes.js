@@ -72,7 +72,8 @@ class Pen {
  for(const [x,n] of [[-22.3,5],[-3,10]])for(let i=1;i<n;i+=2)for(const z of [-10.41,-8.07])shade(0,x+(i-n*.5)*2.4,z,.485,.4);
  for(const x of [-23.5,48.4])shade(0,x,-3.53,3.2,1.18);
  for(const x of [37,39.8])shade(0,x,-12.66,.86,.85);
- for(const x of [-25,42])for(const s of [-1,1])for(const dx of [.79,1.76,2.54])shade(1,x+s*dx,-32.54,dx<1?.54:1.3,1.);
+ for(const x of [-25])for(const s of [-1,1])for(const dx of [.79,1.76,2.54])shade(1,x+s*dx,-32.54,dx<1?.54:1.3,1.);
+ for(const x of [39.94,41.44,42,42.56,44.06])shade(1,x,-32.44,.66,1.24,.86);
  for(const x of [-26,-19,-12,5,12,19,26,33])for(let j=-2.5;j<3;j++)for(const z of [-27.32,-25.7])shade(1,x+j*.64,z,.69,.56,.65);
  for(const x of [1.3,13.74,23.89])shade(2,x,-32.54,.99,.79);
  for(const [x,z,w] of [[-18,-17.7,13],[-31,-11.75,3],[-18.7,-3.17,7],[6.12,-30.57,6],[50,-25.9,5],[26,-14,12],[31,-16.73,9]])shade(1,x,z,w,1.28);
@@ -102,6 +103,18 @@ function shader(program){
          vec2 tile=hp.xz/1.24;
          vec3 t=hp.y<1.?texture2D(obo_floor,tile).rgb:texture2D(obo_marble,hp.xz/1.76).rgb;
          base18*=t*1.19;
+         if(hp.y>4.65&&hp.y<4.73&&hp.x>36.&&hp.x<48.&&hp.z< -25.5){
+           // Square striped carpet tiles, quarter-turn installation.
+           vec2 p=(hp.xz+vec2(.25,.0))*2.;
+           vec2 q=fract(p);
+           float pattern=mod(floor(p.x)+floor(p.y),2.);
+           vec2 dirt=mix(q,q.yx,pattern);
+           float fibre=dot(texture2D(obo_carpet,dirt).rgb,vec3(.35,.50,.15));
+           float yarn=.033*sin(dirt.x*133.)+.038*cos(dirt.x*57.);
+           float tileShade=fract(sin(dot(floor(p),vec2(8.37,17.4)))*139.77);
+           base18=vec3(.478,.444,.407)*(.69+.83*fibre+yarn+.195*tileShade-.072*pattern);
+           base18*=.90+.10*smoothstep(.0,.009,min(min(q.x,q.y),min(1.-q.x,1.-q.y)));
+         }
          vec2 uv19=fract(tile*2.);
          vec2 seam=min(uv19,1.-uv19);
          vec2 micro=(vec2(t.g-t.r,t.r-t.b)*.25+.0055*sin(hp.xz*123.8));
@@ -153,6 +166,14 @@ function shader(program){
        if(abs(hn.y)<.1 && hp.z> -34.){
          float sky19=.15*exp(-abs(hp.z+32.)*.28)+.112*exp(-abs(hp.z-1.)*.25);
          light*=.79+sky19+.11*lit+.052*exp(-abs(grid.y)*.7);
+       }
+       if(hp.y>4.63&&hp.y<8.9&&hp.x>36.&&hp.x<48.&&hp.z< -25.5){
+         // Local soffit cuts off skylight, leaving the central luminaires.
+         float pool=exp(-.14*pow(abs(hp.x-42.),2.)-.085*pow(abs(hp.z+31.9),2.));
+         float rim=1.-smoothstep(4.3,6.,abs(hp.x-42.));
+         light*=mix(1.,.71+.38*pool,rim);
+         if(oboKind>2.5&&oboKind<3.5&&hn.y<-.7)light*=.77+.055*sin(planeCoord.y*331.);
+         if(oboKind>6.5&&oboKind<7.5)light*=.8+.16*smoothstep(4.7,6.4,hp.y);
        }
        diffuseColor.rgb=base18*light;
  `);

@@ -108,6 +108,11 @@ for(const [name,en,ref,point,x,z,Z,h,H] of [
  const [a,b]=point(x,z),[c,d]=point(x,Z);
  stops.push([name,en,stops[ref][2].slice(),[a,h,b,c,H,d]])
 }
+// Keep the earlier jumps stable. At each footprint, E reads the terminal.
+for(const [name,x,z,target,pitch] of [['全景',42,-26.91,42,6.53],['左レーン',40.72,-30.62,40.72,5.77],['右レーン',43.28,-30.62,43.28,5.77]]){
+ const [x1,z1]=Air18.point(x,z),[x2,z2]=Air18.point(target,-32.5);
+ stops.push(['搭乗口3・'+name,'OBO · GATE 3',stops[airportFirst19+10][2].slice(),[x1,6.29,z1,x2,pitch,z2]])
+}
 const overviewCount12=stops.length;
 let dirty=true,low=false,fullRender=true;
 function base(){
