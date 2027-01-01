@@ -1,0 +1,18 @@
+[
+  {"id":"checkin","name":"チェックインカウンター","place":124,"note":"成形天板、手荷物台のローラー、発券機、液晶の奥行き。寸法と機器の型式は推定。","url":"https://travelist.jp/airport_OBO/guide/posts/p1550","camera":[6.64,1.81,-8.98,5.23,1.62,-12.5]},
+  {"id":"lobby","name":"出発ロビー","place":125,"note":"木目の丸柱、銀色の巾木、ベルトと天井の連続照明。床は茶系のタイル。","url":"https://www.youtube.com/watch?v=WhG3f3OCxCA","camera":[3.44,1.81,-5.41,-4.3,2.06,-12.16]},
+  {"id":"board","name":"出発便のご案内","place":126,"note":"反射を抑えた表示面、浮かせた金属枠と吊り材。便・時刻・カウンター番号は表示例。","url":"https://www.hokkaido-airports.com/ja/obihiro/floormap/","camera":[7.53,1.81,-3.63,7.76,2.7600000000000002,-9.1]},
+  {"id":"arrival","name":"到着ロビー","place":127,"note":"到着口の枠とガラスの奥に手荷物受取所。国際線側の詳細は対象外。","url":"https://www.hokkaido-airports.com/ja/obihiro/floormap/","camera":[31.64,1.81,-5.27,38.4,2.38,-12.91]},
+  {"id":"cases","name":"手荷物受取所","place":128,"note":"リブ付きのケース、キャスターと伸縮ハンドル。個数や位置は演出。","url":"https://www.hokkaido-airports.com/ja/obihiro/floormap/","camera":[35.42,1.81,-26.28,35.36,1.42,-28.8]},
+  {"id":"stairs","name":"階段とエスカレーター","place":129,"note":"踏面の縁、傾斜部のガラス、折り返しの付いた手すり。動く踏段と搬送制御は維持。","url":"https://www.youtube.com/watch?v=WhG3f3OCxCA","camera":[-16.8,1.81,-3.28,-2,5.03,-3.31]},
+  {"id":"shop","name":"出発フロアの売店","place":130,"note":"庇のダウンライト、木の縦格子、ガラスケースと値札。商品の種類・陳列は推定。","url":"https://www.hokkaido-airports.com/ja/obihiro/spend/","camera":[-19.75,6.29,-13.93,-23.23,6.3999999999999995,-18.58]},
+  {"id":"cafe","name":"飲食店の店先","place":131,"note":"出発フロアの飲食店正面。陳列見本や配灯は概略。厨房・客席奥は省略。","url":"https://www.hokkaido-airports.com/ja/obihiro/spend/","camera":[20.87,6.29,-16.11,23.86,6.67,-13.5]},
+  {"id":"depart","name":"搭乗待合室入口","place":132,"note":"入口Aのフレーム、手荷物台、吊り案内。機器は外観のみを構成。","url":"https://www.hokkaido-airports.com/ja/obihiro/floormap2f/","camera":[2.59,6.29,-14.27,-0.57,6.68,-21.08]},
+  {"id":"chairs","name":"搭乗待合室","place":133,"note":"背・座面のカーブ、縫い目、肘と脚、足元の接地陰影。座席色は区画別に推定。","url":"https://www.youtube.com/watch?v=0U8kI9RiJ-s","camera":[16.05,6.29,-23.79,18.98,5.56,-25.79]},
+  {"id":"apron","name":"エプロン側窓際","place":134,"note":"客室側から透過する窓とサッシ、待合室側の陰影。機体は既存の簡易表現。","url":"https://www.youtube.com/watch?v=5whBlHX8JP0","camera":[9.16,6.29,-29.42,24,6.52,-31.91]},
+  {"id":"gate","name":"搭乗口３","place":135,"note":"柱と一体の発光案内と読取機。ここから通路を歩くと機体の入口で川崎連携が始まる。","url":"https://www.youtube.com/watch?v=5whBlHX8JP0","camera":[40.65,6.29,-28.73,42,6.57,-32.5]},
+  {"id":"walkway","name":"固定通路","place":136,"note":"二段の丸手すり、窓枠の厚みとガラス。機体への移動条件は搭乗口３の通過。","url":"https://www.youtube.com/watch?v=5whBlHX8JP0","camera":[41.55,6.29,-39.27,42.3,5.96,-54]},
+  {"id":"pier","name":"搭乗橋","place":137,"note":"斜路に沿う赤い床、折り畳み継手、窓周囲の曲面枠。傾斜や細部は推定。","url":"https://www.youtube.com/watch?v=5whBlHX8JP0","camera":[38.35,5.98587,-57.78,26,3.99,-74]},
+  {"id":"door","name":"航空機側の乗降口","place":138,"note":"丸みのある戸枠と短い踊り場。直接移動では連携イベントは発生しない。","url":"https://www.youtube.com/watch?v=5whBlHX8JP0","camera":[26.4,4.81,-73.245,24.54,4.266,-74]},
+  {"id":"deck","name":"展望ホール","place":139,"note":"館内からエプロンを望む。窓枠と双眼鏡、脚部は現行の開口と床の位置に合わせた。","url":"https://www.hokkaido-airports.com/ja/obihiro/floormap3f/","camera":[11.13,13.16,-30.38,14.39,12.940000000000001,-33.53]}
+]

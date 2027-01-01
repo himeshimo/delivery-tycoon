@@ -37,15 +37,70 @@ function materials(){
  m.shadowSide=T.DoubleSide;installSurface12(m);occlude12(m);return m
 }
 const weather12=surfaceField12();
-const mat=materials(),labels=canvas(4096,4096),ink=labels.getContext('2d'),signs=new Map(),labelMap=new T.CanvasTexture(labels);
-labelMap.colorSpace=T.SRGBColorSpace;labelMap.anisotropy=8;
-const signmat=new T.MeshBasicMaterial({map:labelMap,side:T.DoubleSide,alphaTest:.32});
+const mat=materials(),signs=new Map(),signPages14=[];
+// Append-only pages keep previously built chunks valid. Only dirty pages upload.
+// Portrait projecting signs use the full 512 px axis for their vertical text.
+const labelPatch16=new T.CanvasTexture(canvas(512,128)),labelOrigin16=new T.Vector2();
+labelPatch16.colorSpace=T.SRGBColorSpace;
+function signPage14(page){
+ if(signPages14[page])return signPages14[page];
+ const sheet=canvas(2048,2048),ink=sheet.getContext('2d'),labelMap=new T.CanvasTexture(sheet);
+ labelMap.colorSpace=T.SRGBColorSpace;labelMap.anisotropy=8;
+ // Semi-gloss printed face under the same sunlight and shadows as the casing.
+ // Retain a diffuse floor for light boxes and dark red/blue wayfinding ink.
+ const material=new T.MeshStandardMaterial({map:labelMap,side:T.DoubleSide,alphaTest:.32,roughness:.54});
+ material.onBeforeCompile=s=>{
+  s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+    outgoingLight=outgoingLight*.59+diffuseColor.rgb*.39;
+    #include <opaque_fragment>
+  `)
+ };
+ const luminous=new T.MeshBasicMaterial({map:labelMap,alphaTest:.32});
+ // Keep the complete sheet as the source for initial upload and context restore.
+ // Thereafter the next visible draw of either material flushes one dirty rectangle.
+ let last=0,uploaded=0;
+ labelMap.onUpdate=()=>{uploaded=last};
+ material.onBeforeRender=luminous.onBeforeRender=renderer=>{
+  if(!uploaded||uploaded===last)return;
+  const firstRow=uploaded>>2,endRow=(last-1)>>2,single=firstRow===endRow;
+  const x=single?(uploaded%4)*512:0,y=firstRow*128;
+  const w=single?(last-uploaded)*512:2048,h=(1+endRow-firstRow)*128;
+  if(h>=1024){labelMap.needsUpdate=true;return}
+  const patch=labelPatch16.image;
+  if(patch.width!==w)patch.width=w;
+  if(patch.height!==h)patch.height=h;
+  const pen=patch.getContext('2d');
+  pen.globalCompositeOperation='copy';
+  pen.drawImage(sheet,x,y,w,h,0,0,w,h);
+  // r160 copies the flipped source, then rebuilds the destination mip chain.
+  renderer.copyTextureToTexture(labelOrigin16.set(x,labelMap.flipY?sheet.height-y-h:y),labelPatch16,labelMap);
+  uploaded=last
+ };
+ return signPages14[page]={ink,labelMap,material,luminous,append:i=>{last=(i&63)+1}}
+}
+const signmat=signPage14(0).material;
+const interiorInk15=new Set(['窓辺A','窓辺B','窓辺C','食品売場','電器売場','野外売場','喫茶席','店内席']);
 function label(txt,bg,fg,ratio){
- const key=[txt,bg,fg,round(ratio*4)].join('|');
+ // These painted scenes cover the whole page slot and have no typesetting.
+ // Share them across window widths, but keep the orientation in the key.
+ const bucket=interiorInk15.has(txt)?0:round(ratio*16);
+ const key=[txt,bg,fg,bucket,ratio<.75].join('|');
  if(signs.has(key))return signs.get(key);
- let i=signs.size;if(i>=480)throw Error("Sign atlas capacity");
- signs.set(key,i);let x=408*(i%10),y=85*floor(i/10);
- ink.save();ink.translate(x,y);ink.scale(408/512,85/128);ink.fillStyle=css(bg);ink.fillRect(0,0,512,128);
+ const i=signs.size,{ink,append}=signPage14(i>>6);
+ append(i);
+ signs.set(key,i);
+ ink.save();ink.translate((i%4)*512,(i>>2&15)*128);
+ ink.beginPath();ink.rect(0,0,512,128);ink.clip();
+ if(ratio<.75){ink.translate(512,0);ink.rotate(Math.PI/2);ink.scale(.25,4)}
+ ink.fillStyle=css(bg);ink.fillRect(0,0,512,128);
+ if(typeof txt==='string'&&txt.startsWith('@street14')){
+  streetArt14(ink,txt.endsWith('A'));ink.restore();return i
+ }
+ if(typeof bridgeInk16==='function'&&bridgeInk16(ink,txt)){ink.restore();return i}
+ if(typeof avenueInk15==='function'&&avenueInk15(ink,txt)){ink.restore();return i}
+ if(typeof stationInk15==='function'&&stationInk15(ink,txt)){ink.restore();return i}
+ if(typeof trafficInk14==='function'&&trafficInk14(ink,txt)){ink.restore();return i}
+ if(typeof drinkInk14==='function'&&drinkInk14(ink,txt)){ink.restore();return i}
  ink.fillStyle=css(fg);ink.textAlign='center';ink.textBaseline='middle';
  let lines=String(txt).split('\n');
  lines.forEach((line,j)=>{
@@ -53,28 +108,121 @@ function label(txt,bg,fg,ratio){
   ink.scale(4/ratio,1);ink.font='900 '+(97/lines.length)+'px "Yu Gothic","Meiryo",sans-serif';
   ink.fillText(line,0,0,ratio*116);ink.restore()
  });
+ if(['@walk13','@stop13','@lens13'].includes(txt)){
+  junction13.draw(ink,txt,fg);ink.restore();return i
+ }
  const icon=mappedSign(txt,ratio);if(icon)ink.drawImage(icon,0,0,512,128);else if(typeof brandArt==="function")brandArt(ink,txt,ratio,bg,fg);
- ink.restore();labelMap.needsUpdate=true;return i
+ ink.restore();return i
 }
 const coal=0x3c464e,metal=0x9babb0,ivory=0xf6f3e8,asphalt=0x6c7179,glass=0x36596b;
+// One capacity check per face. The position, normal, colour, local height,
+// UV and index streams grow together. Up to 1.5 indices/vertex for quads.
+const scratch15=[];
+class Stream15{
+ constructor(stride,Type=Float32Array){
+  this.stride=stride;this.buf=new Type(1024*stride);this.length=0
+ }
+ grow(capacity){
+  const next=new this.buf.constructor(capacity*this.stride);
+  next.set(this.buf);this.buf=next
+ }
+ take(){return this.buf.slice(0,this.length)}
+}
+// Kawasaki 0.3.2, engine/track03.js geometry(): retain the typed bounds
+// sweep, then tighten the radius to match Three r160 frustum tests exactly.
+function bounds17(g,p){
+ let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
+ for(let a=0;a<p.length;a+=3){
+  x0=min(x0,p[a]);y0=min(y0,p[a+1]);z0=min(z0,p[a+2]);
+  x1=max(x1,p[a]);y1=max(y1,p[a+1]);z1=max(z1,p[a+2])
+ }
+ g.boundingBox=new T.Box3(new T.Vector3(x0,y0,z0),new T.Vector3(x1,y1,z1));
+ const center=g.boundingBox.getCenter(new T.Vector3());
+ let radius2=0;
+ for(let a=0;a<p.length;a+=3){
+  const x=p[a]-center.x,y=p[a+1]-center.y,z=p[a+2]-center.z;
+  radius2=max(radius2,x*x+y*y+z*z)
+ }
+ g.boundingSphere=new T.Sphere(center,sqrt(radius2))
+}
 class Batch{
- constructor(){this.level12=[];this.p=[];this.c=[];this.n=[];this.uv=[];this.idx=[];this.sp=[];this.suv=[]}
- face(a,c,tex=-1,u=1,v=1){
-  let [A,B,C]=a,k=this.p.length/3,X=B[0]-A[0],Y=B[1]-A[1],Z=B[2]-A[2],x=C[0]-A[0],y=C[1]-A[1],z=C[2]-A[2],nx=Y*z-Z*y,ny=Z*x-X*z,nz=X*y-Y*x,r=sqrt(nx*nx+ny*ny+nz*nz)||1;
-  const t=paint(c);for(let j=0;j<a.length;j++){
-   let p=a[j];this.level12.push(p[1]);this.p.push(p[0],p[1]+(this.offset||ground)(p[0],p[2]),p[2]);this.c.push(t.r,t.g,t.b);this.n.push(nx/r,ny/r,nz/r);
-   this.uv.push(tex<0?-1:512*tex+(j===1||j===2?u:0),j>1?v:0)
+ constructor(stream=false,compactTile=false){
+  this.compactTile=compactTile;
+  this.boards14=[];this.work15=null;
+  this.level12=this.p=this.c=this.n=this.uv=this.idx=null;
+  // A static bridge can take over an existing generator before its first face.
+  if(stream)this.begin17()
+ }
+ begin17(){
+  const work=this.work15=scratch15.pop()||[new Stream15(1),new Stream15(3),new Stream15(3),
+    new Stream15(3),new Stream15(2),new Stream15(1.5,Uint32Array)];
+  for(const item of work)item.length=0;
+  [this.level12,this.p,this.c,this.n,this.uv,this.idx]=work
+ }
+ release17(){
+  if(!this.work15)return;
+  // Completed meshes own exact-length copies. Incomplete or oversized jobs
+  // can also be dropped safely. Never hand the same work set out twice.
+  if(scratch15.length<2&&this.level12.buf.length<=262144)scratch15.push(this.work15);
+  this.work15=this.level12=this.p=this.c=this.n=this.uv=this.idx=null
+ }
+ face(a,c,tex=-1,u=1,v=1,preSampled=false,projected=false){
+  if(!this.work15)this.begin17();
+  const k=this.level12.length,end=k+a.length;
+  if(end>this.level12.buf.length){
+   const capacity=max(this.level12.buf.length*2,2*Math.ceil(end/2));
+   for(const item of this.work15)item.grow(capacity)
   }
-  this.idx.push(k,k+1,k+2);if(a.length===4)this.idx.push(k,k+2,k+3)
+  const A=a[0],B=a[1],C=a[2],X=B[0]-A[0],Y=B[1]-A[1],Z=B[2]-A[2],x=C[0]-A[0],y=C[1]-A[1],z=C[2]-A[2],
+    nx=Y*z-Z*y,ny=Z*x-X*z,nz=X*y-Y*x,r=sqrt(nx*nx+ny*ny+nz*nz)||1;
+  const t=paint(c),base=this.offset||ground,level=this.level12.buf,pos=this.p.buf,
+    rgb=this.c.buf,normal=this.n.buf,uv=this.uv.buf,ix=this.idx.buf;
+  this.level12.length=end;this.p.length=this.n.length=this.c.length=end*3;this.uv.length=end*2;
+  for(let j=0,b=k*3,l=k*2;j<a.length;j++,b+=3,l+=2){
+   const p=a[j];
+   level[k+j]=p[1];pos[b]=p[0];pos[b+1]=p[1]+(preSampled?p[3]:base(p[0],p[2]));pos[b+2]=p[2];
+   rgb[b]=t.r;rgb[b+1]=t.g;rgb[b+2]=t.b;
+   normal[b]=nx/r;normal[b+1]=ny/r;normal[b+2]=nz/r;
+   uv[l]=tex<0?-1:512*tex+(projected?max(0,p[4]):j===1||j===2?u:0);uv[l+1]=projected?p[5]:j>1?v:0
+  }
+  // From the same Kawasaki geometry() index writer. Preserve triangle winding.
+  let j=this.idx.length;
+  if(a.length===4){
+   ix[j++]=k;ix[j++]=k+1;ix[j++]=k+2;ix[j++]=k;ix[j++]=k+2;ix[j++]=k+3;
+  }else{
+   ix[j++]=k;ix[j++]=k+1;ix[j++]=k+2
+  }
+  this.idx.length=j
  }
  box(x,y,z,w,h,d,a,c,tex=-1){
   if(!this.offset&&w>12&&d<.55&&y<1.8){
    let n=Math.ceil(w/10);for(let k=0;k<n;k++){let s=w*((k+.5)/n-.5);this.box(x+s*cos(a),y,z+s*sin(a),w/n,h,d,a,c,tex)}return
   }
   let i=cos(a)*w*.5,j=sin(a)*w*.5,l=-sin(a)*d*.5,m=cos(a)*d*.5;
-  let p=[[x-i-l,y-h/2,z-j-m],[x+i-l,y-h/2,z+j-m],[x+i+l,y-h/2,z+j+m],[x-i+l,y-h/2,z-j+m]],q=p.map(([x,b,z])=>[x,b+h,z]);
-  for(let k=0;k<4;k++){let r=(k+1)%4;this.face([p[r],p[k],q[k],q[r]],c,tex,max(1,round((k%2?d:w)/3.3)),max(1,round(h/3.45)))}
-  this.face(q.reverse(),c,tex>=10||tex===0?tex:-1,w/.38,d/.38);if(y>h*.5+.15)this.face(p,c)
+  {
+   // The six faces of a box share four verticals. Sample DEM/structure
+   // height once per vertical and reuse the same corner arrays each time.
+   const corners=this.corners15??=Array.from({length:8},()=>[0,0,0,0]);
+   const quad=this.quad15??=new Array(4),base=this.offset||ground;
+   for(let k=0;k<4;k++){
+    const a=corners[k],b=corners[k+4],side=k===1||k===2;
+    const X=(side?x+i:x-i)+(k<2?-l:l),Z=(side?z+j:z-j)+(k<2?-m:m);
+    a[0]=b[0]=X;a[2]=b[2]=Z;a[1]=y-h/2;b[1]=a[1]+h;
+    a[3]=b[3]=base(X,Z)
+   }
+   const vh=max(1,round(h/3.45));
+   for(let k=0;k<4;k++){
+    let r=(k+1)%4;
+    quad[0]=corners[r];quad[1]=corners[k];quad[2]=corners[4+k];quad[3]=corners[4+r];
+    this.face(quad,c,tex,max(1,round((k%2?d:w)/3.3)),vh,true)
+   }
+   for(let k=0;k<4;k++)quad[k]=corners[7-k];
+   this.face(quad,c,tex>=10||tex===0?tex:-1,w/.38,d/.38,true);
+   if(y>h*.5+.15){
+    for(let k=0;k<4;k++)quad[k]=corners[k];
+    this.face(quad,c,-1,1,1,true)
+   }
+  }
  }
  poly(q,y,c,tex=-1){
   if(q.length<3)return;
@@ -104,33 +252,92 @@ class Batch{
    for(let k=0;k<n;k++){let o=(2*k+1)/n-1;this.line(x+i*o,z+j*o,X+i*o,Z+j*o,w/n,y,c,tex)}
    return
   }
-  this.face([[x+i,y,z+j],[X+i,y,Z+j],[X-i,y,Z-j],[x-i,y,z-j]],c,tex,min(500,d/6),w/6)
+  const q=this.strip17??=Array.from({length:4},()=>[0,0,0]);
+  q[0][0]=x+i;q[1][0]=X+i;q[2][0]=X-i;q[3][0]=x-i;
+  q[0][1]=q[1][1]=q[2][1]=q[3][1]=y;
+  q[0][2]=z+j;q[1][2]=Z+j;q[2][2]=Z-j;q[3][2]=z-j;
+  this.face(q,c,tex,min(500,d/6),tex>=17?1:w/6)
  }
- disc(x,z,y,r,c,N=14){for(let i=0;i<N;i++){let a=i*tau/N,b=(i+1)*tau/N;this.face([[x,y,z],[x+cos(b)*r,y,z+sin(b)*r],[x+cos(a)*r,y,z+sin(a)*r]],c)}}
- pole(x,z,y,h,r,c,N=7){for(let i=0;i<N;i++){let a=i*tau/N,b=(i+1)*tau/N,X=x+r*cos(a),Z=z+r*sin(a),U=x+r*cos(b),V=z+r*sin(b);this.face([[X,y,Z],[U,y,V],[U,y+h,V],[X,y+h,Z]],c)}}
+ disc(x,z,y,r,c,N=14){
+  const q=this.fan17??=Array.from({length:3},()=>[0,0,0,0]),base=this.offset||ground;
+  const center=q[0],next=q[1],last=q[2];
+  center[0]=x;center[2]=z;center[3]=base(x,z);
+  center[1]=last[1]=next[1]=y;last[0]=x+cos(0)*r;last[2]=z+sin(0)*r;last[3]=base(last[0],last[2]);
+  for(let i=0;i<N;i++){
+   const b=(i+1)*tau/N;
+   next[0]=x+cos(b)*r;next[2]=z+sin(b)*r;next[3]=base(next[0],next[2]);
+   this.face(q,c,-1,1,1,true);
+   last[0]=next[0];last[2]=next[2];last[3]=next[3]
+  }
+ }
+ pole(x,z,y,h,r,c,N=7){
+  const q=this.post17??=Array.from({length:4},()=>[0,0,0,0]),base=this.offset||ground;
+  const A=q[0],B=q[1],C=q[2],D=q[3];
+  A[1]=B[1]=y;C[1]=D[1]=y+h;
+  A[0]=D[0]=x+r*cos(0);A[2]=D[2]=z+r*sin(0);A[3]=D[3]=base(A[0],A[2]);
+  for(let i=0;i<N;i++){
+   const b=(i+1)*tau/N;
+   B[0]=C[0]=x+r*cos(b);B[2]=C[2]=z+r*sin(b);B[3]=C[3]=base(B[0],B[2]);
+   this.face(q,c,-1,1,1,true);
+   A[0]=D[0]=B[0];A[2]=D[2]=B[2];A[3]=D[3]=B[3]
+  }
+ }
  sign(x,y,z,w,h,a,t,bg,fg){
-  let i=label(t,bg,fg,w/h),u=(i%10)*408/4096,v=1-floor(i/10)*85/4096,X=cos(a)*w/2,Z=sin(a)*w/2;
+  const i=label(t,bg,fg,w/h),page=i>>6,u=(i%4)/4,v=1-(i>>2&15)/16,X=cos(a)*w/2,Z=sin(a)*w/2;
+  // The signal face emits light even under its visor. Only the front is lit.
+  const lamp=t==='@lens13'||t==='@stop13'||t==='@walk13';
+  const panel=this.boards14[2*page+Number(lamp)]??={p:[],uv:[],page,lamp};
   for(let j of [0,1,2,0,2,3]){
    let right=j===1||j===2,top=j>1;
-   let px=x+(right?X:-X),pz=z+(right?Z:-Z);this.sp.push(px,(this.offset||ground)(px,pz)+y+(top?.5:-.5)*h,z+(right?Z:-Z));
-   this.suv.push(u+(right?.994:.006)*408/4096,v-(top?.023:.977)*85/4096)
+   let px=x+(right?X:-X),pz=z+(right?Z:-Z);panel.p.push(px,(this.offset||ground)(px,pz)+y+(top?.5:-.5)*h,z+(right?Z:-Z));
+   const col=w/h<.75?top:right,row=w/h<.75?right:!top;
+   panel.uv.push(u+(col?.994:.006)/4,v-(row?.977:.023)/16)
   }
  }
  car(x,z,a,body=pick([0xf8f9f4,0xe3e8eb,0x404853,0xecece5,0xbdc5c9,0x668699,0x972f31,0x2f445d,0xf8f7f2])){
-  parked12(this,x,z,a,body)
+  registerCar13(this,x,z,a,body)
  }
   finish(cast=true){
   let group=new T.Group();
   const mesh=(p,n,c,uv,idx,m)=>{
    if(!p.length)return;
-   const g=new T.BufferGeometry(),put=(k,v,s=3)=>g.setAttribute(k,new T.Float32BufferAttribute(v,s));
-   put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);if(n){put('normal',n);put('color',c);g.setIndex(idx)}
-   let a=new T.Mesh(g,m);a.castShadow=cast&&!!n;a.receiveShadow=!!n;group.add(a)
+   const g=new T.BufferGeometry(),put=(k,v,s=3)=>g.setAttribute(k,v instanceof Stream15?new T.BufferAttribute(v.take(),s):new T.Float32BufferAttribute(v,s));
+   put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);
+   if(n){
+    put('normal',n);
+    // Kawasaki engine/rail03.js normalized colour stream, widened to
+    // 16 bits for linear material colours. Leave HDR and custom batches alone.
+    if(this.compactTile&&c instanceof Stream15){
+     const data=c.buf,packed=new Uint16Array(c.length);
+     let i=0;
+     for(;i<c.length;i++){
+      const value=data[i];
+      if(!(value>=0&&value<=1))break;
+      packed[i]=value*65535+.5;
+     }
+     if(i===c.length)g.setAttribute('color',new T.BufferAttribute(packed,3,true));
+     else put('color',c);
+    }else put('color',c);
+    g.setIndex(idx instanceof Stream15?new T.BufferAttribute(this.p.length<196608?new Uint16Array(idx.buf.subarray(0,idx.length)):idx.take(),1):idx)
+   }
+   if(!n&&m.isMeshStandardMaterial)g.computeVertexNormals();
+   let a=new T.Mesh(g,m);a.castShadow=cast&&!!n;a.receiveShadow=!!n||m.isMeshStandardMaterial;group.add(a)
   }
-  mesh(this.p,this.n,this.c,this.uv,this.idx,mat);mesh(this.sp,null,null,this.suv,null,signmat);
+  if(this.work15){
+   mesh(this.p,this.n,this.c,this.uv,this.idx,mat);
+   if(this.p.length){
+    const g=group.children[0].geometry;
+    bounds17(g,g.attributes.position.array)
+   }
+   this.release17()
+  }
+  this.boards14.forEach(({p,uv,page,lamp})=>mesh(p,null,null,uv,null,signPages14[page][lamp?'luminous':'material']));
+  if(this.grove16)nature16.attach(group,this.grove16,cast);
   if(this.leaves){
    let {p,c,n,uv,idx}=this.leaves;mesh(p,n,c,uv,idx,leafMat12||(leafMat12=leafSprays12()))
   }
+  if(this.cars13){group.userData.cars13=this.cars13;parkingDirty13=true}
+  if(this.signals13)junction13.attach(group,this.signals13);
   if(this.pad12)contactMesh12(group,this.pad12);
   return group
  }

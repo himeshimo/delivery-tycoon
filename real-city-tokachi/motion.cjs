@@ -11,7 +11,7 @@ const url=require('url').pathToFileURL(path.resolve(process.env.OUT||'test.html'
   await p.waitForFunction(()=>window.ready,null,{timeout:35000});report.boot=Date.now()-t;
   await p.keyboard.press('c');
   assert(await p.evaluate(()=>S.cab&&!S.air));
-  for(let i=25;i<39;i++){
+  for(let i=25;i<67;i++){
    await p.keyboard.press('n');
    assert(await p.evaluate(i=>S.area===i&&S.cab&&!S.air,i))
   }
@@ -36,7 +36,7 @@ const url=require('url').pathToFileURL(path.resolve(process.env.OUT||'test.html'
      const gl=renderer.getContext(),px=new Uint8Array(4);
      gl.readPixels(680,382,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
      let jumpMS=performance.now()-t;
-     let f=[],samples=[],move=0,peak=0,prev=0,cur=0,start=0,n=0,tiles=0,clicks=0,prevTile=key(S.x,S.z),updates=lastPos,live=renderer.info.render.frame;
+     let f=[],samples=[],move=0,peak=0,prev=0,cur=0,start=0,n=0,tiles=0,clicks=0,prevTile=key(S.x,S.z),updates=(typeof engine17==='undefined'?lastPos:engine17.city.last),live=renderer.info.render.frame;
      let memory=[renderer.info.memory.geometries];
      const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
      for(let j=0;j<5;j++)await tick();
@@ -51,7 +51,7 @@ const url=require('url').pathToFileURL(path.resolve(process.env.OUT||'test.html'
       if(ms>16.7)samples.push([+ms.toFixed(2),+S.x.toFixed(1),+S.z.toFixed(1),queue.length]);
       f.push(ms);move+=dst(before,[S.x,S.z]);before=[S.x,S.z];
       if(key(S.x,S.z)!==prevTile){tiles++;prevTile=key(S.x,S.z)}
-      if(updates!==lastPos){clicks++;updates=lastPos}
+      if(updates!==(typeof engine17==='undefined'?lastPos:engine17.city.last)){clicks++;updates=(typeof engine17==='undefined'?lastPos:engine17.city.last)}
       peak=max(peak,renderer.info.memory.geometries);
       n++;
      }while(cur-start<4250);

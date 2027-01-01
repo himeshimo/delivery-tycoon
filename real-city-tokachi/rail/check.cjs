@@ -1,5 +1,5 @@
 const fs=require('fs'),src=n=>fs.readFileSync('src/'+n+'.js','utf8'), INFRA=require('../src/infra.json'), D=require('./audit.json'), OSM=require('../src/osm.json'),DEM=require('../src/dem.json'),GSI=require('../src/gsi.json');
-const js=src('geometry').split('const paintcache')[0].replace('T=THREE','T={}')+'\n'+src('terrain').split('const landscapes')[0]+'\n'+src('world')+'\n'+src('rail011')+'\n'+src('geometry').slice(src('geometry').indexOf('function local(g,'))+'\n'+`
+const js=src('geometry').split('const paintcache')[0].replace('T=THREE','T={}')+'\n'+src('terrain').split('const landscapes')[0]+'\n'+src('obihiro')+'\n'+src('world')+'\n'+src('rail011')+'\n'+src('geometry').slice(src('geometry').indexOf('function local(g,'))+'\n'+`
 const BANKS=[],metal=1,ivory=3; function registerTrack(){}function skip(){return false}function extraSkip(){return true}
 indexWorld()
 const roadsById=new Map(OSM.roads.map(r=>[r[0],r]));

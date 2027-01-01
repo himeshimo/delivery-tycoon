@@ -5,9 +5,27 @@ const structure011=(()=>{
   const satsRoad=new Set([177735249,463809942]),satsPath=new Set([557687879,557687880]);
   const bin=(x,z)=>Math.floor(x/64)*10000+Math.floor(z/64);
   function add(map,key,row){if(!map.has(key)) map.set(key,[]);map.get(key).push(row)}
-  for(const [id,x,z,X,Z,k,w,s] of INFRA.rows){
+  for(const [index,[id,x,z,X,Z,k,w,original]] of INFRA.rows.entries()){
+    if(typeof Cuts18!=='undefined'&&Cuts18.falseDeck(id,x,z,X,Z))continue;
+    const s=relief17r.profile(index,original);
+    register(id,x,z,X,Z,k,w,s)
+  }
+  // INFRA only stores spans that were raised before the new junction tables.
+  // Extend the same piecewise surface to every intervening approach segment.
+  // No changes to OSM positions or the old table / pier indices.
+  if(typeof Joints18!=='undefined')for(const [id,k,w,,,,,f] of OSM.roads){
+    if(k<2||!ways.has(id))continue;
+    const pts=unpack(f);
+    for(let i=1;i<pts.length;i++){
+      const [x,z]=pts[i-1],[X,Z]=pts[i];
+      if(!Joints18.hub(x,z,52)&&!Joints18.hub(X,Z,52))continue;
+      if(ways.get(id).some(t=>dist(t,x,z)<.0002&&dist(t,X,Z)<.0002))continue;
+      register(id,x,z,X,Z,k,w,[0,0,0,0,Math.round(100*Math.hypot(X-x,Z-z)),0,0,0])
+    }
+  }
+  function register(id,x,z,X,Z,k,w,s){
     const len=Math.hypot(X-x,Z-z);
-    if(!len)continue;
+    if(!len)return;
     const dx=(X-x)/len,dz=(Z-z)/len;
     const r={id,x,z,dx,dz,len,k,w,s};
     add(ways,id,r);
@@ -31,6 +49,16 @@ const structure011=(()=>{
     return u*4
   }
   function surface(r,x,z){
+    // Keep the longitudinal profile independent of ground across the road.
+    // Surface clips in Cuts18 are handled before this ordinary span path.
+    if(r.k>=2&&typeof Joints18!=='undefined'&&Joints18.hub(x,z,120)){
+      const s=clamp(projection(r,x,z),0,r.len);
+      x=r.x+s*r.dx;z=r.z+s*r.dz
+    }
+    const y=designHeight(r,x,z);
+    return typeof Joints18==='undefined'?y:Joints18.fit(x,z,y,r.k,r.id)
+  }
+  function designHeight(r,x,z){
     let t=clamp(projection(r,x,z),0,r.len),i=where(r,t),s=r.s;
     let f=clamp((100*t-s[i])/(s[i+4]-s[i]||1),0,1);
     const dy=mix(s[i+1],s[i+5],f)*.01;
@@ -40,13 +68,17 @@ const structure011=(()=>{
   }
   function roadH(x,z,id){
     let best=Infinity,res=null;
-    const target=bin(x,z),tour=id==null&&typeof S!=='undefined'&&S.drive;
+    const target=bin(x,z),tour=id==null&&typeof S!=='undefined'&&S.drive&&!(typeof Routes18!=='undefined'&&Routes18.active);
     for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){
       let rows=nearby.get(target+di*10000+dj);if(!rows)continue;
       for(let r of rows){
         if(id!==undefined&&id!==null&&r.id!==id||tour&&!tourIDs.has(r.id))continue;
         let d=dist(r,x,z);if(d<(r.w*.5+.85)**2&&d<best){best=d;res=r}
       }
+    }
+    if(id==null&&!tour&&typeof Joints18!=='undefined'){
+      const plane=Joints18.plaza(x,z,2);
+      if(plane!==undefined)return plane
     }
     if(!res)return ground(x,z);
     if(!tour&&id==null&&best>.05&&typeof cells!=='undefined'){
@@ -95,8 +127,8 @@ const structure011=(()=>{
       // Direct span treatment prevents generic light poles or trees on a viaduct.
       let raised=false,lo=where(R,start+.0001),hi=where(R,end-.0001);
       for(let i=lo;i<=hi;i+=4)if(s[i+1]||s[i+5]||s[i+3])raised=true;
-      if(!raised)return false;
-      const asphalt=k>=3?0x666d75:ped?0xbbbcb6:k===1?0x86898e:0x777b80;
+      if(!raised&&(typeof Joints18==='undefined'||k<2||!(Joints18.hub(x,z,52)||Joints18.hub(X,Z,52))))return false;
+      const asphalt=k>=3?0x676e76:ped?0xbbbcb6:k===1?0x86898e:0x777b80;
       const step=lod>1?12:5;
       const deckSpan=(u,v,t)=>{
         if(v-u<.002)return;
@@ -126,6 +158,8 @@ const structure011=(()=>{
             // Retaining faces bed into the natural terrain on the approaches.
             let tall=height+1.38;
             L.box(c,-.025-tall*.5,0,len+.05,tall,w+.45,0xb6b5a9);
+            if(r[6]==='E60;236'&&height>.32)
+              relief17r.shoulder(g,L,j,m,half,false,lod);
           }
         }
         if(viaduct&&lod<2) for(let j=u+.38;j<v;j+=lod?5:2.35){
@@ -138,10 +172,22 @@ const structure011=(()=>{
         deckSpan(max(0,s[i]*.01-start),min(d,s[j+4]*.01-start),t);
         i=j+4;
       }
-      L.line(-.1,0,d+.1,0,w,ped?.073:.082,asphalt,lod||ped?-1:0);
+      if(!ped&&k>=3){
+        const count=max(1,Math.ceil(d/(lod>1?6:2.3)));
+        for(let i=0;i<count;i++)g.line(...L.point(d*i/count,0),...L.point(d*(i+1)/count,0),w,.082,asphalt,16+clamp(n||1,1,6))
+      }else L.line(0,0,d,0,w,ped?.073:.082,asphalt,lod||ped?-1:0);
       if(lod<2&&!ped){
-        if(k>=3||s[lo+3]) for(let side of [-1,1])L.line(0,side*(half-.23),d,side*(half-.23),.14,.105,ivory);
+        if((k>=3||s[lo+3])&&!(typeof Joints18!=="undefined"&&Joints18.hub((x+X)*.5,(z+Z)*.5))) for(let side of [-1,1])L.line(0,side*(half-.23),d,side*(half-.23),.14,.105,ivory);
         if(k>=3)for(let j=1;j<n;j++){
+          if(typeof Joints18!=='undefined'&&Joints18.hub((x+X)/2,(z+Z)/2)){
+            const o=w*(j/n-.5),solid=!one&&abs(o)<.01;
+            for(let p=0;p<d;p+=1){
+              const [px,pz]=L.point(p+.5,o);
+              if(Joints18.plaza(px,pz,1.6)!==undefined||!solid&&(p+start)%10>5)continue;
+              L.line(p,o,min(p+1,d),o,.15,.11,ivory)
+            }
+            continue
+          }
           const o=w*(j/n-.5);
           if(!one&&abs(o)<.01)L.line(0,o,d,o,.16,.11,z>5650?0xf0b448:ivory);
           else for(let p=-((start%10)+10)%10;p<d;p+=10)if(p+5>0)L.line(max(0,p),o,min(d,p+5),o,.15,.11,ivory)
@@ -298,7 +344,10 @@ const structure011=(()=>{
     const mainBridge=id===545661686,yard=yards.has(id);
     const head=(u,v)=>railH(u,v,id);
     const control=(u,v)=>head(u,v)-ground(u,v);
-    const centre=(x+X)/2,elev=e||control(centre,(z+Z)/2)>1.3;
+    // West of Hakurindai the untagged lead-in is on fill until the elevated
+    // way starts. Keep the original track profile, apparatus and bridge spans.
+    const fill=id===174716899&&(x+X)/2>=-3930;
+    const centre=(x+X)/2,elev=!fill&&(e||control(centre,(z+Z)/2)>1.3);
     const beam=mainBridge?0x477077:0xb0b3ac;
     const throughStation=(u,v)=>(u>20&&u<305&&v>65&&v<360)||(u>-2970&&u< -2822);
     g.offset=head;
@@ -330,19 +379,14 @@ const structure011=(()=>{
               }
             }
           }
-        }else if(h>.5) L.box(m,-.34-h*.5,0,len+.05,h+.23,3.52,0x938f7e);
-        L.box(m,-.362,0,len+.063,.32,3.23,mainBridge?0x5c676d:yard?0x716a60:0x746d64);
-        for(const s of [-1,1]){
-          if(!lod)L.box(m,-.074,s*.5335,len+.092,.139,.083,0x774f38);
-          L.box(m,-.019,s*.5335,len+.092,.045,.093,0xc2c3bd);
+        }else if(h>.5){
+          L.box(m,-.34-h*.5,0,len+.05,h+.23,3.52,0x938f7e);
+          if(fill)relief17r.shoulder(g,L,j,n,1.80,true,lod)
         }
+        // The rail bed, sleepers, rail heads, switch blades and check rails are
+        // emitted once by railwater17.Rails on this same elevation profile.
       }
       if(lod<2){
-        const space=lod||yard?.84:.68;
-        for(let j=.22;j<d;j+=space){
-          L.box(j,-.163,0,.205,.13,2.31,yard||mainBridge?0x433934:0xaaa79f);
-          if(!lod&&!yard)for(let s of [-1,1])L.box(j,-.099,.5335*s,.245,.035,.297,0x4a4746)
-        }
         if(elev&&!shared){
           const spacing=mainBridge?26.665:18.5;
           for(let j=0;j<d;j+=spacing){
@@ -355,9 +399,10 @@ const structure011=(()=>{
             const [u,v]=L.point(p,0),h=control(u,v);
             if(h<1.34||throughStation(u,v)||overRoad(u,v,2.05))continue;
             const cap=mainBridge?1.87:1.46;
-            L.box(p,-(h+cap+1.12)*.5,0,mainBridge?2.18:1.34,h+1.27-cap,mainBridge?3.2:2.55,0xb1b0a7);
+            const foot=h+(railwater17.at(u,v)?railwater17.depth:0);
+            L.box(p,-(foot+cap+1.12)*.5,0,mainBridge?2.18:1.34,foot+1.27-cap,mainBridge?3.2:2.55,0xb1b0a7);
             L.box(p,-cap-.18,0,mainBridge?2.78:2.48,.63,4.42,0xc9c8bc);
-            L.box(p,-h+.06,0,mainBridge?3.45:2.27,.68,3.49,0x929484);
+            L.box(p,-foot+.06,0,mainBridge?3.45:2.27,.68,3.49,0x929484);
             if(mainBridge)for(let s of [-1,1])L.box(p,-1.76,s*1.34,.74,.39,.7,0x3b5155)
           }
         }
@@ -390,13 +435,30 @@ const structure011=(()=>{
 })();
 function rail011(g,a,b,e,id,lod){return structure011.rail(g,a,b,e,id,lod)}
 function bridge011(g,a,b,r,lod){
+  if(typeof pave17!=='undefined'&&pave17.replaced(r,a,b))return true;
+  if(typeof Cuts18!=='undefined'&&Cuts18.replace(a,b,r))return true;
+  if(typeof Seiryu18!=='undefined'&&Seiryu18.ids.has(r[0]))return true;
+  // The two full-span models share a single cross-section between carriageways.
+  if(typeof bridges15!=='undefined'&&bridges15.ids.has(r[0]))return true;
   if(r[0]===1371948639||r[0]===1371948640){
     if(r[0]===1371948640&&abs(a[0]-77)<.001&&abs(a[1]-117.3)<.001)nishi3Street12(g,lod);
     return true;
   }
   return structure011.elevatedRoad(g,a,b,r,lod)
 }
-function roadElevation(x,z,id){return structure011.roadH(x,z,id)}
+function roadElevation(x,z,id){
+  if(typeof Cuts18!=='undefined'){const y=Cuts18.elevation(x,z,id);if(y!==undefined)return y}
+  if(typeof Routes18!=='undefined'){const h=Routes18.height(x,z,id);if(h!==undefined)return h}
+  if(typeof Seiryu18!=='undefined'){const h=Seiryu18.elevation(x,z,id);if(h!==undefined)return h}
+  if(z< -290&&typeof bridges15!=='undefined'){
+    const h=bridges15.elevation(x,z,id);
+    if(h!==undefined)return h
+  }
+  if(typeof Pavement18R!=='undefined'){
+    const y=Pavement18R.height(x,z,id);if(y!==undefined)return y
+  }
+  return structure011.roadH(x,z,id)
+}
 function railElevation(x,z,id){return structure011.railH(x,z,id)}
 
 // 0.1.2. One continuous deck under the actual adjacent track centrelines.
@@ -742,15 +804,7 @@ function nishi3Street12(g,lod){
    const C=local(g,72.4,125.5,-.097);
    for(let i=-10.35;i<10.6;i+=.91)C.line(i,-1.68,i,1.68,.46,.134,ivory);
    C.line(-10.3,3.15,-.48,3.15,.37,.141,ivory);
-   for(let s of [-1,1]){
-    C.box(s*11.91,3.04,0,.21,6.02,.21,0x69777b);
-    C.box(s*10.01,5.89,0,3.99,.144,.14,metal);
-    C.box(s*8.24,5.12,0,.69,1.72,.37,0x33383d);
-    for(let j=0;j<3;j++){
-     C.box(s*8.24,5.63-j*.51,-.197*s,.338,.333,.09,j===2?0x5abca3:0x1a262c);
-     C.box(s*8.24,5.85-j*.51,-.28*s,.433,.083,.28,0x525a5e)
-    }
-   }
+   junction13.place(g,...C.point(-11.91,0),pi-.097,false,66.1,118.1);
    for(const [x,z,s] of [[59.53,194,-1],[52.63,214,-1],[75,214,1],[85.9,198,1]]){
     if(overRoad(x,z,1.22))continue;
     const F=local(g,x,z,-.13);

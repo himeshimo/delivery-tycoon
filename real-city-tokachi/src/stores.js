@@ -3,6 +3,8 @@
 const customHosts=new Set(),storeLog=[],retail=[];
 function extraSkip(x,z,i){return customHosts.has(i)||hypot(x+29.2,z-3180.8)<1||hypot(x-3456,z-216)<3}
 function brandArt(p,name,ratio,bg,fg){
+ if(Shops19.art(p,name,ratio,bg,fg))return;
+ if(artwork14(p,name,ratio,bg,fg))return;
  if(shopArtwork12(p,name,bg,fg))return;
  if(name!=='BURGER KING'&&name!=='COFFEE CLUB'&&name!=='STARBUCKS COFFEE'&&name!=='BK'&&name!=='COFFEE')return;
  let king=name==='BK'||name==='BURGER KING',square=ratio<=3;
@@ -44,7 +46,7 @@ function palette(m){
 }
 function shopData(){
  for(let [j,m] of SHOPS.entries()){
-  let [id,x,z,w,d,a]=HOSTS[j],tag=legend(m),ma=malls.find(t=>t[6]&&hypot(t[0]-m.x,t[1]-m.z)<2.2);
+  let [id,x,z,w,d,a]=HOSTS[j],tag=legend(m),ma=mallMatch15(m);
   let station=m.name==='エスタ帯広',existing=station||m.kind==='ホテル'||m.name.startsWith('北洋銀行');
   let compact=m.area.includes('帯広駅')||m.area.includes('北栄町');
   if(m.host){storeLog.push([j,'館内・同一棟','館内店舗案内','施設に準拠',m.x,m.z]);continue}
@@ -66,6 +68,7 @@ function shopData(){
 }
 shopData();
 function initShops(){
+ Shops19.init();
  for(let t of retail)staticAreas.push({x:t.x,z:t.z,r:950,fn:g=>store(g,t)});
  staticAreas.push({x:168,z:230,r:950,fn:g=>tenantBoard(g,128.48,174.46,.553889+pi,'エスタ帯広',4.72)});
 }
@@ -74,6 +77,7 @@ function tenantBoard(g,x,z,a,host,width){
  let F=local(g,x,z,a),cols=tenants.length>8?4:1,rows=Math.ceil(tenants.length/cols),dw=width/cols,dh=min(1.25,dw*.235),h=dh*rows;
  F.box(0,.7+h/2,0,width+.35,h+.36,.31,coal);
  F.box(0,.38,0,width*.8,.76,.28,metal);
+ lightRail14(F,0,h+.89,.16,width);
  for(let [j,t] of tenants.entries()){
   let [bg,fg]=palette(t),u=dw*(j%cols+.5)-width/2,y=.7+h-(floor(j/cols)+.5)*dh;
   F.sign(u,y,.17,dw-.06,dh-.045,t.name.split(' フレスポ')[0],bg,fg)
@@ -92,8 +96,14 @@ function store(g,t){
    let s=cos(angle-a)*10+min(8,l*.5)-hypot(X-t.x,Z-t.z)*.11;
    if(s>score){score=s;F=local(g,X,Z,angle);w=min(l,12.5)}
   }
-  let W=min(w*.88,9.65);F.box(0,1.66,.11,W,2.99,.35,ivory,8);
+  // 西側で最も通りに近い六花亭の壁。長い奥の壁を選ぶと隣の棟に隠れる。
+  if(t.j===113){F=local(g,183.15,-245.65,atan2(9.1,.9));w=9.14}
+  let W=min(w*.88,9.65);
+  if(Shops19.inset(g,F,t,W))return;
+  F.box(0,1.66,.11,W,2.99,.35,ivory,8);
+  entrance14(g,F,W,.31,tag,dine,cvs,bg);
   F.box(0,3.49,.32,W+.16,.94,.86,bg);
+  lightRail14(F,0,3.975,.75,W);
   F.sign(0,3.48,.79,W,.91,tag,bg,fg);
   if(w>6){F.box(-W*.41,4.96,.7,.61,2.98,.34,ivory);F.sign(-W*.41,4.96,.89,.6,2.89,[...tag].slice(0,5).join('\n'),ivory,bg)}
   return
@@ -110,18 +120,23 @@ function store(g,t){
   }
   F.sign(0,4.71,.13,min(w,10),.52,tag,bg,fg);g.offset=null;return
  }
- U.box(0,y/2-1.62,0,w,y+3.24,d,c);U.box(0,y+.05,0,w+.32,.25,d+.32,0x777e7e);
+ U.box(0,y/2-1.62,0,w,y+3.24,d,c,dine?13:10);U.box(0,y+.05,0,w+.32,.25,d+.32,0x777e7e);
  U.box(0,y+.36,-d*.27,2.69,.61,1.51,metal);
+ retailSides14(g,U,w,d,y,a,dine&&!t.drive,cvs,bg,tag);
 
  F.box(0,1.82,.14,w*.95,3.38,.29,0xd6e3e5,8);
  for(let i=-w*.46;i<w*.49;i+=2.45)F.box(i,1.8,.32,.08,3.45,.12,coal);
- F.box(0,1.61,.35,3.57,3.16,.45,coal);F.box(0,1.55,.59,3.36,2.99,.13,ivory,6);
- F.box(0,3.56,.52,w+.1,.35,1.22,bg);
+ if(!Shops19.bay(g,F,t,w*.95))entrance14(g,F,w*.95,.309,tag,dine,cvs,bg);
+ F.box(0,cvs?3.266:3.56,.52,w+.1,cvs?.106:.35,1.22,cvs?coal:bg);
  {
   let sy=y-.75,bh=cvs?1.22:min(2.88,y-3.91),W=min(w*.93,max(7,tag.length*1.49));
-  if(cvs)for(let i of [0,1,2])U.box(0,3.56+.36*i,0,w+.55,.32,d+.55,[bg,ivory,tag.startsWith('セブン')?0xec7834:bg][i]);
+  if(/ラーメン/.test(tag)){W=w*.966;bh=1.7;sy=4.66}
+  if(cvs){
+   convenience14(U,w,d,tag,bg);W=min(w*.48,5.89);sy=3.89;bh=.91
+  }else lightRail14(F,0,sy+bh*.5+.09,.79,W);
   F.box(0,sy,.54,W+.32,bh+.19,.52,bg);F.sign(0,sy,.82,W,bh,tag,bg,fg);
-  if(dine)for(let j of [-1,1]){F.box(j*w*.39,1.72,.51,1.07,3.46,.69,0x554036);F.box(j*w*.39,2.05,.91,.4,.96,.19,0xf9c976)}
+  if(/ラーメン|らーめん|焼肉|鳥せい|つぼ八|丸亀/.test(tag))diner14(F,w,tag,bg);
+  if(dine&&!t.drive)for(let j of [-1,1]){F.box(j*w*.39,1.72,.51,1.07,3.46,.69,0x554036);F.box(j*w*.39,2.05,.91,.4,.96,.19,0xf9c976)}
   if(w>32)for(let j=-w/2+2;j<w/2;j+=6.8)F.box(j,1.87,1.04,.26,3.7,.32,metal)
  }
  g.offset=null;
@@ -131,14 +146,87 @@ function store(g,t){
   L.box(0,3.16,1.16,4.3,.29,2.52,bg);
   L.sign(0,2.95,2.44,3.99,.5,'DRIVE THRU',bg,fg)
  }
+ Shops19.yard(g,U,F,t);
  let site=F.point(w*.42,4);
  if(!overRoad(...site,.8))board(g,...site,a,3.9,5.9,tag,bg,fg);
  let kids=SHOPS.filter(s=>s.host===t.name);
  if(kids.length)tenantBoard(g,...F.point(-w*.25,1.49),a,t.name,6.3)
 }
 
+// Small shared atlas inserts behind the physical mullions. Keep every insert
+// clipped to its cell even for projected shelf edges and reflections.
+function interior13(p,style){
+ p.save();p.beginPath();p.rect(0,0,512,128);p.clip();
+ const rect=(x,y,w,h,color)=>{p.fillStyle=color;p.fillRect(x,y,w,h)};
+ const poly=(pts,c)=>{p.fillStyle=c;p.beginPath();for(let [x,y] of pts)p.lineTo(x,y);p.closePath();p.fill()};
+ const gradient=(top,bottom)=>{
+  let v=p.createLinearGradient(0,0,0,128);v.addColorStop(0,top);v.addColorStop(1,bottom);return v
+ };
+ let home=style.startsWith('窓辺'),dine=style==='喫茶席'||style==='店内席';
+ rect(0,0,512,128,gradient('#172731','#786859'));
+ if(home){
+  let warm=style==='窓辺B',gap=style==='窓辺C'?0:warm?132:91;
+  for(let i=0;i<512;i+=9){
+   if(Math.abs(i-256)<gap)continue;
+   let c=107+18*cos(i*.23)+7*sin(i*.09);
+   rect(i,0,9,128,'rgb('+(c+7)+','+c+','+(c-(warm?12:1))+')')
+  }
+  if(style==='窓辺C')for(let y=0;y<128;y+=5)rect(0,y,512,1.1,'#313c42');
+  rect(0,0,512,128,gradient('#0d1d29c4','#4a566320'));
+ }else{
+  let warm=dine||style==='野外売場';
+  rect(0,0,512,58,gradient(warm?'#292727':'#35434b','#9a8a70'));
+  for(let i=-3;i<=3;i++){
+   let x=256+i*86;
+   poly([[x,0],[x+6,0],[256+i*24+1,56],[256+i*24,56]],'#201f2080');
+   if(!warm)for(let y of [12,32,46])rect(x,y,54-y*.67,3,'#fffae2')
+  }
+  let palette=style==='電器売場'?['#131d2a','#76939b','#4d6192','#306477']:warm?['#6f5646','#bb8852','#383d3e','#e5cd9f']:['#9d3021','#deb683','#c49746','#ded8c0','#557b56'];
+  for(let i=0;i<6;i++){
+   let x=i*90-20;
+   rect(x,53,82,50,'#24272a');
+   for(let j=0;j<3;j++){
+    let y=56+j*14;
+    for(let k=0;k<10;k++){
+     let h=6+(i*3+j+k*5)%7;
+     rect(x+1+k*8,y+12-h,7,h,palette[(k*k+i*5+j*7)%palette.length])
+    }
+    rect(x,y+12,82,1.6,'#c4b296')
+   }
+  }
+  if(warm)for(let x of [72,230,392]){
+   rect(x,0,2,35,'#201a17');
+   poly([[x-7,31],[x+8,31],[x+15,43],[x-14,43]],'#231e19');
+   rect(x-13,42,27,3,'#ffdc94')
+  }
+  if(dine){
+   rect(0,66,512,62,'#4a3930');
+   for(let k=0;k<4;k++){
+    let x=35+134*k;
+    rect(x,84,98,6,'#ad7950');rect(x+44,90,7,38,'#211d1a');
+    for(let i of [-6,82]){
+     rect(x+i,78,22,30,'#261f1d');rect(x+i,107,28,18,'#2f2622')
+    }
+   }
+  }
+ }
+ // Diffuse sky and a low line of reflected trees, in restrained midday tones.
+ rect(0,0,512,128,gradient('#6992ae7c','#344f615e'));
+ for(let i=0;i<512;i+=5)rect(i,79+4*cos(i*.2)+11*sin(i*.049),5,79,'#23374461');
+ for(let x of [24,252,350])poly([[x,0],[x+64,0],[x+6,128],[x-47,128]],'#cfe5f213');
+ rect(0,0,512,128,gradient('#17283060','#0f20272e'));p.restore()
+}
+function display13(L,width,height,depth,style,x=0){
+ let bays=max(1,round(width/6.2)),w=width/bays;
+ for(let i=0;i<bays;i++){
+  L.sign(x-width*.5+w*(i+.5),.65+height*.5,depth,w-.012,height,style,coal)
+ }
+}
 // Painted graphics produced locally for the retail model. No photo or logo textures.
 function shopArtwork12(p,name,bg,fg){
+ if(['窓辺A','窓辺B','窓辺C','食品売場','電器売場','野外売場','喫茶席','店内席'].includes(name)){
+  interior13(p,name);return true
+ }
  const w=512,h=128;
  const styles=['野外風景','店内案内','商品案内','テイクアウト','メニューボード','焙煎','コーヒー看板','バーガー看板'];
  if(!styles.includes(name))return false;
@@ -209,6 +297,10 @@ function leisureField12(g,t,U,F){
  F.sign(1.4,h-1.77,.37,21.5,1.92,'レジャーフィールド',0x5b4235,ivory);
  F.sign(10.41,2.98,.21,16.64,3.4,'野外風景',0x5b4235,ivory);
  F.box(-5,2.05,.28,12.61,3.86,.46,0x44514e,15);
+ display13(F,12.42,3.17,.52,'野外売場',-5);
+ for(let i of [-10,-5,0])F.box(i,4.18,1.79,1.92,.075,.28,0xffecc5);
+ F.box(-9.45,.71,2.41,1.09,1.15,.58,0x523c2a);
+ F.sign(-9.45,.76,2.72,1.01,.99,'野外風景',0x5b4235);
  for(let k=0;k<8;k++)F.box(-11.24+k*1.78,2,.565,.082,3.85,.076,0x342920);
  F.box(-5,4.35,1.7,14,.29,3.68,0x322c26);
  for(let u of [-11.51,1.48])F.box(u,2.21,3.12,.21,4.29,.22,0x524937);
@@ -238,6 +330,7 @@ function driveStore12(g,t,U,F,star,bg,fg){
  g.line(...F.point(-w/2,star?2.46:1.76),...F.point(w/2,star?2.46:1.76),star?5.04:3.73,.174,0xbfb7ab,12);
  const windows=(L,width)=>{
   L.box(0,1.9,.135,width-.16,3.3,.27,star?0x36403e:0x495351,15);
+  glassBay16(g,L,width-.24,2.86,.282,star?'coffeeRoom':'dinerRoom');
   L.box(0,.46,.32,width-.1,.5,.25,frame);
   for(let y of [1.02,2.81,3.54])L.box(0,y,.318,width-.14,.061,.089,frame);
   let n=Math.ceil(width/1.48);
@@ -261,12 +354,34 @@ function driveStore12(g,t,U,F,star,bg,fg){
    L.sign(0,4.62,.31,min(12,d*.81),1.17,star?'コーヒー看板':'BURGER KING',frame,fg);
    if(!star)for(let i=0;i<3;i++)L.box(0,3.68+i*.14,.27,d,.125,.19,[0xcc3d1e,0xe97620,0xeeaf39][i])
  }
+ // Perimeter roof flashing, rainwater leaders, snow guards, ventilated
+ // cowl and recessed luminaires. All placed in the existing shop frame.
+ for(let s of [-1,1]){
+  U.box(0,h+.249,s*(d/2+.18),w+.46,.115,.127,0x72726d,10);
+  U.box(s*(w/2+.16),h+.253,0,.141,.108,d+.32,0x848480,10);
+  U.box(s*(w/2+.082),h*.49,-d*.46,.126,h,.133,frame);
+  for(let y of [1.21,3.1,4.97])U.box(s*(w/2+.082),y,-d*.46,.153,.043,.194,metal);
+  for(let j=0;j<6;j++)U.box(0,h+.292+j*.092,-d*.32+s*.849,4.296,.035,.048,0x4b5355);
+  for(let j=1;j<=3;j++){
+   const u=s*j*w/7;
+   F.box(u,3.655,1.36,.46,.088,.33,0x333633);
+   F.box(u,3.603,1.36,.38,.042,.266,0xfff2ce)
+  }
+ }
  let door=star?.36:2.86;
  F.box(0,3.79,.93,w+.34,.23,1.96,frame);
  F.box(door,3.48,1.59,5.06,.39,2.46,star?frame:0xb52f21);
  for(let j of [-1,1])F.box(door+j*2.31,1.81,1.61,.146,3.53,.15,frame);
  shopDoor12(g,local(g,...F.point(door,.37),a),a,3.96,3.12,frame);
  F.sign(door-3.32,1.75,.452,1.07,1.64,poster,frame);
+ // Glazed menu case, kick plate and fine anti-slip ribs at the entrance.
+ for(let s of [-1,1]){
+  F.box(door-3.32+s*.564,1.75,.46,.045,1.74,.092,metal);
+  F.box(door-3.32,1.75+s*.841,.46,1.13,.057,.091,frame);
+  F.box(door+s*1.31,.337,.63,1.04,.218,.058,0x8a8e86,10)
+ }
+ F.box(door,.198,1.386,3.58,.039,1.034,0x414643);
+ for(let j=-6;j<=6;j++)F.box(door,.223,1.386+.076*j,3.55,.013,.018,0x73756c);
  if(star){
   for(let k=0;k<50;k++)F.box(-9+k*.36,4.67,.271,.179,1.64,.32,k%2?0x92613c:0x875e3e);
   F.sign(-.97,4.53,.46,10.47,1.09,'コーヒー看板',frame);
@@ -289,7 +404,12 @@ function driveStore12(g,t,U,F,star,bg,fg){
      }
     }
     F.box(u,.46,4.25,5.62,.63,.66,0x865b43,13);
-    F.box(u,.91,4.25,5.52,.44,.6,0x497045)
+    F.box(u,.803,4.25,5.48,.169,.59,0x38402d);
+    for(let i=-6;i<=6;i++){
+     let [x,z]=F.point(u+i*.395,4.26+.05*cos(i*3));
+     if(typeof nature16!=='undefined'&&nature16.grass)nature16.grass(g,x,z,.325,.563+.097*cos(i*4),.854);
+     else g.pole(x,z,.845,.44+.09*sin(i*7),.239,i%3?0x527439:0x648549,6);
+    }
   }
   F.box(-1.58,.81,2.96,.69,1.31,.37,0x94643e);F.sign(-1.58,.84,3.16,.61,1.08,'焙煎',frame);
  }else{
@@ -300,6 +420,7 @@ function driveStore12(g,t,U,F,star,bg,fg){
   F.box(-5.73,2.12,.37,1.03,4.18,.59,0x704e41,13);
   F.sign(-3.2,1.75,.452,1.16,1.64,poster,frame)
  }
+ Shops19.drive(g,F,star,door);
  driveLane12(g,U,F,t,star,brand,kiosk);
 }
 function driveLane12(g,U,F,t,star,brand,kiosk){
@@ -342,6 +463,11 @@ function driveLane12(g,U,F,t,star,brand,kiosk){
  order.sign(0,1.69,.17,1.19,2.16,'メニューボード',0x242623);
  order.box(0,2.87,0,1.63,.13,.77,kiosk);
  order.box(0,.29,0,1.43,.47,.64,0x737679);
+ // Pedestal, speaker grille and protective hoop by the order point.
+ order.box(-.83,.88,.03,.31,1.53,.33,0x3c4143);
+ order.box(-.83,1.57,.066,.4,.63,.39,kiosk);
+ for(let j=0;j<6;j++)order.box(-.83,1.49+j*.044,.27,.28,.021,.033,0x171f24);
+ order.box(0,.96,.46,1.55,.096,.112,0xdca832);
  for(let s of [-1,1])order.box(.71*s,.52,.46,.12,.92,.12,0xdaa32e);
  const sign=star?[-20.3,3165.5]:[158,3034.65],l=local(g,...sign,a);
  if(!overRoad(...sign,.48)){
@@ -350,6 +476,7 @@ function driveLane12(g,U,F,t,star,brand,kiosk){
    l.sign(0,5.71,s*.256,2.77,2.77,brand,kiosk,ivory,s<0);
    l.sign(0,3.69,s*.257,3.18,.65,'DRIVE THRU',kiosk,ivory,s<0)
   }
+  lightRail14(l,0,7.13,.24,2.81);
   l.box(0,5.71,0,2.81,2.81,.47,kiosk);
   l.box(0,3.69,0,3.29,.71,.47,kiosk);
   l.box(0,.31,0,1.6,.57,.78,0xa3a4a1,11)

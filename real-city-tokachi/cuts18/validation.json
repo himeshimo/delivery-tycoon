@@ -1,0 +1,77 @@
+[
+  {
+    "name": "公南弥生トンネル",
+    "length": 394.373,
+    "cover": 201.058,
+    "triangles": 39774,
+    "checks": 6308,
+    "peakGrade": 6.117,
+    "largestStep": 0.015,
+    "clearance": 5.082,
+    "deckError": 0.026,
+    "runs": [
+      {
+        "dir": -1,
+        "steps": 1606,
+        "metres": 396.644,
+        "maxDeviation": 0.015
+      },
+      {
+        "dir": 1,
+        "steps": 1606,
+        "metres": 396.644,
+        "maxDeviation": 0.015
+      }
+    ]
+  },
+  {
+    "name": "弥生通アンダーパス",
+    "length": 321.695,
+    "cover": 38.752,
+    "triangles": 34610,
+    "checks": 5144,
+    "peakGrade": 6.926,
+    "largestStep": 0.017,
+    "clearance": 5.082,
+    "deckError": 0.044,
+    "runs": [
+      {
+        "dir": -1,
+        "steps": 1344,
+        "metres": 323.844,
+        "maxDeviation": 0.034
+      },
+      {
+        "dir": 1,
+        "steps": 1344,
+        "metres": 323.844,
+        "maxDeviation": 0.035
+      }
+    ]
+  },
+  {
+    "name": "札内アンダーパス",
+    "length": 332.391,
+    "cover": 65.765,
+    "triangles": 31556,
+    "checks": 2658,
+    "peakGrade": 7.388,
+    "largestStep": 0.018,
+    "clearance": 5.082,
+    "deckError": 0.009,
+    "runs": [
+      {
+        "dir": -1,
+        "steps": 1383,
+        "metres": 334.605,
+        "maxDeviation": 0.079
+      },
+      {
+        "dir": 1,
+        "steps": 1383,
+        "metres": 334.605,
+        "maxDeviation": 0.077
+      }
+    ]
+  }
+]

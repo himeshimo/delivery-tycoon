@@ -1,34 +1,105 @@
+"""Build a single local comparison viewer from the audited, paired captures."""
 from pathlib import Path
-import json,base64
-load=lambda p:json.loads(Path(p).read_text('utf8'))
-p=load('views/poses.json')
-data={k:p[k] for k in ['buttons','chosen']}
-assert len(p['list'])==144
-data['images']={x['name']:'data:image/jpeg;base64,'+base64.b64encode(Path('views/'+x['name']+'.jpg').read_bytes()).decode('ascii') for x in p['list']}
-data['hints']={
-0:'北口の中央付近から東通りの時計、目地のある外装、窓の奥行きと駅前舗装を比較できます。',
-25:'参考画像1に対応。西通り北口の小さな駅名表示、赤いポストとタクシー乗り場の屋根を確認できます。',
-26:'参考画像2に対応。東通り南口では、時計に向かって左が英字、右が和文です。手前の分離島や標識も再構成しました。',
-27:'参考画像3に対応。西通り南口は小型の入口とタクシーの待機列を設けました。',
-28:'参考画像5・6に対応。俯瞰に切り替えると、北口ロータリーと地下車路の位置関係を確認できます。地下駐車場は進入部までの再現です。',
-29:'参考画像4に対応。西3条通から主塔、山形の側壁、複数の線路を支える桁と中央分離帯が見えます。',
-30:'西3条通架道橋を反対側から見た構図です。独立した2本の主塔と斜材を確認できます。',
-32:'東側の線路の広がりに合わせて、桁の幅と道路をまたぐ支柱の位置を調整しています。',
-1:'札内西公園の南側です。排水溝、配線、生垣の葉と角の家のサッシを見比べてください。',
-37:'実際の外形を残し、道路に面する壁を探して玄関、灯油タンク、門柱と植栽を配置しました。各戸の意匠は推定です。',
-38:'北栄町の生活道路を北へ。宅地ごとに塀、窓割りや外壁、屋根の形が変わります。',
-2:'柏林台駅と国道38号沿いの店舗を見通せる位置です。駅入口のガラス、橋脚と商業施設の奥行きを調整しました。',
-22:'柏林台駅に近づき、階段や自転車まわり、高架下とホーム上家を確認できます。',
-31:'高架の下を道路が通過する位置から桁下の陰影、分岐部と立体交差を比較できます。',
-33:'フクハラの入口や区画線、駐車車両と屋外灯の並びを比較できます。',
-34:'ケーズデンキの正面と前面駐車場です。推定した建物に入る旧構内通路の一部を調整しました。',
-3:'稲田の南側店舗列です。外壁、店名表示、横断部、駐車マスと車止めに注目してください。',
-12:'バーガーキング周辺です。敷地内道路に合わせて立て看板、入口、窓と車寄せを整理しました。',
-13:'スターバックスの木目調外装、テラス、窓の奥行きや入口まわりを比較できます。マークは今回の簡略図案です。',
-35:'レジャーフィールド館の入口と庇を再構成し、旧通路との重なりを調整しました。',
-36:'バーガーキングの受渡し側。施設内のレーンや窓の位置は推定で、現地での走行案内には使えません。',
-4:'回帰確認。空港ターミナルと車寄せ、駐車場を同じ位置から確認できます。',
-14:'回帰確認。札内橋の前後の接続と河川をまたぐ区間です。',
-15:'回帰確認。非電化の根室本線と札内川の鉄道橋を確認できます。'}
-assert set(data['chosen'])==set(data['hints'])
-Path('景観比較.html').write_text(Path('compare.html').read_text('utf8').replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':'))),'utf8')
+import base64
+import hashlib
+import json
+
+groups = {
+    '交差点の灯器と地名板': [104, 105, 106, 107],
+    '国道38号・柏林台と札内': [108, 109, 110, 111],
+    '駅前・白樺通・弥生通': [112, 113, 114, 115],
+    '稲田と北栄町の店先': [116, 117, 118, 119],
+    '住宅地と道道109号': [120, 121, 122, 123],
+}
+details = {
+    104: '深緑の支柱と横型灯器、速度・駐車規制の組み合わせ',
+    105: '縦型の灯器、交差点名板と一体型街灯',
+    106: '駅への見通しと横断歩道の切り下げ',
+    107: '高架下へ続く道と交差点の灯器',
+    108: '赤い庇と縦の外壁材',
+    109: '柏林台駅前のガラス面と橙色の帯',
+    110: '国道38号沿いの正面と進入路',
+    111: '札内中央の軒下と色帯',
+    112: '駅前の豚丼店の木格子と暖簾',
+    113: '本店の店頭・歩道境界',
+    114: '白樺通の平屋店舗と駐車場',
+    115: '弥生通りの赤いファサードと入口',
+    116: '通路側のガラスと軒下',
+    117: '木調のルーバーと外構',
+    118: '稲田の大型店の連続窓と電飾帯',
+    119: '北栄町の併用住宅と美容室のガラス扉',
+    120: '住宅の外装と屋外タンク（配置は推定）',
+    121: '側庭と外装の違い（個別宅は推定）',
+    122: '電線・側溝と家ごとの屋根の違い',
+    123: '積雪時に路肩を示す固定式視線誘導柱（位置は推定）',
+}
+refs = {
+    104: ['駅南の交差点写真', 'https://obihiro.goguynet.jp/2024/04/24/obihiro_news_shingou/'],
+    105: ['北海道新聞', 'https://www.hokkaido-np.co.jp/article/1197005/'],
+    106: ['帯広市街の街路写真', 'https://geo.skygrass.net/townscape/01/obihiro/obihiro.html'],
+    107: ['ホテル公式の道順写真', 'https://www.jrhotels.co.jp/obihiro/access/car.html'],
+    108: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1009477/'],
+    109: ['店舗・所在地資料', 'https://store.seicomart.co.jp/detail.php?nbr=21198'],
+    110: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011103/1025758/'],
+    111: ['店舗・所在地資料', 'https://map.yahoo.co.jp/v3/place/F6tuG3b4Vao'],
+    112: ['店舗・所在地資料', 'https://www.ekiten.jp/shop_1829834/'],
+    113: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1000012/dtlphotolst/4/smp2/'],
+    114: ['店舗・所在地資料', 'https://obihiro.goguynet.jp/2022/08/28/mcdonalds_obihiro_newopen/'],
+    115: ['店舗・所在地資料', 'https://store.kitamura.jp/kitamura/detail/4085/'],
+    116: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1073339/'],
+    117: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1049359/'],
+    118: ['店舗・所在地資料', 'https://search.edion.com/e_store/spot/detail?code=0000020142'],
+    119: ['店舗・所在地資料', 'https://tiaretreeco.com/'],
+    120: ['タンクの形状資料', 'https://www.sundia.co.jp/model/model_490/'],
+    121: ['地域の屋根・外装事例', 'https://www.cryptn.net/2025/11/7267/'],
+    122: ['北海道の屋根形式', 'https://cubecise.com/archives/2840'],
+    123: ['北海道開発局・設計要領', 'https://www.hkd.mlit.go.jp/ky/kn/dou_ken/ud49g70000001riu-att/splaat0000003vgr.pdf#page=57'],
+}
+
+def captions(poses):
+    hints={}
+    for i,caption in details.items():
+        hints[i] = dict(d='徒歩の目線で見る'+caption+'。',a='上空から見る'+poses['buttons'][i][0]+'と周辺の配置。',
+                        c='運転席の高さで見る'+caption+'。')
+    for i,stop in poses['exterior'].items():
+        hints[int(i)]['c']='館内の運転席比較は屋外の「'+poses['buttons'][stop][0]+'」で撮影しています。'
+    return hints
+
+def build():
+    poses = json.loads(Path('views/poses.json').read_text('utf8'))
+    assert poses['versions'] == {'pre':'0.1.8-R','post':'0.1.9'}
+    assert not poses['errors'] and not poses['net']
+    hints = captions(poses)
+    assert list(hints) == poses['chosen'] == sum(groups.values(),[]) and len(hints)==20
+    assert poses['exterior']=={}
+    entries = {(x['tag'],x['idx'],x['mode']):x for x in poses['list']}
+    assert len(entries) == len(poses['list']) == 120
+    images = {}
+    for idx in hints:
+        for mode in 'cda':
+            pair = [entries[tag,idx,mode] for tag in ['pre','post']]
+            assert pair[0]['eye'][::2] == pair[1]['eye'][::2]
+            assert all(abs(a-b)<1e-7 for a,b in zip(pair[0]['target'],pair[1]['target']))
+            for field in ['fov','aspect']:
+                assert pair[0][field] == pair[1][field], (idx,mode,field)
+            for item in pair:
+                name = f"{item['tag']}-{idx}{mode}"
+                assert item['stop']==(poses['exterior'].get(str(idx),idx) if mode=='c' else idx)
+                assert item['name'] == name and not item['gl']
+                raw = Path('views',name+'.jpg').read_bytes()
+                assert hashlib.sha256(raw).hexdigest() == item['sha256'], name
+                images[name] = 'data:image/jpeg;base64,'+base64.b64encode(raw).decode('ascii')
+    data = dict(buttons=poses['buttons'],chosen=poses['chosen'],hints=hints,
+                groups=groups,refs=refs,exterior=poses["exterior"],images=images)
+    model = [[i,poses['buttons'][i][0],details[i],refs.get(i),
+              poses['buttons'][i][2][3],poses['buttons'][i][2][5]] for i in hints]
+    ref = Path('checks18/reference.html').read_text('utf8')
+    assert ref.count('__REFERENCE__')==1
+    Path('実景照合.html').write_bytes(ref.replace('__REFERENCE__', json.dumps(model,ensure_ascii=False)).encode())
+    html = Path('compare.html').read_text('utf8')
+    assert html.count('__DATA__') == 1
+    script = json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    Path('景観比較.html').write_text(html.replace('__DATA__',script),'utf8')
+
+if __name__ == '__main__':
+    build()

@@ -1,0 +1,31 @@
+{
+  "sourceGridSha256": "35f3bbefa4b94be9a11d09678b75b645c73981c91785179db8ccc9e3436769da",
+  "dem": "98d4d1afef477a9ef8b962eb4ea5b5efd9e29bcd1a048b81786dd497139db51f",
+  "infra": "6d9be46e6be05a970aac773696eb2ece8abe611d1706b54b3097cedfddc6489d",
+  "protectedBoxes": 116415,
+  "riverNodes": 40481,
+  "ruralNodes": 5275,
+  "changeRange_m": [
+    -1.68,
+    3.62
+  ],
+  "bankMeanDifferenceToRaw_m": [
+    0.5198,
+    0.3049
+  ],
+  "ruralMeanDifferenceToRaw_m": [
+    0.0793,
+    0.0499
+  ],
+  "changedProfiles": {
+    "tokachi": 76,
+    "airport": 24,
+    "E60": 67,
+    "satsunai": 25
+  },
+  "profileDelta_cm": [
+    -51,
+    182
+  ],
+  "encodedRows": 45810
+}

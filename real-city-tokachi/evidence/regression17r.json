@@ -1,0 +1,1251 @@
+{
+  "version": "0.1.7-R",
+  "sha256": "c1ca6cda8c83f78dc11ad83d094fc136c38b6591b6388b83c2a6b83e78d7cdda",
+  "prior": "63df0cabed66518bbd8069ba78ce86e6740c07029ab8efe84f7a4555ebf5ffc5",
+  "passed": [
+    "map",
+    "capture",
+    "gallery",
+    "sheets",
+    "viewer",
+    "validation",
+    "normal",
+    "lite",
+    "bridges",
+    "rail",
+    "movement",
+    "hall",
+    "gates",
+    "station",
+    "terminal",
+    "address",
+    "mouse",
+    "lamps",
+    "labels"
+  ],
+  "stability17r": {
+    "grid": 1908,
+    "poses": 64,
+    "checked": 48,
+    "visibility": {
+      "tested": 240,
+      "rejected": 120,
+      "skipped": 1
+    },
+    "city": {
+      "slices": 6240,
+      "yields": 4936,
+      "cancelled": 16,
+      "commits": 2573,
+      "peakPending": 116
+    }
+  },
+  "address17": {
+    "labels": 14,
+    "vectorComparisons": 203821,
+    "gridCells": 88608,
+    "ringSamples": 1496,
+    "stores": 168,
+    "routeKm": 24.772,
+    "routeSamples": 24941,
+    "routeLabels": 40
+  },
+  "geo17": {
+    "roads": 12678,
+    "rail": 122,
+    "buildings": 111303,
+    "facilities": 168,
+    "water": 771,
+    "landuse": 1706,
+    "heightNodes": 3401816,
+    "airportVertices": 334,
+    "airportMetres": 24772.158615
+  },
+  "map": {
+    "browser": "159.0.4402.78",
+    "offline": true,
+    "external": [],
+    "errors": [],
+    "views": [
+      {
+        "action": "city",
+        "visible": true,
+        "labels": {
+          "city": [
+            "帯広市",
+            "幕別町",
+            "音更町",
+            "芽室町"
+          ],
+          "spot": [
+            "帯広駅",
+            "札内北栄町",
+            "柏林台",
+            "フレスポ帯広稲田",
+            "西帯広駅",
+            "札内駅",
+            "札内橋",
+            "十勝川",
+            "稲田・南町"
+          ],
+          "town": [],
+          "road": [
+            "国道236号",
+            "国道38号",
+            "国道241号",
+            "帯広北バイパス",
+            "帯広広尾自動車道"
+          ]
+        },
+        "bad": [],
+        "center": [
+          -690,
+          610
+        ],
+        "mpp": 15.517241379310345,
+        "borders": true,
+        "mode": "city",
+        "address": "帯広市 西2条南12丁目",
+        "expected": "帯広市 西2条南12丁目",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": null,
+        "road": null,
+        "enabled": false
+      },
+      {
+        "action": "station",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [],
+          "town": [
+            "大通南10丁目",
+            "大通南11丁目",
+            "大通南12丁目",
+            "大通南13丁目",
+            "大通南14丁目",
+            "大通南15丁目",
+            "西1条南10丁目",
+            "西1条南11丁目",
+            "西1条南12丁目",
+            "西1条南13丁目",
+            "西1条南14丁目",
+            "西2条南10丁目",
+            "西2条南11丁目",
+            "西2条南13丁目",
+            "西2条南14丁目",
+            "西2条南15丁目",
+            "西3条南10丁目",
+            "西3条南11丁目",
+            "西3条南12丁目",
+            "西3条南13丁目",
+            "西3条南14丁目",
+            "西4条南10丁目",
+            "西4条南11丁目",
+            "西4条南12丁目",
+            "西4条南13丁目",
+            "西4条南14丁目",
+            "西5条南10丁目",
+            "西5条南11丁目",
+            "西5条南12丁目",
+            "西5条南13丁目",
+            "西5条南14丁目",
+            "西6条南10丁目",
+            "西6条南11丁目",
+            "西6条南12丁目",
+            "西6条南13丁目",
+            "西6条南14丁目",
+            "東1条南10丁目",
+            "東1条南11丁目",
+            "東1条南12丁目",
+            "東1条南13丁目",
+            "東1条南14丁目",
+            "東1条南15丁目",
+            "東2条南10丁目",
+            "東2条南11丁目",
+            "東2条南12丁目",
+            "東2条南13丁目",
+            "東2条南14丁目",
+            "東2条南15丁目",
+            "西2条南12丁目",
+            "西3条南9丁目",
+            "西4条南15丁目",
+            "西4条南9丁目",
+            "西6条南9丁目"
+          ],
+          "road": [
+            "国道236号",
+            "帯広停車場線",
+            "八千代帯広線",
+            "メイプルロード",
+            "西3条通",
+            "青葉通り",
+            "アッピアロード",
+            "白樺通り"
+          ]
+        },
+        "bad": [],
+        "center": [
+          208.6,
+          192.1
+        ],
+        "mpp": 1.2345679012345678,
+        "borders": true,
+        "mode": "mapHere",
+        "address": "帯広市 西2条南12丁目",
+        "expected": "帯広市 西2条南12丁目",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": null,
+        "road": null,
+        "enabled": false
+      },
+      {
+        "action": "hokuei-selected",
+        "visible": true,
+        "labels": {
+          "city": [
+            "帯広市",
+            "幕別町",
+            "音更町",
+            "芽室町"
+          ],
+          "spot": [
+            "帯広駅",
+            "札内北栄町",
+            "柏林台",
+            "フレスポ帯広稲田",
+            "西帯広駅",
+            "札内駅",
+            "札内橋",
+            "十勝川",
+            "稲田・南町"
+          ],
+          "town": [],
+          "road": [
+            "国道236号",
+            "国道38号",
+            "国道241号",
+            "帯広北バイパス",
+            "帯広広尾自動車道"
+          ]
+        },
+        "bad": [],
+        "center": [
+          -690,
+          610
+        ],
+        "mpp": 15.517241379310345,
+        "borders": true,
+        "mode": "city",
+        "address": "幕別町 札内北栄町",
+        "expected": "幕別町 札内北栄町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 3014.9999368601834,
+          "z": 293.4545267039332,
+          "name": "幕別町 札内北栄町"
+        },
+        "road": [
+          3021.0662393115604,
+          351.7502136757006,
+          -0.10368772153186122
+        ],
+        "enabled": true
+      },
+      {
+        "action": "hokuei",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [
+            "札内北栄町"
+          ],
+          "town": [
+            "札内西町",
+            "札内共栄町",
+            "札内桜町"
+          ],
+          "road": [
+            "国道38号"
+          ]
+        },
+        "bad": [],
+        "center": [
+          3014.9999368601834,
+          293.4545267039332
+        ],
+        "mpp": 0.9698275862068966,
+        "borders": true,
+        "mode": "",
+        "address": "幕別町 札内北栄町",
+        "expected": "幕別町 札内北栄町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 3014.9999368601834,
+          "z": 293.4545267039332,
+          "name": "幕別町 札内北栄町"
+        },
+        "road": [
+          3021.0662393115604,
+          351.7502136757006,
+          -0.10368772153186122
+        ],
+        "enabled": true
+      },
+      {
+        "action": "hidden",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [],
+          "town": [],
+          "road": []
+        },
+        "bad": [],
+        "center": [
+          3014.9999368601834,
+          293.4545267039332
+        ],
+        "mpp": 0.9698275862068966,
+        "borders": false,
+        "mode": "",
+        "address": "幕別町 札内北栄町",
+        "expected": "幕別町 札内北栄町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 3014.9999368601834,
+          "z": 293.4545267039332,
+          "name": "幕別町 札内北栄町"
+        },
+        "road": [
+          3021.0662393115604,
+          351.7502136757006,
+          -0.10368772153186122
+        ],
+        "enabled": true
+      },
+      {
+        "action": "drag",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [
+            "札内北栄町"
+          ],
+          "town": [
+            "札内西町",
+            "札内共栄町",
+            "札内桜町"
+          ],
+          "road": [
+            "国道38号"
+          ]
+        },
+        "bad": [],
+        "center": [
+          2956.8102816877695,
+          266.2993542901401
+        ],
+        "mpp": 0.9698275862068966,
+        "borders": true,
+        "mode": "",
+        "address": "幕別町 札内北栄町",
+        "expected": "幕別町 札内北栄町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 3014.9999368601834,
+          "z": 293.4545267039332,
+          "name": "幕別町 札内北栄町"
+        },
+        "road": [
+          3021.0662393115604,
+          351.7502136757006,
+          -0.10368772153186122
+        ],
+        "enabled": true
+      },
+      {
+        "action": "wheel",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [
+            "札内北栄町"
+          ],
+          "town": [
+            "札内西町"
+          ],
+          "road": []
+        },
+        "bad": [],
+        "center": [
+          2974.7934198783623,
+          274.4947948717904
+        ],
+        "mpp": 0.6701086163636845,
+        "borders": true,
+        "mode": "",
+        "address": "幕別町 札内北栄町",
+        "expected": "幕別町 札内北栄町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 3014.9999368601834,
+          "z": 293.4545267039332,
+          "name": "幕別町 札内北栄町"
+        },
+        "road": [
+          3021.0662393115604,
+          351.7502136757006,
+          -0.10368772153186122
+        ],
+        "enabled": true
+      },
+      {
+        "action": "keyboard",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [
+            "札内北栄町"
+          ],
+          "town": [
+            "札内西町",
+            "札内共栄町"
+          ],
+          "road": []
+        },
+        "bad": [],
+        "center": [
+          3020.360805791093,
+          274.4947948717904
+        ],
+        "mpp": 0.6701086163636845,
+        "borders": true,
+        "mode": "",
+        "address": "幕別町 札内北栄町",
+        "expected": "幕別町 札内北栄町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 3020.360805791093,
+          "z": 274.4947948717904,
+          "name": "幕別町 札内北栄町"
+        },
+        "road": [
+          3015.9050984366027,
+          229.11259033531536,
+          3.0437245032941607
+        ],
+        "enabled": true
+      },
+      {
+        "action": "corridor",
+        "visible": true,
+        "labels": {
+          "city": [
+            "幕別町",
+            "音更町",
+            "帯広市"
+          ],
+          "spot": [
+            "帯広駅",
+            "とかち帯広空港",
+            "柏林台",
+            "フレスポ帯広稲田"
+          ],
+          "town": [],
+          "road": [
+            "国道236号",
+            "帯広広尾自動車道",
+            "国道38号",
+            "帯広北バイパス",
+            "新帯広空港線"
+          ]
+        },
+        "bad": [],
+        "center": [
+          -480,
+          9540
+        ],
+        "mpp": 48.10344827586207,
+        "borders": true,
+        "mode": "corridor",
+        "address": "帯広市 西2条南12丁目",
+        "expected": "帯広市 西2条南12丁目",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": null,
+        "road": null,
+        "enabled": false
+      },
+      {
+        "action": "airport-selected",
+        "visible": true,
+        "labels": {
+          "city": [
+            "幕別町",
+            "音更町",
+            "帯広市"
+          ],
+          "spot": [
+            "帯広駅",
+            "とかち帯広空港",
+            "柏林台",
+            "フレスポ帯広稲田"
+          ],
+          "town": [],
+          "road": [
+            "国道236号",
+            "帯広広尾自動車道",
+            "国道38号",
+            "帯広北バイパス",
+            "新帯広空港線"
+          ]
+        },
+        "bad": [],
+        "center": [
+          -480,
+          9540
+        ],
+        "mpp": 48.10344827586207,
+        "borders": true,
+        "mode": "corridor",
+        "address": "帯広市 泉町",
+        "expected": "帯広市 泉町",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": 1080.0003472689925,
+          "z": 20854.51001397495,
+          "name": "帯広市 泉町"
+        },
+        "road": [
+          1019.6213544172354,
+          20877.414980168713,
+          1.2082145956231725
+        ],
+        "enabled": true
+      },
+      {
+        "action": "outside",
+        "visible": true,
+        "labels": {
+          "city": [
+            "幕別町",
+            "音更町",
+            "帯広市"
+          ],
+          "spot": [
+            "帯広駅",
+            "とかち帯広空港",
+            "柏林台",
+            "フレスポ帯広稲田"
+          ],
+          "town": [],
+          "road": [
+            "国道236号",
+            "帯広広尾自動車道",
+            "国道38号",
+            "帯広北バイパス",
+            "新帯広空港線"
+          ]
+        },
+        "bad": [],
+        "center": [
+          -480,
+          9540
+        ],
+        "mpp": 48.10344827586207,
+        "borders": true,
+        "mode": "corridor",
+        "address": "住所データ外",
+        "expected": "住所データ外",
+        "hud": "帯広市 西2条南12丁目",
+        "focus": [
+          208.6,
+          192.1
+        ],
+        "selected": {
+          "x": -20491.034482758623,
+          "z": 9544.509698275862,
+          "name": "住所データ外"
+        },
+        "road": null,
+        "enabled": false
+      },
+      {
+        "action": "airport",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [
+            "とかち帯広空港"
+          ],
+          "town": [
+            "泉町"
+          ],
+          "road": [
+            "新帯広空港線",
+            "十勝中央広域農道"
+          ]
+        },
+        "bad": [],
+        "center": [
+          1019.6213544172354,
+          20877.414980168713
+        ],
+        "mpp": 1.2345679012345678,
+        "borders": true,
+        "mode": "mapHere",
+        "address": "帯広市 泉町",
+        "expected": "帯広市 泉町",
+        "hud": "帯広市 泉町",
+        "focus": [
+          1019.6213544172354,
+          20877.414980168713
+        ],
+        "selected": null,
+        "road": null,
+        "enabled": false
+      },
+      {
+        "action": "mobile",
+        "visible": true,
+        "labels": {
+          "city": [
+            "帯広市",
+            "幕別町",
+            "音更町"
+          ],
+          "spot": [
+            "帯広駅",
+            "柏林台",
+            "フレスポ帯広稲田"
+          ],
+          "town": [],
+          "road": [
+            "国道236号",
+            "国道38号",
+            "国道241号",
+            "帯広北バイパス",
+            "帯広広尾自動車道"
+          ]
+        },
+        "bad": [],
+        "center": [
+          -690,
+          610
+        ],
+        "mpp": 42.02453987730061,
+        "borders": true,
+        "mode": "city",
+        "address": "帯広市 泉町",
+        "expected": "帯広市 泉町",
+        "hud": "帯広市 泉町",
+        "focus": [
+          1019.6213544172354,
+          20877.414980168713
+        ],
+        "selected": null,
+        "road": null,
+        "enabled": false
+      },
+      {
+        "action": "mobile-detail",
+        "visible": true,
+        "labels": {
+          "city": [],
+          "spot": [
+            "とかち帯広空港"
+          ],
+          "town": [
+            "泉町"
+          ],
+          "road": [
+            "新帯広空港線"
+          ]
+        },
+        "bad": [],
+        "center": [
+          1019.6213544172354,
+          20877.414980168713
+        ],
+        "mpp": 1.2345679012345678,
+        "borders": true,
+        "mode": "mapHere",
+        "address": "帯広市 泉町",
+        "expected": "帯広市 泉町",
+        "hud": "帯広市 泉町",
+        "focus": [
+          1019.6213544172354,
+          20877.414980168713
+        ],
+        "selected": null,
+        "road": null,
+        "enabled": false
+      }
+    ]
+  },
+  "address": {
+    "browser": "Edge 159.0.4402.78",
+    "offline": true,
+    "remote": [],
+    "errors": [],
+    "checks": [
+      {
+        "action": "駅前・俯瞰",
+        "label": "帯広市 西2条南12丁目",
+        "title": "注視点の町丁・大字の目安",
+        "air": true,
+        "drive": false,
+        "running": false,
+        "place": "帯広駅",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "駅前・地上",
+        "label": "帯広市 西2条南12丁目",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": false,
+        "running": false,
+        "place": "帯広駅",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "札内ジャンプ",
+        "label": "幕別町 札内北栄町",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": false,
+        "running": false,
+        "place": "札内北栄町",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "柏林台・地上",
+        "label": "帯広市 西17条南1丁目",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": false,
+        "running": false,
+        "place": "柏林台",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "柏林台・俯瞰",
+        "label": "帯広市 西17条北1丁目",
+        "title": "注視点の町丁・大字の目安",
+        "air": true,
+        "drive": false,
+        "running": false,
+        "place": "柏林台",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "フレスポ・俯瞰",
+        "label": "帯広市 稲田町",
+        "title": "注視点の町丁・大字の目安",
+        "air": true,
+        "drive": false,
+        "running": false,
+        "place": "フレスポ帯広稲田",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "検索→店舗へ移動",
+        "label": "帯広市 西5条南34丁目",
+        "title": "注視点の町丁・大字の目安",
+        "air": true,
+        "drive": false,
+        "running": false,
+        "place": "稲田・バーガーキング",
+        "distance": null,
+        "visible": true
+      },
+      {
+        "action": "空港へ自動走行開始",
+        "label": "帯広市 西2条南12丁目",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": true,
+        "running": true,
+        "place": "稲田・バーガーキング",
+        "distance": 3,
+        "visible": true
+      },
+      {
+        "action": "走行中の町丁目変更",
+        "label": "帯広市 西2条南11丁目",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": true,
+        "running": true,
+        "place": "稲田・バーガーキング",
+        "distance": 151,
+        "visible": true
+      },
+      {
+        "action": "郊外の走行位置",
+        "label": "帯広市 大正町",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": true,
+        "running": false,
+        "place": "稲田・バーガーキング",
+        "distance": 16800,
+        "visible": true
+      },
+      {
+        "action": "小画面の走行位置",
+        "label": "帯広市 大正町",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": true,
+        "running": false,
+        "place": "稲田・バーガーキング",
+        "distance": 16800,
+        "visible": true
+      },
+      {
+        "action": "空港終点",
+        "label": "帯広市 泉町",
+        "title": "現在地の町丁・大字の目安",
+        "air": false,
+        "drive": true,
+        "running": false,
+        "place": "稲田・バーガーキング",
+        "distance": 24772,
+        "visible": true
+      },
+      {
+        "action": "空港・俯瞰",
+        "label": "帯広市 泉町",
+        "title": "注視点の町丁・大字の目安",
+        "air": true,
+        "drive": false,
+        "running": false,
+        "place": "とかち帯広空港",
+        "distance": null,
+        "visible": true
+      }
+    ]
+  },
+  "gates": {
+    "browser": "159.0.4402.78",
+    "offline": true,
+    "errors": [],
+    "requests": [],
+    "east": [
+      [
+        "west",
+        -0.2420760432501227
+      ],
+      [
+        "east",
+        0.24207604325012783
+      ]
+    ],
+    "west": [
+      [
+        "east",
+        -0.16016390974265704
+      ],
+      [
+        "west",
+        0.16016390974269204
+      ]
+    ],
+    "platformSightlines": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "matrix": [
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 1,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          0
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 2,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          1
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 3,
+        "stage": "refused",
+        "distance": 0.548,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 4,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          3
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 1,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 2,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          1
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 3,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          2
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 4,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 1,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          4
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 2,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          5
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 3,
+        "stage": "refused",
+        "distance": 0.548,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 4,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          7
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 1,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 2,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          5
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 3,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          6
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 4,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      }
+    ],
+    "led": {
+      "faces": 16,
+      "materials": 8,
+      "stable": true,
+      "first": "10:14",
+      "en": true,
+      "next": "10:30",
+      "loop": true
+    },
+    "pedestrian": [
+      0.556,
+      -3,
+      0.556
+    ],
+    "roundTrip": true,
+    "restore": true,
+    "mobile": true
+  },
+  "viewer": {
+    "images": 96,
+    "loc": [
+      71,
+      true,
+      false,
+      "帯広・広尾道の盛土",
+      "REAL CITY — TOKACHI 0.1.7-R"
+    ],
+    "errors": [],
+    "net": []
+  },
+  "normal": {
+    "low": false,
+    "carHits": [],
+    "cab": true,
+    "metres": 24772.15861471939,
+    "running": false,
+    "spans": 1187,
+    "maxstep": 24,
+    "renders": 16635,
+    "missing": [],
+    "sectors": [
+      "駅前ロータリー",
+      "駅前通り",
+      "国道236号",
+      "道道62・109号",
+      "新帯広空港線",
+      "空港構内",
+      "降車レーン",
+      "空港 到着"
+    ],
+    "minFaces": 183782,
+    "peakGeometries": 793,
+    "contextLost": false,
+    "errors": []
+  },
+  "lite": {
+    "low": true,
+    "carHits": [],
+    "cab": true,
+    "metres": 24772.15861471939,
+    "running": false,
+    "spans": 1187,
+    "maxstep": 24,
+    "renders": 2419,
+    "missing": [],
+    "sectors": [
+      "駅前ロータリー",
+      "駅前通り",
+      "国道236号",
+      "道道62・109号",
+      "新帯広空港線",
+      "空港構内",
+      "降車レーン",
+      "空港 到着"
+    ],
+    "minFaces": 90877,
+    "peakGeometries": 567,
+    "contextLost": false,
+    "errors": []
+  },
+  "validation": {
+    "browser": "159.0.4402.78",
+    "offline": true,
+    "errors": [],
+    "controls": "pass",
+    "drive": {
+      "eyes": [
+        1.36,
+        1.84
+      ],
+      "intervals": 12387,
+      "collisions": [],
+      "stepsOver4m": [],
+      "renderedPath": 24772.210122336863,
+      "peakTiles": 141,
+      "atlas": 718
+    },
+    "arrival": [
+      false,
+      24772.15861471939,
+      995.5,
+      20836.6,
+      "空港 到着"
+    ]
+  },
+  "bridges": "[{\"name\":\"Tokachi Bridge-8.64\",\"count\":1013,\"maxDelta\":0.01619369093038614,\"at\":[222.97599203594177,-2149.3456680586246,47.00982686059224,46.993633169661855]},{\"name\":\"Tokachi Bridge-4.99\",\"count\":1013,\"maxDelta\":0.015382930599862732,\"at\":[98.28138379129496,-1664.0410995114025,46.48550475437318,46.500887684973044]},{\"name\":\"Tokachi Bridge4.99\",\"count\":1013,\"maxDelta\":0.024788782208815974,\"at\":[107.67338667019075,-1660.5213115384715,46.60450890333854,46.579720121129725]},{\"name\":\"Tokachi Bridge8.64\",\"count\":1013,\"maxDelta\":0.015184905613836008,\"at\":[111.45752661537108,-1660.5530971777525,46.61502755426348,46.63021245987731]},{\"name\":\"Satsunai Bridge-7.02\",\"count\":1256,\"maxDelta\":0.02369301090206477,\"at\":[2898.7822575811556,-322.23949316054274,41.86869274694307,41.844999736041004]},{\"name\":\"Satsunai Bridge-3.45\",\"count\":1256,\"maxDelta\":0.07331110919464123,\"at\":[2384.5203216491395,-675.9320194078853,42.63437925782845,42.70769036702309]},{\"name\":\"Satsunai Bridge3.45\",\"count\":1256,\"maxDelta\":0.06860895156363966,\"at\":[2380.5777870640172,-670.2692973552755,43.03082985398689,42.96222090242325]},{\"name\":\"Satsunai Bridge7.02\",\"count\":1256,\"maxDelta\":0.020227009714183453,\"at\":[2890.3499510062975,-311.0026111265854,41.95,41.92977299028582]},{\"name\":\"access 1354861095\",\"count\":78,\"maxDelta\":0.01560934694753513,\"at\":[89.97272727272727,-1636.3727272727274,47.20844067611229,47.192831329164754]},{\"name\":\"access 177181808\",\"count\":1004,\"maxDelta\":0.015418458607982188,\"at\":[96.55543369890329,-1664.46630109671,46.465070911944686,46.48048937055267]},{\"name\":\"access 177181845\",\"count\":661,\"maxDelta\":0.041900745345763823,\"at\":[236.79017094017092,-2193.497435897436,46.804550807181194,46.76265006183543]},{\"name\":\"access 177181840\",\"count\":659,\"maxDelta\":0.041202462172094556,\"at\":[248.99740259740258,-2190.8714285714286,46.88696295942386,46.928165421595956]},{\"name\":\"access 177181804\",\"count\":1005,\"maxDelta\":0.015224601968334639,\"at\":[109.4,-1660.1,46.61545391807543,46.6002293161071]},{\"name\":\"access 177181936\",\"count\":70,\"maxDelta\":0.005074102274107872,\"at\":[103.13333333333334,-1637.4855072463768,46.80330707859224,46.80838118086635]},{\"name\":\"Obihiro-Otofuke-Obihiro\",\"count\":3477,\"maxDelta\":0.041900745345763823,\"at\":[236.79017094017092,-2193.497435897436,46.804550807181194,46.76265006183543]},{\"name\":\"Tokachi Bridge mesh\",\"count\":132,\"maxDelta\":0.0058053538958241085,\"buildMS\":90.59999996423721},{\"name\":\"Satsunai Bridge mesh\",\"count\":132,\"maxDelta\":0.0006733423229128982,\"buildMS\":40.200000047683716}]\n[ '十勝大橋・帯広側', 89.8902, 48.27627032264092, -1646.606, 1260840 ]\n[ '十勝大橋・音更側', 245.9335, 48.66820379832767, -2168.7397, 1459813 ]\n[ '十勝大橋・主塔', 119.5831, 50.01028787326404, -1744.5487, 1173848 ]\n[ '札内橋・幕別方面', 2388.2101, 44.0006671455357, -677.7132, 1460425 ]\n[ '札内橋・帯広方面', 2887.0917, 43.32132738781045, -313.2711, 1419924 ]",
+  "rail": "{\n  \"edge\": \"159.0.4402.78\",\n  \"offline\": true,\n  \"survey\": {\n    \"ties\": 72010,\n    \"tracks\": 122,\n    \"switches\": 85,\n    \"railGroups\": 75,\n    \"polygons\": 771,\n    \"bankEdges\": 18844,\n    \"waterGroups\": 75,\n    \"masts\": 0,\n    \"railWays\": 122,\n    \"rings\": 771,\n    \"waterPasses\": 75,\n    \"stationDry\": true,\n    \"riverTest\": true,\n    \"geometryCount\": 451,\n    \"bytes\": 60000108,\n    \"triangles\": 1159597,\n    \"badIndices\": 0,\n    \"nonFinite\": 0,\n    \"missed\": 0,\n    \"samples\": 23795,\n    \"d\": {\n      \"p99\": 0.0977,\n      \"max\": 0.2335\n    },\n    \"dy\": {\n      \"p99\": 0.0295,\n      \"max\": 0.1534\n    },\n    \"crossings\": [\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ],\n      [\n        0,\n        0\n      ]\n    ]\n  },\n  \"jumps\": [\n    {\n      \"spot\": \"札内川鉄道橋\",\n      \"activeTracks\": 11,\n      \"ties\": 597,\n      \"waters\": 18,\n      \"stencil\": true,\n      \"gl\": 0\n    },\n    {\n      \"spot\": \"札内・踏切\",\n      \"activeTracks\": 10,\n      \"ties\": 516,\n      \"waters\": 18,\n      \"stencil\": true,\n      \"gl\": 0\n    },\n    {\n      \"spot\": \"十勝川\",\n      \"activeTracks\": 1,\n      \"ties\": 0,\n      \"waters\": 20,\n      \"stencil\": true,\n      \"gl\": 0\n    },\n    {\n      \"spot\": \"帯広駅\",\n      \"activeTracks\": 11,\n      \"ties\": 2570,\n      \"waters\": 21,\n      \"stencil\": true,\n      \"gl\": 0\n    },\n    {\n      \"spot\": \"とかち帯広空港\",\n      \"activeTracks\": 0,\n      \"ties\": 0,\n      \"waters\": 0,\n      \"stencil\": true,\n      \"gl\": 0\n    },\n    {\n      \"spot\": \"札内川鉄道橋\",\n      \"activeTracks\": 11,\n      \"ties\": 597,\n      \"waters\": 18,\n      \"stencil\": true,\n      \"gl\": 0\n    }\n  ]\n}",
+  "movement": "{\n  boot: {\n    cars: 95,\n    live: 101,\n    lanes: 3545,\n    clock: 0,\n    visible: true,\n    heads: 12,\n    vehicles: 95,\n    people: 34,\n    triangles: 0\n  },\n  travel: {\n    walk: {\n      x: 2997.5286185645227,\n      z: 354.5,\n      speed: 1.6666388304763728,\n      yaw: 0,\n      offset: 0.0009088851997489655\n    },\n    cross: {\n      x: 2996,\n      z: 356.0286185645407,\n      speed: 1.6666388304940938,\n      yaw: 0,\n      offset: -0.0005453519229021708\n    },\n    sprint: {\n      x: 3002.369244018915,\n      z: 354.5,\n      speed: 6.944328460382578,\n      yaw: 0,\n      offset: 0.003787021665623058\n    },\n    rotate: { x: 2996, z: 354.5, speed: 0, yaw: 1.9000000000000021, offset: 0 },\n    accelerate: {\n      x: 2997.4233333333336,\n      z: 354.5,\n      speed: 2.800000000000002,\n      yaw: 0,\n      offset: 0.0014437240094409276\n    },\n    steer: {\n      x: 2998.215494879502,\n      z: 354.5343054802941,\n      speed: 3.500000000000005,\n      yaw: 0.10376714693500255,\n      offset: 0.0017392096449242445\n    },\n    reverse: {\n      x: 2997.8361194300733,\n      z: 354.4444271025855,\n      speed: -2.333333333333335,\n      yaw: 0.17853532896498536,\n      offset: -0.0010644798642402975\n    },\n    collision: {\n      x: 2997.73,\n      z: 354.5,\n      speed: 0,\n      yaw: 0,\n      offset: 1.4210854715202004e-14\n    },\n    chassis: {\n      x: 2997.16,\n      z: 354.5,\n      speed: 0,\n      yaw: 0,\n      offset: 3.04751779367507e-11\n    },\n    triangles: 246\n  }\n}\n{\n  sample: '{\"stages\":[[0,85,85,5],[20,67,67,5],[40,57,57,5],[60,61,61,5],[80,60,60,5],[100,51,51,5],[120,62,62,5]],\"colors\":3}'\n}\n{\n  landmarks: [\n    [ true, 35, 95, 0 ],\n    [ true, 8, 62, 0 ],\n    [ false, 8, 62, 0 ],\n    [ false, 8, 62, 4 ]\n  ],\n  external: [],\n  faults: [],\n  edge: '159.0.4402.78'\n}",
+  "hall": "ground 帯広駅 東通り南北自由通路 1.8500000000000014 0\nground 帯広駅 東西自由通路・改札 1.8400000000000034 0\nground 帯広駅 北改札・1・2番線 1.8100000000000023 0\nground 帯広駅 改札内・昇降設備 1.75 0\nground 帯広駅 高架ホーム・3・4番線 11.030000000000001 0\nair 帯広駅 東通り南北自由通路 4.460000000000001 0\nair 帯広駅 東西自由通路・改札 3.6599999999999966 0\nair 帯広駅 北改札・1・2番線 4.039999999999999 0\nair 帯広駅 改札内・昇降設備 4.619999999999997 0\nair 帯広駅 高架ホーム・3・4番線 12.740000000000002 0\ncab 帯広駅 東通り南北自由通路 1.3599999999999994 0\ncab 帯広駅 東西自由通路・改札 1.3599999999999994 0\ncab 帯広駅 北改札・1・2番線 1.3599999999999994 0\ncab 帯広駅 改札内・昇降設備 1.3599999999999994 0\ncab 帯広駅 高架ホーム・3・4番線 10.759999999999998 0\n130 rays clear over ticket gates. Through passages [[],[],[]]",
+  "station": "159.0.4402.78 {\"triangles\":131886,\"clippedTriangles\":16329,\"testTour\":[{\"offset\":0,\"h\":0.55,\"collisions\":[]},{\"offset\":0,\"h\":1.36,\"collisions\":[]},{\"offset\":0,\"h\":1.86,\"collisions\":[]},{\"offset\":0.77,\"h\":0.55,\"collisions\":[]},{\"offset\":0.77,\"h\":1.36,\"collisions\":[]},{\"offset\":0.77,\"h\":1.86,\"collisions\":[]},{\"offset\":-0.77,\"h\":0.55,\"collisions\":[]},{\"offset\":-0.77,\"h\":1.36,\"collisions\":[]},{\"offset\":-0.77,\"h\":1.86,\"collisions\":[]}],\"testRamp\":[{\"offset\":0,\"h\":0.55,\"side\":-1,\"collisions\":[]},{\"offset\":0,\"h\":0.55,\"side\":1,\"collisions\":[]},{\"offset\":0,\"h\":1.36,\"side\":-1,\"collisions\":[]},{\"offset\":0,\"h\":1.36,\"side\":1,\"collisions\":[]},{\"offset\":0,\"h\":1.86,\"side\":-1,\"collisions\":[]},{\"offset\":0,\"h\":1.86,\"side\":1,\"collisions\":[]},{\"offset\":0.77,\"h\":0.55,\"side\":-1,\"collisions\":[]},{\"offset\":0.77,\"h\":0.55,\"side\":1,\"collisions\":[]},{\"offset\":0.77,\"h\":1.36,\"side\":-1,\"collisions\":[]},{\"offset\":0.77,\"h\":1.36,\"side\":1,\"collisions\":[]},{\"offset\":0.77,\"h\":1.86,\"side\":-1,\"collisions\":[]},{\"offset\":0.77,\"h\":1.86,\"side\":1,\"collisions\":[]},{\"offset\":-0.77,\"h\":0.55,\"side\":-1,\"collisions\":[]},{\"offset\":-0.77,\"h\":0.55,\"side\":1,\"collisions\":[]},{\"offset\":-0.77,\"h\":1.36,\"side\":-1,\"collisions\":[]},{\"offset\":-0.77,\"h\":1.36,\"side\":1,\"collisions\":[]},{\"offset\":-0.77,\"h\":1.86,\"side\":-1,\"collisions\":[]},{\"offset\":-0.77,\"h\":1.86,\"side\":1,\"collisions\":[]}],\"cars\":53,\"carHits\":[]}",
+  "terminal": "{\"finite\":true,\"faces\":152222,\"roof\":2649,\"clerestory\":516,\"laneObstructions\":0,\"skybridges\":[366,525]}",
+  "mouse": "{\n  browser: '159.0.4402.78',\n  free: [ 'road', 'cab', 'air' ],\n  tour: [ 'road', 'cab', 'air' ],\n  errors: [],\n  network: []\n}",
+  "lamps": "16 facades, 738 labels, 11 stops OK",
+  "labels": "{\"initial\":[246,243,232,255],\"first\":[51,102,255,255],\"firstAgain\":[51,102,255,255],\"last\":[170,187,5,255],\"initialAgain\":[246,243,232,255],\"updates\":[[0,896,2048,896],[512,1920,512,128],[0,1792,2048,256]],\"gl\":0}",
+  "pictures": {
+    "景観比較.html": "2f88b3f0d6dd8eb473404fe4b0766ba74808b70fe8bf33ba64dc77fb8e9552d7",
+    "地形比較.jpg": "7491331fabd430d13bc1efbc3f0d91df1ba620eb87ac95660554b0a6cbf91b0e",
+    "地形俯瞰.jpg": "4a816e7a10a985adf2032ee7f2bade6772edc6466bdb12262540031369770ba9",
+    "広域地図.jpg": "7d6308971522d6061e8a2b51cf6c3e668e68f335610d4e9db727b5535873fbe6",
+    "住所詳細.jpg": "ac225b1da49dbd377a87465243fc971f8e849d2e7bcb5e62c1dac242daee5d02",
+    "views/start.jpg": "7ea567e812aee7f9dd009394187b4c1566c2666de4615a672065f0f1a7a40697",
+    "views/maps/airport.jpg": "88c823dd069d9b8cce26550e245c25804cbf57c9eb1c6cc4c75916441391c8ec",
+    "views/maps/city.jpg": "7d6308971522d6061e8a2b51cf6c3e668e68f335610d4e9db727b5535873fbe6",
+    "views/maps/corridor.jpg": "61347df5fdf0953a10ed7deaf1629e3da718ca3da6e6b3d85996ae4f997412b0",
+    "views/maps/hokuei.jpg": "cb636bf14f2e0c7add764c74d3a4e0a2c3e3776c499c1a28aa03968a48085068",
+    "views/maps/mobile-detail.jpg": "48741964568fccede963cc99e13b3daee1e51bacf6ed5aa2e30ca7bb7eccf800",
+    "views/maps/mobile.jpg": "00ffcddcc26ad4785a5f8b8e67e98b31f7bbaab518b6c4a73a05f814f084ca32",
+    "views/maps/station.jpg": "ac225b1da49dbd377a87465243fc971f8e849d2e7bcb5e62c1dac242daee5d02"
+  }
+}

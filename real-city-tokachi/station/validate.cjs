@@ -9,10 +9,12 @@ const {chromium}=require('playwright'), path=require('path');
   const result=await page.evaluate(()=>{
    let pieces=[];
    const g=new Batch();obihiro(g);
+   const geo=g.finish().children.find(m=>m.geometry?.attributes.level12).geometry;
+   const positions=geo.attributes.position.array,indices=geo.index.array;
    const v=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),Q=new T.Vector3(),r=new T.Ray();
    let pushed=0;
-   for(let j=0;j<g.idx.length;j+=3){
-    let tri=[0,1,2].map(i=>v.fromArray(g.p,3*g.idx[j+i]).clone());
+   for(let j=0;j<indices.length;j+=3){
+    let tri=[0,1,2].map(i=>v.fromArray(positions,3*indices[j+i]).clone());
     if(Math.max(...tri.map(p=>p.y))<37||Math.min(...tri.map(p=>p.y))>50)continue;
     if(Math.max(...tri.map(p=>p.x))<148||Math.min(...tri.map(p=>p.x))>230)continue;
     if(Math.max(...tri.map(p=>p.z))<101||Math.min(...tri.map(p=>p.z))>199)continue;
@@ -45,9 +47,22 @@ const {chromium}=require('playwright'), path=require('path');
      testRamp.push({offset,h,side,collisions:collisions.slice(0,8)})
     }
    }
-   return {triangles:g.idx.length/3,clippedTriangles:pieces.length,testTour,testRamp}
+   // Cars are GPU instances. Independently check their local footprints.
+   const carHits=[];
+   for(const car of g.cars13){
+    const [w,,d]=fleet13.kinds[car.kind].size;
+    const inverse=car.transform.clone().invert();
+    for(let i=0;i<293;i++){
+     S.s=i*.5;setTourPose();
+     for(let offset of [0,.77,-.77]){
+      const p=new T.Vector3(S.x+sin(S.yaw)*offset,ground(S.x,S.z),S.z-cos(S.yaw)*offset).applyMatrix4(inverse);
+      if(abs(p.x)<w/2&&abs(p.z)<d/2)carHits.push([car.x,car.z,S.s])
+     }
+    }
+   }
+   return {triangles:indices.length/3,clippedTriangles:pieces.length,testTour,testRamp,cars:g.cars13.length,carHits}
   });
   console.log(b.version(),JSON.stringify(result));
-  if(result.testTour.concat(result.testRamp).some(v=>v.collisions.length))process.exitCode=1;
+  if(result.carHits.length||result.testTour.concat(result.testRamp).some(v=>v.collisions.length))process.exitCode=1;
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

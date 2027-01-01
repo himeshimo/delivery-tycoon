@@ -44,22 +44,29 @@ function streets(g,area){
  let L=local(g,3024,351.7,-.097);
  for(let u of [-43,-29,-11,12,33,45]){
   let x=u+1.5;
-  for(let j=0;j<6;j++)L.box(x+.3*j,.92,-8.1,.25,.26,.5,pick([0xf8cf57,0xd36646,0xf4e7a4]));
+  L.box(x+.75,.409,-8.1,1.94,.754,.56,0x98725a,13);
+  L.box(x+.75,.79,-8.1,1.82,.026,.455,0x443223);
+  for(let j=0;j<6;j++){
+   // Keep the original six colour choices per planter, with distinct stems and flowers.
+   const tone=pick([0xf8cf57,0xd36646,0xf4e7a4]);
+   const p=x+.3*j;
+   nature16.grass(g,...L.point(p,-8.1),.22,.26+.04*cos(p*19),.798);
+   for(let k=0;k<3;k++){
+    const a=p+.108*cos(k*2.1+j),b=-8.1+.11*sin(k*2.1+j),h=.97+.061*cos(j+3*k);
+    L.box(a,(.79+h)*.5,b,.012,h-.79,.012,0x506638);
+    L.box(a,h,b,.078,.043,.076,tone);
+   }
+  }
   L.box(u,1.01,-4.6,.079,2.02,.08,metal);
   for(let j=0;j<3;j++)L.box(u,1.33+j*.22,-4.6,.09,.11,.105,j%2?ivory:0xe1813e)
  }
- for(let i of [-49,-19,16,31]){
-  L.line(i,-3.45,i+11,-3.45,.34,.097,0xbcbcba);
-  L.box(i+.45,.152,-3.46,.79,.055,.32,0x504d47);
-  for(let k=0;k<7;k++)L.box(i+.11+k*.11,.185,-3.46,.046,.01,.3,metal)
- }
- for(let [x,z] of [[2981,366],[3048,360],[3063,361.5],[2968,340]]){
+ for(let [x,z] of [[3046.8,355.86],[2968,340]]){
   if(!overRoad(x,z,2.4))g.car(x,z,-.097)
  }
  }
 }
 function additionalLots(g){
- for(let [x,z,a,n,occ] of [[3511,133,-.09,7,.34],[3537,132,-.09,8,.32],[3463,215,-.09,8,.44]]){
+ for(let [x,z,a,n,occ] of [[3517,75,-.09,10,.34],[3517,90,-.09,10,.32]]){
   let F=local(g,x,z,a);F.line(-1,2,n*2.61+1,2,6.8,.034,0x929392);parkingRow(g,x,z,a,n,occ)
  }
 }

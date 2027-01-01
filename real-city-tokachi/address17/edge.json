@@ -1,0 +1,151 @@
+{
+  "browser": "Edge 159.0.4402.78",
+  "offline": true,
+  "remote": [],
+  "errors": [],
+  "checks": [
+    {
+      "action": "駅前・俯瞰",
+      "label": "帯広市 西2条南12丁目",
+      "title": "注視点の町丁・大字の目安",
+      "air": true,
+      "drive": false,
+      "running": false,
+      "place": "帯広駅",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "駅前・地上",
+      "label": "帯広市 西2条南12丁目",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": false,
+      "running": false,
+      "place": "帯広駅",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "札内ジャンプ",
+      "label": "幕別町 札内北栄町",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": false,
+      "running": false,
+      "place": "札内北栄町",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "柏林台・地上",
+      "label": "帯広市 西17条南1丁目",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": false,
+      "running": false,
+      "place": "柏林台",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "柏林台・俯瞰",
+      "label": "帯広市 西17条北1丁目",
+      "title": "注視点の町丁・大字の目安",
+      "air": true,
+      "drive": false,
+      "running": false,
+      "place": "柏林台",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "フレスポ・俯瞰",
+      "label": "帯広市 稲田町",
+      "title": "注視点の町丁・大字の目安",
+      "air": true,
+      "drive": false,
+      "running": false,
+      "place": "フレスポ帯広稲田",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "検索→店舗へ移動",
+      "label": "帯広市 西5条南34丁目",
+      "title": "注視点の町丁・大字の目安",
+      "air": true,
+      "drive": false,
+      "running": false,
+      "place": "稲田・バーガーキング",
+      "distance": null,
+      "visible": true
+    },
+    {
+      "action": "空港へ自動走行開始",
+      "label": "帯広市 西2条南12丁目",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": true,
+      "running": true,
+      "place": "稲田・バーガーキング",
+      "distance": 3,
+      "visible": true
+    },
+    {
+      "action": "走行中の町丁目変更",
+      "label": "帯広市 西2条南11丁目",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": true,
+      "running": true,
+      "place": "稲田・バーガーキング",
+      "distance": 154,
+      "visible": true
+    },
+    {
+      "action": "郊外の走行位置",
+      "label": "帯広市 大正町",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": true,
+      "running": false,
+      "place": "稲田・バーガーキング",
+      "distance": 16800,
+      "visible": true
+    },
+    {
+      "action": "小画面の走行位置",
+      "label": "帯広市 大正町",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": true,
+      "running": false,
+      "place": "稲田・バーガーキング",
+      "distance": 16800,
+      "visible": true
+    },
+    {
+      "action": "空港終点",
+      "label": "帯広市 泉町",
+      "title": "現在地の町丁・大字の目安",
+      "air": false,
+      "drive": true,
+      "running": false,
+      "place": "稲田・バーガーキング",
+      "distance": 24772,
+      "visible": true
+    },
+    {
+      "action": "空港・俯瞰",
+      "label": "帯広市 泉町",
+      "title": "注視点の町丁・大字の目安",
+      "air": true,
+      "drive": false,
+      "running": false,
+      "place": "とかち帯広空港",
+      "distance": null,
+      "visible": true
+    }
+  ]
+}

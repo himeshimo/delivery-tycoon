@@ -1,0 +1,538 @@
+{
+ "title": "REAL CITY — TOKACHI 0.1.9",
+ "sha256": "fa47c062838765d1e627c92f0a15dfb89d6f88cdf8fa94b5cf61154887dc31eb",
+ "edge": "159.0.4402.78",
+ "viewport": {
+  "width": 1360,
+  "height": 768
+ },
+ "terminal": [
+  {
+   "index": 106,
+   "name": "西2南11・北口へ",
+   "sync": 3.399999976158142,
+   "first": 188,
+   "peaks": {
+    "blocks": 6.699999988079071,
+    "facility": 4.300000011920929,
+    "submit": 76
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 1051.6000000238419,
+   "median": 17.899999976158142,
+   "max": 188,
+   "over50": 1,
+   "peakHeap": 638239983,
+   "calls": 282,
+   "triangles": 986792,
+   "geometries": 285,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 89,
+   "name": "空港 駐車場歩道",
+   "sync": 48.90000003576279,
+   "first": 263.30000001192093,
+   "peaks": {
+    "blocks": 4.400000035762787,
+    "facility": 0.800000011920929,
+    "submit": 204
+   },
+   "frames": 54,
+   "waiting": 0,
+   "elapsed": 1213.9000000357628,
+   "median": 16.599999964237213,
+   "max": 263.30000001192093,
+   "over50": 2,
+   "peakHeap": 656555982,
+   "calls": 93,
+   "triangles": 394979,
+   "geometries": 305,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 90,
+   "name": "空港 1F 手続き",
+   "sync": 1.5,
+   "first": 20.5,
+   "peaks": {
+    "blocks": 1.5,
+    "facility": 0.699999988079071,
+    "submit": 3.299999952316284
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 842.9000000357628,
+   "median": 17.399999976158142,
+   "max": 29.69999998807907,
+   "over50": 0,
+   "peakHeap": 650134799,
+   "calls": 81,
+   "triangles": 383859,
+   "geometries": 307,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 91,
+   "name": "空港 1F 到着",
+   "sync": 1,
+   "first": 21.600000023841858,
+   "peaks": {
+    "blocks": 0.5,
+    "facility": 0.5,
+    "submit": 4.599999964237213
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 903.6000000238419,
+   "median": 18.599999964237213,
+   "max": 30.80000001192093,
+   "over50": 0,
+   "peakHeap": 652808005,
+   "calls": 81,
+   "triangles": 394317,
+   "geometries": 331,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 92,
+   "name": "空港 2F 出発",
+   "sync": 1.399999976158142,
+   "first": 20,
+   "peaks": {
+    "blocks": 0.30000001192092896,
+    "facility": 1.0999999642372131,
+    "submit": 3.5
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 952.8999999761581,
+   "median": 18.700000047683716,
+   "max": 41.80000001192093,
+   "over50": 0,
+   "peakHeap": 655645737,
+   "calls": 87,
+   "triangles": 397410,
+   "geometries": 332,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 93,
+   "name": "空港 2F 搭乗口",
+   "sync": 1.4000000357627869,
+   "first": 18.19999998807907,
+   "peaks": {
+    "blocks": 1.5,
+    "facility": 0.40000003576278687,
+    "submit": 3.299999952316284
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 994.6000000238419,
+   "median": 20.30000001192093,
+   "max": 35.89999997615814,
+   "over50": 0,
+   "peakHeap": 657403540,
+   "calls": 85,
+   "triangles": 394769,
+   "geometries": 334,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 94,
+   "name": "空港 2F 搭乗橋",
+   "sync": 1.300000011920929,
+   "first": 28.100000023841858,
+   "peaks": {
+    "blocks": 3.599999964237213,
+    "facility": 0.40000003576278687,
+    "submit": 5.5
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 1019.3999999761581,
+   "median": 21.099999964237213,
+   "max": 30.900000035762787,
+   "over50": 0,
+   "peakHeap": 637692623,
+   "calls": 91,
+   "triangles": 593010,
+   "geometries": 375,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 95,
+   "name": "空港 3F 展望",
+   "sync": 1.300000011920929,
+   "first": 21.19999998807907,
+   "peaks": {
+    "blocks": 1.199999988079071,
+    "facility": 3.800000011920929,
+    "submit": 3.100000023841858
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 836.8000000119209,
+   "median": 17.30000001192093,
+   "max": 25,
+   "over50": 0,
+   "peakHeap": 641109352,
+   "calls": 81,
+   "triangles": 380210,
+   "geometries": 380,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 89,
+   "name": "空港 駐車場歩道",
+   "sync": 1.300000011920929,
+   "first": 25.5,
+   "peaks": {
+    "blocks": 0.6000000238418579,
+    "facility": 0.3999999761581421,
+    "submit": 4.699999988079071
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 865.3000000119209,
+   "median": 17.69999998807907,
+   "max": 25.5,
+   "over50": 0,
+   "peakHeap": 644603436,
+   "calls": 97,
+   "triangles": 395503,
+   "geometries": 376,
+   "textures": 76,
+   "programs": 48
+  },
+  {
+   "index": 106,
+   "name": "西2南11・北口へ",
+   "sync": 46.700000047683716,
+   "first": 61.700000047683716,
+   "peaks": {
+    "blocks": 10,
+    "facility": 1.600000023841858,
+    "submit": 51.69999998807907
+   },
+   "frames": 188,
+   "waiting": 0,
+   "elapsed": 3870.600000023842,
+   "median": 19.600000023841858,
+   "max": 73,
+   "over50": 2,
+   "peakHeap": 718684092,
+   "calls": 287,
+   "triangles": 958918,
+   "geometries": 407,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 89,
+   "name": "空港 駐車場歩道",
+   "sync": 7.899999976158142,
+   "first": 18.69999998807907,
+   "peaks": {
+    "blocks": 4.800000011920929,
+    "facility": 0.3999999761581421,
+    "submit": 5.300000011920929
+   },
+   "frames": 54,
+   "waiting": 0,
+   "elapsed": 1015.5999999642372,
+   "median": 18.80000001192093,
+   "max": 26.69999998807907,
+   "over50": 0,
+   "peakHeap": 646372542,
+   "calls": 93,
+   "triangles": 394979,
+   "geometries": 338,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 90,
+   "name": "空港 1F 手続き",
+   "sync": 1.100000023841858,
+   "first": 17.399999976158142,
+   "peaks": {
+    "blocks": 1.800000011920929,
+    "facility": 0.3999999761581421,
+    "submit": 6.800000011920929
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 814.5,
+   "median": 16.899999976158142,
+   "max": 22.100000023841858,
+   "over50": 0,
+   "peakHeap": 639719623,
+   "calls": 81,
+   "triangles": 383859,
+   "geometries": 340,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 91,
+   "name": "空港 1F 到着",
+   "sync": 2,
+   "first": 18.100000023841858,
+   "peaks": {
+    "blocks": 0.800000011920929,
+    "facility": 0.6000000238418579,
+    "submit": 6.900000035762787
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 897.6000000238419,
+   "median": 18.599999964237213,
+   "max": 34.60000002384186,
+   "over50": 0,
+   "peakHeap": 641904435,
+   "calls": 81,
+   "triangles": 394317,
+   "geometries": 354,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 92,
+   "name": "空港 2F 出発",
+   "sync": 1.100000023841858,
+   "first": 17.700000047683716,
+   "peaks": {
+    "blocks": 0.30000001192092896,
+    "facility": 0.6000000238418579,
+    "submit": 3.600000023841858
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 831.2000000476837,
+   "median": 16.80000001192093,
+   "max": 26,
+   "over50": 0,
+   "peakHeap": 644239739,
+   "calls": 87,
+   "triangles": 397410,
+   "geometries": 353,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 93,
+   "name": "空港 2F 搭乗口",
+   "sync": 1.2999999523162842,
+   "first": 21.099999964237213,
+   "peaks": {
+    "blocks": 1.399999976158142,
+    "facility": 1,
+    "submit": 3.099999964237213
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 884.7999999523163,
+   "median": 17.69999998807907,
+   "max": 27.5,
+   "over50": 0,
+   "peakHeap": 647178123,
+   "calls": 85,
+   "triangles": 394769,
+   "geometries": 356,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 94,
+   "name": "空港 2F 搭乗橋",
+   "sync": 1.5,
+   "first": 22.30000001192093,
+   "peaks": {
+    "blocks": 3.5,
+    "facility": 0.3999999761581421,
+    "submit": 3.800000011920929
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 912.7000000476837,
+   "median": 19.19999998807907,
+   "max": 26.80000001192093,
+   "over50": 0,
+   "peakHeap": 625843632,
+   "calls": 91,
+   "triangles": 593010,
+   "geometries": 379,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 95,
+   "name": "空港 3F 展望",
+   "sync": 1.100000023841858,
+   "first": 21.600000023841858,
+   "peaks": {
+    "blocks": 0.8999999761581421,
+    "facility": 0.5,
+    "submit": 3.5
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 820.6000000238419,
+   "median": 16.80000001192093,
+   "max": 30.600000023841858,
+   "over50": 0,
+   "peakHeap": 628171584,
+   "calls": 81,
+   "triangles": 380210,
+   "geometries": 382,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 89,
+   "name": "空港 駐車場歩道",
+   "sync": 1.7000000476837158,
+   "first": 18.700000047683716,
+   "peaks": {
+    "blocks": 0.6000000238418579,
+    "facility": 0.6000000238418579,
+    "submit": 3.699999988079071
+   },
+   "frames": 48,
+   "waiting": 0,
+   "elapsed": 834.4000000357628,
+   "median": 16.899999976158142,
+   "max": 33.10000002384186,
+   "over50": 0,
+   "peakHeap": 631376084,
+   "calls": 97,
+   "triangles": 395503,
+   "geometries": 378,
+   "textures": 76,
+   "programs": 49
+  },
+  {
+   "index": 106,
+   "name": "西2南11・北口へ",
+   "sync": 55.80000001192093,
+   "first": 73.70000004768372,
+   "peaks": {
+    "blocks": 12.199999988079071,
+    "facility": 2,
+    "submit": 10.100000023841858
+   },
+   "frames": 182,
+   "waiting": 0,
+   "elapsed": 3721,
+   "median": 19.80000001192093,
+   "max": 73.70000004768372,
+   "over50": 1,
+   "peakHeap": 726095408,
+   "calls": 286,
+   "triangles": 968684,
+   "geometries": 406,
+   "textures": 76,
+   "programs": 49
+  }
+ ],
+ "ablation": [
+  {
+   "item": "base",
+   "objects": 0,
+   "shading": true,
+   "frame": 20.899999976158142,
+   "cpuSubmit": 5.199999988079071,
+   "calls": 290,
+   "triangles": 977055
+  },
+  {
+   "item": "signal",
+   "objects": 10,
+   "shading": true,
+   "frame": 18.599999964237213,
+   "cpuSubmit": 4.5,
+   "calls": 288,
+   "triangles": 950275
+  },
+  {
+   "item": "shops",
+   "objects": 12,
+   "shading": true,
+   "frame": 17.099999964237213,
+   "cpuSubmit": 4.400000035762787,
+   "calls": 288,
+   "triangles": 969012
+  },
+  {
+   "item": "foliage",
+   "objects": 65,
+   "shading": true,
+   "frame": 16.69999998807907,
+   "cpuSubmit": 4.300000011920929,
+   "calls": 266,
+   "triangles": 938922
+  },
+  {
+   "item": "AO",
+   "objects": 0,
+   "shading": false,
+   "frame": 16.80000001192093,
+   "cpuSubmit": 4.600000023841858,
+   "calls": 288,
+   "triangles": 965729
+  },
+  {
+   "item": "base",
+   "objects": 0,
+   "shading": true,
+   "frame": 19.399999976158142,
+   "cpuSubmit": 4.100000023841858,
+   "calls": 288,
+   "triangles": 972449
+  }
+ ],
+ "gc": {
+  "available": true,
+  "duration": 15016.041,
+  "entries": 10,
+  "intervals": 5,
+  "total": 3.43,
+  "longest": [
+   [
+    2615.94,
+    1.11
+   ],
+   [
+    11052.72,
+    0.74
+   ],
+   [
+    5638.38,
+    0.61
+   ],
+   [
+    14652.7,
+    0.57
+   ],
+   [
+    8843.18,
+    0.4
+   ]
+  ],
+  "longFrames": 2,
+  "overlap": 0,
+  "peakOverlap": 0
+ },
+ "errors": 0,
+ "requests": 0
+}

@@ -1,0 +1,36 @@
+{
+  "values": 1272834,
+  "sizes": [
+    2,
+    4
+  ],
+  "pooled": 1,
+  "shared": true,
+  "orientation": true,
+  "materials": [
+    [
+      1024,
+      1024,
+      true,
+      "srgb"
+    ],
+    [
+      1024,
+      1024,
+      true,
+      ""
+    ],
+    [
+      1024,
+      1024,
+      true,
+      "srgb"
+    ],
+    [
+      1024,
+      1024,
+      true,
+      ""
+    ]
+  ]
+}

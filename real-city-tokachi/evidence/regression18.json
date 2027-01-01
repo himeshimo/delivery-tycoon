@@ -1,0 +1,206 @@
+{
+  "sha256": "0f2d9421755b2de084b18d230c6cca79a947225d2e673524a17fb04de1a3d2c4",
+  "checks": {
+    "free": 0,
+    "trips": 0,
+    "airwalk": 0,
+    "cuts": 0,
+    "roads": 0,
+    "land": 0,
+    "junctions": 0,
+    "airport": 0,
+    "map": 0,
+    "capture": 0,
+    "gallery": 0,
+    "sheets": 0,
+    "viewer": 0,
+    "reference": 0,
+    "bridges": 0
+  },
+  "pictures": {
+    "views/poses.json": "4dce5559e531e89323a722a29a0750cf03c3d93001a099983919f687c27183c9",
+    "views/start.jpg": "1601f4462062d34bd0a0232b73cfa01a41d31d7c3ba0058e3176a90135f9f65e",
+    "地形比較.jpg": "ff498c5a7516d923269fdcf7c81cc2e9384b7baff2b1331c47dd54abd9248b10",
+    "地形俯瞰.jpg": "1a4ac2869e4dd4484d4ac27b2979ef94645c244576c65653c96f64bc6695434f",
+    "道路比較.jpg": "de47a8157e2cb7cd3a9381f600a48ccb59fb3fa354a2e6aba069dd42f7f9f44b",
+    "空港比較.jpg": "52e128e39ad8f93e80e01b95a50c74ae1300bb61840de2932bf7461e169f9887",
+    "橋詰検証.jpg": "3de3d5d8e9cf807e659d7ba86edeed91fc728bc40eedb53f7d7f129d5f17eb17",
+    "景観比較.html": "e0c043970c4b67261948522132dbb373ecdac5b11c5098d2f291c97c046089d9",
+    "実景照合.html": "af6ee2b062f47c09fde633a1f9a0f1168d5fe4c40b4c0af561fad8a17c4c69a6",
+    "views/maps/airport.jpg": "8b2deef55dbfd1d79913a77913a45eb6e90c0c424773bc30357206169ef1a471",
+    "views/maps/city.jpg": "a6f5e93e22016d6cb828b1b6faa446cf4a8547aaf289146fad4055cfe61e2838",
+    "views/maps/corridor.jpg": "5ed553d57bc009e1fff32aedfcf9695d05f162089835244749a424dbff796483",
+    "views/maps/hokuei.jpg": "409218dc230c30f34a3b62b7cffcb46e4068b04e2608054e65f72693dcc24f66",
+    "views/maps/mobile.jpg": "6c0cacaef3e2481ed19f3711f34cb060d76f29d9f7d64638f3bdb2a5248de88b",
+    "views/maps/mobile-detail.jpg": "1a9d92491b5cefacf292b940729d60bac67e5d9d4a43bd606cdab22ebf8fb1d3",
+    "views/maps/station.jpg": "1d619d581d1ccb22176176ace4635c83aba39d591080e3c7d584340e76663a7f"
+  },
+  "earlierChecks": {
+    "rail": 0,
+    "gates": 0,
+    "address": 0,
+    "hall": 0,
+    "station": 0,
+    "movement": 0,
+    "lite": 0
+  },
+  "diagnosticBuild": "6bc2abbd47b67229a21450fb6302cc6c527383fa9fbf9fde9fe7eac82b389a0f",
+  "segment18": "880a56ae29e52d02e21705a8b65d0f4faa8e326ecc03ec7162b6bb3165e697d4",
+  "repeat18": "e9111dd35a9a19ca15fd1a3c682add08d31c7d32a01296b195f4ab36b24b413e",
+  "gpu18": "e255ea7bb7f06c8139d0c00296a184834dfd25a43666bfcdd3db29e7371d5a53",
+  "load18": "d2ddf829c89e978040ef1e172cb8e3592435a3c1676867cdf5e88ed53e0f7161",
+  "firstkm18": "80d57daba0a73491e37b50a6e73e565c742d95d02fba538cf3be9da37aeb210e",
+  "firstload18": "c32d43bfec50da69a5ebb1aad435ae00a57ece82e3e7cc0787b8b96372be02df",
+  "fast18-rc": "e741723df16ad9ee29837864171cfc4840f058c3dc167cbad212c687ea350969",
+  "normal18-rc": "70aa6c62ec7e88b11a2fdbd1d9319bb350fed9537d396b4e5ec5a9f9bebadec2",
+  "fast18": "cefa06234aa824d6e7ecd5c3d267b90ff348a555040b654c97f848f6e34866ae",
+  "normal18": "cbd95a1d885f6ec1be0aa19c045e0dcb4826e7ac933d7b10fa44d8266b33ba65",
+  "free": [
+    {
+      "i": 2,
+      "start": [
+        205.20000000000002,
+        191.10000000000002
+      ],
+      "end": [
+        995.0816144293947,
+        20835.461868813327
+      ],
+      "n": 25431,
+      "moving": 25426,
+      "d": 25381.895999985045,
+      "peak": 0.5807890328558969,
+      "stuck": null,
+      "arrived": true,
+      "cab": true,
+      "drive": false
+    },
+    {
+      "i": 1,
+      "start": [
+        205.20000000000002,
+        191.10000000000002
+      ],
+      "end": [
+        995.299602821276,
+        20836.054837109557
+      ],
+      "n": 27458,
+      "moving": 27453,
+      "d": 27408.89600001207,
+      "peak": 0.08628941235830467,
+      "stuck": null,
+      "arrived": true,
+      "cab": true,
+      "drive": false
+    },
+    {
+      "i": 0,
+      "start": [
+        205.2,
+        191.1
+      ],
+      "end": [
+        995.2031141041857,
+        20835.792359478837
+      ],
+      "n": 24809,
+      "moving": 24804,
+      "d": 24759.895999997418,
+      "peak": 0.33345865603554614,
+      "stuck": null,
+      "arrived": true,
+      "cab": true,
+      "drive": false
+    }
+  ],
+  "routes": {
+    "trips": [
+      {
+        "steps": 1313,
+        "high": 153.64304816931437,
+        "id": 1,
+        "at": [
+          995.5,
+          20836.600000000002
+        ],
+        "metres": 27421.966506614343,
+        "near": true,
+        "cab": true,
+        "run": false
+      },
+      {
+        "steps": 1312,
+        "high": 153.6863624470945,
+        "id": 2,
+        "at": [
+          995.5,
+          20836.600000000002
+        ],
+        "metres": 25399.2600679518,
+        "near": true,
+        "cab": true,
+        "run": false
+      }
+    ],
+    "net": [],
+    "issues": []
+  },
+  "walk": {
+    "trips": [
+      {
+        "steps": 2845,
+        "back": 2845,
+        "place": "2F　搭乗橋 3",
+        "canTransfer": true,
+        "height": 6.29,
+        "returned": true
+      },
+      {
+        "steps": 2341,
+        "back": 2341,
+        "place": "3F　展望ホール",
+        "canTransfer": true,
+        "height": 13.16,
+        "returned": true
+      }
+    ],
+    "shots": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+    ],
+    "errors": [],
+    "net": []
+  },
+  "reference": {
+    "count": 20,
+    "errors": [],
+    "testGsi": false,
+    "requestedTiles": 0
+  },
+  "transferBuild": "6bc2abbd47b67229a21450fb6302cc6c527383fa9fbf9fde9fe7eac82b389a0f",
+  "transfer": {
+    "edge": "159.0.4402.78",
+    "loadMs": 114807,
+    "result": {
+      "station": "京急川崎",
+      "fromCenter": 96,
+      "offset": -2.7993150460985037,
+      "relativeY": -0.35750589794163545,
+      "view": "walk",
+      "walk": true,
+      "ready": "1",
+      "focus": true,
+      "stationMenu": "京急川崎駅　中央口",
+      "staleHint": false
+    },
+    "remote": 0,
+    "issues": []
+  },
+  "pairs": 60
+}

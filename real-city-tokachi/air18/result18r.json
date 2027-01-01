@@ -1,0 +1,105 @@
+{
+  "version": "0.1.8-R",
+  "type": "OBO integration build before final package",
+  "sha256": "caf8ff49e9d90343444518215efbf4a493816ade99eec70c7e5c3b7106838048",
+  "edge": "159.0.4402.78",
+  "date": "2027-01-01",
+  "walk": {
+    "steps": 15109,
+    "peakRiseM": 0.032377025037275686,
+    "shots": 7,
+    "returnTrips": 2,
+    "blocked": 7
+  },
+  "offline": {
+    "trips": {
+      "roundTrips": [
+        {
+          "steps": 2821,
+          "back": 2821,
+          "place": "搭乗橋 3　機体乗降口から川崎へ",
+          "canTransfer": false,
+          "height": 6.29,
+          "returned": true
+        },
+        {
+          "steps": 2317,
+          "back": 2317,
+          "place": "3F　展望ホール",
+          "canTransfer": false,
+          "height": 13.16,
+          "returned": true
+        }
+      ],
+      "rides": [
+        {
+          "up": true,
+          "y0": 1.8099999999999887,
+          "y1": 6.29,
+          "seconds": 21.55000000000017,
+          "maxDelta": 0.01283415144800415,
+          "step": true,
+          "belt": true,
+          "uv": [
+            -1.9881782958630905,
+            -2.650685574775001
+          ]
+        },
+        {
+          "up": false,
+          "y0": 6.261716900143186,
+          "y1": 1.81,
+          "seconds": 21.50000000000017,
+          "maxDelta": 0.012834151448004372,
+          "step": true,
+          "belt": true,
+          "uv": [
+            -13.01505761413444,
+            -1.5511770290744495
+          ]
+        }
+      ]
+    },
+    "shots": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+    ],
+    "errors": [],
+    "net": []
+  },
+  "kawasaki": "0.3.2-R",
+  "kawasakiSourcesSha256": {
+    "app/main.js": "2aa0b0492468d9098f8aa2029c67309201c6c66bb9db9a7e3a4fb286028f3cf6",
+    "app/keikyu-kawasaki.js": "953337c76dd0eb9cf7a9badec15293376f919bf76c3f8556b3be1c500f951480"
+  },
+  "transfer": {
+    "edge": "159.0.4402.78",
+    "loadMs": 46076,
+    "trip": {
+      "deck": false,
+      "jumped": false,
+      "fixed": false,
+      "beforeDoor": false,
+      "loading": false
+    },
+    "result": {
+      "station": "京急川崎",
+      "fromCenter": 96,
+      "offset": -2.7993150460985037,
+      "relativeY": -0.35750589794163545,
+      "view": "walk",
+      "walk": true,
+      "ready": "1",
+      "focus": true,
+      "stationMenu": "京急川崎駅　中央口",
+      "staleHint": false
+    },
+    "remote": 0,
+    "issues": []
+  }
+}

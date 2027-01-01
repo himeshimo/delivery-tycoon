@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REAL CITY　とかち帯広空港 → 京急川崎駅</title>
+<style>
+ *{box-sizing:border-box}body{margin:0;font:16px "Yu Gothic UI",sans-serif;background:#102b34;color:#f4f6f3}
+ iframe,main{position:fixed;inset:0;width:100%;height:100%;border:none}
+ main{display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 100%,#205858,#102b34 68%)}
+ section{width:min(33rem,100%)}small{font:600 12px system-ui;letter-spacing:.17em;color:#91ecc5}
+ h1{font-size:clamp(20px,4.4vw,31px);margin:20px 0 34px}
+ header{display:flex;justify-content:space-between;align-items:center;gap:1em;font-size:15px;font-weight:600}
+ i{flex:1;height:2px;background:#39646a;overflow:hidden}i:before{display:block;content:"";height:2px;width:44%;background:#95f6ca;animation:s 2.2s linear infinite}
+ @keyframes s{from{transform:translateX(-100%)}to{transform:translateX(235%)}}
+ @media(prefers-reduced-motion:reduce){i:before{animation:none}}
+ p{color:#d0e4e1;font-size:.91rem}a{color:#95f6ca;font-size:.87rem;display:inline-block;margin-top:16px;padding:.5em 0}
+ aside{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);padding:10px 22px;border-radius:9px;background:#112b34e8;color:#affadb;pointer-events:none;font-size:14px;width:max-content;max-width:94%}
+ [hidden]{display:none!important}
+</style>
+<iframe title="REAL CITY 川崎版" tabindex="-1" inert></iframe>
+<main>
+<section>
+<small>REAL CITY　 /　 TOKACHI</small>
+<h1>川崎へ移動しています…</h1>
+<header>とかち帯広空港<i></i>京急川崎駅</header>
+<p id="step" role="status">川崎版を起動しています。しばらくお待ちください。</p>
+<a href="/">十勝版の起動地点へ戻る</a>
+</section>
+</main>
+<aside hidden>京急川崎駅　中央口に到着しました</aside>
+<script>
+'use strict';
+const frame=document.querySelector('iframe'),step=document.querySelector('#step');
+function fail(){
+ if(document.body.dataset.arrival)return;
+ document.body.dataset.arrival='error';
+ frame.remove();
+ document.querySelector('h1').textContent='川崎版へ接続できませんでした';
+ step.textContent='川崎版 0.3.2-R の city 一式があることを確認し、接続用サーバーを再起動してください。';
+ document.querySelector('i').remove();
+}
+const guard=setTimeout(fail,240000);
+const tick=ms=>new Promise(done=>setTimeout(done,ms));
+async function transfer(){
+ frame.src='/city/index.html?playtest';
+ while(!document.body.dataset.arrival){
+   await tick(220);
+   const doc=frame.contentDocument;
+   if(doc?.body?.dataset.ready==='1')break;
+   if(doc?.URL.includes('/city/')&&doc.readyState==='complete'&&!doc.querySelector('#loading'))throw Error('Missing city');
+   const pct=doc?.querySelector('#loading')?.getAttribute('aria-valuenow');
+   if(pct)step.textContent='川崎版を起動しています　'+pct+'%';
+ }
+ if(document.body.dataset.arrival)return;
+ step.textContent='京急川崎駅の中央口と周辺の街を読み込んでいます。';
+ const city=frame.contentWindow.RC031;
+ const {route,lines}=city.rides.find(r=>r.id==='keikyu');
+ const first=lines.stations[0];
+ if(first.name!=='京急川崎'||!city.walker.on)throw Error('Incompatible station');
+ // 0.3.2-R app/main.js standAt and app/keikyu-kawasaki.js central exit.
+ // Use the route frame, not an absolute point or JR Kawasaki's station origin.
+ const t=first.middle+95,p=route.at(t),a=route.angle(t),u=-2.8;
+ const pose=[p.x+Math.cos(a)*u,p.g-.36,p.z-Math.sin(a)*u,a+Math.PI];
+ if(!pose.every(Number.isFinite))throw Error('Invalid station coordinates');
+ const w=city.walker;
+ w.keys.clear();w.far=.35;w.place(...pose);
+ await city.prepare(0);
+ if(document.body.dataset.arrival)return;
+ city.world.updateMatrixWorld(true);
+ w.place(...pose);w.pitch=.025;
+ // One transient label in this browser session only. The existing station
+ // menu, including every original action, is restored on its first change.
+ const jump=frame.contentDocument.getElementById('jump');
+ if(jump){
+   const label=frame.contentDocument.createElement('option');
+   label.textContent='京急川崎駅　中央口';
+   label.disabled=true;
+   jump.add(label);label.selected=true;
+   jump.addEventListener('change',()=>label.remove(),{once:true});
+ }
+ await tick(450);
+ // Kawasaki normally starts at Noborito. Do not present its initial JR
+ // directions over Keikyu's gates while the original message timer expires.
+ const msg=frame.contentDocument.getElementById('message');
+ for(let i=0;i<48&&msg?.textContent.includes('エスカレーター');i++)await tick(200);
+ const [x,y,z]=w.at.toArray();
+ if(![x,y,z].every(Number.isFinite)||Math.hypot(x-pose[0],z-pose[2])>2||Math.abs(y-pose[1])>1.2||city.renderer.getContext().isContextLost())throw Error('Arrival not confirmed');
+ clearTimeout(guard);
+ if(document.body.dataset.arrival)return;
+ document.body.dataset.arrival='ready';
+ document.querySelector('main').hidden=true;
+ frame.inert=false;frame.tabIndex=0;frame.contentWindow.focus();
+ const note=document.querySelector('aside');note.hidden=false;
+ setTimeout(()=>note.hidden=true,4400);
+}
+transfer().catch(fail);
+</script>
+</html>

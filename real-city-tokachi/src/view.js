@@ -27,78 +27,129 @@ const stops=[
  ['帯広・駅前通り','OBIHIRO DOWNTOWN',[297,112,-335,201,2,-58],[187,1.9,-108,205,3.8,55]]
 ];
 for(let more of [window.stationStops12,window.railStops12,window.districtStops12,hokueiView12])if(more)stops.push(...more());
-const overviewCount12=stops.length;
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.2,8500),renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
-const dom=renderer.domElement;
-dom.id='world';document.body.prepend(dom);
-let dirty=true,low=false,shadowX=0,shadowZ=0,shadowR=0,fullRender=true;
-const sun=new T.DirectionalLight(0xfff2db,3.14);
-const hemi=new T.HemisphereLight(0xdcecff,0xccbfb3,1.57);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-sun.shadow.bias=-.00018;sun.shadow.normalBias=.013;sun.shadow.radius=2;
-scene.add(sun,sun.target,hemi);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
-scene.fog=new T.FogExp2(0xdcebf3,.00123);
-function skyDome(){
- const sky=new T.Mesh(new T.SphereGeometry(6100,40,26),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,
-  vertexShader:'varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 vPos;
-  float hash(vec2 p){return fract(sin(dot(mod(p,1000.),vec2(127.1,311.7)))*43758.545);}
-  float ns(vec2 p){vec2 i=floor(p),a=fract(p);a=a*a*(3.-2.*a);return mix(mix(hash(i),hash(i+vec2(1.,0.)),a.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),a.x),a.y);}
-  float fb(vec2 p){return .5*ns(p)+.25*ns(p*2.08)+.125*ns(p*4.13)+.0625*ns(p*8.26)+.03125*ns(p*16.53);}
-  void main(){vec3 p=normalize(vPos);
-  float y=max(0.,p.y);
-  vec3 col=mix(vec3(.74,.84,.93),vec3(.075,.32,.63),pow(smoothstep(0.,.88,y),.44));
-  float c=fb(p.xz/(y+.014)*2.3+vec2(8.,2.));
-  col=mix(col,vec3(.98,.965,.93),smoothstep(.5,.755,c)*smoothstep(.02,.16,y)*.88);
-  float mount=.015+.13*fb(8.*p.xz)-.032;
-  if(p.y<mount)col=mix(col,vec3(.47,.61,.71),smoothstep(mount+.002,mount-.002,p.y)*smoothstep(-.09,.006,p.y));
-  gl_FragColor=vec4(col,1.);
-  #include <colorspace_fragment>
-  }`
- }));
- sky.renderOrder=-100;scene.add(sky);return sky
+stops.push(...window.airportStops13());
+stops.push(['柏林台 国道38号交差点','R38 · R241',[-2930,56,-971,-2986,3,-1014],[-2954,1.84,-1012.1,-2987,4.15,-1009.6]]);
+stops.push(['帯広駅北 タクシー待機場','OBIHIRO · TAXI',[204,40,106,176,1,164],[183.3,1.9,135,177,1.4,162]],
+ ['帯広駅北 地下車路','OBIHIRO · RAMP',[224,24,199,201,0,158],[198.8,1.8,171,203,1.1,150]]);
+stops.push(
+ ['柏林台・国道38号案内','ROUTE 38 · WEST',[-2880,36,-962,-2954,3,-1016],[-2908,1.68,-1017,-2942,5.63,-1014]],
+ ['西17条北・信号','JUNCTION',[-2943,22,-1006,-2986,1,-1015],[-2959.7,1.63,-1013,-2989.4,5.7,-1010.2]],
+ ['駅前通り 西側歩道','DOWNTOWN · WEST',[233,49,-74,172,2,-111],[178.5,1.64,-99,171.6,2.66,-109]],
+ ['柏林台・ラーメン光林坊','HAKURINDAI · RAMEN',[-2852,41,-1002,-2831,2,-1052],[-2840,1.74,-1026,-2830,3.1,-1046]],
+ ['札内・国道38号案内','ROUTE 38 · EAST',[3554,62,223,3617,3,184],[3587,1.68,162,3620,6.4,186]]
+);
+for(const setup of [window.bridgeStops15,window.interiorStops15,window.districtStops15,window.avenueStops15]){
+ if(setup)stops.push(...setup())
 }
-const sky=skyDome();
+// Append new perspectives so existing links, favourites and capture IDs remain valid.
+for(const [overview,title,subtitle,span,u,v,h,U,V,H] of [
+ [50,'十勝大橋・橋名板','TOKACHI · ROUTE 241',bridges15.tok,517,8.6,1.68,505.7,9.5,6],
+ [53,'札内橋・分岐予告','SATSUNAI · ROUTE 38',bridges15.sat,279,7,1.68,259,8,5],
+ [51,'十勝大橋・河川敷','TOKACHI · RIVERBANK',bridges15.tok,56,-48,11.1,125,26,40]
+]){
+ const [x,z]=span.point(u,v),[X,Z]=span.point(U,V);
+ stops.push([title,subtitle,stops[overview][2].slice(),[x,h,z,X,H,Z]])
+}
+stops.push(...terrainStops17R());
+stops.push(...Levees18.stops(),...Seiryu18.stops(),...Cuts18.stops(),...Routes18.stops(),...Air18.stops());
+// Append acceptance viewpoints. Keep all 96 prior bookmark indices stable.
+for(const [i,id] of [177181946,1371940175,463809468,1371944229].entries()){
+ const [x,z,y,w,r,a,name]=Joints18.nodes[i],path=unpack(OSM.roads.find(o=>o[0]===id)[7]);
+ const [p,q]=path.at(-1);
+ const [u,v]=path.slice().reverse().find(([X,Z])=>hypot(X-x,Z-z)>30);
+ const ratio=clamp(24/hypot(u-p,v-q),0,1);
+ stops.push([name,'BRIDGE · JUNCTION',[x-cos(a)*56,82,z-sin(a)*56,x,1,z],
+  [mix(p,u,ratio),1.66,mix(q,v,ratio),p,1.66,q]])
+}
+{
+ const [x,z]=Seiryu18.point(-27,8.5),[X,Z]=Seiryu18.point(-62,8.5);
+ stops.push(['清柳大橋・方向案内','SEIRYU · WESTBOUND',stops[79][2],[x,1.67,z,X,6.07,Z]]);
+ const a=.553889;
+ for(const [name,u,v,h,b,k] of [['改札内・階段下',37.2,10.1,1.8,a+pi,.18],['上りエスカレーター',37.2,9.335,1.8,a,.11],['ホームから改札へ',60.7,10.865,11.01,a+pi,-.33]]){
+  const x=149.01+cos(a)*u-sin(a)*v,z=188.42+sin(a)*u+cos(a)*v;
+  stops.push(['帯広駅 '+name,'OBIHIRO · PLATFORM',stops[57][2],[x,h,z,x+cos(b)*8,h+8*Math.tan(k),z+sin(b)*8]])
+ }
+}
+// Street survey 19 · append only, keep saved places and deep links stable.
+stops.push(
+ ["西2南14・図書館前","LIBRARY · SOUTH",[182,46,358,152,0,324],[164,1.71,329,152,5.55,324]],
+ ["西2南9・駅前通","DOWNTOWN",[199.6,46,-145.3,186,0,-159],[181.6,1.72,-174.3,186,5.2,-159]],
+ ["西2南11・北口へ","STATION AVENUE",[225,46,110,211,0,101],[207,1.7,81,211,4.5,101]],
+ ["西3南11・高架手前","WEST APPROACH",[93,46,122,78.4,0,111],[75,1.87,93,78.4,4.2,111]],
+ ["すき家 38号帯広柏林台店","STREET FRONT",[-2770,46,-999,-2787,0,-1019],[-2788,1.6,-1028,-2787,2.95,-1019]],
+ ["セイコーマート 柏林台駅前店","STREET FRONT",[-3008.4,46,-992,-3029,0,-1030],[-3026.4,1.63,-1021,-3029,2.1,-1030]],
+ ["マクドナルド 38号札内店","STREET FRONT",[3547,46,157.4,3521.3,0,141.1],[3529,1.68,128.4,3521.3,3.14,141.1]],
+ ["ローソン 幕別札内中央店","STREET FRONT",[4953,46,484,4924,0,472],[4935,1.55,455,4924,2.34,472]],
+ ["元祖豚丼のぱんちょう","STREET FRONT",[300,46,124,277,0,86],[282,1.62,95,277,2.4,86]],
+ ["六花亭 帯広本店","STREET FRONT",[192.8,46,-221,183.17,0,-245.65],[174.8,1.62,-250,183.17,3,-245.65]],
+ ["マクドナルド 帯広白樺通店","STREET FRONT",[-4234.52,46,261.90999999999997,-4262.35,0,248.95],[-4252.52,1.61,232.91,-4262.35,3.82,248.95]],
+ ["カメラのキタムラ 帯広・弥生通り店","STREET FRONT",[-346,46,2460,-370,0,2444],[-364,1.58,2431,-370,2.5,2444]],
+ ["バーガーキング 帯広店","STREET FRONT",[169,46,3066,165,0,3046],[151,1.61,3037,165,2.8,3046]],
+ ["スターバックス コーヒー 帯広稲田店","STREET FRONT",[-9,46,3221,-36,0,3179],[-27,1.63,3192,-36,2.8,3179]],
+ ["エディオン 帯広本店","STREET FRONT",[-164,46,3524,-194,0,3499],[-182,1.6,3495,-194,3.47,3499]],
+ ["美容室 TIARE","STREET FRONT",[2955,46,404,2929,0,377],[2937,1.63,375,2929,2.13,377]],
+ ["札内北栄町・公園南","HOKUEI · GARDENS",[3032.44,46,380.97,3028,0,363.05],[3014.44,1.72,351.97,3028,2.13,363.05]],
+ ["札内北栄町・側庭","HOKUEI · HOMES",[3043,46,482,3042,0,460],[3025,1.75,453,3042,3.83,460]],
+ ["札内北栄町・生活道路","HOKUEI · LOCAL",[3039.7,46,472.5,3015,0,378],[3021.7,1.78,443.5,3015,2.54,378]],
+ ["帯広空港線・矢羽根","ROUTE 109",[-511.6,46,18720,-523.3,0,18716],[-529.6,1.61,18691,-523.3,4.7,18716]]
+);
+const airportFirst19=stops.length;
+for(const [name,[x,h,z,u,t,v]] of TERMINAL_VIEWS){
+ const [X,Z]=Air18.point(x,z),[U,V]=Air18.point(u,v);
+ stops.push(['空港・'+name,'OBO · INTERIOR',[X-57,81,Z+32,X,4,Z],[X,h,Z,U,t,V]])
+}
+// Seat approaches in the authored platform and airport frames. Preserve
+// existing place IDs and the sixteen interior views on I / Shift + I.
+const firstSeat19R2=stops.length;
+for(const [name,en,ref,point,x,z,Z,h,H] of [
+ ['帯広駅・ホームのベンチ','OBIHIRO · SEATING',58,StationWalk18R.point,71.55,11.46,10.36,11.01,10.3],
+ ['空港・搭乗待合席','OBO · SEATING',133,Air18.point,18.68,-28.52,-27.32,6.29,5.54]
+]){
+ const [a,b]=point(x,z),[c,d]=point(x,Z);
+ stops.push([name,en,stops[ref][2].slice(),[a,h,b,c,H,d]])
+}
+const overviewCount12=stops.length;
+let dirty=true,low=false,fullRender=true;
 function base(){
  let g=new Batch();
- terrain();
+ terrain();Levees18.install();Joints18.install();pave17.junctions();
  for(let [s,txt] of [[15515,'←  帯広空港   109'],[17955,'↑  とかち帯広空港'],[21160,'↑  空港   AIRPORT'],[24455,'↑  帯広空港   OBO']]){
   let [x,z]=sampleRoute(s),[X,Z]=sampleRoute(s+2);
   let F=local(g,x,z,atan2(Z-z,X-x)+pi/2);
   F.box(-5.4,3.6,0,.25,7.2,.25,metal);
   F.box(-3.75,6.25,0,5.91,1.67,.23,0x375673);
-  F.sign(-3.75,6.25,.13,5.82,1.6,txt,0x185492)
+  F.sign(-3.75,6.25,.13,5.82,1.6,"@bridge16:road:"+txt,0x185492)
  }
- scene.add(g.finish(false))
+ world.add(g.finish(false))
 }
 let state={area:0,air:false,cab:false,x:0,z:0,h:0,yaw:0,pitch:0,drive:false,run:false,s:0,v:0,rate:4,look:0,tilt:0,slide:0,forward:0};
 const S=state;
-function resize(){
- renderer.setPixelRatio(low?.8:min(devicePixelRatio,1.55));renderer.setSize(innerWidth,innerHeight);
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true
-}
 function pose(x,y,z,X,Y,Z){
+ Seats19R2.reset();
+ Seiryu18.reset();
  Object.assign(S,{x,z,h:y,yaw:atan2(Z-z,X-x),pitch:atan2(Y-y,hypot(X-x,Z-z)),look:0,v:0});
  dirty=true
 }
-function jump(area,air=S.air){
- Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);refresh(true)
+function jump(area,air=S.air,progressive=false){
+ Seats19R2.reset();
+ Air18.resetTrip?.();
+ Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);if(!S.air&&(Air18.inside()||area>=firstSeat19R2&&area<firstSeat19R2+2))S.cab=false;refresh(true,progressive)
 }
 function focus(){
  let d=S.air?S.h/max(.13,-Math.tan(S.pitch)):0;
  return [S.x+cos(S.yaw)*d,S.z+sin(S.yaw)*d]
 }
-function refresh(force=false){
- let [x,z]=focus();stream(x,z,force);dirty=true;
+function refresh(force=false,progressive=false){
+ if(force){engine17.snap();fullRender=true}
+ let [x,z]=focus();stream(x,z,force,progressive);dirty=true;
  if(typeof sync==='function')sync()
 }
-function draw(){
- let [x,z]=focus(),r=S.air?clamp(S.h*1.72,145,530):99;
- camera.near=max(.17,S.h*.038);camera.fov=S.air?50:S.cab?64:61;
- camera.updateProjectionMatrix();updateTerrain(x,z);
+function placeCamera17(camera){
+ reflectionQuality14.value=!low;
+ let [x,z]=focus();
  let elevation=S.air?ground(x,z):roadElevation(S.x,S.z)+(window.stationRamp12?.(S.x,S.z)||0);
- let eye=S.cab&&!S.air?1.36:S.h;
+ const platform15=S.h>9.4&&S.h<12.1&&S.x>100&&S.x<280&&S.z>165&&S.z<295;
+ let eye=S.cab&&!S.air?1.36+(platform15?9.4:0):S.h;
  // During a guided drive the route pose stays independent of camera drags.
  let cx=S.x,cz=S.z,yaw=S.yaw+S.look,pitch=S.pitch;
  if(S.drive){
@@ -111,21 +162,64 @@ function draw(){
    cz+=before*sin(S.yaw)-after*sin(yaw)
   }
  }
+ if(!S.air&&!S.cab&&!S.drive)eye+=Mobility17.eyeOffset()+Seats19R2.eyeOffset();
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
- sky.position.copy(camera.position);
- scene.fog.density=(low?.00165:.00099)/max(1,S.h/410);
- if(abs(r-shadowR)>8||hypot(x-shadowX,z-shadowZ)>r*.21||fullRender){
-  shadowX=x;shadowZ=z;shadowR=r;
-  sun.position.set(x-427,580+elevation,z+295);sun.target.position.set(x,elevation,z);
-  Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:80,far:1620});
-  sun.shadow.camera.updateProjectionMatrix();
-  renderer.shadowMap.needsUpdate=true;fullRender=false
+ return {height:S.h,field:S.air?50:S.cab?64:61,force:fullRender}
+}
+// The map cartridge exposes geographic content to the Nambu runtime.
+const Tokachi17 = {
+ programs:Air18.programs,center:focus,place:placeCamera17,build:cellMesh,park:park16,
+ sight:()=> (low?810:1390)-TILE*.75,
+ ring:()=>S.air?clamp(S.h*1.2,232,520):176,
+ detail(d,shade,prior){
+  const near=shade?395:250,mid=shade?955:660;
+  const lod=d<near?0:d<mid?1:2;
+  return prior<lod&&d<(prior===0?near:mid)+29?prior:lod
+ },
+ visit({x,z}){
+  parkingDirty13=true;
+  let next, nearest=Infinity;
+  for(const area of staticAreas){
+   const gap=hypot(x-area.x,z-area.z)-area.r;
+   const show=gap<0;
+   if(show&&!area.mesh)buildArea16(area);
+   if(!show&&!area.mesh&&!area.warm&&gap<375&&gap<nearest){next=area;nearest=gap}
+   if(area.mesh)area.mesh.visible=show
+  }
+  // Prime one neighbouring shop per spatial change, never the full district.
+  if(next&&S.drive&&S.run)buildArea16(next);
+ },
+ land({x,z}){
+  // Retain the expanded fringe until the next visibility test. No exposed
+  // terrain disappears between tests. Reset immediately on zoom/quality.
+  if(this.landH===S.h && this.landLow===low && (x-this.landX)**2+(z-this.landZ)**2<36)return;
+  this.landX=x;this.landZ=z;this.landH=S.h;this.landLow=low;
+  updateTerrain(x,z,6);railwater17.update(x,z,6)
+ },
+ around(){Air18.update();Hall16.visible();parking13();Mobility17.populate()},
+ overlay(){
+  fullRender=false;
+  if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
+  dirty=false
+ },
+ step:dt=>advanceTokachi17(dt),
+ visible:()=>!modal()&&(dirty||queue.length),
+ moving:()=>S.drive&&S.run||abs(S.v)>.2,
+ hud:()=>hud(),controls:()=>startInterface17(),
+ finish(){ $('loading').hidden=true;window.ready=true },
+ async load(stage,gradually){
+ await Promise.all(decoded);
+ await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial();engine17.city.load(cells,TILE)});
+ await stage(.21,'根室本線と河川を組み立てています',railwater17.build);
+ await stage(.32,'標高と地表を準備しています',base);
+ await stage(.46,'帯広駅周辺を組み立てています',()=>{jump(0,false);if(!location.hash.includes('place=')&&Math.hypot(S.x-171,S.z-223)<255)Hall16.install()});
+ // Assemble expensive single-use landmark meshes in bounded batches. Spatial
+ // activation still follows the exact 0.1.5 distances, including both bridges.
+ const heavy=staticAreas.filter(l=>!l.mesh&&l.r>=1250&&!l.warm);
+ await gradually(.60,.76,'駅・商業施設・空港を準備しています',heavy.length||1,()=>{
+  const area=heavy.shift();if(area)buildArea16(area);
+  return heavy.length!==0
+ });
  }
- renderer.info.autoReset=false;renderer.info.reset();renderer.render(scene,camera);
- if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
- dirty=false
-}
-function start(){
- resize();indexWorld();setSpecial();base();jump(0,false);draw();window.addEventListener('resize',resize);window.ready=true
-}
+};

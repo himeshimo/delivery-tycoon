@@ -1,52 +1,68 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
-const out=process.env.OUT||'test.html';
-const chosen=[0,25,26,27,28,29,30,32,1,37,38,2,22,31,33,34,3,12,13,35,36,4,14,15];
+const out=process.env.OUT||'REAL-CITY-TOKACHI-0.1.9.html';
+const before=process.env.BEFORE||'../../../outputs/TOKACHI-0.1.8-R/REAL-CITY-TOKACHI-0.1.8-R.html';
+// Same exterior pose for ground and cab, independent overview.
+const chosen=Array.from({length:20},(_,i)=>104+i);
+const exterior={};
+const versions={pre:'0.1.8-R',post:'0.1.9'};
+const viewport={width:1536,height:864};
+const fingerprint=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 (async()=>{
+ assert.equal(new Set(chosen).size,20);
+ const sha256={pre:fingerprint(before),post:fingerprint(out)};
+ assert.equal(sha256.pre,'6c6bdb6ab99cad19f46f06b2cb756982d64225e2c1618e588109726870d3f905','Use the preserved 0.1.8-R HTML');
  fs.mkdirSync('views',{recursive:true});
  let b=await chromium.launch({channel:'msedge',headless:true});
  let buttons=[],errors=[],net=[],list=[];
  try{
- for(const [tag,file] of [['post',out],['pre','before.html']]){
- let p=await b.newPage({viewport:{width:1536,height:864},offline:true});
+ for(const [tag,file] of [['post',out],['pre',before]]){
+ let p=await b.newPage({viewport,deviceScaleFactor:1,offline:true});
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url())});
  await p.goto(require('url').pathToFileURL(path.resolve(file)).href,{timeout:90000});
- await p.waitForFunction(()=>window.ready,null,{timeout:40000});
+ await p.waitForFunction(()=>window.ready,null,{timeout:90000});
+ assert((await p.title()).endsWith('TOKACHI '+versions[tag]),'Unexpected build version');
  if(tag==='post'){
   buttons=await p.evaluate(()=>stops);
+  assert.equal(buttons[75][0],'十勝川・法尻から天端');
+  assert.equal(buttons[95][0],'空港 3F 展望');
   await p.screenshot({path:'views/start.jpg',quality:94})
  }
- await p.evaluate(tag=>{
-  hideUI(true,false);
-  if(tag==='pre'){
-   const update=camera.updateProjectionMatrix.bind(camera);
-   camera.updateProjectionMatrix=()=>{if(window.mimicEye12)camera.fov=64;return update()}
-  }
- },tag);
+ await p.evaluate(buttons=>{hideUI(true,false);for(let i=stops.length;i<buttons.length;i++)stops.push(buttons[i])},buttons);
  for(const idx of chosen){
   for(const mode of ['a','d','c']){
-   let name=tag+'-'+idx+mode,pose=buttons[idx][mode==='a'?2:3];
-   let rec=await p.evaluate(({tag,mode,point,idx})=>{
+   const stop=mode==='c'?(exterior[idx]??idx):idx;
+   let name=tag+'-'+idx+mode,pose=buttons[stop][mode==='a'?2:3];
+   const match=tag==='pre'?list.find(v=>v.idx===idx&&v.mode===mode).eye:null;
+   let rec=await p.evaluate(({tag,mode,point,idx,match})=>{
     let air=mode==='a';S.cab=mode==='c';
-    Object.assign(S,{air,area:tag==='post'?idx:0,drive:false,run:false});
+    Object.assign(S,{air,area:idx<stops.length?idx:0,drive:false,run:false});
     pose(...point);
-    if(tag==='pre'&&S.cab){S.h=1.36;window.mimicEye12=true}else window.mimicEye12=false;
-    fullRender=true;refresh(true);draw();
+    fullRender=true;refresh(true);
+    if(queue.length)throw Error('Unfinished scenery at '+idx);
+    engine17.snap();draw();
+    // Identical plan coordinates, yaw, pitch and FOV. Height follows
+    // the build's road or native terrain. Keep the real HDR pipeline.
+    const surfaceDelta=match?camera.position.y-match[1]:0;
     const eye=camera.position.toArray(),target=camera.getWorldDirection(new T.Vector3()).toArray();
-    return {eye,target,fov:camera.fov,gl:renderer.getContext().getError(),triangles:renderer.info.render.triangles}
-   },{tag,mode,point:pose,idx});
+    return {eye,surfaceDelta,target,fov:camera.fov,aspect:camera.aspect,
+     postProcessing:!!engine17.post&&!low,
+     gl:renderer.getContext().getError(),triangles:renderer.info.render.triangles}
+   },{tag,mode,point:pose,idx:stop,match});
    if(tag==='pre'){
     let post=list.find(x=>x.mode===mode&&x.idx===idx&&x.tag==='post');
-    assert.deepEqual(post.eye,rec.eye);assert.deepEqual(post.target,rec.target);assert.equal(post.fov,rec.fov)
+    assert.deepEqual([post.eye[0],post.eye[2]],[rec.eye[0],rec.eye[2]]);assert(post.target.every((v,i)=>Math.abs(v-rec.target[i])<1e-7));assert.equal(post.fov,rec.fov);assert.equal(post.aspect,rec.aspect)
    }
    assert(!rec.gl&&rec.triangles>0);
-   list.push({tag,mode,idx,name,...rec});
-   await p.screenshot({path:'views/'+name+'.jpg',quality:92,timeout:30000})
+   const image='views/'+name+'.jpg';
+   const base64=await p.evaluate(()=>renderer.domElement.toDataURL('image/jpeg',.94).split(',')[1]);
+   fs.writeFileSync(image,Buffer.from(base64,'base64'));
+   list.push({tag,mode,idx,stop,name,sha256:fingerprint(image),...rec})
   }
  }
  await p.close();console.log(tag,list.length,errors,net)
  }
- fs.writeFileSync('views/poses.json',JSON.stringify({buttons,chosen,list,errors,net},null,2));
- assert(!errors.length&&!net.length)
+ assert.equal(list.length,120);assert(!errors.length&&!net.length);
+ fs.writeFileSync('views/poses.json',JSON.stringify({versions,sha256,viewport,buttons,chosen,exterior,list,errors,net},null,2)+'\n')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

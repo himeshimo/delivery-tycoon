@@ -1,0 +1,941 @@
+{
+  "release": "0.1.7",
+  "sha256": "63df0cabed66518bbd8069ba78ce86e6740c07029ab8efe84f7a4555ebf5ffc5",
+  "prior": "87f3b0918b31e679f2e586f8801ae3152f7c0287554d3a9379a4f83e3f6e6cc0",
+  "host": {
+    "version": "159.0.4402.78",
+    "errors": [],
+    "requests": [],
+    "poses": [
+      [
+        [
+          209,
+          52.60000152587891,
+          243
+        ],
+        [
+          -0.018972958218912518,
+          -0.8369730389118174,
+          -0.02907643836033015,
+          0.5461416663498755
+        ],
+        61,
+        0
+      ],
+      [
+        [
+          3456,
+          38.63200035095216,
+          627
+        ],
+        [
+          -0.01861122350410729,
+          -0.51825641997557,
+          -0.011281835248328409,
+          0.854948317564995
+        ],
+        61,
+        0
+      ],
+      [
+        [
+          425,
+          323.02199897766116,
+          -1552
+        ],
+        [
+          -0.2807290968313348,
+          0.19402334371368982,
+          0.05805729314954355,
+          0.938176671527581
+        ],
+        50,
+        0
+      ],
+      [
+        [
+          -2856,
+          45.139998779296874,
+          -1023.2
+        ],
+        [
+          0.017549369559709937,
+          0.878484743918135,
+          -0.03236456527371702,
+          0.47634977615801277
+        ],
+        64,
+        0
+      ]
+    ],
+    "sessions": [
+      [
+        "帯広駅",
+        "帯広市 西2条南12丁目",
+        "現在地"
+      ],
+      [
+        "札内北栄町",
+        "幕別町 札内北栄町",
+        "現在地"
+      ],
+      [
+        "柏林台",
+        "帯広市 西17条南1丁目",
+        "現在地"
+      ],
+      [
+        "フレスポ帯広稲田",
+        "帯広市 稲田町",
+        "現在地"
+      ],
+      [
+        "札内駅",
+        "幕別町 札内中央町",
+        "現在地"
+      ],
+      [
+        "とかち帯広空港",
+        "帯広市 泉町",
+        "現在地"
+      ]
+    ],
+    "engine": {
+      "frames": {
+        "frames": 172,
+        "rendered": 46,
+        "shifts": 0,
+        "assets": 29
+      },
+      "main": "undefined",
+      "tiles": 134,
+      "names": 3370,
+      "owns": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "counts": {
+        "roads": 12678,
+        "rail": 122,
+        "buildings": 111303,
+        "facilities": 168,
+        "water": 771,
+        "landuse": 1706,
+        "heightNodes": 3401816,
+        "airportVertices": 334,
+        "airportMetres": 24772.158615
+      },
+      "blits": {
+        "color": 46,
+        "depth": 46,
+        "stencil": 0
+      },
+      "stencil": true,
+      "msaa": 4,
+      "statistics": {
+        "ties": 72010,
+        "tracks": 122,
+        "switches": 85,
+        "railGroups": 75,
+        "polygons": 771,
+        "bankEdges": 18844,
+        "waterGroups": 75
+      },
+      "lost": false
+    }
+  },
+  "gallery": {
+    "images": 144,
+    "loc": [
+      47,
+      true,
+      false,
+      "柏林台・ラーメン光林坊",
+      "REAL CITY — TOKACHI 0.1.7"
+    ],
+    "errors": [],
+    "net": []
+  },
+  "gates": {
+    "browser": "159.0.4402.78",
+    "offline": true,
+    "errors": [],
+    "requests": [],
+    "east": [
+      [
+        "west",
+        -0.2420760432501227
+      ],
+      [
+        "east",
+        0.24207604325012783
+      ]
+    ],
+    "west": [
+      [
+        "east",
+        -0.16016390974265704
+      ],
+      [
+        "west",
+        0.16016390974269204
+      ]
+    ],
+    "platformSightlines": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "matrix": [
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 1,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          0
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 2,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          1
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 3,
+        "stage": "refused",
+        "distance": 0.548,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": false,
+        "lane": 4,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          3
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 1,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 2,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          1
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 3,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          2
+        ],
+        "closed": true
+      },
+      {
+        "side": "north",
+        "exit": true,
+        "lane": 4,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 1,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          4
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 2,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          5
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 3,
+        "stage": "refused",
+        "distance": 0.548,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": false,
+        "lane": 4,
+        "stage": "done",
+        "distance": -4.05,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          7
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 1,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 2,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          5
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 3,
+        "stage": "done",
+        "distance": 3.45,
+        "passed": true,
+        "peak": 1,
+        "touch": true,
+        "open": [
+          6
+        ],
+        "closed": true
+      },
+      {
+        "side": "south",
+        "exit": true,
+        "lane": 4,
+        "stage": "refused",
+        "distance": -1.602,
+        "passed": false,
+        "peak": 0,
+        "touch": true,
+        "open": [],
+        "closed": true
+      }
+    ],
+    "led": {
+      "faces": 16,
+      "materials": 8,
+      "stable": true,
+      "first": "10:14",
+      "en": true,
+      "next": "10:30",
+      "loop": true
+    },
+    "pedestrian": [
+      0.556,
+      -3,
+      0.556
+    ],
+    "roundTrip": true,
+    "restore": true,
+    "mobile": true
+  },
+  "rail": {
+    "edge": "159.0.4402.78",
+    "offline": true,
+    "survey": {
+      "ties": 72010,
+      "tracks": 122,
+      "switches": 85,
+      "railGroups": 75,
+      "polygons": 771,
+      "bankEdges": 18844,
+      "waterGroups": 75,
+      "masts": 0,
+      "railWays": 122,
+      "rings": 771,
+      "waterPasses": 75,
+      "stationDry": true,
+      "riverTest": true,
+      "geometryCount": 451,
+      "bytes": 60000108,
+      "triangles": 1159597,
+      "badIndices": 0,
+      "nonFinite": 0,
+      "missed": 0,
+      "samples": 23795,
+      "d": {
+        "p99": 0.0977,
+        "max": 0.2335
+      },
+      "dy": {
+        "p99": 0.0295,
+        "max": 0.1534
+      },
+      "crossings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "jumps": [
+      {
+        "spot": "札内川鉄道橋",
+        "activeTracks": 11,
+        "ties": 597,
+        "waters": 18,
+        "stencil": true,
+        "gl": 0
+      },
+      {
+        "spot": "札内・踏切",
+        "activeTracks": 10,
+        "ties": 516,
+        "waters": 18,
+        "stencil": true,
+        "gl": 0
+      },
+      {
+        "spot": "十勝川",
+        "activeTracks": 1,
+        "ties": 0,
+        "waters": 20,
+        "stencil": true,
+        "gl": 0
+      },
+      {
+        "spot": "帯広駅",
+        "activeTracks": 11,
+        "ties": 2570,
+        "waters": 21,
+        "stencil": true,
+        "gl": 0
+      },
+      {
+        "spot": "とかち帯広空港",
+        "activeTracks": 0,
+        "ties": 0,
+        "waters": 0,
+        "stencil": true,
+        "gl": 0
+      },
+      {
+        "spot": "札内川鉄道橋",
+        "activeTracks": 11,
+        "ties": 597,
+        "waters": 18,
+        "stencil": true,
+        "gl": 0
+      }
+    ]
+  },
+  "mobility": {
+    "traffic": {
+      "stages": [
+        [
+          0,
+          84,
+          84,
+          5
+        ],
+        [
+          20,
+          67,
+          67,
+          5
+        ],
+        [
+          40,
+          56,
+          56,
+          5
+        ],
+        [
+          60,
+          61,
+          61,
+          5
+        ],
+        [
+          80,
+          61,
+          61,
+          5
+        ],
+        [
+          100,
+          48,
+          48,
+          5
+        ],
+        [
+          120,
+          70,
+          70,
+          5
+        ]
+      ],
+      "colors": 3
+    },
+    "stopsAtRest": [
+      2997.73,
+      2997.16
+    ],
+    "unit": [
+      "wall offset .27m walk, .84m cab",
+      "reverse after contact",
+      "stop at zero"
+    ],
+    "input": "WASD, arrows, Shift",
+    "check": "mobility17/check.cjs",
+    "external": [],
+    "faults": []
+  },
+  "address": {
+    "answers": 14,
+    "vectorChecks": 203821,
+    "routeChecks": 24941,
+    "routeLabels": 40,
+    "ui": "address17/edge.json"
+  },
+  "gateVisibility": "130 rays clear over ticket gates. Through passages [[],[],[]]",
+  "bridge": [
+    {
+      "name": "Tokachi Bridge-8.64",
+      "count": 1013,
+      "maxDelta": 0.015413686067439869,
+      "at": [
+        94.75292294698991,
+        -1664.9751573630401,
+        46.46538843293443,
+        46.48080211900187
+      ]
+    },
+    {
+      "name": "Tokachi Bridge-4.99",
+      "count": 1013,
+      "maxDelta": 0.026058882980265707,
+      "at": [
+        226.5044528802469,
+        -2148.411610206987,
+        46.99909555735512,
+        47.025154440335385
+      ]
+    },
+    {
+      "name": "Tokachi Bridge4.99",
+      "count": 1013,
+      "maxDelta": 0.03380658888589494,
+      "at": [
+        107.67338667019075,
+        -1660.5213115384715,
+        46.61352671001562,
+        46.579720121129725
+      ]
+    },
+    {
+      "name": "Tokachi Bridge8.64",
+      "count": 1013,
+      "maxDelta": 0.01654437868189973,
+      "at": [
+        240.06411435563592,
+        -2146.3723731097148,
+        46.96710134922415,
+        46.98364572790605
+      ]
+    },
+    {
+      "name": "Satsunai Bridge-7.02",
+      "count": 1256,
+      "maxDelta": 0.00877394826095923,
+      "at": [
+        2385.3298374599626,
+        -679.718441506555,
+        42.67425724251114,
+        42.66548329425018
+      ]
+    },
+    {
+      "name": "Satsunai Bridge-3.45",
+      "count": 1256,
+      "maxDelta": 0.05644888267998027,
+      "at": [
+        2384.5203216491395,
+        -675.9320194078853,
+        42.65124148434311,
+        42.70769036702309
+      ]
+    },
+    {
+      "name": "Satsunai Bridge3.45",
+      "count": 1256,
+      "maxDelta": 0.07358807548499868,
+      "at": [
+        2380.5777870640172,
+        -670.2692973552755,
+        43.035808977908246,
+        42.96222090242325
+      ]
+    },
+    {
+      "name": "Satsunai Bridge7.02",
+      "count": 1256,
+      "maxDelta": 0.008241079868454904,
+      "at": [
+        2378.5379539525843,
+        -667.3394542063166,
+        43.038152349314785,
+        43.02991126944633
+      ]
+    },
+    {
+      "name": "access 1354861095",
+      "count": 78,
+      "maxDelta": 0.037462432674075785,
+      "at": [
+        90.65064935064935,
+        -1639.2792207792209,
+        46.59748302662514,
+        46.560020593951066
+      ]
+    },
+    {
+      "name": "access 177181808",
+      "count": 1004,
+      "maxDelta": 0.015418458607982188,
+      "at": [
+        96.55543369890329,
+        -1664.46630109671,
+        46.465070911944686,
+        46.48048937055267
+      ]
+    },
+    {
+      "name": "access 177181845",
+      "count": 661,
+      "maxDelta": 0.04870407169726576,
+      "at": [
+        263.2315315315316,
+        -2289.7783783783784,
+        39.319534612482244,
+        39.27083054078498
+      ]
+    },
+    {
+      "name": "access 177181840",
+      "count": 659,
+      "maxDelta": 0.04772920608849063,
+      "at": [
+        275.59090909090907,
+        -2299.5036363636364,
+        38.33982713120328,
+        38.38755633729177
+      ]
+    },
+    {
+      "name": "access 177181804",
+      "count": 1005,
+      "maxDelta": 0.015224601968334639,
+      "at": [
+        109.4,
+        -1660.1,
+        46.61545391807543,
+        46.6002293161071
+      ]
+    },
+    {
+      "name": "access 177181936",
+      "count": 70,
+      "maxDelta": 0.03450389546387811,
+      "at": [
+        100.73333333333333,
+        -1628.8246376811594,
+        46.687558252776824,
+        46.7220621482407
+      ]
+    },
+    {
+      "name": "Obihiro-Otofuke-Obihiro",
+      "count": 3477,
+      "maxDelta": 0.04870407169726576,
+      "at": [
+        263.2315315315316,
+        -2289.7783783783784,
+        39.319534612482244,
+        39.27083054078498
+      ]
+    },
+    {
+      "name": "Tokachi Bridge mesh",
+      "count": 132,
+      "maxDelta": 0.0058053538958241085,
+      "buildMS": 134.30000001192093
+    },
+    {
+      "name": "Satsunai Bridge mesh",
+      "count": 132,
+      "maxDelta": 0.0006733423229128982,
+      "buildMS": 58.80000001192093
+    }
+  ],
+  "pictures": {
+    "景観比較.html": "746132ec58affdb92a29c33e7447366a60c51ff7e44bad2c735009b12a293a7b",
+    "鉄道と水面.jpg": "b867208c34259217b0e8b5c4b2185ba092c350b9c0152a86671b72543edf3243",
+    "住所表示.jpg": "5b0da08db90b7dcedb5f96a4bab4903bc31ca5d679fce11c45623dde6c88780c",
+    "重点4地区.jpg": "c13a7068d1bcfc7c84a0649a3d778ef84ae5496ad7e0f4ebf015ef9ee556da90",
+    "空港.jpg": "b7cbd11517c8ab0c44c7ea366ae62671d17f55cd209f8e072f5cba0f2e5dd906",
+    "橋梁.jpg": "5cebbb66730e9d1f5dcc224455f0a2143ec172b0e8fa2d39fa665f1d347cc066",
+    "駅構内.jpg": "c38bcd926d41847b3a837315705643e1fc2d9f339b68ad59920fcaf06a187528",
+    "店舗と標識.jpg": "b908d81c285d18d94e9df9a4fa7557781e066f95c08e9c42b50c54ef6ddb03ed",
+    "運転席比較.jpg": "48d3f84e95cb624d282b31df4ccad3c3525516de9ed1282af74f198e536f1616"
+  },
+  "route": {
+    "low": false,
+    "carHits": [],
+    "cab": true,
+    "metres": 24772.15861471939,
+    "running": false,
+    "spans": 1187,
+    "maxstep": 24,
+    "renders": 16635,
+    "missing": [],
+    "sectors": [
+      "駅前ロータリー",
+      "駅前通り",
+      "国道236号",
+      "道道62・109号",
+      "新帯広空港線",
+      "空港構内",
+      "降車レーン",
+      "空港 到着"
+    ],
+    "minFaces": 183782,
+    "peakGeometries": 793,
+    "contextLost": false,
+    "errors": []
+  },
+  "liteRoute": {
+    "low": true,
+    "carHits": [],
+    "cab": true,
+    "metres": 24772.15861471939,
+    "running": false,
+    "spans": 1187,
+    "maxstep": 24,
+    "renders": 2419,
+    "missing": [],
+    "sectors": [
+      "駅前ロータリー",
+      "駅前通り",
+      "国道236号",
+      "道道62・109号",
+      "新帯広空港線",
+      "空港構内",
+      "降車レーン",
+      "空港 到着"
+    ],
+    "minFaces": 90877,
+    "peakGeometries": 565,
+    "contextLost": false,
+    "errors": []
+  },
+  "validation": {
+    "browser": "159.0.4402.78",
+    "offline": true,
+    "errors": [],
+    "controls": "pass",
+    "drive": {
+      "eyes": [
+        1.36,
+        1.84
+      ],
+      "intervals": 12387,
+      "collisions": [],
+      "stepsOver4m": [],
+      "renderedPath": 24772.79884127636,
+      "peakTiles": 141,
+      "atlas": 718
+    },
+    "arrival": [
+      false,
+      24772.15861471939,
+      995.5,
+      20836.6,
+      "空港 到着"
+    ]
+  },
+  "mouse": [
+    "{",
+    "  browser: '159.0.4402.78',",
+    "  free: [ 'road', 'cab', 'air' ],",
+    "  tour: [ 'road', 'cab', 'air' ],",
+    "  errors: [],",
+    "  network: []",
+    "}"
+  ],
+  "quality": "16 facades, 738 labels, 11 stops OK",
+  "atlas": {
+    "initial": [
+      246,
+      243,
+      232,
+      255
+    ],
+    "first": [
+      51,
+      102,
+      255,
+      255
+    ],
+    "firstAgain": [
+      51,
+      102,
+      255,
+      255
+    ],
+    "last": [
+      170,
+      187,
+      5,
+      255
+    ],
+    "initialAgain": [
+      246,
+      243,
+      232,
+      255
+    ],
+    "updates": [
+      [
+        0,
+        896,
+        2048,
+        896
+      ],
+      [
+        512,
+        1920,
+        512,
+        128
+      ],
+      [
+        0,
+        1792,
+        2048,
+        256
+      ]
+    ],
+    "gl": 0
+  }
+}

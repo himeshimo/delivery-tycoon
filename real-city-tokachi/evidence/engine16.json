@@ -1,0 +1,185 @@
+{
+  "viaduct-audit12": {
+    "wayCount": 24,
+    "slabs": 1009,
+    "slabBuildErrors": 0,
+    "railSamples": 7596,
+    "offDeck": 0,
+    "edgeUnder1p8m": 0,
+    "minLateralInSection": 2.2172224776318785,
+    "piers": 340,
+    "roadConflicts": 0,
+    "towers": 2,
+    "towerConflicts": 0,
+    "aboveRoad": 22397,
+    "headroom": 4.864999999999995,
+    "lower": [
+      26.262912820493526,
+      -3.535,
+      118.82781630722427
+    ],
+    "issues": 0
+  },
+  "front16-check": {
+    "places": [
+      [
+        "帯広・駅前通り",
+        13
+      ],
+      [
+        "稲田・スターバックス",
+        11
+      ],
+      [
+        "稲田・バーガーキング",
+        12
+      ],
+      [
+        "柏林台・ラーメン光林坊",
+        8
+      ],
+      [
+        "北栄町・公園南の住宅",
+        8
+      ],
+      [
+        "札内・国道38号",
+        10
+      ]
+    ],
+    "cells": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "seen": [
+      "houseYard",
+      "houseBack",
+      "apartmentDoor",
+      "apartmentYard",
+      "apartmentBack",
+      "shopRed",
+      "shopYellow",
+      "shopWhite",
+      "shutter",
+      "officeDoor",
+      "officeHall",
+      "officeBack",
+      "shedShutter",
+      "storeRoom",
+      "dinerRoom",
+      "coffeeRoom",
+      "goodsRoom"
+    ]
+  },
+  "atlas": {
+    "initial": [
+      246,
+      243,
+      232,
+      255
+    ],
+    "first": [
+      51,
+      102,
+      255,
+      255
+    ],
+    "firstAgain": [
+      51,
+      102,
+      255,
+      255
+    ],
+    "last": [
+      170,
+      187,
+      5,
+      255
+    ],
+    "initialAgain": [
+      246,
+      243,
+      232,
+      255
+    ],
+    "updates": [
+      [
+        512,
+        1920,
+        512,
+        128
+      ],
+      [
+        0,
+        1792,
+        2048,
+        256
+      ]
+    ],
+    "gl": 0
+  },
+  "stream15": {
+    "values": 1272834,
+    "sizes": [
+      2,
+      4
+    ],
+    "pooled": 1,
+    "shared": true,
+    "orientation": true,
+    "materials": [
+      [
+        1024,
+        1024,
+        true,
+        "srgb"
+      ],
+      [
+        1024,
+        1024,
+        true,
+        ""
+      ],
+      [
+        1024,
+        1024,
+        true,
+        "srgb"
+      ],
+      [
+        1024,
+        1024,
+        true,
+        ""
+      ]
+    ]
+  },
+  "nature16": "{\n  area: '帯広駅',\n  tally: {\n    trunk: 173,\n    leaf1: 58,\n    leaf2: 56,\n    leaf3: 59,\n    grass: 109,\n    lump: 243\n  }\n}\n{\n  area: '西17条北・信号',\n  tally: {\n    grass: 926,\n    trunk: 263,\n    leaf3: 86,\n    leaf1: 81,\n    leaf2: 96,\n    lump: 424\n  }\n}\n{\n  area: '札内北栄町',\n  tally: {\n    grass: 1433,\n    trunk: 389,\n    leaf2: 121,\n    leaf1: 123,\n    leaf3: 145,\n    lump: 880\n  }\n}\n{\n  area: '北栄町・公園南の住宅',\n  tally: {\n    grass: 1433,\n    trunk: 389,\n    leaf2: 121,\n    leaf1: 123,\n    leaf3: 145,\n    lump: 886\n  }\n}\n{\n  area: 'フレスポ帯広稲田',\n  tally: { trunk: 254, leaf2: 72, leaf1: 93, leaf3: 89, grass: 26, lump: 584 }\n}\n{\n  area: '帯広駅',\n  tally: {\n    trunk: 173,\n    leaf1: 58,\n    leaf2: 56,\n    leaf3: 59,\n    grass: 109,\n    lump: 243\n  }\n}",
+  "street16": "札内北栄町 { near: 97, far: 190, wires: 103, invalid: 0 }\n柏林台・国道38号案内 { near: 0, far: 0, wires: 0, invalid: 0 }\n西17条北・信号 { near: 0, far: 0, wires: 0, invalid: 0 }\n札内北栄町 { near: 97, far: 190, wires: 103, invalid: 0 }",
+  "W Otofuke": [
+    257.56294592942214,
+    -2280.000152988111,
+    24,
+    40.0990317494001,
+    636.9316692733752,
+    -8.640036976202936
+  ]
+}

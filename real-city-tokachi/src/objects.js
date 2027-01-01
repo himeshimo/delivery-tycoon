@@ -1,122 +1,339 @@
-// Garden trees are assembled in 3D. Each twig spray has its own transparent
-// silhouette. The pierced shadows and tree crowns share the same atlas.
-function leafSprays12(){
- const c=canvas(1024,1024),p=c.getContext('2d'),saved=seed;seed=801;
- for(let t=0;t<4;t++){
-  p.save();p.translate(t%2*512+256,floor(t/2)*512+256);
-  let clumps=[];
-  for(let i=0;i<135;i++){
-   let a=i*2.399,r=189*sqrt(rnd()),x=r*cos(a),y=r*sin(a);
-   clumps.push({x,y,light:clamp(.26+.5*rnd()-.0018*y-.0005*x,.09,1),width:22+rnd()*28})
-  }
-  clumps.sort((a,b)=>a.light-b.light);
-  for(let {x,y,width:w,light:k} of clumps){
-   p.strokeStyle='rgba(47,41,27,.91)';p.lineWidth=1.6;
-   p.beginPath();p.moveTo(0,53);p.quadraticCurveTo(x*.65,y*.54+40,x,y);p.stroke();
-   for(let j=0;j<155;j++){
-    let a=2.399*j,r=w*sqrt(rnd()),v=r*sin(a);
-    const b=clamp(k-.005*v+.4*(rnd()-.52),.04,1);
-    p.fillStyle='rgb('+round(15+b*117)+','+round(35+b*123)+','+round(22+b*49)+')';
-    p.beginPath();p.ellipse(x+cos(a)*r,y+v*.88,2.4+rnd()*3,1.3+rnd()*2.4,rnd()*pi,0,tau);p.fill()
-   }
-  }
-  p.restore()
- }
- seed=saved;let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
- let m=new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide,alphaTest:.46,shadowSide:T.DoubleSide,alphaToCoverage:true});
- m.onBeforeCompile=s=>{
-  s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal*=faceDirection;')
-  .replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
-    vec3 flatN=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
-    if(abs(dot(flatN,normalize(vViewPosition)))<.16)discard;`)
- };
- return m
+// 木・生垣・植え込み。南武線シミュレーターの Props と Grass を十勝の区画に接続。
+// Himeyama/nambu-simulator f55cace, app/{props,grass,surface}.js → nature16/README.md
+const nature16 = (() => {
+const NOISE = `
+  float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+  }`;
+
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
+// ---------- 木 ----------
+/** 小枝についた葉の束の絵。 */
+function leafTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const g = canvas.getContext("2d"), rng = seeded(5);
+  for (let i = 0; i < 420; i++) {
+    const a = rng() * Math.PI * 2, r = 112 * Math.sqrt(rng()), size = 6 + rng() * 6, light = 150 + rng() * 105;
+    g.save();
+    g.translate(128 + Math.cos(a) * r, 128 + Math.sin(a) * r);
+    g.rotate(rng() * Math.PI * 2);
+    g.fillStyle = `rgb(${light * 0.95},${light},${light * 0.82})`;
+    g.beginPath();
+    g.ellipse(0, 0, size, size * 0.45, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return map;
+}
+
+/** 半径 1・高さ 1 の木の葉。面の向きを樹冠の外向きにそろえて、丸く柔らかい陰影にする。 */
+function foliage(seed, cards) {
+  const rng = seeded(seed), position = [], normal = [], uv = [], color = [];
+  const lumps = Array.from({ length: 7 }, () => {
+    const a = rng() * Math.PI * 2, y = rng() * 1.5 - 0.6, r = Math.sqrt(Math.max(0, 1 - y * y)) * 0.5;
+    return new THREE.Vector3(Math.cos(a) * r, y * 0.55, Math.sin(a) * r);
+  });
+  const at = new THREE.Vector3(), way = new THREE.Vector3(), turn = new THREE.Quaternion(), corner = new THREE.Vector3();
+  for (let i = 0; i < cards; i++) {
+    way.set(rng() - 0.5, rng() - 0.42, rng() - 0.5).normalize();
+    at.copy(lumps[i % 7]).addScaledVector(way, 0.42 + rng() * 0.12);
+    turn.setFromEuler(new THREE.Euler(rng() * 6.3, rng() * 6.3, rng() * 6.3));
+    const size = 0.32 + rng() * 0.14, depth = 0.5 + 0.5 * THREE.MathUtils.smoothstep(at.length() + at.y * 0.45, 0.2, 1.1);
+    for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
+      corner.set((u - 0.5) * 2 * size, (v - 0.5) * 2 * size, 0).applyQuaternion(turn).add(at);
+      position.push(corner.x, 0.63 + corner.y * 0.37, corner.z);
+      corner.setY(corner.y + 0.25).normalize();
+      normal.push(corner.x, corner.y, corner.z);
+      uv.push(u, v);
+      color.push(depth, depth, depth);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  for (const [name, list, n] of [["position", position, 3], ["normal", normal, 3], ["uv", uv, 2], ["color", color, 3]]) g.setAttribute(name, new THREE.Float32BufferAttribute(list, n));
+  return g;
+}
+/** 遠くの木の樹冠。葉のかたまりの凹凸と、ぎざぎざした輪郭は、CROWN のシェーダーで描く。 */
+function lump(seed, detail = 2) {
+  const g = new THREE.IcosahedronGeometry(1, detail), p = g.attributes.position, rng = seeded(seed), color = [], normal = [];
+  const waves = Array.from({ length: 6 }, () => new THREE.Vector3(rng() - 0.5, rng() - 0.5, rng() - 0.5).multiplyScalar(9));
+  const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const bump = 0.86 + waves.reduce((n, w) => n + Math.sin(v.dot(w)) * 0.045, 0), shade = 0.3 + 0.34 * (v.y + 1) / 2;
+    p.setXYZ(i, v.x * bump, 0.63 + v.y * bump * 0.37, v.z * bump);
+    color.push(shade, shade, shade);
+    normal.push(v.x, v.y * 0.8 + 0.12, v.z);
+  }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(color, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)); // 面ごとの角を見せない
+  g.normalizeNormals();
+  return g;
+}
+/** 樹冠を、葉のかたまりの集まりに見せる GLSL。輪郭に近い所は、葉のすき間を抜く。 */
+const CROWN = {
+  head: "\nvarying float luck_;",
+  vertex: `
+    #ifdef USE_INSTANCING
+      luck_ = fract(dot(instanceMatrix[3].xz, vec2(0.137, 0.291)));
+    #else
+      luck_ = 0.0;
+    #endif`,
+  pars: `
+    varying float luck_;
+    vec2 wrap_(vec3 p) { return vec2(atan(p.x, p.z) * 1.6, (p.y - 0.63) * 2.7) + luck_ * 37.0; }
+    /** 葉のかたまりの高さ。真上は、上から見た座標へなめらかに替える。 */
+    float tuft_(vec3 p, float fine) {
+      float top = smoothstep(0.86, 0.95, p.y);
+      vec2 a = wrap_(p), b = p.xz * 2.4 + luck_ * 37.0;
+      float v = 0.0;
+      if (top < 1.0) v += (1.0 - top) * (noise(a * 3.1) * 0.55 + noise(a * 7.7) * 0.3 + mix(0.5, noise(a * 21.0), fine) * 0.25);
+      if (top > 0.0) v += top * (noise(b * 3.1) * 0.55 + noise(b * 7.7) * 0.3 + mix(0.5, noise(b * 21.0), fine) * 0.25);
+      return v;
+    }
+    float lift_ = 0.0;`,
+  paint: `
+    float fine = 1.0 - smoothstep(160.0, 420.0, vViewPosition.z), rim = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+    lift_ = tuft_(local, fine);
+    if (rim < 0.62 * lift_ - 0.02) discard;
+    diffuseColor.rgb *= mix(0.42, 1.5, smoothstep(0.25, 0.85, lift_)) * mix(vec3(1.0), vec3(1.12, 1.04, 0.8), noise(wrap_(local) * 1.3));`,
+  bump: `
+    vec3 across = dFdx(-vViewPosition), down = dFdy(-vViewPosition);
+    float dx = dFdx(lift_), dy = dFdy(lift_), size = max(length(across), length(down));
+    vec3 lean = (across * dx + down * dy) / max(size * size, 1e-6);
+    normal = normalize(normal - clamp(lean * 1.4, -0.9, 0.9));`,
+  shade: "reflectedLight.indirectDiffuse *= mix(0.45, 1.1, smoothstep(0.25, 0.8, lift_));",
+};
+
+const trunk = () => {
+  const limbs = [new THREE.CylinderGeometry(0.035, 0.06, 0.6, 7).translate(0, 0.3, 0)];
+  for (let i = 0; i < 4; i++) limbs.push(new THREE.CylinderGeometry(0.012, 0.03, 0.42, 5).translate(0, 0.21, 0).rotateZ(0.55).rotateY(i * 1.6).translate(0, 0.38, 0));
+  const geometry = new THREE.BufferGeometry();
+  const parts = limbs.map(part => part.toNonIndexed());
+  for (const key of ["position", "normal"]) {
+    const values = parts.flatMap(part => Array.from(part.getAttribute(key).array));
+    geometry.setAttribute(key, new THREE.Float32BufferAttribute(values, 3));
+  }
+  return geometry;
+};
+const GREENS = ["#5f7a3c", "#4e6d36", "#6f8344", "#46643a", "#7a8648", "#577345"];
+
+const LEAN = 0.4; // 板の先を外へ倒す量
+const LAWN = ["#8d9a55", "#7b8f4a", "#a09a5c", "#6f8644", "#b0a568"];
+
+const UP = new THREE.Vector3(0, 1, 0), yaw = new THREE.Quaternion();
+/** 根元から扇のように広がる、細長い葉の絵。 */
+function blades() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 128;
+  const g = canvas.getContext("2d"), rng = seeded(3);
+  for (let i = 0; i < 90; i++) {
+    const x = 20 + rng() * 216, lean = (rng() - 0.5) * 56, tall = 50 + rng() * 74, wide = 2.2 + rng() * 2.6, light = 120 + rng() * 135;
+    const shade = g.createLinearGradient(0, 128, 0, 128 - tall);
+    shade.addColorStop(0, `rgb(${light * 0.5},${light * 0.5},${light * 0.45})`);
+    shade.addColorStop(1, `rgb(${light},${light},${light * 0.9})`);
+    g.fillStyle = shade;
+    g.beginPath();
+    g.moveTo(x - wide, 128);
+    g.quadraticCurveTo(x - wide + lean * 0.2, 128 - tall * 0.6, x + lean, 128 - tall);
+    g.quadraticCurveTo(x + wide + lean * 0.2, 128 - tall * 0.6, x + wide, 128);
+    g.fill();
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return map;
+}
+
+/** 根元から外へ倒した3枚の板を、三方に向けた高さ 1 の株。面の向きは上にそろえ、地面と同じ明るさにする。aOut は、板を倒す向き。 */
+function tuft() {
+  const position = [], normal = [], uv = [], out = [];
+  for (let i = 0; i < 3; i++) {
+    const a = (i * Math.PI * 2) / 3, c = Math.cos(a), s = Math.sin(a);
+    for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
+      position.push((u * 2 - 1) * c - s * LEAN * v, v, (u * 2 - 1) * s + c * LEAN * v);
+      normal.push(0, 1, 0);
+      uv.push(u, v);
+      out.push(-s * v, c * v);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  for (const [name, list, n] of [["position", position, 3], ["normal", normal, 3], ["uv", uv, 2], ["aOut", out, 2]]) g.setAttribute(name, new THREE.Float32BufferAttribute(list, n));
+  return g;
+}
+
+// Three r160 の標準マテリアルに、葉裏への透過光・遠木の凹凸・草丈の遷移を移植。
+function material(options, kind) {
+  const m = new THREE.MeshStandardMaterial(options);
+  m.customProgramCacheKey = () => 'nature16/' + kind;
+  m.onBeforeCompile = s => {
+    if (kind === 'lump') {
+      s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 local;' + CROWN.head)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nlocal = position;' + CROWN.vertex);
+      s.fragmentShader = s.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 local;' + NOISE + CROWN.pars)
+        .replace('#include <color_fragment>', '#include <color_fragment>\n' + CROWN.paint)
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + CROWN.bump)
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + CROWN.shade);
+      return;
+    }
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        reflectedLight.indirectDiffuse *= 0.85;
+        reflectedLight.directDiffuse += diffuseColor.rgb * vec3(0.05, 0.06, 0.015);`);
+    if (kind === 'tuft') {
+      s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute vec2 aOut;' + NOISE)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          vec3 root_ = (modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+          float far_ = length(root_), above_ = smoothstep(0.25, 0.85, dot(-root_ / max(far_, 0.001), normalize((modelViewMatrix * instanceMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)));
+          vec2 spot_ = instanceMatrix[3].xz;
+          float end_ = 145.0 - 60.0 * hash(spot_);
+          float tall_ = 1.0 - smoothstep(end_ - 50.0, end_, far_);
+          transformed.xz = (transformed.xz + aOut * 0.7 * above_) * (0.4 + 0.6 * tall_);
+          transformed.y *= tall_ * (1.0 - 0.65 * above_);
+        #endif`);
+    }
+  };
+  return m;
+}
+
+// Stretch Nambu's actual leaf cards and far CROWN in the same normalized
+// frame, to form a narrow windbreak. No supplementary foliage maps.
+function windbreak(geometry){
+ const p=geometry.attributes.position;
+ for(let i=0;i<p.count;i++){
+  const y=(p.getY(i)-.26)/.74;
+  const r=1.22-.72*Math.max(0,Math.min(1,y));
+  p.setXYZ(i,p.getX(i)*r,.17+.83*y,p.getZ(i)*r)
+ }
+ return geometry
+}
+let shared;
+function shapes() {
+  if (shared) return shared;
+  const leaf = material({ map: leafTexture(), vertexColors: true, alphaTest: .45, side: THREE.DoubleSide, roughness: .85 }, 'leaf');
+  shared = {
+    trunk: [trunk(), new THREE.MeshStandardMaterial({ color: '#5b4f45', roughness: .95 })],
+    leaf1: [foliage(1, 110), leaf],
+    leaf2: [foliage(2, 110), leaf],
+    leaf3: [foliage(3, 110), leaf],
+    lump: [lump(1, 1), material({ vertexColors: true, roughness: .95 }, 'lump')],
+    grass: [tuft(), material({ map: blades(), alphaTest: .4, side: THREE.DoubleSide, roughness: .95 }, 'tuft')]
+  };
+  shared.shelter=[windbreak(foliage(17,146)),leaf];
+  shared.shelterFar=[windbreak(lump(17,1)),shared.lump[1]];
+  for (const [geo] of Object.values(shared)) geo.userData.shared13 = true;
+  return shared;
+}
+
+// 区画の寿命と合わせる。地植えの草は斜面法線に沿わせ、花壇では土の高さに置く。
+const spot = new THREE.Object3D(), slope = new THREE.Vector3(), tint = new THREE.Color();
+function attach(parent, cells, cast) {
+  for (const [kind, places] of Object.entries(cells)) {
+    const [geometry, mat] = shapes()[kind], mesh = new THREE.InstancedMesh(geometry, mat, places.length);
+    mesh.name = 'nature16/' + kind;
+    places.forEach(([x, z, width, h, turn, color, shade, base = 0], n) => {
+      spot.position.set(x, ground(x, z) + base - (kind === 'grass' ? .025 : .08), z);
+      spot.quaternion.setFromAxisAngle(UP, turn);
+      if (kind === 'grass' && !base) {
+        const E = .28;
+        slope.set(ground(x-E,z)-ground(x+E,z), 2*E, ground(x,z-E)-ground(x,z+E)).normalize();
+        spot.quaternion.setFromUnitVectors(UP, slope).multiply(yaw.setFromAxisAngle(UP, turn));
+      }
+      spot.scale.set(width, h, width);
+      spot.updateMatrix();
+      mesh.setMatrixAt(n, spot.matrix);
+      if (kind !== 'trunk') mesh.setColorAt(n, tint.set(color).multiplyScalar(shade));
+    });
+    mesh.castShadow = cast && kind !== 'grass' && kind !== 'lump' && kind !== 'shelterFar';
+    mesh.receiveShadow = true;
+    mesh.computeBoundingSphere();
+    parent.add(mesh);
+  }
+}
+
+function place(g, kind, item) {
+  const cells = g.grove16 ||= {};
+  (cells[kind] ||= []).push(item);
+}
+function canopy(g, x, z, h, green, lod) {
+  // 旧遠木と同じ回数だけ区画の生成乱数を進め、後続の配置を維持する。
+  if (lod) for (let i = 0; i < 16; ++i) rnd();
+  const rng = seeded((x * 3367 + z * 19741) | 0);
+  const w = h * (.24 + rng() * .11), angle = rng() * Math.PI * 2;
+  const color = GREENS[Math.floor(rng() * GREENS.length)];
+  const item = [x, z, w, h, angle, color, 1.08 + rng() * .48];
+  if (!lod) {
+    contact12(g, x, z, w*1.26, w*1.26, angle, .086, .27);
+    place(g, 'trunk', item);
+  }
+  place(g, lod ? 'lump' : 'leaf' + (1 + Math.floor(rng() * 3)), item);
+}
+function grass(g, x, z, radius, height, base = 0) {
+  const rng = seeded((x * 4123 + z * 12671) | 0);
+  place(g, 'grass', [x, z, radius, height, rng()*6.28, LAWN[Math.floor(rng()*LAWN.length)], .86 + .32*rng(), base]);
+}
+function hedge(g, F, at, v, w, h) {
+  const [x,z] = F.point(at,v), [X,Z] = F.point(at+1,v), a = Math.atan2(Z-z, X-x);
+  const rng = seeded((x * 19741 - z * 3367) | 0), n = Math.ceil(w/.60);
+  F.box(at,h*.39,v,w*.96,h*.60,.27,0x384b2a);
+  contact12(g,x,z,w*1.16,.97,a,.084,.32);
+  for (const j of [-1,1]) {
+    const [u,b] = F.point(at+j*w*.49,v);
+    treeSpray12(g,u,h*.54,b,.76,1.08*h,a+Math.PI*.5,j*.19,0xf2ffdd,2);
+  }
+  for (let i = 0; i < n; ++i) {
+    const [u,b] = F.point(at + w*((i+.5)/n-.5), v), height = h*(.92+.16*rng());
+    const t = Math.floor(rng()*4);
+    for (const j of [-1,1]) {
+      const offset = (.16 + .06*rng()) * j;
+      treeSpray12(g, u-offset*Math.sin(a), height*.55, b+offset*Math.cos(a), 1.26, height*1.1, a+j*.14, -j*(.09+rng()*.15), 0xebfbd6, t);
+    }
+    treeSpray12(g,u,height*.92,b,1.16,.83,a,Math.PI*.5+.28*(rng()-.5),0xf7ffdc,t);
+    if (rng() < .68) {
+      const k = rng() < .5 ? -.26 : .26;
+      grass(g, u-k*Math.sin(a), b+k*Math.cos(a), .18+.17*rng(), .15+.13*rng());
+    }
+  }
+}
+function row(g,x,z,h,lod){
+ const rng=seeded((x*3367+z*19741)|0);
+ const item=[x,z,h*(.163+.047*rng()),h,rng()*6.283,
+  [0x4d733f,0x466537,0x537746,0x47603d][Math.floor(rng()*4)],1.15+rng()*.3];
+ if(!lod)contact12(g,x,z,h*.275,h*.275,item[4],.082,.23);
+ place(g,'trunk',item);
+ place(g,lod?'shelterFar':'shelter',item)
+}
+return { row, canopy, hedge, grass, attach, leaves: () => shapes().leaf1[1] };
+})();
+const leafSprays12 = nature16.leaves, canopy12 = nature16.canopy, hedge12 = nature16.hedge;
 let leafMat12;
 function treeSpray12(g,x,y,z,w,h,angle,tilt,col,t){
  const base=ground(x,z),l=g.leaves||(g.leaves={p:[],c:[],uv:[],n:[],idx:[]}),i=l.p.length/3;
- let a=cos(angle),b=sin(angle),shade=paint(col);
+ let a=cos(angle),b=sin(angle),shade=paint(col),leaf=paint([0x657c39,0x5a7436,0x718449,0x506940][t&3]);
  for(let k=0;k<4;k++){
   let j=k===1||k===2?1:0,u=w*(j-.5),v=h*((k>1?1:0)-.5);
   l.p.push(x+u*a-v*b*sin(tilt),base+y+v*cos(tilt),z+u*b+v*a*sin(tilt));
-  l.uv.push((t%2+j)*.5,(floor(t/2)+(k>1?1:0))*.5);
-  l.n.push(-b*.35,.93,a*.35);l.c.push(shade.r,shade.g,shade.b)
+  l.uv.push(t&1?1-j:j,k>1?1:0);
+  l.n.push(-b*.35,.93,a*.35);const light=k>1?1.32:.52;l.c.push(shade.r*leaf.r*light,shade.g*leaf.g*light,shade.b*leaf.b*light)
  }
  l.idx.push(i,i+1,i+2,i+2,i+3,i)
-}
-function canopy12(g,x,z,h,green){
- let s=seed;seed=(x*3367+z*19741)>>>0;
- let c=pick([0xf2f8d1,0xf1fffb,0xe7eeac,0xb7dbbb,0xfff6c1]),w=h*(.235+rnd()*.112),angle=rnd()*pi,t=floor(rnd()*4);
- contact12(g,x,z,w*1.26,w*1.26,angle,.086,.27);
- g.pole(x,z,0,h*.57,h*.019,0x514637,7);
- for(let j=0;j<8;j++){
-  let b=j*2.399+angle,dx=w*(.43+rnd()*.18)*cos(b),dz=w*(.43+rnd()*.18)*sin(b),y=h*(.5+j*.045+rnd()*.046);
-  if(j%2===0){
-   let r=h*.012,X=x+dx,Z=z+dz;
-   for(let i=0;i<2;i++){
-    let u=cos(i*pi*.5+b)*r,v=sin(i*pi*.5+b)*r;
-    g.face([[x-u,h*.28,z-v],[x+u,h*.28,z+v],[X+u*.38,y,Z+v*.38],[X-u*.38,y,Z-v*.38]],0x584635)
-   }
-  }
-  treeSpray12(g,x+dx,y,z+dz,w*1.49,h*.41,b+1.55,-.43+rnd()*.84,c,j%4)
- }
- for(let j=0;j<3;j++)treeSpray12(g,x,h*.674,z,w*1.7,h*.729,j*pi/3+angle,0,c,(t+j)%4);
- treeSpray12(g,x,h*.68,z,w*1.63,w*1.61,angle,pi/2,c,t);
- seed=s
-}
-function hedge12(g,F,at,v,w,h){
- let p=F.point(at,v),e=F.point(at+1,v),a=atan2(e[1]-p[1],e[0]-p[0]);
- F.box(at,h*.44,v,w,h*.58,.33,0x455d32);
- let n=Math.ceil(w/.72);
- for(let i=0;i<n;i++){
-  let pp=F.point(at+w*((i+.5)/n-.5),v);
-  for(let j of [-1,1])treeSpray12(g,pp[0]-.155*sin(a)*j,h*.65,pp[1]+.155*cos(a)*j,1.49,h*1.1,a+j*.085,-j*.16,0xe9ffcc,i%4);
-  treeSpray12(g,pp[0],h*.87,pp[1],1.18,.94,a,pi*.5,0xe9ffcc,i%4)
- }
-}
-// Original generic stationary road vehicles. +v is the bonnet.
-function parked12(g,x,z,a,c){
- const type=abs(round(x*1071-z*311))%6,van=type===0||type===3,short=type===5;
- const size=short?.84:van?1.035:1,hw=short?.746:.874,H=van?1.84:short?1.61:1.49;
- contact12(g,x,z,hw*3.37,5.93*size,a,.132,.65);
- const F=local(g,x,z,a),P=(u,y,v)=>{let [X,Z]=F.point(u,v*size);return [X,y,Z]};
- function ring(h,w,tail,head,b){
-   return [[-w+b,tail],[w-b,tail],[w,tail+b],[w,head-b],[w-b,head],[-w+b,head],[-w,head-b],[-w,tail+b]].map(([i,j])=>P(i,h,j))
- }
- let prev;
- function tier(q,col,tex=-1){
-  if(prev)for(let j=0;j<8;j++){let k=(j+1)%8;g.face([prev[k],prev[j],q[j],q[k]],col,tex)}
-  prev=q
- }
- tier(ring(.266,hw-.09,-1.95,1.955,.18),coal);
- tier(ring(.39,hw-.02,-2.04,2.04,.17),0x343b40);
- tier(ring(.704,hw,-2.07,2.07,.21),c);
- tier(ring(.875,hw-.035,-2.012,1.94,.13),c);
- tier(ring(.974,hw-.047,van?-1.91:-1.645,van?1.41:1.15,.085),c);
- let end=van?-1.785:short?-1.5:-1.164,tip=van?.96:.57;
- tier(ring(H-.085,hw-.145,end,tip,.092),0x1b303d,15);
- tier(ring(H,hw-.202,end+.09,tip-.09,.13),c);
- for(let j=1;j<7;j++)g.face([prev[0],prev[j],prev[j+1]],c);
- let dark=0x192026;
- for(let s of [-1,1]){
-  for(let t of [-1,1]){
-   const q=1.319*t;
-   for(let k=0;k<10;k++){
-    let x0=tau*k/10,x1=tau*(k+1)/10;
-    const wheel=(u,b,r)=>P(s*(hw+u),.391+sin(b)*r,q+cos(b)*r/size);
-    let A=wheel(.006,x0,.31),B=wheel(.006,x1,.31);
-    g.face([A,B,wheel(-.175,x1,.31),wheel(-.175,x0,.31)],0x171c21);
-    let C=wheel(.011,x1,.187),D=wheel(.011,x0,.187);
-    g.face([A,B,C,D],0x222428);
-    g.face([C,D,wheel(.03,x0,0)],k%2?0x869196:0xd6d9dc)
-   }
-  }
-  for(let v of [-.22,van?-1.17:-1.25])g.face([P(s*(hw-.038),.962,v),P(s*(hw-.038),.968,v+.097),P(s*(hw-.139),H-.067,v+.138),P(s*(hw-.139),H-.067,v)],dark);
-  for(let v of [-1,-.03])F.box(s*hw,.855,v*size,.025,.037,.146,metal);
-  F.box(s*(hw+.046),1.053,.891*size,.2,.13,.14,c);
-  F.box(s*.535,.763,2.011*size,.356,.143,.086,0xedeee4);
-  F.box(s*.563,.796,-2.021*size,.283,.147,.094,0x9c1917);
- }
- F.box(0,.56,2.039*size,.844,.245,.058,dark);
- for(let s of [-1,1])F.box(0,.564,2.076*size*s,.345,.165,.03,short?0xf3bd33:ivory)
 }

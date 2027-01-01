@@ -1,5 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict');
 (async()=>{
+ fs.mkdirSync('preview',{recursive:true});
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling']});
  try{
  let page=await b.newPage({viewport:{width:1360,height:768},offline:true}),errors=[],net=[],p=async f=>page.evaluate(f);
@@ -13,7 +14,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
   let gl=renderer.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info');
   let corrected=0,residual=0,maxGrade=0,toe=0,counts={},replacement=0,slope=[],sunk=0,peak=0,n=0,tooLow=[],station=[],hot=[],undef=[];
   for(let [i,[code,f]] of GSI.b.entries()){
-   let [x,z,w,d]=bounds(f);if(skip(x,z,w,d)||extraSkip(x,z,i)){replacement++;continue}
+   let [x,z,w,d]=bounds(f);if(stationRetired13(i)||skip(x,z,w,d)||extraSkip(x,z,i)){replacement++;continue}
    let q=unpack(f),A=T.ShapeUtils.area(q.map(([x,y])=>new T.Vector2(x,y))),L=0,H=ground(x,z);
    q.forEach((p,j)=>L=max(L,dst(p,q[(j+1)%q.length])));
    let type=inferUse(x,z,abs(A),L,code,i);counts[type]=(counts[type]||0)+1;
@@ -54,9 +55,9 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
  let reports=[];
  for(let low of [false,true]){
   if(low){await page.click('#help');await page.click('#quality')}
-  for(let n of [0,1,2,3,4,14,15,24]){
-   let row=await page.evaluate(async (n)=>{
-    let t=performance.now();jump(n,n!==14);fullRender=true;draw();
+  for(let n of [0,1,2,3,4,42,43,39])for(let cab of [false,true]){
+   let row=await page.evaluate(async ([n,cab])=>{
+    let t=performance.now();S.cab=cab;jump(n,false);fullRender=true;draw();
     const jumpMS=performance.now()-t;
     let stamps=[];
     await new Promise((done,fail)=>{
@@ -75,8 +76,8 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
       if(j>1)syncDraw.push(performance.now()-start)
     }
     syncDraw.sort((a,b)=>a-b);
-    return {drawMedianMS:syncDraw[6],drawMaxMS:syncDraw.at(-1),name:stops[n][0],low,jumpMS,fps:45000/(stamps.at(-1)-stamps[0]),ms95:dt[42],calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,signs:signs.size,gl:renderer.getContext().getError()}
-   },n);reports.push(row);console.log(row.name,low,row.fps.toFixed(1),row.triangles)
+    return {cab,drawMedianMS:syncDraw[6],drawMaxMS:syncDraw.at(-1),name:stops[n][0],low,jumpMS,fps:45000/(stamps.at(-1)-stamps[0]),ms95:dt[42],calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,signs:signs.size,gl:renderer.getContext().getError()}
+   },[n,cab]);reports.push(row);console.log(row.name,cab,low,row.fps.toFixed(1),row.triangles)
   }
  }
  results.reports=reports;
@@ -86,6 +87,8 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),ass
   let poses=[];for(let i of [0,1,2,3,4,7,8,11,12,13,14,15,16,18,19,20,21,22])poses.push(stops[i]);
   return {l,poses,total:signs.size,labels:Array.from(signs.keys(),s=>s.split('|')[0])}
  });
+ assert.equal(results.stops.l.length,67);
+ assert(results.reports.every(r=>r.gl===0&&r.triangles>0)&&!errors.length&&!net.length);
  fs.writeFileSync('bench.json',JSON.stringify(results,null,2));console.log('gpu',results.stats.gpu,'errors',errors,net,results.stops.total);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -34,7 +34,7 @@ try{
  let cars=[],hits=[],columns=[],inLot=false;
  const row=parkingRow;
  parkingRow=(...args)=>{inLot=true;try{return row(...args)}finally{inLot=false}};
- for(let i of [kashi,frespo,...retail.filter(t=>[53,54,139].includes(t.j)).map(t=>g=>store(g,t))]){
+ for(let i of [kashi,frespo,hokuei,...retail.filter(t=>[53,54,139].includes(t.j)).map(t=>g=>store(g,t))]){
    let batch=new Batch();
    const park=batch.car.bind(batch),pole=batch.pole.bind(batch),box=batch.box.bind(batch);
    batch.car=(x,z,a)=>{if(inLot){cars.push([x,z,a]);if(overRoad(x,z,.75))hits.push([x,z])}park(x,z,a)};
@@ -48,9 +48,17 @@ try{
   let i=abs((X-x)*cos(a)+(Z-z)*sin(a)),j=abs((Z-z)*cos(a)-(X-x)*sin(a));
   if(i<.89+r&&j<2.15+r)obstruction.push([x,z,X,Z])
  }
- return {total,residual:list.length,cars:cars.length,hits,obstruction}
+ const carport=new Batch(),cornerCars=[];
+ carport.car=(x,z,a)=>cornerCars.push([x,z,a]);
+ cornerGarden13(carport);
+ const cornerRoadHits=cornerCars.filter(([x,z,a])=>{
+   let L=local(null,x,z,a);
+   return [-1.55,1.55].some(u=>[-2.92,2.92].some(v=>overRoad(...L.point(u,v),.16)))
  });
- console.log(JSON.stringify(cuts));fs.writeFileSync(path.join(__dirname,'review.json'),JSON.stringify(cuts,null,2));
+ return {total,residual:list.length,cars:cars.length,hits,obstruction,cornerCars:cornerCars.length,cornerRoadHits}
+ });
+ console.log(JSON.stringify(cuts));fs.writeFileSync(path.join(__dirname,'review.json'),JSON.stringify(cuts,null,2)+'\n');
+ if(cuts.cornerCars!==1||cuts.cornerRoadHits.length)throw Error('Check Hokuei corner lot');
  if(cuts.cars<1||cuts.total.length!==18||cuts.residual||cuts.hits.length||cuts.obstruction.length)throw Error('Check parking clearance and aisle changes')
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
