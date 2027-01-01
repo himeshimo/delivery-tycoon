@@ -1,0 +1,205 @@
+{
+  "version": "R",
+  "scope": "public",
+  "browser": "159.0.4402.78",
+  "env": {
+    "initialMs": 4416.800000011921,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "records": [
+    {
+      "id": "tokachi",
+      "low": false,
+      "fps": 143.98848092152633,
+      "p95": 7.100000000000364,
+      "max": 7.199999999999818,
+      "calls": 76,
+      "triangles": 98074,
+      "textureCount": 23,
+      "rgba8MipEstimate": 6939648,
+      "heap": 64000000
+    },
+    {
+      "id": "tokachi",
+      "low": true,
+      "fps": 143.98848092152602,
+      "p95": 7.100000000000364,
+      "max": 7.100000000000364,
+      "calls": 76,
+      "triangles": 44858,
+      "textureCount": 23,
+      "rgba8MipEstimate": 6327979,
+      "heap": 64000000
+    },
+    {
+      "id": "kawasaki",
+      "low": false,
+      "fps": 144.02304368698978,
+      "p95": 7.100000000000364,
+      "max": 7.100000000000364,
+      "calls": 76,
+      "triangles": 97624,
+      "textureCount": 30,
+      "rgba8MipEstimate": 11920384,
+      "heap": 64000000
+    },
+    {
+      "id": "kawasaki",
+      "low": true,
+      "fps": 143.95393474088254,
+      "p95": 7.100000000000364,
+      "max": 7.199999999999818,
+      "calls": 76,
+      "triangles": 44588,
+      "textureCount": 30,
+      "rgba8MipEstimate": 11221333,
+      "heap": 64000000
+    },
+    {
+      "id": "tokyu",
+      "low": false,
+      "fps": 143.98848092152664,
+      "p95": 7.100000000000364,
+      "max": 7.200000000000728,
+      "calls": 76,
+      "triangles": 96770,
+      "textureCount": 29,
+      "rgba8MipEstimate": 11570859,
+      "heap": 64000000
+    },
+    {
+      "id": "tokyu",
+      "low": true,
+      "fps": 143.91940513312557,
+      "p95": 7.100000000000364,
+      "max": 7.5,
+      "calls": 76,
+      "triangles": 44310,
+      "textureCount": 29,
+      "rgba8MipEstimate": 10871808,
+      "heap": 64000000
+    },
+    {
+      "id": "odakyu",
+      "low": false,
+      "fps": 143.98848092152602,
+      "p95": 7,
+      "max": 7.100000000000364,
+      "calls": 75,
+      "triangles": 91886,
+      "textureCount": 29,
+      "rgba8MipEstimate": 11570859,
+      "heap": 64000000
+    },
+    {
+      "id": "odakyu",
+      "low": true,
+      "fps": 143.98848092152664,
+      "p95": 7.100000000000364,
+      "max": 7.100000000000364,
+      "calls": 75,
+      "triangles": 42522,
+      "textureCount": 29,
+      "rgba8MipEstimate": 10871808,
+      "heap": 64000000
+    },
+    {
+      "id": "takushoku",
+      "low": false,
+      "fps": 143.98848092152664,
+      "p95": 7.100000000000364,
+      "max": 7.100000000000364,
+      "calls": 75,
+      "triangles": 101326,
+      "textureCount": 31,
+      "rgba8MipEstimate": 12379136,
+      "heap": 64000000
+    },
+    {
+      "id": "takushoku",
+      "low": true,
+      "fps": 143.95393474088317,
+      "p95": 7.100000000000364,
+      "max": 7.100000000000364,
+      "calls": 75,
+      "triangles": 45690,
+      "textureCount": 31,
+      "rgba8MipEstimate": 11680085,
+      "heap": 64000000
+    },
+    {
+      "id": "jal",
+      "side": -1,
+      "low": false,
+      "night": false,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5217596061779276
+    },
+    {
+      "id": "jal",
+      "side": 1,
+      "low": false,
+      "night": false,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5217596061779276
+    },
+    {
+      "id": "jal",
+      "side": -1,
+      "low": false,
+      "night": true,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5217596061779276
+    },
+    {
+      "id": "jal",
+      "side": 1,
+      "low": false,
+      "night": true,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5217596061779276
+    },
+    {
+      "id": "jal",
+      "side": -1,
+      "low": true,
+      "night": false,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5135871593878313
+    },
+    {
+      "id": "jal",
+      "side": 1,
+      "low": true,
+      "night": false,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5135871593878313
+    },
+    {
+      "id": "jal",
+      "side": -1,
+      "low": true,
+      "night": true,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5135871593878313
+    },
+    {
+      "id": "jal",
+      "side": 1,
+      "low": true,
+      "night": true,
+      "alphaCutoff": 0.35,
+      "textureSpace": "srgb",
+      "ink": 0.5135871593878313
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

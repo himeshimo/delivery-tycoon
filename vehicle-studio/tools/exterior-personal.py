@@ -15,7 +15,7 @@ p.add_argument("output", type=Path)
 args = p.parse_args()
 files = {
     "crane": "JAL_official_transparent_combined.png",
-    "jalWord": "JAL_wordmark_reference.png",
+    "jalWord": "JAL_official_transparent_combined.png",
     "anaWord": "ANA_wordmark_reference.png",
     "kawasaki": "01-Kawasaki_city_emblem_preview.png"
 }
@@ -36,6 +36,7 @@ for(const [key,url] of Object.entries(IMAGES)){
  for(let i=0;i<d.length;i+=4){
   const [r,g,b,a]=d.subarray(i,i+4);
   const keep=key==='crane' ? r>70&&r>g*1.55&&r>b*1.5 :
+    key==='jalWord' ? Math.floor(i/4/img.width)>img.height*.74 && Math.max(r,g,b)<115 :
     key==='anaWord' ? b>r*1.25 : Math.min(r,g,b)<168;
   if(!keep||a<48){d[i+3]=0;continue}
   if(key==='kawasaki')d[i]=d[i+1]=d[i+2]=248;
@@ -46,9 +47,15 @@ for(const [key,url] of Object.entries(IMAGES)){
  ctx.putImageData(pixels,0,0);
  const mark=document.createElement('canvas');mark.width=right-left+1;mark.height=bottom-top+1;
  mark.getContext('2d').drawImage(canvas,-left,-top);
+ if(key==='jalWord'){
+  const alpha=mark.getContext('2d').getImageData(0,0,mark.width,mark.height).data;
+  let ink=0;for(let p=3;p<alpha.length;p+=4)if(alpha[p]>127)ink++;
+  const coverage=ink/(mark.width*mark.height);
+  if(coverage<.12||coverage>.80)continue; // Use the public outlines if the private image is unusable.
+ }
  window.VehicleLocalMarks[key]=mark;
 }
-const script=document.createElement('script');script.src='transit/library.js';document.body.appendChild(script);
+const script=document.createElement('script');script.src='transit/cab-start.js';document.body.appendChild(script);
 })().catch(e=>{document.querySelector('#note').textContent=e.message});
 </script>""".replace("IMAGES",json.dumps(images))
 args.output.mkdir(parents=True,exist_ok=True)
@@ -56,5 +63,5 @@ base=quote(Path(os.path.relpath(args.module.resolve(),args.output.resolve())).as
 page=(args.module/"Library.html").read_text(encoding="utf8")
 page=page.replace('<html lang="ja">', f'<html lang="ja"><base href="{html.escape(base,quote=True)}">', 1)
 assert "<base" in page
-page=page.replace('<script src="transit/library.js"></script>',boot).replace('0.5-R 試遊版','0.5-R 個人確認版')
+page=page.replace('<script src="transit/cab-start.js"></script>',boot).replace('0.5-R2 試遊版','0.5-R2 個人確認版')
 (args.output/"Library.html").write_text(page,encoding="utf8")

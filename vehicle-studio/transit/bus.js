@@ -715,7 +715,6 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     for(const side of [-1,1])for(let j=0;j<(low?4:9);j++)box(interior,ink,side*.103,2.594,z-.168+j*(low?.108:.041),.097,.013,.015);
     if(!low)for(const x of [-.58,.58])box(interior,partition,x,2.676,z-.522,.884,.013,.011);
   }
-  chair({id:'Driver',position:[.682,.981,-4.306],width:.484,floorY:.432,kind:'driver'},true);
   const cab=group('Driver_enclosure',root),fare=group('Farebox',root,.035,0,-4.630),issue=group('TicketDispenser',root,-.979,0,-.074);
   group('FareboxMount',anchors,.035,1.32,-4.63);group('TicketMachineMount',anchors,-.979,1.079,-.074);
   trim(cab,partition,-.505,.787,-5.438,1.268,.855,.077,.036);
@@ -728,24 +727,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
   trim(cab,windshield,.745,1.669,-3.795,.885,.940,.016,.031);
   for(const x of [.290,1.180])rod(cab,metal,[x,.440,-3.802],[x,2.192,-3.802],.020);
   bend(cab,metal,[[.290,2.160,-3.802],[.295,2.222,-3.802],[.341,2.249,-3.802],[1.14,2.249,-3.802],[1.18,2.219,-3.802],[1.18,2.172,-3.802]],.019);
-  box(interior,ink,.65,.88,-4.99,1.07,.37,.48);
-  box(interior,floor,.64,1.085,-5.009,.88,.12,.46,-.13);
-  const instruments=textured('Dashboard_Instruments',512,160,(c,w,h)=>{
-    c.fillStyle='#101d20';c.fillRect(0,0,w,h);c.lineWidth=3;
-    for(const cx of [95,417]){
-      c.strokeStyle='#bac8c2';c.beginPath();c.arc(cx,85,62,2.48,6.92);c.stroke();
-      for(let i=0;i<=12;i++){
-        const a=2.48+i*.37;c.beginPath();c.moveTo(cx+58*Math.cos(a),85+58*Math.sin(a));c.lineTo(cx+50*Math.cos(a),85+50*Math.sin(a));c.stroke();
-      }
-      c.strokeStyle='#fa7b46';c.lineWidth=5;c.beginPath();c.moveTo(cx,85);c.lineTo(cx-40,114);c.stroke();c.lineWidth=3;
-    }
-    c.fillStyle='#7ea6a5';c.fillRect(194,43,123,69);c.fillStyle='#1a3739';c.font='34px monospace';c.fillText('N  0',213,88);
-  });
-  face(interior,instruments,.66,1.184,-4.941,.46,.112,0);
-  rod(interior,ink,[.68,.62,-4.93],[.68,1.16,-4.74],.047);
-  const steering=new T.TorusGeometry(.205,.025,8,low?16:32);
-  add(interior,ink,steering,V(.68,1.185,-4.76),quat(1.07),V(1,1,1));
-  box(interior,ink,.68,1.183,-4.76,.36,.048,.065);
+  buildTransitCab({T,cab,low,id:operatorId,mat,trim,box,rod,bend,group,add,V,quat,textured,ink,metal,chrome,bolster});
   const equipmentFinish=mat('Fare_equipment_enamel',0xa8bfc6,.13,.42),faceplate=mat('Fare_reader_graphite',0x293842,.22,.39);
   const reader=mat('Reader_LCD',0x74c0be,.02,.24,{emissive:0x397272,emissiveIntensity:.27});
   trim(fare,ink,0,.407,0,.339,.098,.518,.035);
@@ -760,7 +742,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
   trim(fare,faceplate,.002,.937,.284,.297,.157,.032,.017);
   trim(fare,ink,.003,.957,.306,.219,.054,.014,.006);
   trim(fare,chrome,-.115,.742,.279,.054,.096,.024,.008);
-  face(fare,label('Fare_customer','運賃・整理券','#233d4a','#fdf5dd'),.006,1.204,.308,.286,.081,0);
+  face(fare,label('Fare_customer',spec?.frontEntry?'IC・現金':'運賃・整理券','#233d4a','#fdf5dd'),.006,1.204,.308,.286,.081,0);
   face(fare,label('Fare_exchange','両 替','#637579','#f3f4e1'),.037,.873,.289,.148,.042,0);
   // Inclined ticket delivery face beside the middle door, including the throat and paper tongue.
   rod(issue,chrome,[0,.361,0],[0,1.028,0],.042);
@@ -774,15 +756,10 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
   face(issue,label('Ticket_Label','整 理 券','#8b5129','#fff5e1'),0,1.242,.171,.223,.052,0);
   face(issue,label('Ticket_hint','お取りください','#d8e2dd','#26393b'),0,.990,.160,.219,.038,0);
   for(const z of [-5.201,-4.457])bend(cab,amber,[[-1.126,.474,z],[-1.022,.505,z],[-.947,.625,z],[-.947,1.196,z],[-.972,1.276,z],[-1.104,1.284,z]],.019);
-  trim(cab,faceplate,.693,1.158,-5.059,.771,.209,.222,.062,-.095);
-  for(const x of [.278,1.061]){
-    trim(cab,faceplate,x,1.022,-4.892,.179,.089,.396,.033,-.12);
-    for(let j=0;j<3;j++)box(cab,bolster,x,1.073,-5.007+j*.076,.093,.020,.044,-.12);
-  }
-  rod(cab,metal,[.816,.594,-4.813],[.816,.786,-4.721],.014);
-  trim(cab,bolster,.816,.786,-4.721,.093,.025,.151,.011,-.63);
-  trim(cab,gasket,.254,2.278,-4.902,.276,.144,.048,.025,0,-.220);
-  trim(cab,chrome,.254,2.278,-4.872,.240,.112,.013,.006,0,-.220);
+  // Reader surround and coin bowl stay on the existing farebox body.
+  for(const x of [-.183,.183])trim(fare,faceplate,x,1.31,.043,.012,.041,.282,.005,-.102);
+  trim(fare,ink,.102,1.368,-.135,.094,.011,.085,.009,-.102);
+  for(const dz of [-.029,.029])trim(fare,chrome,.102,1.379,-.135+dz,.078,.008,.009,.003);
   function doorNotice(enter){
     return textured(enter?'Board_Green':'Exit_Red',256,144,(c,w,h)=>{
       c.fillStyle='#f5f2dd';c.fillRect(0,0,w,h);c.fillStyle=enter?'#235d4c':'#ab392f';
@@ -799,7 +776,7 @@ window.TransitModels.bus = function buildTokachiBus(low = false, operatorId='') 
     const mesh=new T.Mesh(geo,m);mesh.name=parent.name+'_'+m.name;mesh.castShadow=!m.transparent;mesh.receiveShadow=true;parent.add(mesh);
   }
   const inspectionPaint=spec?TransitExteriorPaint(T,root,{paint},operatorId,low):null;
-  const cameras={driver:[.67,1.772,-4.39],passenger:layout.views.seated.eye,aisle:layout.views.aisle.eye,aisleLook:layout.views.aisle.look,marking:[-6.30,1.21,-1.43],markingLook:[-1.22,1.44,-.71]};
+  const cameras={driver:[.67,1.772,-4.39],driverLook:[.67,1.30,-5.21],passenger:layout.views.seated.eye,aisle:layout.views.aisle.eye,aisleLook:layout.views.aisle.look,marking:[-6.30,1.21,-1.43],markingLook:[-1.22,1.44,-.71]};
   for(const k of ['driver','passenger','aisle','marking'])group('Camera_'+k,anchors,...cameras[k]);
   const meta={id:'hino-kv290q1-tokachi',category:'BUS',name:'日野ブルーリボン',operator:'十勝バス',variant:'QPG-KV290Q1 / 1601号車参考',length:11.28,width:2.49,height:3.185,wheelbase:6,cameras,passengerLook:layout.views.seated.look,aisleFov:layout.views.aisle.fov,markingFov:32,seats,layout,boarding:entrance,alighting:exit,doors:[entrance,exit],destinations:['60 広尾','60 帯広駅'],liveries:['1601 復刻色','一般色参考（試作）'],lod:low?'game':'high'};
   meta.stopButtons=serviceSigns.positions;

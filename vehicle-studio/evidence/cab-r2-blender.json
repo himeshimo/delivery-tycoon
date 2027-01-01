@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "bus",
+    "meshes": 251,
+    "objects": 351,
+    "packedImages": 28,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-kawasaki",
+    "meshes": 241,
+    "objects": 339,
+    "packedImages": 33,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-tokyu",
+    "meshes": 241,
+    "objects": 339,
+    "packedImages": 32,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-odakyu",
+    "meshes": 240,
+    "objects": 336,
+    "packedImages": 32,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "bus-takushoku",
+    "meshes": 251,
+    "objects": 352,
+    "packedImages": 36,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "air-jal",
+    "meshes": 161,
+    "objects": 179,
+    "packedImages": 8,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  }
+]
