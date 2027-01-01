@@ -1,0 +1,535 @@
+{
+  "browser": "159.0.4402.78",
+  "shots": [
+    {
+      "key": "bus-front",
+      "mode": "bus",
+      "eye": [
+        -13.8,
+        2.18,
+        -7.7
+      ],
+      "look": [
+        0,
+        1.43,
+        0
+      ],
+      "fov": 27,
+      "studio": true
+    },
+    {
+      "key": "bus-nose",
+      "mode": "bus",
+      "eye": [
+        -4.1,
+        2.12,
+        -11.3
+      ],
+      "look": [
+        0,
+        1.49,
+        -3.45
+      ],
+      "fov": 31,
+      "studio": true
+    },
+    {
+      "key": "bus-wheel",
+      "mode": "bus",
+      "eye": [
+        -3.62,
+        1.16,
+        -3.99
+      ],
+      "look": [
+        -1.1,
+        0.65,
+        -3.18
+      ],
+      "fov": 40,
+      "studio": true
+    },
+    {
+      "key": "bus-rear",
+      "mode": "bus",
+      "eye": [
+        5.15,
+        2.14,
+        12.1
+      ],
+      "look": [
+        0,
+        1.42,
+        1.6
+      ],
+      "fov": 33,
+      "studio": true
+    },
+    {
+      "key": "bus-title",
+      "mode": "bus",
+      "eye": [
+        -6.3,
+        1.21,
+        -1.43
+      ],
+      "look": [
+        -1.22,
+        1.44,
+        -0.71
+      ],
+      "fov": 32,
+      "studio": true
+    },
+    {
+      "key": "bus-display",
+      "mode": "bus",
+      "eye": [
+        -1.1,
+        2.75,
+        -9.75
+      ],
+      "look": [
+        0,
+        2.65,
+        -5.58
+      ],
+      "fov": 27,
+      "studio": true
+    },
+    {
+      "key": "bus-display-night",
+      "mode": "bus",
+      "eye": [
+        -1.1,
+        2.75,
+        -9.75
+      ],
+      "look": [
+        0,
+        2.65,
+        -5.58
+      ],
+      "fov": 27,
+      "studio": true,
+      "night": true,
+      "destination": 1
+    },
+    {
+      "key": "bus-cabin",
+      "mode": "bus",
+      "eye": [
+        -0.075,
+        1.762,
+        -3.43
+      ],
+      "look": [
+        0.048,
+        1.709,
+        3.92
+      ],
+      "fov": 65,
+      "studio": false
+    },
+    {
+      "key": "bus-cabin-lite",
+      "mode": "bus",
+      "eye": [
+        -0.075,
+        1.762,
+        -3.43
+      ],
+      "look": [
+        0.048,
+        1.709,
+        3.92
+      ],
+      "fov": 65,
+      "studio": false,
+      "low": true
+    },
+    {
+      "key": "rail-cabin",
+      "mode": "rail",
+      "eye": [
+        0,
+        2.66,
+        -2
+      ],
+      "look": [
+        0,
+        0.35,
+        6.66
+      ],
+      "fov": 53,
+      "studio": false
+    },
+    {
+      "key": "rail-night",
+      "mode": "rail",
+      "eye": [
+        0,
+        2.66,
+        -2
+      ],
+      "look": [
+        0,
+        0.35,
+        6.66
+      ],
+      "fov": 53,
+      "studio": false,
+      "night": true
+    },
+    {
+      "key": "air-title",
+      "mode": "air",
+      "eye": [
+        13.5,
+        5.6,
+        -12.4
+      ],
+      "look": [
+        1.65,
+        4.08,
+        -7.45
+      ],
+      "fov": 33,
+      "studio": true
+    },
+    {
+      "key": "air-livery",
+      "mode": "air",
+      "eye": [
+        41,
+        7.2,
+        -16
+      ],
+      "look": [
+        0,
+        4.1,
+        0
+      ],
+      "fov": 30,
+      "studio": true
+    }
+  ],
+  "previous": [
+    {
+      "key": "bus-front",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 95676
+    },
+    {
+      "key": "bus-nose",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 95676
+    },
+    {
+      "key": "bus-wheel",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 88170
+    },
+    {
+      "key": "bus-rear",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 95676
+    },
+    {
+      "key": "bus-title",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 82998
+    },
+    {
+      "key": "bus-display",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 91076
+    },
+    {
+      "key": "bus-display-night",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": true,
+      "triangles": 91076
+    },
+    {
+      "key": "bus-cabin",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 91010
+    },
+    {
+      "key": "bus-cabin-lite",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": true,
+      "night": false,
+      "triangles": 43510
+    },
+    {
+      "key": "rail-cabin",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "rail",
+      "lod": false,
+      "night": false,
+      "triangles": 123302
+    },
+    {
+      "key": "rail-night",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "rail",
+      "lod": false,
+      "night": true,
+      "triangles": 123302
+    },
+    {
+      "key": "air-title",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "air",
+      "lod": false,
+      "night": false,
+      "triangles": 39464
+    },
+    {
+      "key": "air-livery",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "air",
+      "lod": false,
+      "night": false,
+      "triangles": 45944
+    }
+  ],
+  "current": [
+    {
+      "key": "bus-front",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 184580
+    },
+    {
+      "key": "bus-nose",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 184580
+    },
+    {
+      "key": "bus-wheel",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 167684
+    },
+    {
+      "key": "bus-rear",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 184580
+    },
+    {
+      "key": "bus-title",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 161182
+    },
+    {
+      "key": "bus-display",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 175482
+    },
+    {
+      "key": "bus-display-night",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": true,
+      "triangles": 175482
+    },
+    {
+      "key": "bus-cabin",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": false,
+      "night": false,
+      "triangles": 174540
+    },
+    {
+      "key": "bus-cabin-lite",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "bus",
+      "lod": true,
+      "night": false,
+      "triangles": 62340
+    },
+    {
+      "key": "rail-cabin",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "rail",
+      "lod": false,
+      "night": false,
+      "triangles": 120544
+    },
+    {
+      "key": "rail-night",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "rail",
+      "lod": false,
+      "night": true,
+      "triangles": 120544
+    },
+    {
+      "key": "air-title",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "air",
+      "lod": false,
+      "night": false,
+      "triangles": 40220
+    },
+    {
+      "key": "air-livery",
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "air",
+      "lod": false,
+      "night": false,
+      "triangles": 46724
+    }
+  ],
+  "ui": [
+    {
+      "mode": "bus",
+      "view": "aisle",
+      "eyeError": 0,
+      "fov": 65
+    },
+    {
+      "mode": "bus",
+      "view": "marking",
+      "eyeError": 0,
+      "fov": 32
+    },
+    {
+      "mode": "rail",
+      "view": "aisle",
+      "eyeError": 0,
+      "fov": 53
+    },
+    {
+      "mode": "air",
+      "view": "marking",
+      "eyeError": 5.329070518200751e-15,
+      "fov": 33
+    }
+  ],
+  "errors": [],
+  "network": []
+}

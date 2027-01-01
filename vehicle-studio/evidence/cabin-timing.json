@@ -1,0 +1,115 @@
+{
+  "browser": "159.0.4402.78",
+  "startup": [
+    2868.800000011921,
+    534.3000000119209,
+    540.5
+  ],
+  "camera": [
+    {
+      "mode": "bus",
+      "view": "passenger",
+      "first": 7.099999999999909,
+      "p95": 7.099999999999909,
+      "worst": 7.100000000000023
+    },
+    {
+      "mode": "bus",
+      "view": "driver",
+      "first": 6.899999999999977,
+      "p95": 7,
+      "worst": 7
+    },
+    {
+      "mode": "bus",
+      "view": "outside",
+      "first": 7,
+      "p95": 7.099999999999909,
+      "worst": 7.100000000000136
+    },
+    {
+      "mode": "rail",
+      "view": "passenger",
+      "first": 6.900000000000091,
+      "p95": 7.099999999999909,
+      "worst": 7.100000000000136
+    },
+    {
+      "mode": "rail",
+      "view": "driver",
+      "first": 7,
+      "p95": 7.099999999999909,
+      "worst": 7.100000000000364
+    },
+    {
+      "mode": "rail",
+      "view": "outside",
+      "first": 6.900000000000091,
+      "p95": 7,
+      "worst": 7.300000000000182
+    },
+    {
+      "mode": "air",
+      "view": "platform",
+      "first": 7,
+      "p95": 7,
+      "worst": 7
+    },
+    {
+      "mode": "air",
+      "view": "outside",
+      "first": 7,
+      "p95": 7,
+      "worst": 7
+    }
+  ],
+  "selection": [
+    {
+      "mode": "bus",
+      "first": 4.700000023841881,
+      "next": 6.899999999999977
+    },
+    {
+      "mode": "rail",
+      "first": 726.8,
+      "next": 722.3
+    },
+    {
+      "mode": "air",
+      "first": 345.299999988079,
+      "next": 340.1999999999998
+    }
+  ],
+  "multi": [
+    {
+      "low": false,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "frames": 120,
+      "fps": 143.98848092152633,
+      "p95": 7,
+      "worst": 7.100000000000364,
+      "drawCalls": 379,
+      "triangles": 334247
+    },
+    {
+      "low": true,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "frames": 120,
+      "fps": 143.9884809215262,
+      "p95": 7,
+      "worst": 7.099999999999454,
+      "drawCalls": 294,
+      "triangles": 97031
+    }
+  ],
+  "errors": [],
+  "network": []
+}

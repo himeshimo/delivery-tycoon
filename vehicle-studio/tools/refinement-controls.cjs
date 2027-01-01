@@ -110,7 +110,7 @@ async function main(){
     assert(browserChecks.seated.cameraDistanceFromSeatM<.001);
     assert.equal(browserChecks.afterAlighting.view,'platform');
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-    const result={release:'0.4-R',browser:browser.version(),offline:true,platform:'Windows / Edge',
+    const result={release:'0.4-R2',browser:browser.version(),offline:true,platform:'Windows / Edge',
       method:'Actual GLB JSON chunks parsed from both levels of detail. Browser samples are taken synchronously immediately before and after changing the ordinary LOD selector.',
       stagedTestMediaAtCheck:media,stagedPathCountAtCheck:staged.length,glb,browserChecks,errors,external};
     const out=process.argv[2]||path.join(here,'evidence/refinement-controls.json');

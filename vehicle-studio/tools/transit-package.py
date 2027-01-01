@@ -26,7 +26,7 @@ if args.shots:
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-base = "VEHICLE-STUDIO-0.4-R/"
+base = "VEHICLE-STUDIO-0.4-R2/"
 manifest = []
 args.zip.parent.mkdir(parents=True, exist_ok=True)
 target = args.zip.with_suffix(".partial")

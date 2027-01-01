@@ -1,3 +1,7 @@
+# 0.4-R2 引き継ぎ
+
+ユーザー受入待ち。比較元は 0.4-R の `b766debfb7511c0f9d5bf8277121247823b063f3`。[試遊画面](Library.html)の「客室通路」「車体表記」、配布ZIPの review/compare.html、[改修・検証記録](transit/CABIN-REPORT.md) で確認する。提供写真は個人用別冊で照合する。車軸・座席・乗降口と自動運行の入力は0.4-Rを継承した。
+
 # 0.4-R 引き継ぎ
 
 ユーザー受入待ち。0.4の比較基点は `74d027aa3566e580371503702a8a9609fca913d8`。正式承認済み0.3から引き継いだROADと、改修した公共交通3車種を [Library.html](Library.html) で試遊する。開発先は dev/vehicle-studio の vehicle-studio/。受入時は [試験結果](transit/REPORT.md) と配布版の review/compare.html、提供写真を含む個人確認用別冊を併用する。

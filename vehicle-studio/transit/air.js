@@ -22,14 +22,6 @@
     }
     ribbon(blue,[[-.8,0],[.3,3,1.6,4.3,3.9,5.65],[6,6.45,10.4,6.5,12,8.8],[14,12.4],[17,13],[17,11.6],[14.5,10,12.2,8.7,9.4,7.5],[6.5,6.6,5.5,5.95,4.65,5.26],[2.8,3.8,2.1,1.5,1.6,0]]);
     ribbon(gold,[[2.1,0],[3,3.3,4.3,4.9,6.5,5.8],[9,6.8,12.7,6.9,16.7,10.45],[16.7,8.05],[13,7.2,10,6.7,7.35,6.0],[5.9,4.8,5.4,2.2,5.1,0]]);
-    // Typeset the identifier independently; the supplied carrier photo remains external.
-    function identifier(z,y,w,h,word){
-      g.save();g.translate(z,y);g.font='500 100px Arial';g.textAlign='center';g.fillStyle='#27333c';
-      g.scale((starboard?-1:1)*w/g.measureText(word).width,-h/72);
-      g.fillText(word,0,0);g.restore();
-    }
-    identifier(-7.48,3.49,5.78,1.28,alternate?'STUDIO 04':'AIR DO');
-    identifier(14.35,8.91,2.50,.52,alternate?'04':'AIR DO');
     // Fine printed access joins on the nacelle-facing side of the shell.
     g.strokeStyle='#c1c8c9';g.lineWidth=low?.021:.012;
     for(const z of [-15.60,-13.1,-10.65,-5.45,.10,5.7,9.9,13.1]){
@@ -64,6 +56,59 @@
     door(-11.85,2.72,.82,1.82);door(11.37,2.86,.82,1.78);door(.64,3.65,.63,.98);
     const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
     map.name='B737_'+(alternate?'Studio':'Hokkaido')+(starboard?'_R':'_L');return map;
+  }
+
+  // Independent aircraft lettering. Design grid: 100 units per capital, optical bearings
+  // and overshoot for the round letters. Both sides use these same right-reading glyphs.
+  const lettering={
+    A:[80,'M0 100 L31 4 Q33 0 39 0 H51 L83 100 H68 L60 76 H24 L16 100 Z M28 63 H55 L41 19 Z'],
+    I:[20,'M2 0 H16 V100 H2 Z'],
+    R:[79,'M3 100 V0 H42 Q75 0 75 29 Q75 50 53 55 L82 100 H64 L36 57 H17 V100 Z M17 13 V44 H40 Q60 44 60 29 Q60 13 40 13 Z'],
+    D:[82,'M3 100 V0 H37 C67 0 81 16 81 49 C81 84 68 100 36 100 Z M17 13 V87 H36 C57 87 66 74 66 49 C66 26 57 13 36 13 Z'],
+    O:[85,'M42 -1.5 C70 -1.5 83 15 83 49 C83 84 71 101.5 42 101.5 C14 101.5 2 84 2 50 C2 15 15 -1.5 42 -1.5 Z M42 12 C25 12 17 26 17 50 C17 75 25 88 42 88 C60 88 68 73 68 50 C68 25 60 12 42 12 Z'],
+    S:[73,'M69 9 L63 24 Q52 15 38 15 Q21 15 21 27 Q21 35 39 42 L48 46 Q72 55 72 73 Q72 101 36 101 Q16 101 1 91 L7 75 Q23 85 38 85 Q55 85 55 74 Q55 65 35 57 L24 53 Q4 45 4 28 Q4 -1 38 -1 Q56 -1 69 9 Z'],
+    T:[73,'M0 0 H73 V16 H45 V100 H28 V16 H0 Z'],
+    U:[76,'M2 0 H19 V65 Q19 85 38 85 Q57 85 57 65 V0 H74 V65 Q74 101 38 101 Q2 101 2 65 Z'],
+    '0':[71,'M35 -1 Q69 -1 69 49 Q69 101 35 101 Q2 101 2 49 Q2 -1 35 -1 Z M35 15 Q19 15 19 49 Q19 85 35 85 Q52 85 52 49 Q52 15 35 15 Z'],
+    '4':[76,'M45 0 H65 V65 H76 V80 H65 V100 H48 V80 H2 V65 Z M20 65 H48 V23 Z']
+  };
+  function paintAtlas(low,alternate,location){
+    const canvas=document.createElement('canvas');
+    const door=location==='door',tail=location==='tail';
+    canvas.width=door?256:(low?512:1024);
+    canvas.height=door?128:(low?128:256);
+    const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+    if(door){
+      // Handle locator and service legend use a dedicated service placard, independent of UV density.
+      g.fillStyle='#e8ebe9';g.fillRect(w*.04,h*.07,w*.92,h*.86);
+      g.fillStyle='#3a4750';g.fillRect(w*.04,h*.07,w*.92,3);
+      g.font='bold 49px sans-serif';g.textAlign='left';g.fillText('OPEN',17,67);
+      g.lineWidth=5;g.strokeStyle='#984a3d';g.beginPath();g.moveTo(167,69);
+      g.bezierCurveTo(198,66,212,58,212,27);g.stroke();
+      g.beginPath();g.moveTo(202,36);g.lineTo(212,22);g.lineTo(223,35);g.stroke();
+      g.fillStyle='#55616a';g.font='18px sans-serif';g.fillText('HANDLE',19,96);
+    }else{
+      const word=alternate?(tail?'04':'STUDIO 04'):'AIR DO';
+      const glyphs=[];let pen=0;
+      for(const ch of word){
+        if(ch===' '){pen+=tail?19:22;continue;}
+        const [advance,outline]=lettering[ch];
+        const scale=alternate||glyphs.length>=3?1:.84;
+        glyphs.push({pen,outline,scale});pen+=(advance+6)*scale;
+      }
+      const available=pen+15;
+      g.translate(w*.035,h*.09);g.scale(w*.93/available,h*.79/103);
+      g.fillStyle=alternate?'#295457':'#232d36';
+      for(const {pen:x,outline,scale} of glyphs){
+        g.save();g.translate(x+(1-scale)*3,101.5-(scale*100));
+        g.transform(scale,0,tail?-.145:-.163,scale,tail?14.7:16.6,0);
+        g.fill(new Path2D(outline),'evenodd');g.restore();
+      }
+    }
+    const texture=new T.CanvasTexture(canvas);
+    texture.name='Mark_'+location+'_'+(alternate?'studio':'air');
+    texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;
+    texture.minFilter=T.LinearMipmapLinearFilter;return texture;
   }
 
   const fuselage=[ // station Z, centre height, half breadth, half depth
@@ -128,6 +173,37 @@
     function sheet(p,name,vertices,m){
       return mesh(p,name,geom(vertices.flat(),Array.from({length:vertices.length-2},(_,j)=>[0,j+1,j+2]).flat()),m);
     }
+    // Duplicate only the hull triangles beneath the envelope. Coincident triangulation and
+    // normals give paint the same curved surface and lighting at both LODs and all angles.
+    const decals=[],decalMaps=new Map();
+    function signOn(surface,side,label,z,y,width,height,location){
+      const key=location,hasAlternate=key!=='door';
+      if(!decalMaps.has(key)){
+        const primary=paintAtlas(low,false,key);
+        decalMaps.set(key,[primary,hasAlternate?paintAtlas(low,true,key):primary]);
+      }
+      const maps=decalMaps.get(key);
+      const m=material('Enamel '+label,0xffffff,.065,.37,{map:maps[0],alphaTest:.35,
+        polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+      const p=surface.attributes.position,n=surface.attributes.normal,indices=surface.index.array;
+      const vertices=[],uv=[],norm=[],triangles=[];
+      for(let i=0;i<indices.length;i+=3){
+        const ids=[indices[i],indices[i+1],indices[i+2]],zs=ids.map(j=>p.getZ(j)),ys=ids.map(j=>p.getY(j));
+        if(Math.min(...zs)>z+width/2||Math.max(...zs)<z-width/2||Math.min(...ys)>y+height/2||Math.max(...ys)<y-height/2)continue;
+        for(const j of ids){
+          triangles.push(vertices.length/3);
+          const x=p.getX(j),yy=p.getY(j),zz=p.getZ(j),nx=n.getX(j),ny=n.getY(j),nz=n.getZ(j);
+          vertices.push(x+.0011*nx,yy+.0011*ny,zz+.0011*nz);norm.push(nx,ny,nz);
+          uv.push(.5-side*(zz-z)/width,.5+(yy-y)/height);
+        }
+      }
+      const geometry=geom(vertices,triangles,uv);
+      geometry.setAttribute('normal',new T.Float32BufferAttribute(norm,3));
+      const o=mesh(root,'Paint_'+label,geometry,m);o.castShadow=false;
+      o.userData={role:'paint',side:side<0?'port':'starboard',technique:'surface-conforming decal',centreZ:z,width,height};
+      decals.push({material:m,maps});
+    }
+
     for (const side of [-1,1]) {
       const pos=[],uv=[],ind=[],normals=[],n=low?16:32,stations=[fuselage[0][0]];
       for(let i=1;i<fuselage.length;i++){
@@ -153,6 +229,9 @@
       }
       const hull=geom(pos,ind,uv);hull.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
       mesh(root,'PressureHull'+(side>0?'R':'L'),hull,skinMat[side>0?1:0]);
+      signOn(hull,side,side>0?'Title_R':'Title_L',-7.52,4.22,7.05,1.75,'fuselage');
+      for(const [suffix,z,y] of [['1',-11.85,3.66],['2',11.37,3.80]])
+        signOn(hull,side,(side>0?'Service_R':'Entry_L')+suffix,z,y,.295,.147,'door');
       // Window reveal, rubber seal and gently convex clear outer pane. One buffered mesh per side.
       const win=[],ix=[],bands=[[],[],[]],segs=low?12:24;
       for(let i=0;i<34;i++){
@@ -277,7 +356,9 @@
         const i=j*5+k;indices.push(i,i+5,i+6,i,i+6,i+1);
       }
       if(side<0)for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2],indices[i+1]];
-      mesh(root,'VerticalFin'+side,geom(vertices,indices,uv),skinMat[side>0?1:0]);
+      const finGeometry=geom(vertices,indices,uv);
+      mesh(root,'VerticalFin'+side,finGeometry,skinMat[side>0?1:0]);
+      signOn(finGeometry,side,side>0?'Tail_R':'Tail_L',14.13,8.71,3.11,.89,'tail');
       if(!low)for(let j=0;j<fin.length-1;j++){
         const line=([y,a,b,h])=>[side*(h*.82+.005),y,a+(b-a)*.76];
         strut(root,'RudderHinge'+side+j,line(fin[j]),line(fin[j+1]),.014,flap);
@@ -375,13 +456,13 @@
     group(root,'Camera_Deck',-38,10,-16);
     let paint=0;
     const meta={name:'Boeing 737-700',operator:'AIRDO',category:'AIR',length:33.6,width:35.8,height:12.5,
-      identifier:'air.boeing737-700.73d',capacity:144,cameras:{passenger:[-38,10,-16],deck:[-38,10,-16]},
+      identifier:'air.boeing737-700.73d',capacity:144,cameras:{passenger:[-38,10,-16],deck:[-38,10,-16],marking:[13.5,5.6,-12.4],markingLook:[1.65,4.08,-7.45]},markingFov:33,
       liveryNames:['AIRDO 参考配色','スタジオ'],boarding:['Boarding_L1','Boarding_L2'],forward:'-Z',
       anchors:{boardingLeftFront:[-1.83,2.72,-11.85],boardingLeftRear:[-1.62,2.86,11.37]},seatPositions:[]};
     root.userData={...meta,lod:low?'game':'detail',registration:'unspecified'};
     function update(s){
       const next=s.livery?1:0;
-      if(next!==paint){paint=next;skinMat.forEach((m,i)=>{m.map=skins[paint][i];m.needsUpdate=true;});finTip.color.setHex(next?0xda884c:0xf4d41b);}
+      if(next!==paint){paint=next;for(const {material,maps} of decals){material.map=maps[paint];material.needsUpdate=true;}skinMat.forEach((m,i)=>{m.map=skins[paint][i];m.needsUpdate=true;});finTip.color.setHex(next?0xda884c:0xf4d41b);}
       const down=clamp(s.gear??1);
       pivots.forEach(({pivot,nose,side})=>{if(nose)pivot.rotation.x=-1.52*(1-down);else pivot.rotation.z=-side*1.56*(1-down);pivot.visible=down>.025;});
       wheels.forEach(({pivot,r})=>{if(down>.93)pivot.rotation.x=-(s.distance||0)/r;});

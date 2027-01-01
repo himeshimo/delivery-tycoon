@@ -4,7 +4,12 @@ const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
 const {chromium}=require('playwright'),validator=require('gltf-validator'),esbuild=require('esbuild');
 async function main(){
  const output=path.resolve('assets/transit'),records=[];fs.mkdirSync(output,{recursive:true});
- const input='export {GLTFExporter} from '+JSON.stringify(require.resolve('three/examples/jsm/exporters/GLTFExporter.js'));
+ const dependency=name=>JSON.stringify(require.resolve('three/examples/jsm/'+name));
+ const input=[
+  'export {GLTFExporter} from '+dependency('exporters/GLTFExporter.js'),
+  'export {computeMikkTSpaceTangents} from '+dependency('utils/BufferGeometryUtils.js'),
+  'export * as MikkTSpace from '+dependency('libs/mikktspace.module.js')
+ ].join(';');
  const code=esbuild.buildSync({stdin:{contents:input,resolveDir:process.cwd()},bundle:true,format:'iife',globalName:'transitExport',write:false}).outputFiles[0].text;
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
@@ -17,7 +22,13 @@ async function main(){
     const T=THREE,v=TransitModels[mode](low),root=v.root;
     const rest={time:0,speed:0,distance:0,steer:0,doors:0,lights:false,livery,destination:0,gear:1,platformSide:-1};
     v.update(rest);root.updateMatrixWorld(true);const nodes=[];
-    root.traverse(o=>{nodes.push(o);if(o.geometry?.attributes.normal)o.geometry.normalizeNormals()});
+    await transitExport.MikkTSpace.ready;
+    root.traverse(o=>{
+     nodes.push(o);
+     if(o.geometry?.attributes.normal)o.geometry.normalizeNormals();
+     if(o.isMesh&&o.material?.normalMap&&!o.geometry.attributes.tangent)
+      transitExport.computeMikkTSpaceTangents(o.geometry,transitExport.MikkTSpace)
+    });
     const clips=[];
     function sample(name,control){
      const times=[0,.5,1,1.5,2],history=new Map();

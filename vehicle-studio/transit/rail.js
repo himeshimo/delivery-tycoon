@@ -53,12 +53,60 @@ window.TransitModels.rail = function buildRail(low = false) {
   const darkMetal = material('Undercarriage',0x42484b,.35,.62);
   const rubber = material('Rubber',0x25292a,0,.83);
   const wheelMetal = material('Wheel_tread',0x90979b,.72,.35);
-  const fabric = material('Seat_plum',0x503c50,0,.91);
-  const insert = material('Seat_wine',0x895766,0,.9);
-  const linen = material('Headrest_cloth',0xeae5d9,0,.9);
-  const trim = material('Cabin_warm_grey',0xd8d3c7,.03,.65);
-  const floor = material('Carpet_grey',0x79766e,0,.92);
-  const tile = material('Carpet_sand',0xb0a594,0,.9);
+  function upholsteryTexture(){
+    const c=document.createElement('canvas');c.width=96;c.height=96;
+    const ctx=c.getContext('2d'),im=ctx.createImageData(96,96);
+    let seed=612;const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+    for(let y=0;y<96;y++)for(let x=0;x<96;x++){
+      const i=(96*y+x)*4,warp=((x+Math.floor(y/3))%3===0)?12:0;
+      const thread=205+warp+28*random();
+      im.data[i]=thread;im.data[i+1]=thread;im.data[i+2]=Math.min(255,thread+5);im.data[i+3]=255;
+    }
+    ctx.putImageData(im,0,0);const tex=new T.CanvasTexture(c);tex.name='Original_moquette_weave';
+    tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(4,6);return tex;
+  }
+  const fabric=material('Indigo_moquette',0x3c5094,0,.96,{map:upholsteryTexture()});
+  const cabSeat=material('Cab_seat_cloth',0x503c50,0,.91);
+  const linen=material('Linen_headrest_cover',0xf8f6e9,0,.94);
+  // Original linen grain, stitching and shallow creases, shared by exports and the live models.
+  {
+    const size=128,c=document.createElement('canvas'),normalCanvas=document.createElement('canvas');
+    c.width=c.height=normalCanvas.width=normalCanvas.height=size;
+    const ctx=c.getContext('2d'),normalCtx=normalCanvas.getContext('2d');
+    const color=ctx.createImageData(size,size),normal=normalCtx.createImageData(size,size);
+    function relief(u,v){
+      const wave=Math.cos(22*u+3*Math.sin(v*8))*Math.exp(-8*(v-.31)**2);
+      const diagonal=Math.sin(25*v+7*u)*Math.exp(-38*(u-.64+.18*Math.sin(v*6))**2);
+      return .52*wave+.48*diagonal+.25*Math.cos(u*46-v*22);
+    }
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const u=x/size,v=1-y/size,i=4*(y*size+x),du=relief(u+.005,v)-relief(u-.005,v),dv=relief(u,v+.005)-relief(u,v-.005);
+      const seam=Math.min(Math.abs(v-.211),Math.abs(v-.789))<.004?6:0;
+      const shade=241+5*relief(u,v)+1.6*((x%2)+(y%2))-seam;
+      color.data.set([shade,shade,shade-2,255],i);
+      normal.data.set([128-101*du,128-93*dv,250,255],i);
+    }
+    ctx.putImageData(color,0,0);normalCtx.putImageData(normal,0,0);
+    linen.map=new T.CanvasTexture(c);linen.map.colorSpace=T.SRGBColorSpace;linen.map.name='Original_linen_weave_hem';
+    linen.normalMap=new T.CanvasTexture(normalCanvas);linen.normalMap.name='Original_linen_shallow_folds';
+  }
+  const trim=material('Warm_ivory_lining',0xe7e1c9,.025,.64);
+  const ceiling=material('Cream_ceiling',0xf7efd5,.035,.69);
+  const spine=material('Centre_ceiling_panel',0xa79f8d,.23,.66);
+  const bulkhead=material('Honey_gold_partition',0xd1a735,.06,.54);
+  const join=material('Warm_panel_joint',0x91836e,.12,.56);
+  const rack=material('Brushed_luggage_rack',0xb5b6af,.60,.34);
+  const shoulder=material('Cast_shoulder_grip',0xa9ada1,.48,.40);
+  const floor=material('Deck_floor',0x918875,0,.90);
+  const tile=material('Buff_diagonal_tile',0xf0dfad,0,.79);
+  // A seamless two-colour, diagonal square repeat spans the floor rather than hovering over it.
+  {
+    const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d');
+    ctx.fillStyle='#b1a992';ctx.fillRect(0,0,128,128);ctx.fillStyle='#eeead5';
+    ctx.beginPath();ctx.moveTo(64,0);ctx.lineTo(128,64);ctx.lineTo(64,128);ctx.lineTo(0,64);ctx.closePath();ctx.fill();
+    const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.name='Original_diagonal_floor';
+    tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(1,15.63);tile.map=tex;
+  }
   const lamp = material('Cabin_light',0xfff3d2,0,.45,{emissive:0xffecd0,emissiveIntensity:.55});
   const headlamp = material('Headlight',0xfff8d9,.18,.26,{emissive:0xffe8b8,emissiveIntensity:.4});
   const red = material('Tail_lens',0xa0281c,.15,.24);
@@ -160,7 +208,12 @@ window.TransitModels.rail = function buildRail(low = false) {
       }
       for(const a of [-1,1])wall(frame,z+a*.855-.020,z+a*.855+.020,1.954,2.958);
       if(j<6)wall(body,z+.875,z+1.045,1.94,3.006);
-      if(!low){wall(trim,z-.803,z+.803,1.886,1.938,1.334,.061);wall(trim,z+.889,z+1.030,1.94,3.006,1.359,.036);}
+      wall(trim,z-.873,z+.873,2.891,2.979,1.343,.071);
+      wall(rack,z-.804,z+.804,1.935,1.958,1.344,.042);
+      if(!low){
+        wall(trim,z-.803,z+.803,1.886,1.938,1.334,.061);wall(trim,z+.889,z+1.030,1.94,3.006,1.359,.036);
+        for(const k of [-1,1])wall(rack,z+k*.843-.010,z+k*.843+.010,1.962,2.910,1.351,.033);
+      }
     }
     wall(body,6.655,6.74,1.94,3.006);
     wall(nose,-7.76,-7.54,1.94,3.006);
@@ -198,67 +251,155 @@ window.TransitModels.rail = function buildRail(low = false) {
     // A saloon wall and a pocket face close the far side of an open leaf.
     box(trim,side*1.29,2.06,-6.05,.048,1.78,.90);
     box(trim,side*1.29,2.06,6.21,.048,1.78,.90);
-    if(!low){
-      for(let zz=-5.8;zz<=5.8;zz+=1.92){
-        box(trim,side*.801,2.907,zz,.28,.052,.126);
-        box(lamp,side*.80,2.878,zz,.11,.009,.074);
+    // A shallow open rack allows the cream ceiling to remain visible above the glazing.
+    for(const x of [ .75,.87,.98,1.10,1.23,1.32 ]){
+      cyl(rack,side*x,2.947+(x-.75)*.064,.07,x===.75?.028:.013,13.06,root,pi/2);
+    }
+    for(let j=0;j<8;j++){
+      const z=-6.26+j*1.83;
+      box(rack,side*1.047,2.954,z,.592,.035,.045,root,0,0,side*.064);
+      box(rack,side*1.31,3.020,z,.044,.162,.055,root,0,0,-side*.18);
+      if(!low)box(shoulder,side*.786,2.932,z,.053,.055,.078);
+    }
+    box(rack,side*.743,2.934,.07,.046,.074,13.07);
+    box(rack,side*.798,2.931,.07,.111,.025,13.07,root,0,0,side*.14);
+    box(lamp,side*1.279,3.011,.07,.056,.018,13.07);
+    // A coved lining, tapered toward the side window head, with thin longitudinal lens panels.
+    const lining=[[1.362,2.972],[1.303,3.072],[1.19,3.148],[1.01,3.206],[.75,3.241],[.34,3.263]];
+    for(let k=0;k<lining.length-1;k++){
+      const [a,ay]=lining[k],[b,by]=lining[k+1];
+      const points=[[side*a,ay,-6.51],[side*a,ay,6.66],[side*b,by,6.66],[side*b,by,-6.51]];
+      if(side<0)points.reverse();quad(ceiling,...points);
+    }
+    for(let j=0;j<8;j++){
+      const z=-5.69+j*1.62;
+      box(rack,side*.378,3.238,z,.148,.024,1.602);
+      box(lamp,side*.380,3.221,z,.090,.012,1.532);
+      if(!low){
+        box(trim,side*.885,3.213,z,.225,.022,.318,root,0,0,-side*.092);
+        for(let k=0;k<8;k++)box(join,side*.885,3.200,z-.124+k*.034,.171,.014,.008,root,0,0,-side*.092);
       }
     }
-    box(steel,side*.96,2.94,.10,.70,.055,13.13);
-    box(trim,side*.98,3.08,.10,.70,.23,13.13);
-    box(lamp,side*.607,3.016,.10,.025,.037,13.13);
-    for(const z of [-4.9,-1.6,1.6,4.9])box(darkMetal,side*.912,3.182,z,.71,.037,.042);
     box(frame,side*1.427,3.184,-5.78,.031,.211,.79);
     sign(side*1.445,3.184,-5.78,.755,.174,side*pi/2);
   }
-  function endPanel(parent,z) {
-    box(trim,.915,2.139,z,.88,1.978,.057,parent);
-    box(trim,-.915,2.139,z,.88,1.978,.057,parent);
-    box(trim,0,3.015,z,.97,.23,.057,parent);
+  const endPositions=[-6.55,6.70],saloonDoors=[],saloonSigns=[];
+  const saloonDisplay=board('Cabin_information',['次は　帯広','NEXT   OBIHIRO'],'#ff6246','#222625');
+  const saloonDisplay2=board('Cabin_information_Kushiro',['次は　釧路','NEXT   KUSHIRO'],'#ff6246','#222625');
+  const nextSapporo=board('Saloon_Sapporo',['次は　札幌','NEXT   SAPPORO'],'#ff6246','#222625');
+  const notice=board('Interior_guide',['車内のご案内','SEATS    /    DECK'],'#ffffff','#207f98');
+  for(const m of [saloonDisplay,saloonDisplay2,nextSapporo,notice]){m.roughness=1;m.envMapIntensity=.1}
+  for(const z of endPositions){
+    const inner=z<0?1:-1;
+    for(const side of sides){
+      box(bulkhead,side*.914,2.158,z,.890,2.016,.073);
+      box(join,side*.462,2.023,z+inner*.039,.014,1.746,.014);
+      if(!low){
+        box(join,side*1.241,2.158,z+inner*.037,.006,2.016,.012);
+        box(rack,side*.921,1.188,z+inner*.040,.871,.068,.015);
+      }
+    }
+    box(bulkhead,0,3.105,z,.966,.283,.073);
+    box(frame,0,3.071,z+inner*.047,2.55,.232,.044);
+    box(trim,0,3.245,z,2.64,.12,.08);
+    const display=new T.Mesh(new T.PlaneGeometry(.808,.153),saloonDisplay);
+    display.name=z<0?'Saloon_information':'Saloon_information_rear';
+    display.position.set(0,3.072,z+inner*.072);display.rotation.y=z<0?0:pi;
+    root.add(display);saloonSigns.push(display);
+    const leaf=marker('SaloonDoor_'+(z<0?'Front':'Rear'),0,0,z,'slidingDoor');saloonDoors.push(leaf);
+    // Narrow safety glazing is fitted to the moving leaf. Both reveals lead into the deck.
+    for(const side of sides)box(bulkhead,side*.275,2.055,0,.331,1.815,.054,leaf);
+    box(bulkhead,0,1.300,0,.221,.30,.054,leaf);
+    for(const sy of [-1,1])box(frame,0,2.186+sy*.712,0,.204,.015,.038,leaf);
+    box(glass,0,2.186,inner*.025,.180,1.412,.009,leaf);
+    // The dark gasket frames clear glazing on both faces; keep the view into the deck open.
+    const gasketWidth=.014;
+    for(const s of sides)box(frame,s*.098,2.186,inner*.028,gasketWidth,1.428,.012,leaf);
+    box(bulkhead,0,2.94,0,.221,.05,.054,leaf);
+    if(!low){
+      box(shoulder,.362,2.037,inner*.038,.052,.132,.026,leaf);
+      box(frame,-inner*.94,2.37,z+inner*.041,.395,.285,.02);
+      box(trim,inner*.94,2.37,z+inner*.042,.408,.300,.02);
+        const guide=new T.Mesh(new T.PlaneGeometry(.371,.247),notice);
+        guide.name='Seat_guide_'+(z<0?'front':'rear');guide.rotation.y=z<0?0:pi;
+        guide.position.set(inner*.94,2.37,z+inner*.054);root.add(guide);
+    }
   }
-  endPanel(root,-6.55);endPanel(root,6.70);
-  const saloonDoors=[];
-  for(const z of [-6.55,6.70]){
-    const leaf=marker('SaloonDoor_'+(z<0?'Front':'Rear'),0,0,z,'slidingDoor');
-    saloonDoors.push(leaf);
-    box(trim,.419,2.05,0,.064,1.80,.085,leaf);
-    box(trim,-.419,2.05,0,.064,1.80,.085,leaf);
-    box(trim,0,1.508,0,.799,.71,.061,leaf);
-    box(glass,0,2.259,0,.789,.793,.010,leaf);
-    box(trim,0,2.798,0,.799,.281,.061,leaf);
+  // Both fabric and antimacassar use one rounded, reclining saddle-shaped back profile.
+  // The linen front apron passes over the crown and stops higher on the rear face.
+  const profile=[
+    [1.647,-.028,.194],[1.702,-.064,.207],[1.84,-.073,.216],[1.978,-.08,.219],
+    [2.101,-.074,.221],[2.216,-.066,.220],[2.285,-.051,.211],[2.32,-.027,.204],
+    [2.329,0,.200],[2.321,.027,.204],[2.305,.051,.209],[2.267,.066,.215],
+    [2.167,.069,.217],[2.02,.069,.217],[1.72,.056,.206],[1.647,.032,.194]
+  ];
+  const columns=low?[-1,-.70,0,.70,1]:[-1,-.86,-.70,-.5,-.25,0,.25,.5,.70,.86,1];
+  const rings=low?[0,1,3,5,6,8,10,12,14,15]:profile.map((_,i)=>i);
+  const vertices=[],uv=[],blueFaces=[],linenFaces=[];
+  for(const row of rings){
+    const [y,z,w]=profile[row];
+    for(const u of columns){
+      const crown=T.MathUtils.smoothstep(y,2.14,2.31);
+      const apron=Math.max(0,1-(u/.70)**2);
+      const hem=row===3?-.011*apron:0;
+      const fold=(row>=3&&row<=12)?apron*.005*Math.sin(u*10+.42*row):0;
+      const y1=y-.025*crown*Math.pow(Math.abs(u),3)+hem;
+      const z1=.188+.136*(y-1.9)+z*(1-.43*Math.pow(Math.abs(u),4))+fold;
+      vertices.push(w*u,y1,z1);uv.push((u+1)/2,row/(profile.length-1));
+    }
   }
-  const saloonDisplay=board('Cabin_information',['次は　帯広','NEXT   OBIHIRO'],'#ffb64c','#19201f');
-  const saloonDisplay2=board('Cabin_information_Kushiro',['次は　釧路','NEXT   KUSHIRO'],'#ffb64c','#19201f');
-  const nextSapporo=board('Saloon_Sapporo',['次は　札幌','NEXT   SAPPORO'],'#ffb64c','#19201f');
-  const saloonSign=new T.Mesh(new T.PlaneGeometry(.71,.158),saloonDisplay);
-  saloonSign.name='Saloon_information';saloonSign.position.set(0,3.031,-6.519);root.add(saloonSign);
-  // Independent upholstered back, inset, anti-macassar, armrest, and underseat pedestal.
-  const seats=[];
+  const width=columns.length;
+  for(let j=0;j<rings.length-1;j++)for(let i=0;i<width-1;i++){
+    const a=j*width+i,b=a+width;
+    const covered=rings[j]>=3&&rings[j+1]<=12&&Math.max(Math.abs(columns[i]),Math.abs(columns[i+1]))<=.701;
+    (covered?linenFaces:blueFaces).push(a,b,a+1,a+1,b,b+1);
+  }
+  for(const i of [0,width-1]){
+    const center=vertices.length/3;
+    vertices.push(Math.sign(columns[i])*.207,1.97,.196);uv.push(.5,.5);
+    for(let j=0;j<rings.length;j++){
+      const a=j*width+i,b=((j+1)%rings.length)*width+i;
+      if(i===0)blueFaces.push(center,b,a);else blueFaces.push(center,a,b);
+    }
+  }
+  for(let i=0;i<width-1;i++){
+    const a=i,b=i+width*(rings.length-1);
+    blueFaces.push(a,a+1,b,a+1,b+1,b);
+  }
+  const seatGeom=new T.BufferGeometry();
+  seatGeom.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  seatGeom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  seatGeom.setIndex([...blueFaces,...linenFaces]);seatGeom.computeVertexNormals();
+  const clothGeom=seatGeom.clone();seatGeom.setIndex(blueFaces);clothGeom.setIndex(linenFaces);
+  const tip=new T.SphereGeometry(1,low?8:14,low?5:9),seats=[];
   for(let row=1;row<=14;row++){
     const z=-6.12+(row-1)*.96;
     for(const [idx,x] of [-1.025,-.553,.553,1.025].entries()){
       if(idx>=2&&(row===1||row===14))continue;
-      const key='ABCD'[idx]+row;
-      marker('Seat_'+key,x,1.59,z,'passengerSeat');seats.push([x,1.59,z]);
+      marker('Seat_'+'ABCD'[idx]+row,x,1.59,z,'passengerSeat');seats.push([x,1.59,z]);
       box(darkMetal,x,1.32,z,.163,.34,.239);
-      surface(root,low?cube:pad,fabric,x,1.528,z,.443,.461,.159,pi/2);
-      surface(root,low?cube:pad,fabric,x,1.915,z+.187,.444,.755,.132,.128);
-      surface(root,low?cube:pad,insert,x,1.893,z+.109,.368,.537,.044,.128);
-      surface(root,low?cube:pad,linen,x,2.141,z+.134,.291,.241,.047,.128);
+      surface(root,low?cube:pad,fabric,x,1.530,z-.014,.436,.48,.157,pi/2);
+      surface(root,seatGeom,fabric,x,0,z);surface(root,clothGeom,linen,x,0,z);
+      // The silver cast grip is on the outer shoulder of each pair, alongside the white cloth.
+      const gripSide=idx%2===0?-1:1,gripX=x+gripSide*.175;
+      surface(root,tip,shoulder,gripX,2.309,z+.246,.024,.043,.038,-.28,0,gripSide*.13);
+      if(!low)surface(root,tip,rack,gripX+.005,2.316,z+.246,.003,.041,.030,-.28,0,gripSide*.13);
+      for(const side of sides){
+        box(frame,x+side*.220,1.669,z+.026,.030,.153,.073);
+        box(shoulder,x+side*.218,1.736,z-.012,.041,.051,.322);
+      }
       if(!low){
-        for(const s of sides){
-          surface(root,pad,fabric,x+s*.184,2.102,z+.122,.078,.345,.105,.121);
-          box(trim,x+s*.222,1.692,z,.037,.066,.318);
-        }
-        box(trim,x,1.99,z+.271,.298,.240,.027,root,.128);
-        box(darkMetal,x,2.103,z+.291,.054,.024,.028,root,.128);
+        // A darker, low tray on the passenger behind's side is distinct from the white cloth.
+        surface(root,pad,rubber,x,1.915,z+.274,.290,.215,.026,.135);
+        box(shoulder,x,2.018,z+.300,.052,.016,.015,root,.135);
       }
     }
   }
-  // A diamond runner follows the official ordinary-car interior reference.
-  for(let j=0;j<25;j++)box(tile,0,1.151,-6.25+j*.53,.37,.002,.37,root,0,pi/4);
-  box(trim,0,3.312,1.18,2.73,.048,18.50);
-  box(lamp,0,3.270,.12,.095,.024,13.12);
+  seatGeom.dispose();clothGeom.dispose();tip.dispose();
+  quad(tile,[.42,1.152,-6.52],[-.42,1.152,-6.52],[-.42,1.152,6.65],[.42,1.152,6.65]);
+  box(ceiling,0,3.312,1.18,2.73,.048,18.50);
+  box(spine,0,3.266,.07,.61,.031,13.17);
+  for(const x of [-.236,.236])box(join,x,3.247,.07,.015,.010,13.17);
   // Slightly crowned roof with separate eaves and HVAC intake housings.
   const roofSect=[[-1.399,3.31],[-1.385,3.436],[-1.291,3.551],[-.96,3.627],[0,3.662],
                  [.96,3.627],[1.291,3.551],[1.385,3.436],[1.399,3.31]];
@@ -385,8 +526,8 @@ window.TransitModels.rail = function buildRail(low = false) {
     cyl(frame,-.18,3.166,-9.61,.020,.156);
     box(rubber,-.18,3.24,-9.61,.102,.029,.042);
   }
-  box(fabric,-.66,2.51,-8.86,.47,.14,.44);
-  box(fabric,-.66,2.79,-8.67,.47,.51,.10);
+  box(cabSeat,-.66,2.51,-8.86,.47,.14,.44);
+  box(cabSeat,-.66,2.79,-8.67,.47,.51,.10);
   // Central coupler pocket with the exposed drawbar, jaw and adjacent air hose.
   surface(root,pad,rubber,0,.801,-10.55,.772,.386,.116);
   cyl(darkMetal,0,.824,-10.643,.087,.277,root,pi/2);
@@ -435,8 +576,10 @@ window.TransitModels.rail = function buildRail(low = false) {
     }
   }
   box(darkMetal,0,.543,0,2.006,.491,3.46);
-  const cameraPos={driver:[-.64,3.38,-8.88],passenger:[-.550,2.375,-.466]};
-  for(const [k,v] of Object.entries(cameraPos))marker('Camera_'+k,...v,'camera');
+  const cameraPos={driver:[-.64,3.38,-8.88],passenger:[-.550,2.375,-.466],
+    aisle:[0,2.66,-2.00],aisleLook:[0,.35,6.66],
+    aisleReverse:[0,2.66,2.12],aisleReverseLook:[0,.35,-6.52]};
+  for(const [k,v] of Object.entries(cameraPos))marker('Camera_'+k,...v,k.endsWith('Look')?'cameraTarget':'camera');
   for(const [parent,palette] of surfaces)for(const [mat,buffers] of palette){
     const geom=new T.BufferGeometry();
     geom.setAttribute('position',new T.Float32BufferAttribute(buffers.p,3));
@@ -473,13 +616,14 @@ window.TransitModels.rail = function buildRail(low = false) {
     }
     if(dest!==lastDestination||scheme!==lastLivery){
       for(const m of signs)m.material=(scheme?oldSignSets:signSets)[dest];
-      saloonSign.material=dest?(scheme?nextSapporo:saloonDisplay2):saloonDisplay;
+      for(const sign of saloonSigns)sign.material=dest?(scheme?nextSapporo:saloonDisplay2):saloonDisplay;
       lastDestination=dest;lastLivery=scheme;
     }
-    lamp.emissiveIntensity=state.lights?1.35:.17;headlamp.emissiveIntensity=state.lights?3.1:.28;
+    lamp.emissiveIntensity=state.lights?1.35:.97;headlamp.emissiveIntensity=state.lights?3.1:.28;
     const cabinGain=state.lights?.24:.065;
-    for(const m of [trim,fabric,linen,insert,tile,floor]){
-      m.emissive.copy(m.color);m.emissiveIntensity=cabinGain;
+    for(const m of [trim,ceiling,bulkhead,fabric,linen,tile,floor,shoulder,rack]){
+      m.emissive.copy(m.color);m.emissiveIntensity=m===ceiling?cabinGain+.14:cabinGain;
+      if(m.map)m.emissiveMap=m.map;
     }
   }
   update();

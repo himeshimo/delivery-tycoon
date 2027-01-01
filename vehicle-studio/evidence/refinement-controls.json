@@ -1,16 +1,16 @@
 {
-  "release": "0.4-R",
+  "release": "0.4-R2",
   "browser": "159.0.4402.78",
   "offline": true,
   "platform": "Windows / Edge",
   "method": "Actual GLB JSON chunks parsed from both levels of detail. Browser samples are taken synchronously immediately before and after changing the ordinary LOD selector.",
   "stagedTestMediaAtCheck": [],
-  "stagedPathCountAtCheck": 43,
+  "stagedPathCountAtCheck": 0,
   "glb": [
     {
       "file": "bus-high.glb",
-      "bytes": 8612372,
-      "nodes": 146,
+      "bytes": 12587512,
+      "nodes": 163,
       "seats": 36,
       "boardingOrAlightingAnchors": 2,
       "wheelOrWheelsetPivots": 4,
@@ -25,8 +25,8 @@
     },
     {
       "file": "bus-lite.glb",
-      "bytes": 3512176,
-      "nodes": 146,
+      "bytes": 4724620,
+      "nodes": 162,
       "seats": 36,
       "boardingOrAlightingAnchors": 2,
       "wheelOrWheelsetPivots": 4,
@@ -41,8 +41,8 @@
     },
     {
       "file": "rail-high.glb",
-      "bytes": 9726968,
-      "nodes": 141,
+      "bytes": 6640208,
+      "nodes": 158,
       "seats": 52,
       "boardingOrAlightingAnchors": 4,
       "wheelOrWheelsetPivots": 4,
@@ -66,8 +66,8 @@
     },
     {
       "file": "rail-lite.glb",
-      "bytes": 934616,
-      "nodes": 136,
+      "bytes": 1503848,
+      "nodes": 149,
       "seats": 52,
       "boardingOrAlightingAnchors": 4,
       "wheelOrWheelsetPivots": 4,
@@ -91,8 +91,8 @@
     },
     {
       "file": "rail-old-high.glb",
-      "bytes": 9722732,
-      "nodes": 140,
+      "bytes": 6635972,
+      "nodes": 157,
       "seats": 52,
       "boardingOrAlightingAnchors": 4,
       "wheelOrWheelsetPivots": 4,
@@ -116,8 +116,8 @@
     },
     {
       "file": "rail-old-lite.glb",
-      "bytes": 930376,
-      "nodes": 135,
+      "bytes": 1499608,
+      "nodes": 148,
       "seats": 52,
       "boardingOrAlightingAnchors": 4,
       "wheelOrWheelsetPivots": 4,
@@ -141,8 +141,8 @@
     },
     {
       "file": "air-high.glb",
-      "bytes": 1505648,
-      "nodes": 165,
+      "bytes": 1606380,
+      "nodes": 173,
       "seats": 0,
       "boardingOrAlightingAnchors": 2,
       "wheelOrWheelsetPivots": 6,
@@ -157,8 +157,8 @@
     },
     {
       "file": "air-lite.glb",
-      "bytes": 496376,
-      "nodes": 90,
+      "bytes": 533408,
+      "nodes": 98,
       "seats": 0,
       "boardingOrAlightingAnchors": 2,
       "wheelOrWheelsetPivots": 6,
@@ -184,7 +184,7 @@
           "time": 0,
           "distance": 0,
           "velocity": 0,
-          "doors": 0.9918399999999992,
+          "doors": 0.9921599999999997,
           "phase": "停車・乗降",
           "night": true,
           "paint": 1,
@@ -196,7 +196,7 @@
               "x": 0,
               "z": 0,
               "selectedDoorZ": [
-                -6.0810539200000004,
+                -6.08073808,
                 -7.06
               ]
             },
@@ -206,7 +206,7 @@
               "z": 21.67,
               "selectedDoorZ": [
                 -7.06,
-                -6.0810539200000004
+                -6.08073808
               ]
             }
           ]
@@ -219,7 +219,7 @@
           "time": 0,
           "distance": 0,
           "velocity": 0,
-          "doors": 0.9918399999999992,
+          "doors": 0.9921599999999997,
           "phase": "停車・乗降",
           "night": true,
           "paint": 1,
@@ -231,7 +231,7 @@
               "x": 0,
               "z": 0,
               "selectedDoorZ": [
-                -6.0810539200000004,
+                -6.08073808,
                 -7.06
               ]
             },
@@ -241,7 +241,7 @@
               "z": 21.67,
               "selectedDoorZ": [
                 -7.06,
-                -6.0810539200000004
+                -6.08073808
               ]
             }
           ]
@@ -254,8 +254,8 @@
           "view": "passenger",
           "low": true,
           "run": true,
-          "time": 13.0167,
-          "distance": 51.2839,
+          "time": 13.0487,
+          "distance": 51.8279,
           "velocity": 17,
           "doors": 0,
           "phase": "走行",
@@ -267,7 +267,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -51.28390000000002,
+              "z": -51.8279,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -276,7 +276,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -29.613900000000015,
+              "z": -30.157899999999998,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -289,8 +289,8 @@
           "view": "passenger",
           "low": false,
           "run": true,
-          "time": 13.0167,
-          "distance": 51.2839,
+          "time": 13.0487,
+          "distance": 51.8279,
           "velocity": 17,
           "doors": 0,
           "phase": "走行",
@@ -302,7 +302,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -51.28390000000002,
+              "z": -51.8279,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -311,7 +311,7 @@
             {
               "orange": 4,
               "x": 0,
-              "z": -29.613900000000015,
+              "z": -30.157899999999998,
               "selectedDoorZ": [
                 -7.06,
                 -7.06
@@ -335,7 +335,7 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 3.2192527514574705,
+          "cameraDistanceFromSeatM": 3.227191369378582,
           "units": []
         },
         "after": {
@@ -351,7 +351,7 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 3.20161596911025,
+          "cameraDistanceFromSeatM": 3.1968755582821236,
           "units": []
         }
       },
@@ -370,7 +370,7 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 0.9207040932058892,
+          "cameraDistanceFromSeatM": 0.9106692460870083,
           "units": []
         },
         "after": {
@@ -386,7 +386,7 @@
           "night": true,
           "paint": 1,
           "dest": 0,
-          "cameraDistanceFromSeatM": 0.922551036743795,
+          "cameraDistanceFromSeatM": 0.9125305997905439,
           "units": []
         }
       }

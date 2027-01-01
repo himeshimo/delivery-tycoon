@@ -15,7 +15,8 @@
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;
  const sky=TransitLighting(renderer,world);
  let shadowAge=1,shadowPosition=new T.Vector3(Infinity,Infinity,Infinity),shadowDoors=-1;
- const saloonLight=new T.PointLight(0xffe9c6,0,10,2);world.add(saloonLight);
+ const saloonLights=Array.from({length:3},()=>new T.PointLight(0xfff0d8,0,5,2));
+ world.add(...saloonLights);
  const cache=new Map(),grounds=new Map(),routeFor=TransitGrounds.track;
  const pos=new T.Vector3(),aim=new T.Vector3(),eye=new T.Vector3(),point=new T.Vector3(),look=new T.Vector3();
  let mode='bus',vehicle,route,view='outside',low=false,run=false,manualDoor=false,night=false,paint=0,dest=0,paired=false,second=null;
@@ -39,7 +40,12 @@
   $('door').disabled=run||velocity>.05;$('door').textContent=manualDoor?'扉を閉じる':'扉を開く';
   $('dest').textContent=dest?'行先 B':'行先 A';
  }
- function setView(v){view=v;pan=tilt=0;boardStart=null;buttons()}
+ function setView(v){
+  if((v==='aisle'||v==='marking')&&!vehicle.meta.cameras[v])return;
+  view=v;pan=tilt=0;boardStart=null;
+  camera.fov=v==='aisle'?(vehicle.meta.aisleFov||53):v==='marking'?(vehicle.meta.markingFov||36):42;
+  camera.updateProjectionMatrix();buttons()
+ }
  function select(key){
   const previous=mode;mode=key;const legacy=key==='road';
   for(const id of ['scene','panel','note'])$(id).hidden=legacy;
@@ -55,11 +61,12 @@
   const air=key==='air';camera.far=air?20000:4000;camera.updateProjectionMatrix();world.fog.density=air?.00015:.0013;
   route=routeFor(key);time=distance=velocity=doors=0;run=manualDoor=false;paint=dest=0;
   const colors=vehicle.meta.liveries||vehicle.meta.liveryNames||['実車参考色','試験塗装'];
-  colors.forEach((label,i)=>$('paint').options[i].textContent=label);$('paint').selectedIndex=0;angle=-.95;elev=.17;zoom=.83;
+  colors.forEach((label,i)=>$('paint').options[i].textContent=label);$('paint').selectedIndex=0;angle=-.99;elev=.17;zoom=1;
   $('caption').textContent={bus:'BUS  /  TOKACHI',rail:'RAIL  /  HOKKAIDO',air:'AIR  /  OBIHIRO'}[key];$('name').textContent=vehicle.meta.name;
   $('ref').href='transit/'+key+'.md';
   document.querySelector('[data-view="platform"]').textContent=air?'展望デッキ':key==='rail'?'ホーム':'停留所';
   for(const v of ['driver','passenger'])document.querySelector('[data-view="'+v+'"]').hidden=air;
+  for(const v of ['aisle','marking'])document.querySelector('[data-view="'+v+'"]').hidden=!vehicle.meta.cameras[v];
   $('door').hidden=$('dest').hidden=air;
   $('board').hidden=$('leave').hidden=air;$('pair').hidden=key!=='rail';$('pair').setAttribute('aria-pressed','false');$('seek').hidden=false;
   setView('outside');resize();advance(0);render()
@@ -106,20 +113,39 @@
   contact.position.set(pose.x,mode==='rail'?.015:.018,pose.z);contact.rotation.z=pose.yaw;
   contact.scale.set(vehicle.meta.width*1.65,vehicle.meta.length*1.22,1);contact.material.opacity=mode==='air'?Math.max(0,.86-(pose.y||0)/18):.85;
   vehicle.root.updateMatrixWorld(true);
-  saloonLight.intensity=night&&mode!=='air'?9:0;
-  saloonLight.position.set(0,vehicle.meta.height*.76,0);vehicle.root.localToWorld(saloonLight.position);
+  const rail=mode==='rail';
+  saloonLights.forEach((light,i)=>{
+   light.intensity=mode==='air'?0:night?(rail?7:4.5):(rail?3.5:2);
+   light.color.setHex(rail?0xffefd7:0xf3f7ff);
+   light.distance=rail?6.5:4.3;
+   light.position.set(0,rail?3.12:2.52,(i-1)*vehicle.meta.length*.285);
+   vehicle.root.localToWorld(light.position)
+  });
   shadowAge+=dt;
   if(shadowDoors<0||Math.abs(shadowDoors-doors)>.1||shadowAge>.08&&shadowPosition.distanceToSquared(vehicle.root.position)>.04){
    sun.target.position.copy(vehicle.root.position);sun.position.copy(vehicle.root.position).add(sunOffset);
    renderer.shadowMap.needsUpdate=true;shadowAge=0;shadowDoors=doors;shadowPosition.copy(vehicle.root.position)
   }
  }
+ // Fit projected corners in both dimensions. A long bus viewed broadside fills
+ // a wide window, while its roof and mirrors stay inside a narrow viewport.
+ function overviewDistance(m,centreY){
+  const sx=Math.sin(angle),cx=Math.cos(angle),se=Math.sin(elev),ce=Math.cos(elev);
+  const yExtent=Math.tan(camera.fov*Math.PI/360)*.85,xExtent=yExtent*camera.aspect*.90;
+  let radius=0;
+  for(let i=0;i<8;i++){
+   const x=(i&1?.5:-.5)*m.width,y=(i&2?m.height:0)-centreY,z=(i&4?.5:-.5)*m.length;
+   const planar=x*sx-z*cx,depth=planar*ce+y*se;
+   radius=Math.max(radius,depth+Math.abs(x*cx+z*sx)/xExtent,depth+Math.abs(y*ce-planar*se)/yExtent)
+  }
+  return radius
+ }
  function render(){
-  const m=vehicle.meta,r=vehicle.root,air=mode==='air',scale=Math.max(m.length,m.width);
-  r.localToWorld(aim.set(0,m.height*(air?.32:.47),0));
+  const m=vehicle.meta,r=vehicle.root,air=mode==='air',centreY=m.height*(air?.39:.49);
+  r.localToWorld(aim.set(0,centreY,0));
   if(view==='outside'){
-   const radius=scale*1.47*zoom/Math.min(1,camera.aspect/1.35);
-   r.localToWorld(pos.set(Math.sin(angle)*Math.cos(elev)*radius,m.height*.43+Math.sin(elev)*radius,-Math.cos(angle)*Math.cos(elev)*radius));
+   const radius=overviewDistance(m,centreY)*zoom;
+   r.localToWorld(pos.set(Math.sin(angle)*Math.cos(elev)*radius,centreY+Math.sin(elev)*radius,-Math.cos(angle)*Math.cos(elev)*radius));
    camera.position.copy(pos);camera.lookAt(aim)
   }else if(view==='platform'){
    pos.set(air?-123:mode==='rail'?-4:-4.6,air?12:mode==='rail'?2.53:1.77,air?155:-8);
@@ -127,7 +153,7 @@
    camera.rotateY(pan);camera.rotateX(tilt)
   }else{
    const a=m.cameras[view];eye.fromArray(a);r.localToWorld(eye);
-   const direction=view==='passenger'?(m.passengerLook||m.cameras.passengerLook):null;
+   const direction=view==='passenger'?(m.passengerLook||m.cameras.passengerLook):m.cameras[view+'Look'];
    if(Array.isArray(direction))point.fromArray(direction);else point.set(a[0]-(view==='passenger'?.85:0),a[1]-.1,a[2]-3.4);
    r.localToWorld(point);
    if(boardStart){boarding=T.MathUtils.clamp((performance.now()-boardStart.started-700)/4200,0,1);

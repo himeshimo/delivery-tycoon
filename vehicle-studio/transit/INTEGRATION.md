@@ -1,4 +1,6 @@
-# 公共交通車両の接続仕様　0.4-R
+# 公共交通車両の接続仕様　0.4-R2
+
+BUS・RAILの `meta.cameras.aisle` と `aisleLook`、BUS・AIRの `marking` と `markingLook` はいずれも車両ローカル座標の目と注視点。垂直画角は `meta.aisleFov`（既定53度）と `meta.markingFov`（既定36度）。位置・回転が変わる走行中も両点に車体のワールド変換を適用する。従来の `cameras.passenger` は着席と乗降経路の終点として使う。モデル表面の文字や布地はGLBに画像として埋め込む。
 
 0.4の原点・進行方向・乗降アンカー・制御入力を引き継ぐ。鉄道の `livery: 0` は新塗装、`livery: 1` は旧「スーパーとかち」塗装。編集原本は rail.blend と rail-old.blend、交換用モデルは rail-high/lite.glb と rail-old-high/lite.glb。塗装ごとに使用するメッシュと材質を選び、GLB単体でも表示を再現する。実行環境では同じ車体の材質と塗り分けを切り替える。昼夜の反射は描画環境側が与えるため、外部ビューアでもHDR環境またはスタジオ照明を設定する。
 
