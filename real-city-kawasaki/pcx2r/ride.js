@@ -1,3 +1,4 @@
+import {mountBankSetting} from './camera-bank.js'
 import * as T from 'three'
 import {RearViews} from './rear.js'
 import {RideAudio} from './ride-audio.js'
@@ -18,6 +19,7 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
   panel.innerHTML=`<form method="dialog">
     <header><div><small>PCX 125</small><h2>走行設定</h2></div><button aria-label="閉じる">×</button></header>
     <label>ミラー画質<select name="quality"><option value="high">高品質</option><option value="standard">標準</option><option value="light">軽量</option><option value="off">OFF</option></select></label>
+    <div data-bank></div>
     <section>音量 <span>上部の音声ボタンで一括切替</span></section>
     <label>エンジン<input type="range" name="engine"><output></output></label>
     <label>走行音<input type="range" name="road"><output></output></label>
@@ -40,7 +42,7 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
   const btn=document.createElement('button')
   btn.id='ride-menu';btn.textContent='走行設定';document.querySelector('#noise').after(btn)
   btn.onclick=()=>{w.keys.clear();bike.drive.horn=false;btn.blur();panel.showModal()}
-  for(const el of panel.querySelectorAll('input,select')){
+  for(const el of panel.querySelectorAll('input[type=range],select[name=quality]')){
     const isQ=el.name==='quality'
     el.value=isQ?settings.quality:Math.round(settings[el.name]*100)
     const label=()=>{if(!isQ)el.nextElementSibling.value=el.value+'%'}
@@ -51,6 +53,7 @@ export function setupRide({walker:w,bike,world,camera,renderer,scene,sound,stree
       try{localStorage.setItem(storeKey,JSON.stringify(settings))}catch{}
     }
   }
+  mountBankSetting(panel.querySelector('[data-bank]'))
   const d=bike.drive
   const key=e=>{
     if(panel.open){e.stopPropagation();return}

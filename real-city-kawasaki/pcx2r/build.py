@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,zipfile,shutil
 src=Path(__file__).resolve().parent
 B=src.parent/'work/pcx2/REAL-CITY-0.4-PCX.2'
-P=src.parent/'work/pcx2r/REAL-CITY-0.4-PCX.2-R'
+P=src.parent/'work/pcx2r/REAL-CITY-0.4-PCX.2-R-camera'
 A=P/'city/app'
 args=argparse.ArgumentParser()
 args.add_argument('--zip',type=Path)
@@ -32,11 +32,12 @@ for line in get(B/'SHA256SUMS.txt').splitlines():
     if not dest.is_file() or sha(dest.read_bytes())!=h:
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(B/n,dest)
-for n in ['pcx.js','profiles.mjs','dynamics.mjs','rear.js','ride-audio.js','ride.js','course.js']:
+for n in ['pcx.js','profiles.mjs','dynamics.mjs','rear.js','ride-audio.js','ride.js','course.js','camera-bank.js']:
     dest=A/'vehicle'/n
     names.add(dest.relative_to(P).as_posix())
     put(dest,get(src/n))
-put(P/'city/course.html',get(B/'city/course.html'))
+put(P/'city/course.html',sub(get(B/'city/course.html'),'</title>',
+    '</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">'))
 names.add('city/course.html')
 w=get(B/'city/app/walker.js')
 w=sub(w,'Math.abs(this.pace) * dt * 0.7','Math.abs(scooter.drive.distance) * 0.7')
@@ -45,7 +46,11 @@ w=sub(w,'this.avatar.update(dt,0,true,0,scooter.seat,null,false,scooter.grips);'
     'if(!scooter.riderHidden)this.avatar.update(dt,0,true,0,scooter.seat,null,false,scooter.grips);')
 put(A/'walker.js',w)
 views=sub(get(B/'city/app/views.js'),'return {film,focus,reset,toggle,','return {mode:()=>mode,film,focus,reset,toggle,')
-put(A/'views.js',views)
+views=sub(views,'camera.rotateZ(w.lean*.17)','camera.rotateZ(cameraRoll(w.lean,.17))')
+put(A/'views.js',"import {cameraRoll} from './vehicle/camera-bank.js'\n"+views)
+# Web Storage is scoped by origin, including the port. Keep the launchers stable.
+put(P/'serve.py',sub(get(B/'serve.py'),"p.add_argument('--port',type=int,default=0)",
+                       "p.add_argument('--port',type=int,default=9104)"))
 main=get(B/'city/app/main.js')
 main=sub(main,'const dt = Math.min(0.1, (now - last) / 1000);',
     'const dt = Math.min(view==="walk"&&walker.riding ? .25 : .1, Math.max(0,(now-last)/1000));')

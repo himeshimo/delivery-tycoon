@@ -1,4 +1,4 @@
-# REAL CITY 川崎 0.4-PCX.2-R　Riding Performance Optimization
+# REAL CITY 川崎 0.4-PCX.2-R　車両統合共通仕様・カメラ検証版
 
 個人試遊用・受入待ち。第三者への配布、一般公開は不可。PCX.2、公開試遊版と別のフォルダに展開する。
 
@@ -17,6 +17,10 @@ Windows は Start-Windows.bat、Mac は Start-Mac.command で起動。Python 3.9
 | 1・2・6・U | 広域・地区・自由視点・広域地図 |
 | 走行設定 | 左右ミラー画質、エンジン系、走行系、環境音の調整。設定はこのブラウザの同じ配信元に保存。 |
 
+「走行設定」→「運転席のバンク連動」で選択。初回はONで従来の傾きを維持。OFFにすると視界が左右に傾かず、車体は従来どおり傾く。前後の勾配、見回し、追従視点の挙動は維持する。専用試験路の同じ選択欄と連動する。
+
+同じブラウザ・プロファイル・配信元で次回にも引き継ぐ。個人版は標準で http://127.0.0.1:9104/ を使用。起動中は同じURLを再度開く。他のサービスが使っている場合は serve.py --port で空いている固定番号を指定し、次回も同じ番号を使う。サイトデータの削除、プライベートウィンドウの終了、別ポートや公開サイトへの移動では設定を共有しない。
+
 ミラーを確認するときは運転席で走行設定を「標準」にする。処理が重い場合は「軽量」または「OFF」。ゲーム内時刻は鉄道の運行時計と共通。夜景ボタンは照明だけを変える。ウインカーは手動解除。市街地で信号に従う操作はプレイヤー自身が行う。前走車に対する補助は一部の区間に限る。
 
 最高速の確認は走行設定から「専用試験路を開く」。別タブの2 kmの閉鎖コースで、R で開始点に戻る。平坦・上り・下りを選択可能。試験路は撮影用の実在道路ではなく、同一車体・制御の性能検査用。最高速98 km/hはゲーム調整値で実車の公称値ではない。
@@ -26,18 +30,11 @@ Windows は Start-Windows.bat、Mac は Start-Mac.command で起動。Python 3.9
 川崎版 real-city-kawasaki の下で、PCX.2 基点 91385494a7b1ebb8644e1c4fad5e8f0471fb3927 の個人試遊フォルダを work/pcx2/REAL-CITY-0.4-PCX.2 に復元する。元の Studio GLB や PCX.2 の配信物を公開リポジトリに入れない。公開版を入力にしない。
 
 ```text
-python -B pcx2r/build.py --zip ../../../../outputs/REAL-CITY-0.4-PCX.2-R-personal.zip
-python -B work/pcx2r/REAL-CITY-0.4-PCX.2-R/serve.py --port 9103 --no-open
+python -B pcx2r/build.py --zip ../../../../outputs/REAL-CITY-0.4-PCX.2-R-camera-personal.zip
+python -B work/pcx2r/REAL-CITY-0.4-PCX.2-R-camera/serve.py --port 9104 --no-open
 node pcx2r/dynamics-test.mjs
-node pcx2r/track.cjs
+node pcx2r/bank-test.cjs
 node pcx2r/audio-test.mjs
-node pcx2r/profile.cjs one
-node pcx2r/profile.cjs two
-node pcx2r/profile.cjs two diag
-node pcx2r/profile.cjs r
-node pcx2r/profile.cjs r diag
-node pcx2r/city.cjs
-node pcx2r/summary.cjs
 ```
 
-組立・試験は開発用。ZIP利用時はこの手順は不要。サーバーは別のターミナルで起動し、PCX.1 は9098、PCX.2 は9102で起動する。試験は Playwright、Windows Edge、Node.js を使用。計測を同時に実行しない。--quick はローカル調整中のみ。配布用は通常のビルドで入力をSHA-256照合後、出力とZIPの全目録を照合する。個人用のログ・走行記録は work/pcx2r/tests に保管。開発資料は pcx2r の REPORT.md、CONTRACT.md、../pcx2/SOUND.md を参照。
+組立・試験は開発用。ZIP利用時はこの手順は不要。サーバーは別のターミナルで起動し、旧版の比較用 track.cjs、city.cjs、profile.cjs、summary.cjs は従来のポート（PCX.1 は9098、PCX.2 は9102、PCX.2-R は9103）で使う。試験は Playwright、Windows Edge、Node.js を使用。計測を同時に実行しない。--quick はローカル調整中のみ。配布用は通常のビルドで入力をSHA-256照合後、出力とZIPの全目録を照合する。個人用のログ・走行記録は work/pcx2r/tests に保管。開発資料は pcx2r の REPORT.md、CONTRACT.md、../pcx2/SOUND.md を参照。

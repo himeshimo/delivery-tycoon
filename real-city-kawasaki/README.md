@@ -1,3 +1,9 @@
+## 車両統合共通仕様とPCXカメラ検証版
+
+[視点・車種・地域の共通仕様](pcx2r/CONTRACT.md) ｜ [試遊と組立](pcx2r/README.md) ｜ [カメラ検証](pcx2r/CAMERA.md)
+
+川崎版の個人試遊で「走行設定」→「運転席のバンク連動」を選ぶ。初回はON。OFFは車体を傾けたまま視界の水平を保つ。専用試験路でも同じ設定を利用できる。今回の設定変更は開発版で先行検証中。
+
 # REAL CITY 川崎 0.4-PCX.2-R　Riding Performance Optimization
 
 [試遊と復元](pcx2r/README.md) ｜ [描画性能と試走の記録](pcx2r/REPORT.md) ｜ [共通車両接続仕様](pcx2r/CONTRACT.md)
