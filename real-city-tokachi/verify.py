@@ -9,7 +9,7 @@ for line in rows:
         raise SystemExit("Missing or different: "+path)
 print("Verified",len(rows),"files")
 
-html=root/'REAL-CITY-TOKACHI-0.1.9.html'
-if hashlib.sha256(html.read_bytes()).hexdigest()!='fa47c062838765d1e627c92f0a15dfb89d6f88cdf8fa94b5cf61154887dc31eb':
+html=root/'REAL-CITY-TOKACHI-0.1.9-R.html'
+if hashlib.sha256(html.read_bytes()).hexdigest()!='ea026d16f449ac162e3155c237c84120694c51ec000a7056620faddc76748eb2':
     raise SystemExit('Release HTML mismatch')
 print('Release HTML verified')

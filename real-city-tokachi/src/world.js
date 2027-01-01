@@ -32,31 +32,77 @@ const hotels=[[216,314,11,'HOTEL NIKKO'],[169,88,13,'Richmond'],[110,83,10,'HOTE
 // and cooperative jobs. Restore the road generator state after a frame yield.
 function* cellBase17(g,cell,lod){
  const {x,z}=cell;seed=(x*39+z*157)|0;
- if(lod<2)traffic14.fill(g,cell);
+ if(lod<2){traffic14.fill(g,cell);yield}
  let count=0;
- for(let bank of cell.bank){riverDetail(g,...bank,lod);if(++count%6===0)yield}
- for(let l of cell.l){landscape(g,...l,lod);if(++count%6===0)yield}
+ for(let bank of cell.bank){riverDetail(g,...bank,lod);if(++count%3===0)yield}
+ for(let l of cell.l){landscape(g,...l,lod);if(++count%3===0)yield}
  for(let r of cell.r){
-  if(typeof Routes18!=='undefined'&&Routes18.road(g,...r,lod))continue;
-  if(!bridge011(g,...r,lod))road(g,...r,lod);
-  if(++count%4===0)yield
+  const routed=typeof Routes18!=='undefined'&&Routes18.road(g,...r,lod);
+  if(!routed&&!bridge011(g,...r,lod))road(g,...r,lod);
+  // The old continue skipped every route-owned segment's deadline check.
+  if(++count%2===0)yield
  }
- for(let t of cell.t){rail011(g,...t,lod);if(++count%6===0)yield}
+ for(let t of cell.t){rail011(g,...t,lod);if(++count%3===0)yield}
 }
 function cellMesh(cell,lod,partial=false){
- const g=new Batch(true);
+ const g=new Batch(true,true);
  for(const step of cellBase17(g,cell,lod)){/* synchronous build */}
  if(partial)return g;
  for(let b of cell.b){seed=(b[0]*5017+b[1]*14969)|0;building(g,...b,lod)}
  return g.finish(lod===0)
 }
-function dispose(a){world.remove(a);a.traverse(m=>{if(m.isInstancedMesh)m.dispose();if(m.geometry&&!m.geometry.userData.shared13)m.geometry.dispose()})}
+function dispose(a){
+ if(a.parent===world)world.remove(a);
+ a.traverse(m=>{
+  if(m.isInstancedMesh)m.dispose();
+  if(m.geometry&&!m.geometry.userData.shared13)m.geometry.dispose()
+ })
+}
 const staticAreas=[];
 // Bounded reuse of fully built chunks only. Keys include the exact detail level.
 // Count unique geometry buffers and each instance transform, excluding shared assets.
-const recent16=new Map(),cache16={bytes:0,hits:0,evictions:0,limit:96*1024*1024};
+const recent16=new Map(),cache16={bytes:0,hits:0,evictions:0,limit:96*1024*1024,
+ retiring:0,peakRetiring:0,retired:0,maxReleaseMs:0,deferred:0,pressure:0};
+// Detached meshes are not drawn or eligible for reuse. Destruction also
+// releases driver-side objects; keep the last few out of the drift frame.
+// The queue is charged to the same 96 MiB cap as the reusable cache.
+const retiring19=[];
+function release19(){
+ const {mesh,bytes}=retiring19.shift(),t=performance.now();
+ cache16.retiring-=bytes;
+ dispose(mesh);
+ cache16.retired++;
+ cache16.maxReleaseMs=max(cache16.maxReleaseMs,performance.now()-t)
+}
+let scheduled19=false;
+function requestRelease19(){
+ if(scheduled19||!retiring19.length)return;
+ scheduled19=true;
+ requestIdleCallback(deadline=>{
+  scheduled19=false;
+  const end=performance.now()+.7;
+  while(retiring19.length){
+   if(!deadline.didTimeout&&deadline.timeRemaining()<.5)break;
+   release19();
+   if(deadline.didTimeout||performance.now()>=end)break
+  }
+  requestRelease19()
+ },{timeout:120})
+}
+function retire19(mesh,bytes){
+ retiring19.push({mesh,bytes});cache16.retiring+=bytes;
+ while(retiring19.length&&(retiring19.length>12||cache16.retiring>8*1024*1024||
+       cache16.bytes+cache16.retiring>cache16.limit||typeof requestIdleCallback!=='function')){
+  cache16.pressure++;
+  release19()
+ }
+ if(retiring19.length){
+  cache16.peakRetiring=max(cache16.peakRetiring,cache16.retiring);
+  cache16.deferred++;
+  requestRelease19()
+ }
+}
 function park16(k,{mesh,lod}){
- if(lod===2){dispose(mesh);return}
  world.remove(mesh);
  let bytes=0;
  mesh.traverse(o=>{
@@ -66,16 +112,20 @@ function park16(k,{mesh,lod}){
   }
   if(o.isInstancedMesh)bytes+=o.instanceMatrix.array.byteLength+(o.instanceColor?.array.byteLength||0)
  });
+ if(lod===2){retire19(mesh,bytes);return}
  const id=k*3+lod;
  recent16.set(id,{mesh,bytes});cache16.bytes+=bytes;
  while(cache16.bytes>cache16.limit||recent16.size>48){
   const [key,old]=recent16.entries().next().value;
-  recent16.delete(key);cache16.bytes-=old.bytes;dispose(old.mesh);cache16.evictions++
+  recent16.delete(key);cache16.bytes-=old.bytes;retire19(old.mesh,old.bytes);cache16.evictions++
+ }
+ while(retiring19.length&&cache16.bytes+cache16.retiring>cache16.limit){
+  cache16.pressure++;release19()
  }
 }
 function buildArea16(area){
  const group=new Batch();seed=17;area.fn(group);
- area.mesh=group.finish();area.mesh.visible=false;world.add(area.mesh)
+ area.mesh=group.finish();if(group.curtainWall)area.mesh.add(group.curtainWall);area.mesh.visible=false;world.add(area.mesh)
 }
 let route,links=[],pathLength=0;
 function indexWorld(){

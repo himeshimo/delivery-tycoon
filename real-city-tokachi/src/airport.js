@@ -198,7 +198,15 @@ function airport(g) {
   sign(-55.9,3.11,1.43,8,.64,'国際線    INTERNATIONAL','#4b4a47');
   for(let x of [-64,-58,-52,-46])pole(x,4.4,.1,3.56,.116,zinc);
   // Airside windows and curtain mullions behind the boarding bridges.
-  for(const [l,r] of [[-27.3,40.1],[43.9,48.7]])box((l+r)/2,6.83,-33.72,r-l,4.28,.3,glass);
+  // One-sided exterior spandrel glass. The transparent inner glazing and
+  // clear opening are separate. Preserve the Gate 3 gallery aperture.
+  const panes=[];
+  function pane(x,y,z,w,h,turn=PI){
+    const u=Math.cos(turn)*w/2,v=Math.sin(turn)*w/2;
+    const q=(sign,t)=>[x+sign*u,y+t*h/2,z+sign*v];
+    panes.push(...q(-1,-1),...q(1,-1),...q(1,1),...q(-1,-1),...q(1,1),...q(-1,1))
+  }
+  for(const [l,r] of [[-27.3,40.1],[43.9,48.7]])pane((l+r)/2,6.83,-33.72,r-l,4.28);
   box(mainX,2.1,-33.72,73,3.9,.26,0x33505d);
   for(let i=0;i<=38;i++)if(Math.abs(-27.3+i*2-42)>1.8)box(-27.3+i*2,4.55,-33.94,.09,8.89,.13,metal);
   for(let y of [4.33,9.24])box(mainX,y,-33.94,77,.16,.15,metal);
@@ -304,7 +312,7 @@ function airport(g) {
   for(let i=-12;i<=12;i++){
     const x=mainX+2.61*i;
     if(x>38)continue;
-    box(x,7.08,-36.16,2.56,2.85,.2,i%4?0x52666a:0x63777a);
+    pane(x,7.08,-36.16,2.56,2.85);
     box(x-1.29,7.08,-36.34,.12,2.94,.24,metal);
     box(x,7.71,-36.35,2.59,.081,.2,metal);
     box(x,6.12,-37.13,.062,1.13,.075,zinc);
@@ -347,7 +355,8 @@ function airport(g) {
       beam(len/2,4.405,0,len,.34,5.5,metal);
       for(const side of [-1,1]){
         beam(len/2,5.04,side*2.66,len,.94,.16,metal);
-        beam(len/2,6.44,side*2.73,len,1.95,.12,glass);
+        if(x===42)pane(mid+side*2.73,6.44,vz,len,1.95,-side*PI/2);
+        else beam(len/2,6.44,side*2.73,len,1.95,.12,glass);
         beam(len/2,7.04,side*2.75,len,.08,.19,metal);
         beam(len/2,7.91,side*2.66,len,1,.16,metal);
         for(let i=0;i<len;i+=1.64)beam(i,6.44,side*2.76,.08,2,.15,metal);
@@ -755,5 +764,11 @@ function airport(g) {
     }
     part(0,1.16,13,.26,1.7,.26,zinc);part(0,.54,13,.92,.95,.95,ink);
   }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(panes,3));
+  geometry.computeVertexNormals();
+  const skin=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:glass}));
+  skin.name='OBO · Apron glass';skin.position.set(1024,ground(1024,20860),20860);
+  skin.rotation.y=-a;g.curtainWall=skin;
   aircraft(-48,-87,0x227491);aircraft(22.5,-87,0xb34438);
 }

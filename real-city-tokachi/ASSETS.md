@@ -1,4 +1,16 @@
-# 十勝 0.1.9　収録物と出典
+# 十勝 0.1.9-R　収録物と出典
+
+## 0.1.9-R　空港の専用メッシュと描画処理
+
+| 原本・許諾 | 使ったもの | 収録と公開区分 |
+|---|---|---|
+| [南武線シミュレーター](https://github.com/Himeyama/nambu-simulator/tree/af340cc3f68aa757d06a76080041c7ba3a898880/app) af340cc3、制作者のプロジェクト内流用・改変許諾 | wickets.js 118〜125の輪郭関数と制御点を [Blender生成器](air19r/studio/model.py) に移植。plaza.js 127〜134の階段手すり計算と rooms.js 245〜246の食器・植木を [館内造作](src/air18/design.js) へ直接移植。手すり幅、取付点、段の数、材質は十勝側。既存の描画基盤、床と金物、LED、改札、エスカレーター・搬送は継続使用 | 原作の権利は制作者に帰属。原作の他都市の配置、ゲーム本体、素材集は同梱しない。外部への公開や単独での素材再配布条件は別途照合する |
+| [川崎版 0.3.2-U](https://github.com/himeshimo/delivery-tycoon/tree/c681d7667af3247d9d2d0f813c72fe75b2b0f883/real-city-kawasaki) | [実装単位の記録](perfengine19r/README.md)。進行方向予測を移植。頂点色、転送とシェーダー準備の手法を十勝向けに変更 | 変更は十勝側に限定。川崎の配布データは含まない |
+| 十勝の編集原本 | [部品表](air19r/studio/説明.md) の8点。ゲート輪郭の流用を除き、新規の断面・曲面・UV・材質。造作、接地陰影、ガラス、粗さ等は十勝側で生成 | スクリプトと自己完結GLBをGit管理。GLBは684,020バイト。LFS追加なし。編集用 .blend は保存ダイアログの個人パスを除いたコピーを試遊ZIPで保全。Blender・Python・Node・ブラウザなど制作ツールのバイナリは収録しない |
+| [北海道エアポート1階](https://www.hokkaido-airports.com/ja/obihiro/floormap/)・[2階](https://www.hokkaido-airports.com/ja/obihiro/floormap2f/)・[3階](https://www.hokkaido-airports.com/ja/obihiro/floormap3f/)・[店舗](https://www.hokkaido-airports.com/ja/obihiro/spend/) | 階構成、出発・到着の位置関係、縦動線、待合と売店の用途。提供写真の滑走路側を展望窓と照合。完成予想図は現況として採用しない | 公開資料の参照のみ。元写真・図面・個人パスはGit・ZIPに収録しない |
+| [手続きロビー参考](https://travelist.jp/airport_OBO/guide/posts/p1550)・[空港訪問資料](https://airport.zashiki.com/3airport/tokachi-obo.html)・[素材と機能](air18/README.md) | 公開検索資料、旧版の映像確認記録から床の色、直線照明、柱、カウンターと列整理、搭乗橋の内壁・手すりを反映。什器寸法、便名・時刻、番号、座席数、商品は推定・表示例 | 企業・店舗の名称と標識は場所の識別用。公式ロゴ画像、動画フレームの取り込みなし。商標・対外利用は公開前に再確認 |
+
+提供動画8本は [札内橋方面](https://www.youtube.com/watch?v=qi5WLHfxRSI)、[空港線](https://www.youtube.com/watch?v=GOnKXC9WaX4)、[駐車場](https://www.youtube.com/watch?v=YrC9fGKeSE0)、[広尾道1](https://www.youtube.com/watch?v=U5_v0B6GzAg)、[広尾道2](https://www.youtube.com/watch?v=EJjbIdjIpS8)、[空港](https://www.youtube.com/watch?v=0U8kI9RiJ-s)、[館内](https://www.youtube.com/watch?v=WhG3f3OCxCA)、[搭乗](https://www.youtube.com/watch?v=5whBlHX8JP0)。今回は閲覧環境で本編を再生できず、旧版で目視した記録と現行の公開案内・提供写真を使用。8本を再視聴したという扱いにはしない。過去の地理データと第三者ライブラリには以下の従来条件が継続する。
 
 ## 0.1.9　原本・変更点・公開範囲
 

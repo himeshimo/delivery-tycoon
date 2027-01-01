@@ -7,6 +7,7 @@ class City17 {
   }
   load(cells, tile) {
     this.head = {tile};
+    this.size=tile;
     this.index = new Map();
     this.names = [];
     let order=0;
@@ -14,7 +15,9 @@ class City17 {
       data.order17=order++;
       this.index.set(name,{name,x:data.x,z:data.z,data});
     }
-    this.stats={slices:0,yields:0,cancelled:0,commits:0,peakPending:0};
+    this.stats={slices:0,yields:0,cancelled:0,commits:0,peakPending:0,projected:0};
+    this.vx=this.vy=0;
+    this.leadSeconds=4;
   }
   #drop(entry) {
     this.map.park(entry.name, entry);
@@ -23,6 +26,17 @@ class City17 {
   /** eye（カメラの地図の上の点）から sight (m) までの区画を、here（見ている所）に近い順にそろえる。shade は、近くの建物の影を落とすか。 */
   update(eye, here, sight, shade, force, progressive, jumped) {
     if (!this.names) return;
+    // Kawasaki 0.3.2-U engine/stream03.js. Travel direction, not the
+    // looking direction, prioritises work *within* the original LOD rings.
+    const now=performance.now(),x=here.x,y=here.z;
+    const dt=force||jumped||S.air?0:(now-this.sampleAt)*.001;
+    const dx=x-this.x,dy=y-this.y;
+    if(dt>0&&dt<.5&&Math.hypot(dx,dy)<dt*80){
+      const blend=1-Math.exp(-dt*4);
+      this.vx+=(dx/dt-this.vx)*blend;this.vy+=(dy/dt-this.vy)*blend
+    }else this.vx=this.vy=0;
+    this.x=x;this.y=y;
+    this.sampleAt=now;
     if (!force && this.last && Math.hypot(this.last.x-here.x, this.last.z-here.z) < 43) {
       this.drain(10);
       return;
@@ -54,18 +68,34 @@ class City17 {
       if (entry.lod !== lod) ready.push([d,place,lod]);
     }
     this.wanted = wanted.sort((p, q) => q[0] - p[0]);
-    this.#fetch(ready, shade);
+    this.#fetch(ready, shade, force);
     if (force) this.drain(Infinity, progressive ? this.map.ring() : Infinity);
     else this.drain(jumped ? 18 : 10,null,start);
   }
 
-  #fetch(ready, shade) {
+  #fetch(ready, shade, force) {
     while (this.wanted.length) {
       const [d, place] = this.wanted.pop();
       ready.push([d,place,this.map.detail(d,shade)]);
     }
-    ready.sort((p, q) => p[0] - q[0]);
     const pending = new Map(this.jobs.map(job => [job.k*3+job.lod,job]));
+    const size=this.size;
+    const lead=Math.min(this.size*.68,Math.hypot(this.vx,this.vy)*this.leadSeconds);
+    const k=lead/Math.max(.0001,Math.hypot(this.vx,this.vy));
+    const x=this.x,y=this.y;
+    const hereX=x+k*this.vx,hereY=y+k*this.vy;
+    this.lead=lead;
+    if(!force&&lead>1){
+      for(const item of ready){
+        const [d,place,lod]=item;
+        const toward=Math.hypot(place.x-hereX,place.z-hereY);
+        const busy=pending.get(place.name*3+lod)?.group;
+        // Never reorder critical admissions or starve an in-flight batch.
+        item[3]=d<160?d-2*size:.52*d+.48*toward-(busy?size*.18:0);
+      }
+      ready.sort((a,b)=>a[3]-b[3]);
+      this.stats.projected++;
+    }else ready.sort((p, q) => p[0]-q[0]);
     this.jobs.length = 0;
     for (const [dist, {name:k,data:c}, lod] of ready) {
       const id = k*3+lod;
@@ -76,6 +106,7 @@ class City17 {
     }
     this.stats.peakPending=max(this.stats.peakPending,this.jobs.length);
     for (const job of pending.values()) if (job.group) {
+      job.base?.return?.();
       job.batch.release17();
       dispose(job.group);
       this.stats.cancelled++;
@@ -89,7 +120,7 @@ class City17 {
     if(!job.group){
       job.group=new T.Group();
       job.i=0;
-      job.batch=new Batch(true);
+      job.batch=new Batch(true,true);
       job.base=cellBase17(job.batch,c,lod);
     }
     if(job.base){
@@ -106,7 +137,7 @@ class City17 {
       building(job.batch,...b,lod);
       if(job.batch.p.length>100000&&job.i<c.b.length){
         job.group.add(job.batch.finish(lod===0));
-        job.batch=new Batch(true);
+        job.batch=new Batch(true,true);
       }
       if(performance.now()>=until)return;
     }
@@ -117,7 +148,8 @@ class City17 {
   drain(n,ring=null,start=performance.now()){
     if(!this.jobs.length)return;
     const sync=ring!==null,fast=S.drive&&S.run&&S.rate>=4;
-    const until=start+(fast?2.6:S.drive&&S.run||abs(S.v)>.2?1.6:3.45);
+    const moving=S.drive&&S.run||abs(S.v)>.2;
+    const until=start+(fast?2.6:moving?1.3:3.45);
     // Kawasaki native032r/performance.py: cap new far tile uploads at
     // two during travel. Never delay near replacements or forced refresh.
     // Limit GPU admissions independently from time-sliced CPU generation.
@@ -134,6 +166,7 @@ class City17 {
         this.stats.uploadYields=(this.stats.uploadYields||0)+1;break
       }
       if(!immediate&&performance.now()>=until)break;
+      if(!sync&&!immediate&&moving&&!fast&&!cached&&uploads&&lod>0)break;
       let mesh;
       if(cached){
         recent16.delete(id);cache16.bytes-=cached.bytes;
@@ -142,7 +175,12 @@ class City17 {
         mesh=this.#advance(job,immediate?Infinity:until);
         if(!mesh){this.stats.yields++;return}
       }else mesh=this.map.build(c,lod);
-      if(!cached)uploads++;
+      if(!cached){
+        // Only static tile *local* transforms are fixed. Keep the scene
+        // graph, LOD visibility, world transform and dynamic lamps live.
+        mesh.traverse(o=>{o.updateMatrix();o.matrixAutoUpdate=false});
+        uploads++;
+      }
       this.jobs.shift();
       if(this.tiles.has(k))this.map.park(k,this.tiles.get(k));
       this.tiles.set(k,{mesh,lod,name:k});this.world.add(mesh);dirty=true;

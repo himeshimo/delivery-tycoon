@@ -9,7 +9,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),sharp=requir
   const p=await b.newPage({viewport:{width:1360,height:768},offline:true});
   p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
   p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('network')});
-  await p.goto(pathToFileURL(path.resolve('REAL-CITY-TOKACHI-0.1.9.html')).href,{timeout:120000});
+  await p.goto(pathToFileURL(path.resolve('REAL-CITY-TOKACHI-0.1.9-R.html')).href,{timeout:120000});
   await p.waitForFunction(()=>window.ready,null,{timeout:120000});
   for(let i=0;i<4;i++)for(let j=0;j<2;j++){
    const [name,base,diff]=await p.evaluate(([i,j])=>{

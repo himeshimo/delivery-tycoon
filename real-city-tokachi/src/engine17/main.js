@@ -176,8 +176,11 @@ async function boot() {
   addEventListener("resize", resize);
   await cartridge.load(stage, gradually);
   await stage(0.94, "空と街の色を整えています");
-  if(!TABLET&&!low&&post)cartridge.warm?.(renderer);
   world.traverse(adopt);
+  // Kawasaki native032r/performance.py. Overlap parallel link and texture upload.
+  const variants=!TABLET&&post&&cartridge.programs?.();
+  if(variants)scene.add(variants);
+  const rcPrograms=!TABLET&&post?preparePrograms(renderer, scene, camera, post.color, THREE.REVISION):null;
   const pictures = new Set(); // 絵を GPU へ送っておく
   scene.traverse(({ material }) => { for (const m of [material ?? []].flat()) for (const map of Object.values(m)) if (map?.isTexture && !map.isRenderTargetTexture && !map.isDepthTexture && map.image && map.image.complete !== false) pictures.add(map); });
   const queue = TABLET ? [] : [...pictures]; // iPad は、先に全部を GPU へ送らず、見える物だけを描くときに送る
@@ -185,7 +188,12 @@ async function boot() {
   await stage(0.95, "光と影を整えています");
   metrics.assets = pictures.size;
   if (!TABLET && post) { // iPad は、描き方を一斉に作ると GPU が持たないので、描くときに1つずつ作る
-    metrics.programs = await preparePrograms(renderer, scene, camera, post.color, THREE.REVISION);
+    metrics.programs = await rcPrograms;
+    if(variants){
+      scene.remove(variants);
+      for(const o of variants.children)if(o.isInstancedMesh)o.dispose();
+      variants.children[0].geometry.dispose()
+    }
   }
   cartridge.controls();
   busy = false;

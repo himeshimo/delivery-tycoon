@@ -8,10 +8,27 @@ function visibility(T,renderer) {
   const clip=new T.Matrix4(), frustum=new T.Frustum(), storage=new WeakMap()
   const memo=new WeakMap()
   let planes=frustum.planes, kept=new Uint32Array(512)
-  const seen={tested:0,rejected:0,skipped:0}
+  const seen={tested:0,rejected:0,skipped:0,transfers:0,bytes:0,reused:0,savedBytes:0}
+  // r160 restores full CPU arrays on context restore. Discard remembered
+  // GPU prefixes even if the attribute version did not change.
+  let prefixes=new WeakMap()
+  renderer.domElement?.addEventListener('webglcontextrestored',()=>{prefixes=new WeakMap()})
   renderer.rcVisibility=seen
   function upload(a,n,ids,send){
     const src=a.array, size=a.itemSize
+    // A shadow pass can see a different subset from the colour pass. A
+    // prefix belongs to the GL attribute, not a camera, mesh, or frame.
+    // CPU edits (needsUpdate) override it, even for an unchanged selection.
+    const bytes=n*size*src.BYTES_PER_ELEMENT
+    let previous=prefixes.get(a)
+    if(previous && previous.version===a.version && previous.count===n){
+      let i=0
+      while(i<n && previous.ids[i]===ids[i])i++
+      if(i===n){
+        seen.reused++;seen.savedBytes+=bytes
+        return
+      }
+    }
     let dst=storage.get(a)
     if(!dst||dst.length!==src.length){
       dst=new src.constructor(src.length)
@@ -30,7 +47,24 @@ function visibility(T,renderer) {
       a.addUpdateRange(0,n*size)
       a.needsUpdate=true
       send(a)
+      seen.transfers++;seen.bytes+=bytes
+      if(!previous||previous.ids.length<n){
+        previous={ids:new Uint32Array(a.count)}
+        prefixes.set(a,previous)
+      }
+      for(let i=0;i<n;i++)previous.ids[i]=ids[i]
+      previous.version=a.version
+      previous.count=n
     } finally {a.array=src;a.clearUpdateRanges()}
+  }
+  function forget({target:o}){
+    const item=memo.get(o)
+    if(!item)return
+    prefixes.delete(o.instanceMatrix)
+    if(o.instanceColor)prefixes.delete(o.instanceColor)
+    for(const a of item.attrs)prefixes.delete(a)
+    memo.delete(o)
+    o.removeEventListener('dispose',forget)
   }
   renderer.rcInstances=(camera,obj,geometry,drawCount,send)=>{
     const count=obj.count
@@ -43,6 +77,7 @@ function visibility(T,renderer) {
       if(!geometry.boundingSphere)geometry.computeBoundingSphere()
       item={attrs,dirty:false}
       memo.set(obj,item)
+      obj.addEventListener('dispose',forget)
     }
     if(!count)return 0
     if(count>kept.length)kept=new Uint32Array(count*2)
@@ -67,11 +102,13 @@ function visibility(T,renderer) {
     }
     seen.tested+=count;seen.rejected+=count-n
     if(n===0){seen.skipped++;return 0}
-    if(n===count&&!item.dirty)return count
+    if(n===count&&!item.dirty&&!item.attrs.length)return count
     upload(obj.instanceMatrix,n,kept,send)
     if(obj.instanceColor)upload(obj.instanceColor,n,kept,send)
     for(const attr of item.attrs)upload(attr,n,kept,send)
-    item.dirty=n<count
+    // Active count may shrink for moving traffic. Do not mark the *tail*
+    // clean until every previously compacted slot is back in source order.
+    item.dirty=n<obj.instanceMatrix.count
     return n
   }
 }

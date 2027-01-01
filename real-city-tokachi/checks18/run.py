@@ -1,4 +1,4 @@
-"""Run the 0.1.9 regression suite in sequence. From the module root on Windows
+"""Run the 0.1.9-R regression suite in sequence. From the module root on Windows
 with Playwright, Edge, Node.js and sharp available. Keep local log files outside Git.
 """
 import hashlib
@@ -10,17 +10,19 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-out = 'REAL-CITY-TOKACHI-0.1.9.html'
+out = 'REAL-CITY-TOKACHI-0.1.9-R.html'
 before = Path(sys.argv[1]).resolve()
 logs = Path(sys.argv[2]).resolve()
 logs.mkdir(parents=True,exist_ok=True)
 (logs/'gates').mkdir(exist_ok=True)
-assert hashlib.sha256(before.read_bytes()).hexdigest() == '6c6bdb6ab99cad19f46f06b2cb756982d64225e2c1618e588109726870d3f905'
+(logs/'maps').mkdir(exist_ok=True)
+assert hashlib.sha256(before.read_bytes()).hexdigest() == 'fa47c062838765d1e627c92f0a15dfb89d6f88cdf8fa94b5cf61154887dc31eb'
 subprocess.run([sys.executable,'verify.py'],check=True)
 env = dict(os.environ,BEFORE=str(before),OUT=out)
 for option in ('LITE','SKIPUI','PREVIEW','CURRENT_ONLY'):
     env.pop(option,None)
 tests = {
+    'models':['air19r/test.cjs',out,str(logs)],
     'signal19':['signals19/verify.cjs',out],
     'shops19':['shops19/check.cjs',out,str(logs/'shops')],
     'home19':['homes19/check.cjs',out],
@@ -32,7 +34,8 @@ tests = {
     'walk':['station18r/walk.cjs',str(logs/'walk')],
     'boarding':['checks18/boarding.cjs',out,str(logs/'boarding')],
     'transfer':['connect18/check.cjs','--html',out,'--city',os.environ.get('KAWASAKI_CITY','../../../outputs/REAL-CITY-0.3.2-R/REAL-CITY-0.3.2-R/city')],
-    'visit':['checks18/revisit.cjs',out,'evidence/revisit19.json'],
+    'visit':['checks18/revisit.cjs',out,str(logs/'revisit.json')],
+    'retain':['checks18/retention.cjs',out,str(logs/'retention.json')],
     'free':['checks18/free.cjs',out],
     'land':['land18/check.cjs'],
     'junctions':['checks18/junctions.cjs'],
@@ -41,7 +44,7 @@ tests = {
     'cuts':['cuts18/check.cjs'],
     'roads':['routes18/check.cjs'],
     'airport':['air18/check.cjs'],
-    'map':['address17r/check.cjs',out,'views/maps'],
+    'map':['address17r/check.cjs',out,str(logs/'maps')],
     'capture':['captures.cjs'],
     'gallery':[sys.executable,'gallery.py'],
     'sheets':['checks18/photos.cjs'],
@@ -62,7 +65,7 @@ tests = {
     'labels':['engine16/atlas.cjs'],
 }
 # Older fixture builders can emit other historical filenames. Keep opt-in.
-selected=sys.argv[3:] or [k for k in tests if k not in ('transfer','visit','validation','normal','mouse','lamps','labels')]
+selected=sys.argv[3:] or [k for k in tests if k not in ('models','transfer','visit','validation','normal','mouse','lamps','labels','capture','gallery','sheets','viewer','reference','lite')]
 assert set(selected)<=set(tests)
 failures=[]
 for key in selected:

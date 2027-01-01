@@ -1,4 +1,12 @@
-# REAL CITY 十勝版　0.1.9 引き継ぎ
+# REAL CITY 十勝版　0.1.9-R 引き継ぎ
+
+## 0.1.9-R　試遊版の正本
+
+- [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の real-city-tokachi/ だけを使用。旧版は 0.1.9 の 0a1dd69645469a4b9cf2dd366b47d130dabc3477、0.1.8-R の 92ba028e1192d225867c8439c39758bfe52d0a5a と当時の出力を保全。いずれも現行出力に上書きしない。正式な統合・タグ・公開は統合管理室の担当。
+- 復元は空の作業先へ専用枝を取得し、十勝直下で `python -B assemble.py final`、`python -B verify.py`、`python -B engine17/verify.py`、`python -B air19r/audit.py` を実行。HTML SHA-256 は ea026d16f449ac162e3155c237c84120694c51ec000a7056620faddc76748eb2。通常ビルドではBlenderも外部サーバーも不要。
+- 仕上げや形状は [受け入れ手順](air19r/README.md) と [編集原本の作り方](air19r/studio/説明.md) を参照。手作業の変更が必要なら先に再生成元に反映し、GLBの同一性を検証。撮り直す場合は16地点両版と8点の単体画像、歩行記録を新しい場所に出力する。編集原本、撮影画像、ZIP、照合用の手元資料は配布フォルダ側で管理する。
+- [性能グラフ](perf19r/index.html) ／ [配布版の数値](perf19r/FINAL.md) ／ [描画と街区生成](perfengine19r/README.md) ／ [回帰と試験手順](検証0.1.9-R.md) ／ [次の検証](BACKLOG.md)。計測時のPC全体の負荷・画質・表示周期を確認し、過去の数字をそのまま改善率に換算しない。
+- 全変更の確認とステージ後に `python -B air19r/release.py 新しい出力先 検査済み原本.blend`。生成済み画像類も要る。ZIP展開と再組立はそのコマンド内で確認。Gitの独立復元結果と実際の送信IDは配布先の「復元記録.md」で別に記録する。
 
 ## 0.1.9　街路改修の引き継ぎ
 

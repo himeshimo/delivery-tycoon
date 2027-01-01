@@ -3,6 +3,10 @@ const Finish18R=(()=>{
 // Himeyama/nambu-simulator f55cace, app/rooms.js and app/azalea.js.
 // Original painting functions are executed once, on the first close-up.
 let cached;
+// Compilation can run before the passenger arrives. Keep the uniform handles
+// stable, but allocate the nine canvas maps only on approach.
+const samplers=Object.fromEntries('marble floor planks carpet ceiling steel wall grille contact'
+ .split(' ').map(k=>[k,{value:null}]));
 function textures(){
  if(cached)return cached;
  const MATERIALS={};
@@ -47,11 +51,38 @@ class Pen {
   add("steel", 256, 256, (p, w, h) => { const s = p.g.createLinearGradient(0, 0, 0, h); for (const [t, c] of [[0, "#c9cdce"], [0.3, "#e4e6e6"], [0.55, "#a9afb1"], [1, "#d2d5d5"]]) s.addColorStop(t, c); p.rect(s, 0, 0, w, h); for (let i = 0; i < 220; i++) p.rect(`rgba(${i % 2 ? "255,255,255" : "40,44,46"},.08)`, 0, noise(i) * h, w, 1); });
   add("wall", 256, 256, (p, w, h) => { p.rect("#ffffff", 0, 0, w, h); for (let r = 0; r < 8; r++) for (let i = -1; i < 5; i++) { const v = 224 + Math.floor(noise(r * 9 + i) * 26); p.rect(`rgb(${v},${v},${v})`, i * 64 + (r % 2) * 32 + 1, r * 32 + 1, 62, 30); p.rect("rgba(255,255,255,.7)", i * 64 + (r % 2) * 32 + 3, r * 32 + 3, 58, 3); } });
   add("grille", 128, 128, (p, w, h) => { p.rect("#e9eae6", 0, 0, w, h); p.rect("#f7f7f3", 26, 26, 76, 76); for (let i = 0; i < 9; i++) p.rect("rgba(60,64,64,.5)", 30, 30 + i * 8, 68, 3); for (const [x, y, a, c] of [[14, 6, 100, 9], [14, 113, 100, 9], [6, 14, 9, 100], [113, 14, 9, 100]]) p.rect("#565b5c", x, y, a, c); });
+ // One floor-separated contact field rather than a transparent shadow
+ // draw for each foot. Canvas Y is terminal Z here, never flipped on upload.
+ const field=document.createElement('canvas');
+ field.width=1152;field.height=1440;
+ const pen=field.getContext('2d');
+ pen.fillStyle='#fff';pen.fillRect(0,0,1152,1440);
+ function shade(f,x,z,w,d,a=.77){
+   pen.save();pen.translate((x+36)*12,(z+36)*12+f*480);pen.scale(w*12,d*12);
+   const gr=pen.createRadialGradient(0,0,0,0,0,1);
+   gr.addColorStop(0,'rgba(0,0,0,'+a+')');gr.addColorStop(.49,'rgba(0,0,0,'+a*.64+')');gr.addColorStop(1,'transparent');
+   pen.fillStyle=gr;pen.fillRect(-1,-1,2,2);pen.restore()
+ }
+ for(const x of [-30,-20,-10,0,10,19,29,48])shade(0,x,-10.9,.97,.86);
+ for(const [x,z] of [[23.8,-15.4],[-12.85,-16],[-28.8,-24],[22.6,-23.9],[38.5,-23.9],[54.4,-17.15]])shade(1,x,z,1.13,.92);
+ for(const [x,n] of [[-30.9,2],[-22.3,5],[-3,10],[14,3]]){
+   for(let j=0;j<n;j++)shade(0,x+(j-(n-1)*.5)*2.4,-12.38,1.98,1.216);
+   for(const s of [-1,1])for(const z of [-7.82,-10.38])shade(0,x+s*(1.2*n-.24),z,.51,.41)
+ }
+ for(const [x,n] of [[-22.3,5],[-3,10]])for(let i=1;i<n;i+=2)for(const z of [-10.41,-8.07])shade(0,x+(i-n*.5)*2.4,z,.485,.4);
+ for(const x of [-23.5,48.4])shade(0,x,-3.53,3.2,1.18);
+ for(const x of [37,39.8])shade(0,x,-12.66,.86,.85);
+ for(const x of [-25,42])for(const s of [-1,1])for(const dx of [.79,1.76,2.54])shade(1,x+s*dx,-32.54,dx<1?.54:1.3,1.);
+ for(const x of [-26,-19,-12,5,12,19,26,33])for(let j=-2.5;j<3;j++)for(const z of [-27.32,-25.7])shade(1,x+j*.64,z,.69,.56,.65);
+ for(const x of [1.3,13.74,23.89])shade(2,x,-32.54,.99,.79);
+ for(const [x,z,w] of [[-18,-17.7,13],[-31,-11.75,3],[-18.7,-3.17,7],[6.12,-30.57,6],[50,-25.9,5],[26,-14,12],[31,-16.73,9]])shade(1,x,z,w,1.28);
+ maps.contact=new T.CanvasTexture(field);maps.contact.flipY=false;
+ for(const [key,tex] of Object.entries(maps))samplers[key].value=tex;
  return cached=maps
 }
 function shader(program){
- const inputs=Object.entries(textures());
- for(const [name,value] of inputs)program.uniforms['obo_'+name]={value};
+ const inputs=Object.entries(samplers);
+ for(const [name,value] of inputs)program.uniforms['obo_'+name]=value;
  const decl='varying float oboKind; varying vec3 eye18;\n';
  program.vertexShader=decl+program.vertexShader.replace('hallN18=vec3(R*normal.xz,normal.y).xzy;',`
        hallN18=vec3(R*normal.xz,normal.y).xzy;
@@ -71,19 +102,23 @@ function shader(program){
          vec2 tile=hp.xz/1.24;
          vec3 t=hp.y<1.?texture2D(obo_floor,tile).rgb:texture2D(obo_marble,hp.xz/1.76).rgb;
          base18*=t*1.19;
-         vec2 proj=hp.xz-eye.xz*(high-hp.y)/max(eye.y,.06);
+         vec2 uv19=fract(tile*2.);
+         vec2 seam=min(uv19,1.-uv19);
+         vec2 micro=(vec2(t.g-t.r,t.r-t.b)*.25+.0055*sin(hp.xz*123.8));
+         micro+=.021*sign(uv19-.5)*(1.-smoothstep(vec2(.002),vec2(.011),seam));
+         vec2 proj=hp.xz-(eye.xz+micro)*(high-hp.y)/max(eye.y,.06);
          vec2 q=abs(mod(proj+vec2(2.5,2.),vec2(5.,4.))-vec2(2.5,2.));
          float blur=.045+(1.-facing)*.19;
          float lightLine=(1.-smoothstep(.05,.11+blur*2.,q.y))*(1.-smoothstep(1.94,2.43,q.x));
          float fres=pow(1.-facing,3.);
          float daylight=max(0.,1.-abs(hp.z-1.0)/11.)*smoothstep(-8.,-2.,hp.x)*(1.-smoothstep(22.,30.,hp.x));
-         float joint=smoothstep(.29,.67,t.g);
-         base18+=vec3(.83,.91,1.)*joint*(.054*fres+(.16+.31*fres)*lightLine+.22*daylight);
+         float joint=smoothstep(.14,.68,t.g);
+         base18+=vec3(.83,.91,1.)*joint*(.054*fres+(.19+.38*fres)*lightLine+.22*daylight);
        }else if(oboKind>1.5&&oboKind<2.5){
          float weave=dot(texture2D(obo_carpet,planeCoord/.68).rgb,vec3(.35,.50,.15));
          base18*=.62+3.2*weave;
        }else if(oboKind>2.5&&oboKind<3.5){
-         base18*=texture2D(obo_ceiling,planeCoord/1.31).rgb*1.13;
+         base18*=texture2D(obo_ceiling,planeCoord/1.31).rgb*1.054;
          light+=.18+.26*exp(-grid.y*grid.y*2.4);
        }else if(oboKind>3.5&&oboKind<4.5){
          vec3 steel=texture2D(obo_steel,planeCoord*vec2(.5,1.53)).rgb;
@@ -108,6 +143,16 @@ function shader(program){
        }else if(oboKind>7.5&&oboKind<8.5){
          base18*=texture2D(obo_grille,planeCoord/.64).rgb;
 
+       }
+       float slabY=hp.y<4.5?.2:hp.y<10.4?4.68:11.55;
+       if(abs(hn.y)>.93&&abs(hp.y-slabY)<.032&&hp.z> -34.){
+         vec2 c=(hp.xz+vec2(36.,36.))/vec2(96.,40.);
+         c.y=(clamp(c.y,.002,.998)+(slabY<1.?0.:slabY<5.?1.:2.))/3.;
+         light*=.23+.77*texture2D(obo_contact,c).r;
+       }
+       if(abs(hn.y)<.1 && hp.z> -34.){
+         float sky19=.15*exp(-abs(hp.z+32.)*.28)+.112*exp(-abs(hp.z-1.)*.25);
+         light*=.79+sky19+.11*lit+.052*exp(-abs(grid.y)*.7);
        }
        diffuseColor.rgb=base18*light;
  `);

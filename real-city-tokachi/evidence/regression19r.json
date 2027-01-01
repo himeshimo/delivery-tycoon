@@ -1,0 +1,525 @@
+{
+  "sha256": "ea026d16f449ac162e3155c237c84120694c51ec000a7056620faddc76748eb2",
+  "tests": {
+    "address": {
+      "exitCode": 0,
+      "logHash": "dc64de6f4e12620fadd598bfdcd90a0f9fcebdd9063d6b32bfb509addd9b1b31"
+    },
+    "airport": {
+      "exitCode": 0,
+      "logHash": "d38853649b3b22089cc03f1a0b8dcd4b23eb8d601b779ab740136348fd63be73"
+    },
+    "airwalk": {
+      "exitCode": 0,
+      "logHash": "fe06382fe87c53ff20841f230ed015076aebb4e9825b9c6e50ed764a52a4a64c"
+    },
+    "boarding": {
+      "exitCode": 0,
+      "logHash": "061a065aafeeed5c73539c1b70b3757b72da1dc11ce6b7d7681a2c028b76e049"
+    },
+    "bridges": {
+      "exitCode": 0,
+      "logHash": "84c9023a318ed2fa26c73d38c6f4c1fae7277274d07441a2cde2be72dc79a36a"
+    },
+    "cuts": {
+      "exitCode": 0,
+      "logHash": "44a5609aef9e57d7729e3ddb780d5b8e9c44248939d6b3337890bf98d3173b38"
+    },
+    "free": {
+      "exitCode": 0,
+      "logHash": "1886c70a11f6fee31ec84fcb9a53a219a63fd507a9bf996fefcad72b7154a2af"
+    },
+    "gates": {
+      "exitCode": 0,
+      "logHash": "92cb41fe2ae69fd7b2d0635764aed30a64b340e6be0e78bdd3b1f7f7b3b8d6b3"
+    },
+    "hall": {
+      "exitCode": 0,
+      "logHash": "2f2e186d932d1b4b3aac24aa7a6fb0e04a354f29505b4ad991082a0392454b25"
+    },
+    "home19": {
+      "exitCode": 0,
+      "logHash": "ad1c30662592399bd0f2e17f6d54583ea4833aebf7e657d617f73b735b4d70db"
+    },
+    "junctions": {
+      "exitCode": 0,
+      "logHash": "4011f686b6f28058c7cf54d2546b3955485e02bb4d9c6011732d3103c32b4076"
+    },
+    "land": {
+      "exitCode": 0,
+      "logHash": "516515697fdf6601a61c0bf8e57b49e6b3baa392359734d79ce2bcc71859f357"
+    },
+    "levels": {
+      "exitCode": 0,
+      "logHash": "116f4d88fff7b6c379e9857ceb326c4679ec079753f6df645e84012147f0755c"
+    },
+    "map": {
+      "exitCode": 0,
+      "logHash": "ea9ae7dd3e3e4ee78ea09e71a1f3dc3d09973cf703d93f22a8ad12c1f2880172"
+    },
+    "models": {
+      "exitCode": 0,
+      "logHash": "55601223c84883e8922b0520f4e84509195e097ff8e9237ba9920afe314d2932"
+    },
+    "movement": {
+      "exitCode": 0,
+      "logHash": "e890e34951ae49f49c0f18cfef6597dd8bc2ae04a7120b1e9534a8921230562d"
+    },
+    "pavement": {
+      "exitCode": 0,
+      "logHash": "8437c15da931e1799b7ef8e4b3750646d95f70247e03ca33f7ddff90f146f99b"
+    },
+    "plain": {
+      "exitCode": 0,
+      "logHash": "9292e8d1fff111fdf4e0b93ab0694db498eecbcd87b4906c6cc3f9ff521a16fe"
+    },
+    "rail": {
+      "exitCode": 0,
+      "logHash": "dd1a1023c63da19eb781b29134eaf3be1ed4b86b62ce89aa9a79e7305b875527"
+    },
+    "retain": {
+      "exitCode": 0,
+      "logHash": "1f99f099b004938e36d68ffe8876da737d6a3971cfa1f3328df404b796fa54cc"
+    },
+    "roads": {
+      "exitCode": 0,
+      "logHash": "a839e74966cf534d45cf74296d643cc43985887a8a49e759da77313fa7cb2601"
+    },
+    "shops19": {
+      "exitCode": 0,
+      "logHash": "5c3e623f8f7eac2eb6ea46e60ce3504e44d37bb6279ad5bf4b856fd4a2c298d1"
+    },
+    "signal19": {
+      "exitCode": 0,
+      "logHash": "2a45670de7fd9ce2f3413741bddbd4fa04997e1289d377d3555e390cb25f8e60"
+    },
+    "stairs": {
+      "exitCode": 0,
+      "logHash": "41f12c0da25fb2a651f3b85da3da3e11f6c2e136b450a5fa0dc2dbbba0c07652"
+    },
+    "station": {
+      "exitCode": 0,
+      "logHash": "2f3520ba4bcd7090dd2e326537f407310f15837c5f720d937ab79175aaaed2c5"
+    },
+    "street19": {
+      "exitCode": 0,
+      "logHash": "09d6433ee57c49b831b41a32695c531369704df5c3581a9697ada0bf9a4745ea"
+    },
+    "transfer": {
+      "exitCode": 0,
+      "logHash": "518889ac1fb5b4b8636a56d6486a1f4bf8db24351016164acef474edcfa5bf43"
+    },
+    "trips": {
+      "exitCode": 0,
+      "logHash": "1376b0bd63535f08556e64a767041d39d4470cb91e83b26087c38e1f086ea480"
+    },
+    "walk": {
+      "exitCode": 0,
+      "logHash": "976eb4fafe2915e67e6c66d00acc77ea730ac9df92cb25710382ae77dc2b8992"
+    }
+  },
+  "measurements": {
+    "perf19r/candidate-inspect.json": "95c797ba10648e8c8d005cc1eb47ef7dae9bc605181de9f97dce172b28240d52",
+    "perf19r/candidate-system.json": "d5e9c32a1d0a516d74516b7dc9af0012ad96868956601743a4503cdc69432fe8",
+    "perf19r/candidate.json": "c2686ff0c0f20803ec160ca72e08876add4d54a176f45287530463353a8375e8",
+    "perf19r/control-system.json": "29ddf295985885c3d69159ab562bce997bc20693a6d7df3dd15f1b68063f324f",
+    "perf19r/control.json": "7e77ea3ca21a650b978262e13378b4d78c7da3d4199d77c5ac8ace05ac9de3ff",
+    "perf19r/previous-inspect.json": "66447cdf24b03a5253aa3dd13988b931ede039fa0b90ba78e6081c48b2d6b969",
+    "perf19r/previous-system.json": "110eb3744622a7ef995ba36356797052581f1ecea254d195bffb586ad744743a",
+    "perf19r/previous.json": "fd3af32843efef617b2d1b4d0a47178fa9332cb2271aee7d1a32c718fe242cc1",
+    "perf19r/release-inspect.json": "2098aa11b056df61bba67119d8b2544dd0093f0ac5bd5bbb2d74373ae73bc2a0",
+    "perf19r/release-system.json": "8d354772d0262fc94038accbd077ef73c9737d0b459655355294d4f09876ee08",
+    "perf19r/release.json": "c7c7c6e2e33330e6bcfb7331439f3ef201de68706c99ab023eef3438b4ecee9b",
+    "views/airport19r/post.json": "e04408a1a56c4ff653f3eb22c84706b09c1b921924c7582d1174e30a61ea1854",
+    "views/airport19r/pre.json": "aba89b946ae4f453ae81fe0429760af5329b7755d876c29a3f5c1a5a22f39065"
+  },
+  "pictures": {
+    "views/airport19r/apron-post.jpg": "f59bbe58712e335e2610ed7ae967eefa887aa6b2d6f2c0e5a410e309418f4ba9",
+    "views/airport19r/apron-pre.jpg": "4b65a524e3bb8a5e9e9b5a44e8221453b0ebfa6a7ace61c2518a783e6fd51489",
+    "views/airport19r/arrival-post.jpg": "1eaf1bb902887ab524c696f70d14a7c7a86cea905ddd5dfbba7de8d2030db4d6",
+    "views/airport19r/arrival-pre.jpg": "ecb101f1a8731c93d665973a556811af3c314f34af409329d7a9540af34c3d6b",
+    "views/airport19r/baggage.jpg": "c2ec5639428a03746a5665916194fe03b4dd1e3aae2a3cc1e459ad08c8ab91f4",
+    "views/airport19r/board-post.jpg": "6ed08ccc52aab0fc52c14c2916a832b21fb33fc22d3effc4dd8a36df8d7f6154",
+    "views/airport19r/board-pre.jpg": "641259cc0f1d205d4b1c092e7962488164598749e43b7b3fcd191b3c3b496f01",
+    "views/airport19r/cafe-post.jpg": "6b27f18f5370ffbf29c7e51d9c7cba41bbff584f30e90de98ca27cee8f960518",
+    "views/airport19r/cafe-pre.jpg": "e3c4099625115706e147884991950f5814a7437243f239e1ab6a32b136d50581",
+    "views/airport19r/case.jpg": "dc31c7bdff167fa0c2877da631ae83c4246ca76858a0f78ddc67e3a2ce5e62bf",
+    "views/airport19r/cases-post.jpg": "69a992cac427882b8ca70bc165b959c7d54aaf7dddc700c12f4616c3b5807771",
+    "views/airport19r/cases-pre.jpg": "c48706cf13053759cfc20a10032e219b19ae27b825201bb5aa8de2191189a564",
+    "views/airport19r/chair.jpg": "6a884f6e0dc9f6adffc3282109aa1d9889c92d74ce640f265fe12dcdb1ca44c1",
+    "views/airport19r/chairs-post.jpg": "3e046ed92bae6e348ffceda621911b760641c51c8562d4d706c3d906d6e0ba83",
+    "views/airport19r/chairs-pre.jpg": "5597a3f8dda30a28409dd3d6dbc3315a3c78808b1ea64b3453e2494722ef13e4",
+    "views/airport19r/checkin-post.jpg": "48c2675b10f9bf194fb1a6ad069da2db1ebb745293cb76a7326b2db5de81ecbd",
+    "views/airport19r/checkin-pre.jpg": "2ddede2b66d82bb4ec3f9122028bb6b1e40eb79c791b0c3c676dd4606ac7bc6b",
+    "views/airport19r/column.jpg": "0888467bed5296efb80faea6b5ca29b51050b37085656bc463b1616a793cb9f4",
+    "views/airport19r/counter.jpg": "b900744b5b8026e6259d263186a8a7d5fb14a3a773d7d98ba87cae9cc2ac1e06",
+    "views/airport19r/deck-post.jpg": "5d0aca2b0b2d2983cf43495f3f8e3b9c6464b1da798258841a76443649edcaf9",
+    "views/airport19r/deck-pre.jpg": "588b8f20142e48f60403c05cdc9493bfdfb1b4d0f74d9a747a91882aec95c7ab",
+    "views/airport19r/depart-post.jpg": "7ed225dc479b00d6b05558bbccafbfaf41d9b3c1a2c5431faa5770a8c03f1ee0",
+    "views/airport19r/depart-pre.jpg": "d447fbace70fe1edb29fe27449e378bbd59d278bdbfb8548d8768be117505846",
+    "views/airport19r/door-post.jpg": "08126055209691ae9a1583e74e9c1dfb70104673c29cb8759753498e85c46e26",
+    "views/airport19r/door-pre.jpg": "b113264fd2f1536d0a44df4c409377a510a480bd254f7d3e13a1f8bab9e5b3c9",
+    "views/airport19r/gate-post.jpg": "cac50b9ab358280d889ed0b932afc18c54f02e89e4a08c40ca19297654e5452e",
+    "views/airport19r/gate-pre.jpg": "874a02f4442f72904e9b5e05c3ab3974d3620af9f4128702d24e7c8fa3b17f69",
+    "views/airport19r/journey.jpg": "735563695ec8dc1839698fce5e0236cdc8e8328e0bb3efd676812a5a29b4bb5f",
+    "views/airport19r/lobby-post.jpg": "f3a6333da11881867e4050511f0d1b6cc0d941adbf30dc2f508b0bfaa6b748aa",
+    "views/airport19r/lobby-pre.jpg": "bc142497ee5e39568c85d4d67b2269c4318edc8609f41027d5b133763e6b6efb",
+    "views/airport19r/pier-post.jpg": "a3d1a137909c7eb4a422dc70ad3f66dc73c0178b604bffc9c778b0527d7fb245",
+    "views/airport19r/pier-pre.jpg": "029ab7ae096072e643ef38234b7c264e04ea2758bd10f9fb9c5698e93995ee25",
+    "views/airport19r/reader.jpg": "58ee5a7c75175e4f00e172a98b951c7ba1eeca5ac30b976c27d494f12a6b5005",
+    "views/airport19r/shop-post.jpg": "4723111943ab3d9fc7434d57f7f6853f3b491cf00ab3c320b64a89d355fe058a",
+    "views/airport19r/shop-pre.jpg": "bc0c7665437c3af218e170e382a6bab7d2b0954cf93f7ee5cfbeb7e90999bd6f",
+    "views/airport19r/stairs-post.jpg": "10ebc636427c8e0c7b2b814aa18d9b0764624579de18067f000bc68bd0ee156b",
+    "views/airport19r/stairs-pre.jpg": "692132fd90d80d4a1ce8f4b885ab2610cc5e48f58b57797bb2896f99517a2e21",
+    "views/airport19r/stanchion.jpg": "61bf1cc869d027b73d68f7d4d5a3179da759c466bc578c61faa92add28b97f2d",
+    "views/airport19r/strip.jpg": "8f500efc14b495f018f61d1fb5c05c4e84993e32aceace539b90e63e4f45d739",
+    "views/airport19r/walkway-post.jpg": "2be9a01becc28faa2a558e1c9fc807db2a2f50507beb413b90d5dc4586ed55b5",
+    "views/airport19r/walkway-pre.jpg": "248f5a5799577f321d37342aaa4df7f03105b258c4ea35ffb8cb48596bc2fe9c"
+  },
+  "models": {
+    "initial": [
+      133,
+      false,
+      false,
+      false,
+      true
+    ],
+    "visits": [
+      {
+        "index": 133,
+        "counts": {
+          "strip": [
+            67,
+            63
+          ],
+          "column": [
+            3,
+            3
+          ],
+          "chair": [
+            60,
+            36
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            1,
+            3
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 5,
+        "calls": 73,
+        "err": 0
+      },
+      {
+        "index": 124,
+        "counts": {
+          "strip": [
+            122,
+            138
+          ],
+          "column": [
+            8,
+            6
+          ],
+          "chair": [
+            41,
+            67
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            14,
+            10
+          ],
+          "baggage": [
+            14,
+            6
+          ],
+          "stanchion": [
+            20,
+            10
+          ],
+          "case": [
+            0,
+            5
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 12,
+        "calls": 109,
+        "err": 0
+      },
+      {
+        "index": 132,
+        "counts": {
+          "strip": [
+            70,
+            60
+          ],
+          "column": [
+            3,
+            3
+          ],
+          "chair": [
+            56,
+            40
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            0,
+            4
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 12,
+        "calls": 97,
+        "err": 0
+      },
+      {
+        "index": 139,
+        "counts": {
+          "strip": [
+            102,
+            77
+          ],
+          "column": [
+            2,
+            4
+          ],
+          "chair": [
+            71,
+            25
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            0,
+            4
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 13,
+        "calls": 95,
+        "err": 0
+      },
+      {
+        "index": 137,
+        "counts": {
+          "strip": [
+            0,
+            260
+          ],
+          "column": [
+            0,
+            14
+          ],
+          "chair": [
+            0,
+            108
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            0,
+            24
+          ],
+          "baggage": [
+            0,
+            20
+          ],
+          "stanchion": [
+            0,
+            30
+          ],
+          "case": [
+            0,
+            5
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 13,
+        "calls": 85,
+        "err": 0
+      },
+      {
+        "index": 125,
+        "counts": {
+          "strip": [
+            104,
+            156
+          ],
+          "column": [
+            7,
+            7
+          ],
+          "chair": [
+            28,
+            80
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            15,
+            9
+          ],
+          "baggage": [
+            15,
+            5
+          ],
+          "stanchion": [
+            21,
+            9
+          ],
+          "case": [
+            0,
+            5
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 13,
+        "calls": 129,
+        "err": 0
+      },
+      {
+        "index": 133,
+        "counts": {
+          "strip": [
+            67,
+            63
+          ],
+          "column": [
+            3,
+            3
+          ],
+          "chair": [
+            60,
+            36
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            1,
+            3
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 13,
+        "calls": 99,
+        "err": 0
+      },
+      {
+        "index": 0,
+        "counts": {},
+        "invalid": [],
+        "lib": 18,
+        "batches": 13,
+        "calls": 237,
+        "err": 0
+      },
+      {
+        "index": 133,
+        "counts": {
+          "strip": [
+            67,
+            63
+          ],
+          "column": [
+            3,
+            3
+          ],
+          "chair": [
+            60,
+            36
+          ],
+          "reader": [
+            0,
+            4
+          ],
+          "counter": [
+            1,
+            3
+          ]
+        },
+        "invalid": [],
+        "lib": 18,
+        "batches": 13,
+        "calls": 99,
+        "err": 0
+      }
+    ]
+  },
+  "retention": [
+    {
+      "js": 513146208,
+      "geometries": 479,
+      "textures": 77,
+      "programs": 51,
+      "jobs": 0,
+      "gl": 0
+    },
+    {
+      "js": 514060194,
+      "geometries": 473,
+      "textures": 77,
+      "programs": 52,
+      "jobs": 0,
+      "gl": 0
+    },
+    {
+      "js": 514257068,
+      "geometries": 473,
+      "textures": 77,
+      "programs": 52,
+      "jobs": 0,
+      "gl": 0
+    },
+    {
+      "js": 514383128,
+      "geometries": 473,
+      "textures": 77,
+      "programs": 52,
+      "jobs": 0,
+      "gl": 0
+    },
+    {
+      "js": 514423136,
+      "geometries": 473,
+      "textures": 77,
+      "programs": 52,
+      "jobs": 0,
+      "gl": 0
+    },
+    {
+      "js": 514465352,
+      "geometries": 473,
+      "textures": 77,
+      "programs": 52,
+      "jobs": 0,
+      "gl": 0
+    }
+  ]
+}

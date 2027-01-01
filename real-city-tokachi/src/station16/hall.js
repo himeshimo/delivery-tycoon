@@ -91,7 +91,10 @@ const Hall16=(()=>{
   }
   phone.visible=false;root.add(phone)
  }
+ let installed=false;root.visible=false;
  function install(){
+  if(installed)return;
+  installed=true;
   root.name='帯広駅　改札・発車案内';
   for(const j of [-1,1]){
    const front=frame(37.2,17.25+j*4.25,axis+(j>0?pi:0));
@@ -105,7 +108,8 @@ const Hall16=(()=>{
   setTime()
  }
  function visible(){
-  root.visible=hypot(S.x-171,S.z-223)<255&&S.h<85
+  root.visible=hypot(S.x-171,S.z-223)<255&&S.h<85;
+  if(root.visible&&!installed)install()
  }
  const current=()=>banks[+south];
  const aim=(F,x,y,z,X,Y,Z)=>pose(...eye(F,x,y,z),...eye(F,X,Y,Z));
@@ -162,6 +166,7 @@ const Hall16=(()=>{
   refresh(false)
  }
  function enter(other=false){
+  install();root.visible=true;
   if(saved)return;
   saved={pose:{...S},free:freeMoved,hud:$('hud').hidden,caption:$('caption').style.display};
   keys.clear();freeMoved=false;drag=null;

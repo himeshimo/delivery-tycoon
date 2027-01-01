@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REAL CITY — TOKACHI 0.1.9-R　走行と空港の描画性能</title><style>
+:root{color-scheme:light;--fg:#1c302f;--muted:#516866;--line:#d8e0dc;--paper:#fbfcf8;--jade:#006858;--ink:#123937;--old:#647981;--sun:#e8b550;--warm:#fff2d4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#eaf0ec;font:15px/1.6 "Yu Gothic UI","Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}
+header{background:linear-gradient(118deg,#0d302f,#12443f);color:#fff;border-top:4px solid var(--sun)}
+.wrap,main{max-width:1100px;margin:auto;padding:30px 28px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.3;letter-spacing:.01em;margin:10px 0}
+h2{font-size:21px;line-height:1.45;margin-bottom:5px}
+h3{font-size:16px}
+small,.label,th,figcaption,footer{font-size:13px;color:var(--muted)}
+header .label{color:#b4ded3;letter-spacing:.12em;font-size:12px;font-weight:650}
+header p{font-size:14px;color:#e1f0eb}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:var(--jade);text-underline-offset:.21em}
+header a{color:#fff}
+section{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:25px 26px;margin-bottom:18px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;margin:18px 0;overflow:hidden}
+.metric{background:white;padding:15px 18px}
+.metric strong{display:block;font-size:clamp(22px,2.7vw,29px);color:var(--jade);font-weight:660;line-height:1.35}
+.metric b{font-size:12px;font-weight:600}.mark{font-size:11px;margin-left:8px;color:var(--jade)}.alert .mark{color:#984a0b}
+.metric.alert strong{color:#984a0b}
+.metric strong i{font-style:normal;font-size:14px;font-weight:500}
+.note{padding:11px 15px;background:var(--warm);border-radius:7px;color:#633c0b;font-size:14px}
+.sub{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0}
+th{font-weight:500}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 10px}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:650}
+tr.current{color:#005449;background:#e0f0e9}
+.chart{margin:15px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(12em,22%) 1fr 115px;align-items:center;border-bottom:1px solid var(--line);gap:12px;padding:9px 0}
+.row>span:first-child{font-size:14px}
+.val{font-size:13px;text-align:right;color:var(--old)}
+.val b{color:var(--jade)}
+.rails{display:grid;gap:4px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%)}
+.rails i{height:7px;background:var(--old);border-radius:0 2px 2px 0}
+.rails i+i{background:var(--jade)}
+.legend{display:flex;gap:16px;font-size:13px;margin-top:14px}
+.legend span:before{display:inline-block;content:"";width:14px;height:8px;background:var(--old);margin-right:6px}
+.legend span+span:before{background:var(--jade)}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;color:var(--jade)}
+footer{padding:3px 12px 18px;overflow-wrap:anywhere}
+@media(max-width:700px){.wrap,main{padding:18px 12px}section{padding:17px 14px}.summary{grid-template-columns:repeat(2,1fr)}.metric{padding:11px 12px}.row{gap:7px;grid-template-columns:1fr 105px}.rails{grid-area:2/1/3/3}th,td{padding:7px 8px;font-size:14px}.sub,.note{font-size:13px}}
+@media print{body{background:#fff}section{break-inside:avoid}header{color:black}header p,header a,header .label{color:var(--ink)}.wrap,main{padding:8px}nav a{display:none}}
+</style></head>
+<body><header><div class="wrap"><nav><span class="label">REAL CITY　／　TOKACHI　　0.1.9-R</span>
+<a href="../検証0.1.9-R.md">最終検証レポート ↗</a></nav>
+<h1>走行と空港の描画性能</h1><p>Windows　／　Edge 159.0.4402.78　／　RTX 4060　／　1360 × 768　／　オフライン</p>
+</div></header><main>
+<section><h2>0.1.9-R 最終試遊版と 0.1.9</h2>
+<p class="sub">国道236号から空港方面への等速走行。旧版 300 秒、最終版 300 秒。目標は平均60 FPS以上、P99が16.7 ms以下、50 ms超の停止ゼロです。</p>
+<p class="sub"><b>最終版を測定済み。</b> 上段が最終試遊版、下段が同日計測の旧版です。</p>
+<div class="summary"><div class="metric alert"><b>平均FPS</b><span class="mark">要改善</span><strong>56.021 <i></i></strong><small>旧版 59.356 </small></div><div class="metric alert"><b>P99</b><span class="mark">要改善</span><strong>25.5 <i>ms</i></strong><small>旧版 21.2 ms</small></div><div class="metric alert"><b>最長フレーム</b><span class="mark">要改善</span><strong>941.0 <i>ms</i></strong><small>旧版 768.1 ms</small></div><div class="metric alert"><b>50 ms超</b><span class="mark">要改善</span><strong>99 <i>回</i></strong><small>旧版 10 回</small></div></div>
+<div class="scroll"><table><thead><tr><th scope="col">試験</th><th scope="col">秒</th><th scope="col">到達 m</th><th scope="col">平均FPS</th><th scope="col">P95 ms</th><th scope="col">P99 ms</th><th scope="col">最大 ms</th><th scope="col">50 ms超</th><th scope="col">1秒超</th></tr></thead><tbody><tr><td>旧版</td><td>300</td><td>3259</td><td>59.356</td><td>18.6</td><td>21.2</td><td>768.1</td><td>10</td><td>0</td></tr><tr class="current"><td>最終版</td><td>300</td><td>3135</td><td>56.021</td><td>20.3</td><td>25.5</td><td>941.0</td><td>99</td><td>0</td></tr><tr class="current"><td>最終版再走1</td><td>90</td><td>642</td><td>53.736</td><td>19.1</td><td>33.6</td><td>794.0</td><td>40</td><td>0</td></tr></tbody></table></div>
+<p class="note">起動前のGPU使用率は旧版 90.7%、最終版 98.0%。PCの負荷が異なるため、改善幅のすべてをゲームの変更に帰属させることはできません。</p>
+<p class="sub" style="margin-top:12px">空港の事前処理を修正する前の開発版との差は、平均 -3.93 FPS、P99 +0.5 ms、最長 +869.3 ms、50 ms超 +95 回です。</p>
+<details><summary>空港の事前処理を変更する前の開発版と追加試験</summary>
+<div class="scroll"><table><thead><tr><th scope="col">試験</th><th scope="col">秒</th><th scope="col">到達 m</th><th scope="col">平均FPS</th><th scope="col">P95 ms</th><th scope="col">P99 ms</th><th scope="col">最大 ms</th><th scope="col">50 ms超</th><th scope="col">1秒超</th></tr></thead><tbody><tr><td>開発版1</td><td>300</td><td>3285</td><td>59.955</td><td>21.1</td><td>25.0</td><td>71.7</td><td>4</td><td>0</td></tr><tr><td>開発版2</td><td>90</td><td>707</td><td>61.908</td><td>20.6</td><td>26.3</td><td>592.0</td><td>49</td><td>0</td></tr><tr><td>旧追加1</td><td>90</td><td>644</td><td>53.276</td><td>20.4</td><td>66.7</td><td>723.4</td><td>54</td><td>0</td></tr><tr><td>旧追加2</td><td>90</td><td>656</td><td>54.359</td><td>19.7</td><td>35.2</td><td>413.2</td><td>43</td><td>0</td></tr></tbody></table></div>
+<p class="sub">開発版2と旧追加2は同じ起点からの再走です。直前の走行時間は開発版が300秒、旧追加が90秒です。画質設定と経路は共通で、フレームの遅れに応じて走行距離が変わります。</p>
+<a href="README.md">開発版の詳細と測定手順 ↗</a></details>
+<details><summary>PC全体の負荷とゲームの描画量</summary><div class="scroll"><table><thead><tr><th scope="col">試験</th><th scope="col">区間</th><th scope="col">GPU平均 %</th><th scope="col">VRAM最大 MiB</th><th scope="col">CPU平均 %</th><th scope="col">RAM最大 MiB</th></tr></thead><tbody><tr><td>旧</td><td>起動前</td><td>90.7</td><td>6755</td><td>23.3</td><td>13444</td></tr><tr><td>旧</td><td>起動・走行</td><td>97.4</td><td>7550</td><td>32.8</td><td>16071</td></tr><tr class="current"><td>最終版</td><td>起動前</td><td>98.0</td><td>5220</td><td>30.4</td><td>12655</td></tr><tr class="current"><td>最終版</td><td>起動・走行</td><td>71.8</td><td>6834</td><td>40.7</td><td>15964</td></tr><tr><td>開発版</td><td>起動前</td><td>44.5</td><td>2555</td><td>13.9</td><td>10306</td></tr><tr><td>開発版</td><td>起動・走行</td><td>64.1</td><td>4760</td><td>29.7</td><td>13660</td></tr><tr><td>旧追加</td><td>起動前</td><td>48.3</td><td>4296</td><td>33.8</td><td>12049</td></tr><tr><td>旧追加</td><td>起動・走行</td><td>64.7</td><td>7333</td><td>54.4</td><td>16178</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th scope="col">試験</th><th scope="col">平均コール</th><th scope="col">平均三角形</th><th scope="col">長タスク数</th><th scope="col">街区欠落</th><th scope="col">ヒープ最大 MiB</th></tr></thead><tbody><tr><td>旧版</td><td>221</td><td>725900</td><td>7</td><td>0</td><td>721.4</td></tr><tr class="current"><td>最終版</td><td>221</td><td>730598</td><td>81</td><td>0</td><td>691.0</td></tr><tr class="current"><td>最終版再走1</td><td>237</td><td>870608</td><td>31</td><td>0</td><td>657.3</td></tr><tr><td>開発版1</td><td>221</td><td>723414</td><td>1</td><td>0</td><td>690.0</td></tr><tr><td>開発版2</td><td>235</td><td>863219</td><td>0</td><td>0</td><td>631.0</td></tr><tr><td>旧追加1</td><td>220</td><td>896543</td><td>43</td><td>0</td><td>719.1</td></tr><tr><td>旧追加2</td><td>220</td><td>889101</td><td>33</td><td>0</td><td>724.8</td></tr></tbody></table></div></details>
+</section>
+<section><h2>空港到着から展望ホールまで</h2>
+<p class="sub">旧版と最終版の初回訪問。地点を切り替えてから最初のフレーム通知までにかかった時間です。単位はmsで、短いほど応答が速くなります。</p>
+<div class="legend"><span>0.1.9</span><span>0.1.9-R 最終版</span></div><div class="chart"><div class="row"><span>駅前 → 空港駐車場</span><div class="rails" aria-hidden="true"><i style="width:58.77%"></i><i style="width:100.00%"></i></div><span class="val">263.3 ／ <b>448.0</b></span></div><div class="row"><span>1F チェックイン</span><div class="rails" aria-hidden="true"><i style="width:4.58%"></i><i style="width:10.85%"></i></div><span class="val">20.5 ／ <b>48.6</b></span></div><div class="row"><span>1F 到着ロビー</span><div class="rails" aria-hidden="true"><i style="width:4.82%"></i><i style="width:4.35%"></i></div><span class="val">21.6 ／ <b>19.5</b></span></div><div class="row"><span>2F 出発ロビー</span><div class="rails" aria-hidden="true"><i style="width:4.46%"></i><i style="width:68.66%"></i></div><span class="val">20.0 ／ <b>307.6</b></span></div><div class="row"><span>2F 搭乗口</span><div class="rails" aria-hidden="true"><i style="width:4.06%"></i><i style="width:4.84%"></i></div><span class="val">18.2 ／ <b>21.7</b></span></div><div class="row"><span>2F 搭乗橋</span><div class="rails" aria-hidden="true"><i style="width:6.27%"></i><i style="width:5.27%"></i></div><span class="val">28.1 ／ <b>23.6</b></span></div><div class="row"><span>3F 展望ホール</span><div class="rails" aria-hidden="true"><i style="width:4.73%"></i><i style="width:8.21%"></i></div><span class="val">21.2 ／ <b>36.8</b></span></div><div class="row"><span>展望ホール → 駐車場</span><div class="rails" aria-hidden="true"><i style="width:5.69%"></i><i style="width:4.84%"></i></div><span class="val">25.5 ／ <b>21.7</b></span></div></div><p class="note">シェーダーの事前準備を追加した後、初回の駐車場は1,081.5 → <b>448.0 ms</b>、2F出発ロビーは589.3 → <b>307.6 ms</b>。両地点とも旧版より長い待ち時間が残りました。</p>
+<div class="scroll"><table><thead><tr><th scope="col">地点</th><th scope="col">旧版 ms</th><th scope="col">最終版 ms</th><th scope="col">開発版 ms</th><th scope="col">最終版の再訪 ms</th><th scope="col">最終版のコール</th><th scope="col">最終版の三角形</th></tr></thead><tbody><tr><td>駅前 → 空港駐車場</td><td>263.3</td><td>448.0</td><td>1081.5</td><td>14.8</td><td>90</td><td>506203</td></tr><tr><td>1F チェックイン</td><td>20.5</td><td>48.6</td><td>76.5</td><td>18.1</td><td>114</td><td>852059</td></tr><tr><td>1F 到着ロビー</td><td>21.6</td><td>19.5</td><td>19.7</td><td>17.6</td><td>94</td><td>408015</td></tr><tr><td>2F 出発ロビー</td><td>20.0</td><td>307.6</td><td>589.3</td><td>18.1</td><td>119</td><td>818478</td></tr><tr><td>2F 搭乗口</td><td>18.2</td><td>21.7</td><td>19.4</td><td>21.3</td><td>98</td><td>417423</td></tr><tr><td>2F 搭乗橋</td><td>28.1</td><td>23.6</td><td>23.1</td><td>19.7</td><td>105</td><td>753984</td></tr><tr><td>3F 展望ホール</td><td>21.2</td><td>36.8</td><td>31.5</td><td>17.8</td><td>95</td><td>399918</td></tr><tr><td>展望ホール → 駐車場</td><td>25.5</td><td>21.7</td><td>19.3</td><td>19.1</td><td>110</td><td>511279</td></tr></tbody></table></div>
+<p class="sub">「開発版」は空港のシェーダー準備を追加する前の測定値です。各地点の描画量は、最後の18フレームの中央値です。</p></section>
+<section><h2>部品別の描画量</h2><p class="sub">西2南11で一種類ずつ一時的に非表示にして、同じ視点から調べました。人物・交通やPC負荷の変動も含みます。</p>
+<details><summary>灯器・店舗・植生・画面空間の陰影を比較</summary>
+<div class="scroll"><table><thead><tr><th scope="col">版</th><th scope="col">除外</th><th scope="col">中央値 ms</th><th scope="col">描画呼出 ms</th><th scope="col">コール</th><th scope="col">三角形</th></tr></thead><tbody><tr><td>旧版</td><td>base</td><td>20.9</td><td>5.20</td><td>290</td><td>977055</td></tr><tr><td>旧版</td><td>signal</td><td>18.6</td><td>4.50</td><td>288</td><td>950275</td></tr><tr><td>旧版</td><td>shops</td><td>17.1</td><td>4.40</td><td>288</td><td>969012</td></tr><tr><td>旧版</td><td>foliage</td><td>16.7</td><td>4.30</td><td>266</td><td>938922</td></tr><tr><td>旧版</td><td>AO</td><td>16.8</td><td>4.60</td><td>288</td><td>965729</td></tr><tr><td>旧版</td><td>base</td><td>19.4</td><td>4.10</td><td>288</td><td>972449</td></tr><tr class="current"><td>最終版</td><td>base</td><td>16.8</td><td>3.30</td><td>289</td><td>959051</td></tr><tr class="current"><td>最終版</td><td>signal</td><td>16.7</td><td>3.40</td><td>286</td><td>935955</td></tr><tr class="current"><td>最終版</td><td>shops</td><td>16.6</td><td>3.40</td><td>287</td><td>972729</td></tr><tr class="current"><td>最終版</td><td>foliage</td><td>16.8</td><td>3.60</td><td>266</td><td>946427</td></tr><tr class="current"><td>最終版</td><td>AO</td><td>16.5</td><td>4.20</td><td>290</td><td>978570</td></tr><tr class="current"><td>最終版</td><td>base</td><td>16.6</td><td>3.50</td><td>290</td><td>974730</td></tr><tr><td>開発版</td><td>base</td><td>16.8</td><td>4.30</td><td>289</td><td>964229</td></tr><tr><td>開発版</td><td>signal</td><td>16.7</td><td>4.90</td><td>286</td><td>944939</td></tr><tr><td>開発版</td><td>shops</td><td>16.6</td><td>4.40</td><td>288</td><td>981717</td></tr><tr><td>開発版</td><td>foliage</td><td>16.6</td><td>4.20</td><td>266</td><td>944104</td></tr><tr><td>開発版</td><td>AO</td><td>16.7</td><td>4.40</td><td>289</td><td>969549</td></tr><tr><td>開発版</td><td>base</td><td>16.7</td><td>4.80</td><td>289</td><td>965730</td></tr></tbody></table></div>
+<p class="sub">baseは全表示、signalは灯体、shopsは店舗グループ、foliageは植生、AOは画面空間の陰影が対象。各条件で準備9フレーム後に46フレームを測定。</p></details>
+</section><footer><p>最終版 HTML SHA-256　<code>ea026d16f449ac162e3155c237c84120694c51ec000a7056620faddc76748eb2</code></p><p>正式受入前の試遊版。長時間の安定動作を保証するものではありません。
+<a href="../検証0.1.9-R.md">検証0.1.9-R.md</a></p></footer>
+</main></body></html>

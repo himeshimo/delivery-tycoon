@@ -93,6 +93,11 @@ stops.push(
  ["札内北栄町・生活道路","HOKUEI · LOCAL",[3039.7,46,472.5,3015,0,378],[3021.7,1.78,443.5,3015,2.54,378]],
  ["帯広空港線・矢羽根","ROUTE 109",[-511.6,46,18720,-523.3,0,18716],[-529.6,1.61,18691,-523.3,4.7,18716]]
 );
+const airportFirst19=stops.length;
+for(const [name,[x,h,z,u,t,v]] of TERMINAL_VIEWS){
+ const [X,Z]=Air18.point(x,z),[U,V]=Air18.point(u,v);
+ stops.push(['空港・'+name,'OBO · INTERIOR',[X-57,81,Z+32,X,4,Z],[X,h,Z,U,t,V]])
+}
 const overviewCount12=stops.length;
 let dirty=true,low=false,fullRender=true;
 function base(){
@@ -152,7 +157,7 @@ function placeCamera17(camera){
 }
 // The map cartridge exposes geographic content to the Nambu runtime.
 const Tokachi17 = {
- warm:Air18.prepare,center:focus,place:placeCamera17,build:cellMesh,park:park16,
+ programs:Air18.programs,center:focus,place:placeCamera17,build:cellMesh,park:park16,
  sight:()=> (low?810:1390)-TILE*.75,
  ring:()=>S.air?clamp(S.h*1.2,232,520):176,
  detail(d,shade,prior){
@@ -196,7 +201,7 @@ const Tokachi17 = {
  await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial();engine17.city.load(cells,TILE)});
  await stage(.21,'根室本線と河川を組み立てています',railwater17.build);
  await stage(.32,'標高と地表を準備しています',base);
- await stage(.46,'帯広駅周辺を組み立てています',()=>{jump(0,false);Hall16.install()});
+ await stage(.46,'帯広駅周辺を組み立てています',()=>{jump(0,false);if(!location.hash.includes('place=')&&Math.hypot(S.x-171,S.z-223)<255)Hall16.install()});
  // Assemble expensive single-use landmark meshes in bounded batches. Spatial
  // activation still follows the exact 0.1.5 distances, including both bridges.
  const heavy=staticAreas.filter(l=>!l.mesh&&l.r>=1250&&!l.warm);

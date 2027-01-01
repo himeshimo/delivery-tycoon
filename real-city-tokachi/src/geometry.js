@@ -146,7 +146,8 @@ function bounds17(g,p){
  g.boundingSphere=new T.Sphere(center,sqrt(radius2))
 }
 class Batch{
- constructor(stream=false){
+ constructor(stream=false,compactTile=false){
+  this.compactTile=compactTile;
   this.boards14=[];this.work15=null;
   this.level12=this.p=this.c=this.n=this.uv=this.idx=null;
   // A static bridge can take over an existing generator before its first face.
@@ -301,7 +302,24 @@ class Batch{
   const mesh=(p,n,c,uv,idx,m)=>{
    if(!p.length)return;
    const g=new T.BufferGeometry(),put=(k,v,s=3)=>g.setAttribute(k,v instanceof Stream15?new T.BufferAttribute(v.take(),s):new T.Float32BufferAttribute(v,s));
-   put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);if(n){put('normal',n);put('color',c);g.setIndex(idx instanceof Stream15?new T.BufferAttribute(this.p.length<196608?new Uint16Array(idx.buf.subarray(0,idx.length)):idx.take(),1):idx)}
+   put('position',p);if(m===mat)put('level12',this.level12,1);put('uv',uv,2);
+   if(n){
+    put('normal',n);
+    // Kawasaki engine/rail03.js normalized colour stream, widened to
+    // 16 bits for linear material colours. Leave HDR and custom batches alone.
+    if(this.compactTile&&c instanceof Stream15){
+     const data=c.buf,packed=new Uint16Array(c.length);
+     let i=0;
+     for(;i<c.length;i++){
+      const value=data[i];
+      if(!(value>=0&&value<=1))break;
+      packed[i]=value*65535+.5;
+     }
+     if(i===c.length)g.setAttribute('color',new T.BufferAttribute(packed,3,true));
+     else put('color',c);
+    }else put('color',c);
+    g.setIndex(idx instanceof Stream15?new T.BufferAttribute(this.p.length<196608?new Uint16Array(idx.buf.subarray(0,idx.length)):idx.take(),1):idx)
+   }
    if(!n&&m.isMeshStandardMaterial)g.computeVertexNormals();
    let a=new T.Mesh(g,m);a.castShadow=cast&&!!n;a.receiveShadow=!!n||m.isMeshStandardMaterial;group.add(a)
   }

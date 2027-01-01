@@ -7,7 +7,7 @@ const {createHash}=require('node:crypto');
  const errors=[],requests=[],runs=[];
  const rate=Number(process.argv[3]||16);
  assert([1,16].includes(rate));
- for(const version of [process.argv[2].endsWith('9.html')?'0.1.9':process.argv[2].endsWith('8-R.html')?'0.1.8-R':process.argv[2].endsWith('8.html')?'0.1.8':process.argv[2].endsWith('7-R.html')?'0.1.7-R':'0.1.7']){
+ for(const version of [process.argv[2].endsWith('9-R.html')?'0.1.9-R':process.argv[2].endsWith('9.html')?'0.1.9':process.argv[2].endsWith('8-R.html')?'0.1.8-R':process.argv[2].endsWith('8.html')?'0.1.8':process.argv[2].endsWith('7-R.html')?'0.1.7-R':'0.1.7']){
   const name=process.argv[2];
   const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--enable-precise-memory-info']});
   try{

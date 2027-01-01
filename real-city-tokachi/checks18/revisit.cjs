@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('node:fs');
 const {createHash}=require('node:crypto');
 (async()=>{
- const html=path.resolve(process.argv[2]||'REAL-CITY-TOKACHI-0.1.9.html');
+ const html=path.resolve(process.argv[2]||'REAL-CITY-TOKACHI-0.1.9-R.html');
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--enable-precise-memory-info']});
  try{
   const p=await b.newPage({viewport:{width:1360,height:768},offline:true});

@@ -12,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
  p.on('console',m=>{if(m.type()==='error')result.issues.push(m.text().slice(0,160))});
  p.on('request',r=>{if(/^https?:/.test(r.url()))result.issues.push(r.url())});
  const wait=(fn,arg,t=60000)=>p.waitForFunction(fn,arg,{timeout:t});
- await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.9.html')).href,{timeout:90000});
+ await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.9-R.html')).href,{timeout:90000});
  await wait(()=>window.ready,null,120000);
  await p.evaluate(()=>{
    hideUI(true,false);
@@ -43,7 +43,8 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
  async function walk(axis,target,fast=false,pitch=0){
    let current=(await pos())[axis],distance=target-current;
    if(Math.abs(distance)<.07)return;
-   const sign=Math.sign(distance),angle=axis?sign*Math.PI/2:sign<0?Math.PI:0;
+   let sign=Math.sign(distance);
+   const angle=axis?sign*Math.PI/2:sign<0?Math.PI:0;
    await look(angle,pitch);
    const move=async(shift,runTo)=>{
      if(shift)await p.keyboard.down('Shift');
@@ -56,7 +57,17 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
    };
    if(fast&&Math.abs(distance)>6)await move(true,target-sign*2.1);
    await move(false,target-sign*.167);
-   const after=await pos();
+   let after=await pos();
+   // A late browser key-up can carry the walker beyond a waypoint. Re-aim
+   // and walk back by ordinary input. Never write a corrected position.
+   for(let retry=0;retry<3&&Math.abs(after[axis]-target)>=.24;retry++){
+     distance=target-after[axis];
+     console.log('re-approach',axis,target,after[axis]);
+     sign=Math.sign(distance);
+     await look(axis?sign*Math.PI/2:sign<0?Math.PI:0,pitch);
+     await move(false,target-sign*.167);
+     after=await pos();
+   }
    assert.ok(Math.abs(after[axis]-target)<.24,JSON.stringify({axis,target,after}));
  }
  async function run(south){
