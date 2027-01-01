@@ -10,6 +10,6 @@ for line in rows:
 print("Verified",len(rows),"files")
 
 html=root/'REAL-CITY-TOKACHI-0.2.0.html'
-if hashlib.sha256(html.read_bytes()).hexdigest()!='4ce57a987898ea7a89f489f5f621da6c4b73fab02aac83054edd551bb5e6fe86':
+if hashlib.sha256(html.read_bytes()).hexdigest()!='f3f350f9719a707381d2632a987aa4d68a7a2671f91bb7216743dbbbb690bbcf':
     raise SystemExit('Release HTML mismatch')
 print('Release HTML verified')

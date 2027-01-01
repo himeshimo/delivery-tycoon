@@ -9,7 +9,7 @@ async function open(hash=''){
  page.on('pageerror',e=>{if(errors.length<4)log(e.stack?.slice(0,460)||e.message);errors.push(e.message)});
  page.on('console',m=>{if(m.type()==='error'&&errors.length<4)log(m.text().slice(0,260))});
  await page.goto(url+hash,{timeout:120000});
- await page.waitForFunction(()=>window.ready,null,{timeout:45000});
+ await page.waitForFunction(()=>window.ready,null,{timeout:120000});
  await wait(600)
 }
 const shot=async(name,ui=false)=>{

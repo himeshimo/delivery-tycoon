@@ -1,5 +1,23 @@
 # REAL CITY — TOKACHI 0.2.0　試験記録
 
+## 速度・川崎接続 更新版　正式受入前
+
+HTML の SHA-256 は `f3f350f9719a707381d2632a987aa4d68a7a2671f91bb7216743dbbbb690bbcf`。Windows 版 Edge 159.0.4402.78 を使用。
+
+| 自由走行 | 上限 km/h | 定速1秒の変位 m | Shift km/h | 後退 km/h |
+|---|---:|---:|---:|---:|
+| DURVAN | 140 | 38.8889 | 30 | −14.4 |
+| PCX 125 | 98 | 27.2222 | 30 | −14.4 |
+| GYRO CANOPY | 60 | 16.6667 | 30 | −14.4 |
+| 従来の運転席 | 60 | 16.6667 | 30 | −14.4 |
+
+- [測定値](results/speeds.json) はオフラインの HTML で取得。車種ごとに市街地南方の障害物のない直線に置き、W キー入力で加速。1/60 秒の固定刻みで速度が落ち着いた後の1秒の変位を測定。画面表示、車両への伝達値、低速切替、制動後の後退も照合した。実時間のフレーム性能の測定には使わない。
+- Windows で川崎版 0.3.3-R2 の自動検出と搭乗口3左レーンの開始位置を確認。搭乗橋の途中で転送されず、ドアでキャンセル後に再接近し、移動を選ぶと京急川崎駅中央口の徒歩視点になった。外部 HTTP 通信 0、ページエラー 0。確認から到着検査まで初回 111.28 秒、左レーンの E キー認証と通過を追加確認した再試験では 83.57 秒。並行起動中に別試験の準備待ちが45秒を超えたため、速度試験は待ち上限を120秒にして単独で再実行した。
+- 再現手順はモジュール直下で `python -B assemble.py final`、Playwright と Edge を用意し `node vehicle20/speed.cjs <記録先>`、別置きの川崎版と `node connect18/check.cjs`。接続の詳細は [起動案内](../connect18/README.md)。
+- 以下は保全した **0.2.0 初版** の記録。今回の差分で長時間の性能試験は再実施していない。
+
+## 0.2.0 初版の試験条件
+
 [写真と試遊](index.html) ｜ [受入仕様・出典](README.md) ｜ [回帰結果](results/checks.json) ｜ [乗降記録](results/ride.json)
 
 正式受入前。Windows・NVIDIA GeForce RTX 4060・Edge 159.0.4402.78。Mac実機は利用できず未検証。車両と経路の追加は十勝モジュール内。試験時に発生した問題も含め記録した。
@@ -64,7 +82,7 @@
 
 ## 版と再現
 
-[回帰記録](results/checks.json) の versions は①統合、②画面幅修正、③事前コンパイルを含む提出版。①で取得した試験記録に、③で再試験したgatesを合わせた。写真は①の車両画面。①と②でCSS以外が同じこと、②と③の差が起動時の車両準備だけであることを [収集時](collect.py) に検査した。性能は②と③を別集計。提出版のSHA-256は `4ce57a987898ea7a89f489f5f621da6c4b73fab02aac83054edd551bb5e6fe86`。
+[回帰記録](results/checks.json) の versions は①統合、②画面幅修正、③事前コンパイルを含む提出版。①で取得した試験記録に、③で再試験したgatesを合わせた。写真は①の車両画面。①と②でCSS以外が同じこと、②と③の差が起動時の車両準備だけであることを [収集時](collect.py) に検査した。性能は②と③を別集計。0.2.0 初版のSHA-256は `4ce57a987898ea7a89f489f5f621da6c4b73fab02aac83054edd551bb5e6fe86`。
 
 - 組立後に Node.js と同梱Threeで `node vehicle20/bus.cjs`、`node vehicle20/rail/check.cjs`、`node vehicle20/air/check.cjs`、`node vehicle20/road/test.cjs`。
 - Windows、Edge、Node.js、Playwrightで `node vehicle20/ride.cjs <出力先>`、`node vehicle20/gallery.cjs <出力先>`、`node vehicle20/smoke.cjs`。最初の2本は試験用フォルダを指定する。

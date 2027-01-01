@@ -1,8 +1,12 @@
 # REAL CITY 十勝版　0.2.0 引き継ぎ
 
+## 0.2.0　速度・川崎接続 更新版
+
+[初版 5cd5aa96](https://github.com/himeshimo/delivery-tycoon/commit/5cd5aa96fb102eeb0be448b64f5f46ee68d938ca) と outputs/TOKACHI-0.2.0 を保全。更新版も正式受入前。十勝だけなら単体 HTML、接続試遊は [起動ファイル](connect18/Start-Kawasaki.cmd)。Windows で `connect18\Start-Kawasaki.cmd --check` を実行すると、ブラウザを開かずに両都市のファイルを検査できる。[検証報告](vehicle20/REPORT.md) の更新版の節から再試験する。
+
 ## 正本　0.2.0　正式受入前
 
-[親 d513a8f8](https://github.com/himeshimo/delivery-tycoon/commit/d513a8f89fd5d899b61ffaabea531c522369bb3d) は0.1.9-R3。親と以前の試遊版は別保存。今回の正本は dev/tokachi の real-city-tokachi/。他室と共通ルートは変更していない。生成HTML・配布ZIPは作業場所の outputs/TOKACHI-0.2.0 に保管。試遊入口は vehicle20/index.html。
+[初版の親 d513a8f8](https://github.com/himeshimo/delivery-tycoon/commit/d513a8f89fd5d899b61ffaabea531c522369bb3d) は0.1.9-R3。親と以前の試遊版は別保存。今回の正本は dev/tokachi の real-city-tokachi/。他室と共通ルートは変更していない。生成HTML・配布ZIPは作業場所の outputs/TOKACHI-0.2.0-Drive に保管。試遊入口は vehicle20/index.html。
 
 1. Python 3.11以降で `python -B assemble.py final`、`python -B verify.py`、`python -B vehicle20/verify.py`。マップ・静的マテリアル・車両の組立にStudioの別チェックアウトやサーバーは不要。
 2. [車両の出典と試験手順](vehicle20/README.md) を確認。車両の原本は通常版14スクリプトを保持。取り込みを更新する場合は原本・正規化・交換GLBのハッシュを別管理。専用モデルは制作室で直す。

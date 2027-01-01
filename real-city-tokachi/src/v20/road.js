@@ -1,7 +1,8 @@
 // ROAD • keep the Studio vehicle rig separate from Nambu's traffic solver.
 // Only the selected vehicle needs a working interior. Static LODs share meshes.
 const Road20=(()=>{
- const choices=[['van','DURVAN'],['pcx','PCX 125'],['gyro','GYRO CANOPY'],
+ const limits=Object.freeze({van:140,pcx:98});
+ const choices=[['van','DURVAN　'+limits.van+' km/h'],['pcx','PCX 125　'+limits.pcx+' km/h'],['gyro','GYRO CANOPY'],
                 ['outside','追従／運転席'],['garage','南口の駐車場'],['stock','従来の運転席']];
  const ids=['van','pcx','gyro'],pi=Math.PI,D=pi/180,theta=.6655;
  const lot=(u,v)=>[110.91+Math.cos(theta)*u-Math.sin(theta)*v,
@@ -12,6 +13,7 @@ const Road20=(()=>{
  let id='',chase=false,speed=0,steer=0,lean=0,signal='off',brake=false;
  let activeTraffic=null,lastTraffic=null,shadowMap,stopped=null;
  const active=()=>!!id&&S.cab&&!S.air&&Studio20.enabled;
+ const topSpeed=()=>active()?(limits[id]??60):60;
  function contact(asset){
    if(!shadowMap){
      const c=document.createElement('canvas');c.width=c.height=64;
@@ -279,5 +281,5 @@ const Road20=(()=>{
     loaded:[...fleet.keys()],parked:[...bays.values()].filter(v=>v.root.visible&&v.parked).length,
     traffic:!!npc?.root.visible,trafficMeshes:npc?.root.children.length||0}
  }
- return {choices,visit,active,step,camera,status,dimensions,beginTraffic,traffic,switchCab,pushParked,obstructs}
+ return {choices,visit,active,topSpeed,step,camera,status,dimensions,beginTraffic,traffic,switchCab,pushParked,obstructs}
 })();

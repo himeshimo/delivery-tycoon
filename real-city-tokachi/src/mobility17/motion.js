@@ -313,7 +313,8 @@ class Walker {
   }
   /** 運転席の速さと向き。ahead は進む・止まる、right は右左。 */
   #steer(dt, ahead, right, slow, brake) {
-    const top = (slow ? 30 : 60) / 3.6, { velocity } = this;
+    const kmh = typeof Road20 === "undefined" ? 60 : Road20.topSpeed();
+    const top = (slow ? 30 : kmh) / 3.6, { velocity } = this;
     const toward = (to, rate) => { this.pace += clamp(to - this.pace, -rate * dt, rate * dt); };
     this.braking = brake || (ahead < 0 && this.pace > 0.1);
     if (this.braking) toward(0, 6);

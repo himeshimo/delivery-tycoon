@@ -1,5 +1,10 @@
 # 十勝 0.2.0　収録物と出典
 
+## 速度・川崎接続 更新分
+
+- PCX 125 の上限は [Honda 欧州 25YM Honda PCX125 Press Kit](https://hondanews.eu/eu/en/motorcycles/media/pressreleases/503766/25ym-honda-pcx125-press-kit) の Max Speed 98 km/h をゲーム用に採用。日本仕様の実測値を示すものではない。DURVAN はユーザー指定の 140 km/h。
+- 仕様値のみ参照し、写真・資料本文の転載なし。車両原本と南武の出典は従前通り。川崎版はローカルで既存の配布物を読み込む。川崎版の素材、個別の保存先、個人用データは同梱しない。
+
 ## 0.2.0　乗り物
 
 - [受入仕様](vehicle20/README.md)、[交換GLBの検査](vehicle20/exchange.json)、[原本と正規化後のハッシュ](vehicle20/studio/source.json)、[道路車・権利の詳細](vehicle20/road/README.md)、[鉄道](vehicle20/rail/README.md)、[航空機](vehicle20/air/README.md) を参照。VEHICLE STUDIO 0.4-R3、dev/vehicle-studio、e0988bda6bf8bb1562100f3c683b12b2db360d38 の共有版。オリジナル形状・塗装・表示・動作生成器を直接内蔵した。

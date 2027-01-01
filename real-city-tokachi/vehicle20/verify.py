@@ -13,7 +13,14 @@ def check(ok,label):
 
 html=root/'REAL-CITY-TOKACHI-0.2.0.html'
 tests=data('checks.json')
-check(sha(html)==tests['versions'][2],'release')
+speed=data('speeds.json')
+check(sha(html)==speed['sha256'] and speed['baseline']==tests['versions'][2],'updated release')
+check([r['id'] for r in speed['cases']]==['van','pcx','gyro','stock'],'road coverage')
+for row,limit in zip(speed['cases'],[140,98,60,60]):
+    for mode,kmh in [('full',limit),('slow',30),('reverse',-14.4)]:
+        sample=row[mode]
+        check(sample['kmh']==kmh and abs(sample['metres']-abs(kmh)/3.6)<.02,row['id']+mode)
+        check(sample['hud']==f'{round(kmh)} km/h' and (row['id']=='stock' or sample['studio']==kmh),'instruments')
 check(len(tests['tests'])==15 and not any(r['code'] for r in tests['tests'].values()),'suite')
 a=tests['transfer']
 check(a['cancelledAndReentered'] and not a['issues'] and a['remote']==0 and a['result']['station']=='京急川崎','transfer')

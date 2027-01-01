@@ -282,6 +282,10 @@ function controls(){
 function startInterface17(){
  controls();V20.install();setupFinder();
  const query=new URLSearchParams(location.hash.slice(1)),place=Number(query.get('place'));
+ if(query.get('gate3')==='left'){
+   const lane=stops.findIndex(s=>s[0]==='搭乗口3・左レーン');
+   if(lane>=0){S.cab=false;selectSpot(lane,false);draw();return}
+ }
  if(query.has('place')&&Number.isInteger(place)&&place>=0&&place<overviewCount12){
    S.cab=query.get('view')==='c';selectSpot(place,query.get('view')==='a');draw()
  }
