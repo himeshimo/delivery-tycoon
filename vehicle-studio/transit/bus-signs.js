@@ -112,8 +112,12 @@ window.TransitBusSigns = function createBusSigns({T,root,group,box,trim,face,mat
   function interiorScreen(service,route,destination,next,requested){
     const rows=Array.isArray(service.fares)?service.fares.slice(0,8):[];
     const current=clean(service.currentStop),en=clean(service.nextStopEn),fare=clean(service.fare);
-    const key=JSON.stringify([route,destination,current,next,en,fare,rows,requested]);if(key===monitor.key)return;
+    const profile=service.monitorProfile||'';
+    const key=JSON.stringify([route,destination,current,next,en,fare,rows,requested,profile,service.clock,service.departureMinutes,service.via]);if(key===monitor.key)return;
     monitor.key=key;monitor.node.userData.content={routeNumber:route,destination,currentStop:current,nextStop:next,stopRequested:requested,fares:rows,fare};
+    if(profile&&window.FleetMonitor?.draw(monitor.canvas,profile,service,requested)){
+      monitor.node.userData.content.profile=profile;monitor.tex.needsUpdate=true;return;
+    }
     const c=monitor.canvas.getContext('2d'),w=c.canvas.width;
     c.fillStyle='#101817';c.fillRect(0,0,w,312);c.fillStyle='#253a39';c.fillRect(0,0,w,50);
     text(c,route+'　'+destination+' 行',20,25,requested?w-225:w-52,31,'#faf3df','left');

@@ -1,3 +1,7 @@
+# VEHICLE STUDIO 0.5 開発中
+
+[Library.html](Library.html) の BUS で「案内表示の比較」を選ぶ。承認基点の十勝バス客室で、川崎市バス、東急バス、小田急バス、北海道拓殖バスの案内表示を比較できる。停留所は十勝の試験路を使用する。運賃・時刻は表示試験用の値。小田急はLEDの仮仕様。車種別の完成度と資料の範囲は [開発記録](transit/FLEET-05.md) を参照。
+
 # VEHICLE STUDIO 0.4-R3　十勝バスの客室と乗降
 
 **ユーザー受入待ち。** 共通ZIPを展開し、Windowsでは Start-VEHICLE-STUDIO-0.4-R3.bat、Macでは [Library.html](Library.html) を開く。サーバーは不要。

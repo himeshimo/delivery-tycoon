@@ -109,6 +109,12 @@
   vehicle.root.position.set(pose.x,pose.y||0,pose.z);vehicle.root.rotation.set(pose.pitch||0,pose.yaw,pose.roll||0,'YXZ');
   const inputs={time,speed:velocity,distance,steer:-steer,doors,lights:night,livery:paint,destination:dest,gear,platformSide:-1};
   if(mode==='bus')Object.assign(inputs,ride.state,{pressedStopButton:performance.now()<pressUntil?pressedButton:''});
+  if(mode==='bus'&&$('monitor-profile').value){
+   const english={'帯広駅バスターミナル':'Obihiro Station','中札内':'Nakasatsunai','大樹コスモール前':'Taiki Cosmall','広尾営業所前':'Hiroo Depot'};
+   inputs.busService={...inputs.busService,monitorProfile:$('monitor-profile').value,
+    nextStopEn:english[inputs.busService.nextStop],clock:'12:'+String(Math.floor(time/60)%60).padStart(2,'0'),
+    departureMinutes:ride.state.atStop?0:null,fares:[{ticket:1,amount:240},{ticket:2,amount:200},{ticket:3,amount:180}]};
+  }
   vehicle.update(inputs);
   if(paired&&second){
    const tail=railPose(distance-vehicle.meta.length),h=vehicle.meta.length*.5;
@@ -191,6 +197,7 @@
  seek.onclick=()=>{if(mode==='bus'&&(ride.walking||doors>.035||ride.hold(groundMotion(time))))return;const getPhase=mode==='air'?TransitFlight:groundMotion,old=getPhase(time).phase;let t=time;while(t<time+1200&&getPhase(t).phase===old)t+=.25;time=t;advance(0)};
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>select(b.dataset.mode));
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+ $('monitor-profile').onchange=()=>{if(mode==='bus'&&!ride.walking){setView('passenger');advance(0);render()}};
  $('inspect').onchange=e=>{if(e.target.value)setView(e.target.value)};
  function pressStop(id){
   if(!ride.request())return;

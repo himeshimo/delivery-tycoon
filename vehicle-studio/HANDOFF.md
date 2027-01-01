@@ -1,3 +1,7 @@
+# 0.5 Fleet Expansion 開発開始
+
+ユーザーが0.4-R3を0.5の開発基準として承認した。基点は `e0988bda6bf8bb1562100f3c683b12b2db360d38`。R3原本は同コミットおよび既存配布ZIP。0.5は開発中。今回の追加資料はモニターに関する12ファイル。開発指示書・外装・座席資料を収録した本体資料の受領後、対象車ごとの相違を照合する。[進捗・引継ぎ](transit/FLEET-05.md)
+
 # 0.4-R3　十勝バス客室／ユーザー受入待ち
 
 開発先は dev/vehicle-studio の vehicle-studio/。比較原本はR2コミット `6e6dd0d1ed1bd6f7f65222bce27bb60e5c42e4e6`。配布版は Library.html から起動。床面・座席・乗降経路は transit/bus-layout.js、筐体・表示面・案内は transit/bus-signs.js、乗客・停車状態は transit/bus-ride.js に集約した。REAL CITYにはメートル単位のローカル座標と路線表示入力を渡す。[試遊結果](transit/BUS-R3-REPORT.md) と [車種別の根拠](transit/BUS-R3-REFERENCES.md) を確認して再開する。
