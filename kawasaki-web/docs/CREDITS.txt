@@ -1,0 +1,49 @@
+REAL CITY KAWASAKI 0.3.3-R2   /   Public Preview
+
+川崎版の原版とこの配信物
+himeshimo / DELIVERY TYCOON, REAL CITY KAWASAKI
+https://github.com/himeshimo/delivery-tycoon
+開発基準 5f959aac1978151e55f3b1d4ff73b72c7daf0ab7
+
+都市・駅・鉄道エンジン、モデル、加工データ、合成音
+Himeyama / 南武線シミュレーター
+https://github.com/Himeyama/nambu-simulator/tree/af340cc3f68aa757d06a76080041c7ba3a898880
+制作者本人の成果について本プロジェクトへの移植・改変、GitHubへの登録と一般向けWeb配信の許諾を取得済み（プロジェクト管理者確認）。原作者の成果について、閲覧者への権利移転や無条件の再配布許諾を意味しません。第三者の素材は各条件に従います。
+川崎版で道路、高低差、駅周辺、視点等を調整。公開試遊用に配信形式・表示素材を変更。アナウンスの音声は実行端末依存。ICタッチ音は原版の合成音です。
+
+地理情報
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright/ja
+ODbL 1.0  https://opendatacommons.org/licenses/odbl/1-0/
+道路、鉄道、施設等を抽出して座標変換・接続・形状補正を行いました。OSM由来の派生データベースはODbL 1.0で提供します。公開版と同じ機械可読データを無償で直接取得できます。配置場所はこの文書から見て ../app/data/ 下です。ファイル別のパスとSHA-256は同じフォルダの SHA256SUMS.txt に掲載しています。
+例  ../app/data/roads.json、traffic.json、lines.json、route.json、overpasses.json、shops.json、places.json、props.json、water.json、city/ 以下の区画データ。道路補正は grades.bin、ink.bin、field-0.bin ～ field-7.bin。field は番号順にバイナリ連結してからgzip展開し、inkもgzip展開します。読み方は ../app/route.js および ../app/packed.module.js を参照。許諾は他の独立したデータやプログラムには及びません。
+
+出典　国土交通省 Project PLATEAU の3D都市モデル（川崎市 2022年度、横浜市 2024年度ほか、各自治体）。建物・区画などを抽出してゲーム用に編集・変換。
+https://www.mlit.go.jp/plateau/faq/
+https://creativecommons.org/licenses/by/4.0/
+出典　国土地理院 地理院タイル（全国最新写真、標高タイル）、最適化ベクトルタイル。地形、地物、景観等に加工。実測地図や現地の交通案内には使えません。
+https://maps.gsi.go.jp/development/ichiran.html
+https://maps.gsi.go.jp/help/termsofuse.html
+https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+
+3D・素材・書体
+Three.js r170 および同梱の追加モジュール　Copyright © 2010-2024 three.js authors。MITライセンス全文は ../vendor/LICENSE.txt とゲーム内の出典画面を参照。使用版には既存改変と配信用の整形を含みます。
+Noto Sans JP / KR / SC　Copyright 2014-2021 Adobe。Reserved Font Name 'Source'。SIL Open Font License 1.1。文字集合を保持してWOFF2に変換。各全文は ../fonts/jp-OFL.txt、../fonts/kr-OFL.txt、../fonts/sc-OFL.txt を参照。
+人物　AvatarSample_X / Himeyama（© ひかり） ../models/ningen-web.vrm
+https://vrm.dev/licenses/1.0/
+VRM Public License 1.0 とモデル内の指定に従います。クレジット必須。再配布・改変再配布可。過度な暴力・性的表現、政治・宗教、反社会的・差別的用途を許可しません。
+Poly Haven　舗装・建材・植生等の材質、Kloofendal 48d Partly Cloudy Pure Sky。CC0 1.0
+https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+Mint　車両原モデル CC0 1.0。南武側で軽量化、寸法調整、部品分け。cars.bin と対応する車両テクスチャに使用。
+https://mint.gg/free-3d-models/japanese-kei-car
+https://mint.gg/free-3d-models/japanese-kei-truck
+https://mint.gg/free-3d-models/hybrid-hatchback-car
+https://mint.gg/free-3d-models/compact-cargo-van
+https://mint.gg/free-3d-models/minivan
+https://mint.gg/free-3d-models/compact-suv
+https://mint.gg/free-3d-models/white-taxi-sedan
+https://mint.gg/free-3d-models/white-box-truck
+https://creativecommons.org/publicdomain/zero/1.0/
+
+店舗・鉄道事業者等の名称や商標は各権利者に帰属します。非公式のシミュレーションで、各社の監修・推薦を意味しません。外部の写真・映像をそのまま収録していません。原典の再配布条件が不明なロゴや看板画像、駅名板のトレース等は、地名・店名・用途を通常の文字で示す掲示等に変更しています。
