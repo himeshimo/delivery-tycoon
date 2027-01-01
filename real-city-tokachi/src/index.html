@@ -1,8 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>REAL CITY — TOKACHI 0.1.9-R</title>
+<title>REAL CITY — TOKACHI 0.1.9-R2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dcebf0;color:#f9faf6;font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;user-select:none;--a:#9ff1c5;--panel:rgba(15,34,43,.92)}
+#seatAction{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);padding:10px 16px;gap:10px;max-width:96vw}
+#seatAction:hover,#seatAction:focus-visible{background:#18424a;border-color:var(--a)}
+#seatAction kbd{background:var(--a);color:#113e37;border-radius:5px;padding:4px 8px;font:bold 13px Consolas,monospace}
+#seatAction span{font-size:11px;font-weight:500;color:#c5dfdb}
+@media(max-width:980px){#seatAction{bottom:34%}}
 #world{position:fixed;inset:0;touch-action:none;cursor:grab}#world:active{cursor:grabbing}
 #hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
 .panel{background:var(--panel);box-shadow:0 5px 25px #06212929;border:1px solid #ffffff24;border-radius:14px;backdrop-filter:blur(14px)}
@@ -156,7 +161,7 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 </style></head><body>
 <div id="hud">
 <section id="placeBox" class="panel">
-<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.9-R</i></div>
+<div id="brand"><svg viewBox="0 0 32 20"><path d="M1 16 11 4l5 6 6-8 9 13M8 16l5-5 4 5 5-6 5 6"/></svg>REAL CITY<span style="color:#9ff1c5">TOKACHI</span><i>0.1.9-R2</i></div>
 <button id="place" aria-label="地区を選ぶ"><div><b id="current"></b><span id="english"></span></div><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></section>
 <div id="places" class="panel" hidden></div>
 <div id="tools">
@@ -185,14 +190,14 @@ dialog::backdrop{background:#03151d77;backdrop-filter:blur(3px)}dialog h2{font-s
 </section>
 <div id="transferScreen" hidden><small>OBO　→　KEIKYU KAWASAKI</small>川崎へ移動しています…</div>
 <dialog id="connectHelp"><button class="close">閉じる</button><h2>京急川崎駅への試験接続</h2>
-<p>搭乗口3から搭乗橋を歩き、機体ドアで川崎版に自動接続します。2つの都市を同じPCで起動します。十勝版の配布フォルダで次のコマンドを実行し、開いた画面からもう一度お試しください。</p>
+<p>搭乗口3から搭乗橋を歩き、機体ドアで「移動する」を選ぶと川崎版に接続します。2つの都市を同じPCで起動します。十勝版の配布フォルダで次のコマンドを実行し、開いた画面からもう一度お試しください。</p>
 <code>python connect18/start.py</code>
 <p>別途保管の川崎版 0.3.2-R が必要です。自動検出されない場合は --city で展開済みの city フォルダを指定してください。移動後のセーブデータは共有しません。</p></dialog>
 <div id="caption"></div>
 <div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>　国土地理院最適化ベクトルタイル・標高タイルを加工して作成　｜　建物の高さ・外観等は推定</div>
 <dialog id="directory"><button class="close">閉じる</button><h2>店舗・施設を探す<span id="found"></span></h2><p>選ぶと建物を俯瞰できます。館内の店舗は入居施設へ移動します。<br>公開資料に基づく位置の目安です。営業状況、入口の向きや外装は現況と異なる場合があります。</p><header><input type="search" id="query" aria-label="店舗・施設を検索" placeholder="店名・業種で検索"><select id="filter" aria-label="地区"><option value="">全地区</option></select></header><div id="shoplist"></div></dialog>
 <dialog id="guide"><button class="close">閉じる</button><h2>操作と地図データ</h2>
-<table><tr><td>I / Shift + I</td><td>空港内部の16地点を順送り・逆送り。搭乗口３から機体ドアまでは徒歩で移動できます。</td></tr><tr><td>J / Shift + J</td><td>街路巡りの20地点を順送り・逆送り。交差点、店舗、住宅地、空港線を巡ります。</td></tr><tr><td>G</td><td>帯広駅の改札を体験。Fで東通り、左右で通路選択、Wで通過、Escで元の場所に戻ります。</td></tr><tr><td>1 / 2 / 3 / 4 / 5</td><td>帯広駅・北栄町・柏林台・稲田・空港</td></tr><tr><td>W A S D・矢印キー</td><td>俯瞰で平行移動。地上で前後左右に歩行、← → で旋回、Shift で走る。運転席で前後進と操舵</td></tr><tr><td>右ドラッグ</td><td>視点を回転</td></tr><tr><td>左ドラッグ</td><td>向きを保って平行移動</td></tr><tr><td>ホイール</td><td>俯瞰の高度を調整</td></tr><tr><td>C / N</td><td>運転席と地上を切替 / 新しい見どころを順に移動</td></tr><tr><td>V / R / M</td><td>視点切替 / 地区の初期位置 / 広域地図</td></tr><tr><td>Space / H</td><td>走行の停止・再開 / 画面表示の切替</td></tr></table>
+<table><tr><td>E</td><td>地上で空港の待合席や帯広駅のベンチに近づいて着席。右ドラッグ・矢印キーで見回し、もう一度 E で立ち上がります。</td></tr><tr><td>I / Shift + I</td><td>空港内部の16地点を順送り・逆送り。搭乗口３から機体ドアまでは徒歩で移動し、ドアで川崎への移動を選べます。</td></tr><tr><td>J / Shift + J</td><td>街路巡りの20地点を順送り・逆送り。交差点、店舗、住宅地、空港線を巡ります。</td></tr><tr><td>G</td><td>帯広駅の改札を体験。Fで東通り、左右で通路選択、Wで通過、Escで元の場所に戻ります。</td></tr><tr><td>1 / 2 / 3 / 4 / 5</td><td>帯広駅・北栄町・柏林台・稲田・空港</td></tr><tr><td>W A S D・矢印キー</td><td>俯瞰で平行移動。地上で前後左右に歩行、← → で旋回、Shift で走る。運転席で前後進と操舵</td></tr><tr><td>右ドラッグ</td><td>視点を回転</td></tr><tr><td>左ドラッグ</td><td>向きを保って平行移動</td></tr><tr><td>ホイール</td><td>俯瞰の高度を調整</td></tr><tr><td>C / N</td><td>運転席と地上を切替 / 新しい見どころを順に移動</td></tr><tr><td>V / R / M</td><td>視点切替 / 地区の初期位置 / 広域地図</td></tr><tr><td>Space / H</td><td>走行の停止・再開 / 画面表示の切替</td></tr></table>
 <p>左上で地区を選べます。ミニマップのクリックで付近の道路へ移動します。広域地図はドラッグで移動、ホイール・ピンチで拡大縮小、クリックで住所を確認できます。地図にフォーカスして矢印キーで移動、＋／−で拡大縮小、Enterで中央を選択できます。</p>
 <p>運転席は目線高1.36m の試作です。地下駐車場は進入部までの再現です。地上は周囲の建物等と接触判定。運転席と俯瞰では道路を外れて観察できます。</p>
 <h3>空港までの自動走行</h3><p>駅北口を出発し、大正を経て空港の降車レーンで停車します。倍率ボタンで速度を変更、バーを動かすとその地点で停止します。自動走行中のドラッグはカメラだけを動かします。停止・再開すると視点が戻ります。実際の交通規制や信号制御を反映したナビゲーションには使えません。</p>

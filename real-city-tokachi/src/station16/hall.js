@@ -166,6 +166,7 @@ const Hall16=(()=>{
   refresh(false)
  }
  function enter(other=false){
+  Seats19R2.reset();
   install();root.visible=true;
   if(saved)return;
   saved={pose:{...S},free:freeMoved,hud:$('hud').hidden,caption:$('caption').style.display};

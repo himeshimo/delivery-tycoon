@@ -1,4 +1,12 @@
-# REAL CITY 十勝版　0.1.9-R 引き継ぎ
+# REAL CITY 十勝版　0.1.9-R2 引き継ぎ
+
+## 0.1.9-R2　正式受入前
+
+- 正本は [dev/tokachi](https://github.com/himeshimo/delivery-tycoon/tree/dev/tokachi/real-city-tokachi) の real-city-tokachi/。0.1.9-R は 753958d959f4a4a9c8ddd3d0fe182dcc12ea791f。今回の採用範囲は同版の空港内装のみ。旧版および他室の開発コピーは上書きしない。
+- 新しい専用コピーで十勝のルートへ移り、環境変数 OUT を設定せず Python 3.11 以上で `python -B assemble.py final`、`python -B verify.py`、`python -B engine17/verify.py`、`python -B seats19r2/verify.py`、`python -B urban19/audit.py`。試遊HTMLのSHA-256は b8471178b05216c36896a4cdf157ff68ea2b494de470126e61fcfaee803c5043。組立は標準ライブラリだけで行える。
+- `node seats19r2/unit.cjs`、`node perfengine19r2/check.cjs` で姿勢と描画を単体検査。実機試験には Playwright、sharp、Edge が必要。手順は [検証記録](検証0.1.9-R2.md)。連携は [接続手順](connect18/README.md) に従い別に保管された川崎0.3.2-Rを参照。最適化の移植元は0.3.3-R。両者の版を混同しない。
+- 画面の変更後は別の試験先に再撮影して計測記録も入れ替える。全席検査の survey.json も同じ試験先に置く。検査が通った状態で `python -B seats19r2/verify.py 試験先`。必要ファイルを個別にステージし、`python -B seats19r2/release.py 新しい出力先 試験先` で配布版とZIPを作成する。ガイドの画像は実行時に試験先から15枚だけ取り込み、旧版のギャラリーや個人資料は持ち込まない。
+- ZIPの全ファイル検査・再組立と、GitHubからの別取得の結果は区別する。実際の送信先、復元ID、照合結果は配布先の「復元記録.md」に残す。正式統合、タグ作成、公開設定は統合管理室が担当。
 
 ## 0.1.9-R　試遊版の正本
 

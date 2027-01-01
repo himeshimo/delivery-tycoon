@@ -12,7 +12,7 @@ const poses=require('./poses.json'),html=process.argv[2],logs=process.argv[3];
   p.on('request',r=>{if(/^https?:/i.test(r.url()))errors.push('network')});
   const toURL=f=>pathToFileURL(path.resolve(f)).href;
   const gallery=toURL('空港内装比較.html');
-  if(fs.existsSync('空港内装比較.html')){
+  if(html.endsWith('0.1.9-R.html')&&fs.existsSync('空港内装比較.html')){
    await p.goto(gallery);
    for(const item of poses){
     await p.selectOption('#spot',item.id);

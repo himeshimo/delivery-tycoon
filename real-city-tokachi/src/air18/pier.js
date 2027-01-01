@@ -29,7 +29,10 @@ const Pier18R=(()=>{
    if(!stage&&pz> -33.28&&z<=-33.28&&Math.abs(x-42)<1.26)stage=1;
    if(stage===1&&z< -53&&Math.abs(x-42)<1.05)stage=2;
    if(stage===2&&onDoor(x,z)&&Math.abs(h-sill)<.05)stage=3;
-   if(stage===3&&x>25.4)stage=2;
+   // Leave the sill (at least 49 cm from the entry line) before a new
+   // approach may prompt again. Closing the dialog or moving within the
+   // door never rearms it. Preserve passage through gate 3 on retreat.
+   if(stage===3&&x>25.4){stage=2;issued=false}
  }
  function take(){
    if(stage!==3||issued)return false;
@@ -102,5 +105,5 @@ const Pier18R=(()=>{
      band(j+.05,j+1.3,2.376,2.376,-.076,.076,0xfffee2)
    }
  }
- return {floor,height,along,onDoor,draw,step,reset,take,ready:()=>stage===3,armed:()=>stage>0};
+ return {floor,height,along,onDoor,draw,step,reset,take,ready:()=>stage===3,armed:()=>stage>0,waiting:()=>stage===3&&issued};
 })();

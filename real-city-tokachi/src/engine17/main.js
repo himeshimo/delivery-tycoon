@@ -18,6 +18,10 @@ if (post) post.sun = () => sunward.copy(SUN).applyAxisAngle(UPWARD, world.rotati
 // layers, instead of flattening every visible material on every frame.
 const world = new THREE.Group();
 scene.add(world);
+// Kawasaki native033r/opt.mjs: only the rendered city's hidden branches.
+if(renderer.rcOpt&&!new URLSearchParams(location.search).has('noHidden')){
+  renderer.rcScope={world,stats:renderer.rcOpt};
+}
 world.add=function(...children) {
   for(const child of children){
     THREE.Group.prototype.add.call(this,child);

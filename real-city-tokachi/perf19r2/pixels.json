@@ -1,0 +1,120 @@
+{
+ "sha256": "b8471178b05216c36896a4cdf157ff68ea2b494de470126e61fcfaee803c5043",
+ "viewport": {
+  "width": 1360,
+  "height": 768
+ },
+ "points": [
+  {
+   "index": 0,
+   "name": "帯広駅",
+   "all": 2710562,
+   "reduced": 2001699,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 1,
+   "name": "札内北栄町",
+   "all": 5850737,
+   "reduced": 4472367,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 2,
+   "name": "柏林台",
+   "all": 2403980,
+   "reduced": 1913659,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 3,
+   "name": "フレスポ帯広稲田",
+   "all": 3444070,
+   "reduced": 2983300,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 14,
+   "name": "札内橋",
+   "all": 1463771,
+   "reduced": 1044736,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 51,
+   "name": "十勝大橋・主塔",
+   "all": 1186138,
+   "reduced": 897315,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 106,
+   "name": "西2南11・北口へ",
+   "all": 2847228,
+   "reduced": 2223538,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 140,
+   "name": "帯広駅・ホームのベンチ",
+   "all": 2873107,
+   "reduced": 1995106,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  },
+  {
+   "index": 141,
+   "name": "空港・搭乗待合席",
+   "all": 1712548,
+   "reduced": 1253726,
+   "peak": 0,
+   "mean": 0,
+   "changed": 0,
+   "area": 1044480,
+   "err": 0
+  }
+ ],
+ "stats": {
+  "built": 843,
+  "omitted": 8494,
+  "tested": 649437299,
+  "trimmed": 219274883,
+  "skipped": 46385,
+  "bytes": 40227396,
+  "hidden": 1579493
+ },
+ "ext": true,
+ "multi": true,
+ "errors": []
+}

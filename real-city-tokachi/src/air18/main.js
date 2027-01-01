@@ -343,6 +343,12 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    }
    function seats(x,z,n,col){
      const rev=k===1&&z< -26;
+     // The 1F furniture envelope ends at z=-2. Do not move or shrink it.
+     if(typeof Seats19R2!=='undefined')Seats19R2.register({
+       id:'obo:'+k+':'+x+':'+z, title:k?'搭乗待合室':'ロビー', origin:point(x,z),
+       yaw:a+(rev?pi:0), count:n, pitch:.64, floor:H, height:.46+(k?.014:0),
+       base, clearance:k?.88:1.77, valid:(X,Z)=>walk(...uv(X,Z),H)===H
+     });
      for(let i=0;i<n;i++)put('chair',x+(i-(n-1)*.5)*.64,k?.014:0,z,col,1,1,1,rev?pi:0);
    }
    if(k<2){

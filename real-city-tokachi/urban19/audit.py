@@ -21,8 +21,14 @@ def block(file, first, last):
 
 
 def audit(origin=None):
+    # 0.1.9-R2 changes the door confirmation, not the bridge shape or path.
+    # Retain both previous hashes in source.json for auditing older packages.
+    updated={
+        'air18/pier.js':'c8f5afed1a0f75582400753c52909c8d1e291f089ba3a802ebce50c762232a66',
+        'air18/link.js':'e7ee94a14e080d5e774609e45613dad4da0be7772957061b1a917c601903fc38',
+    }
     for f, key in baseline['protected'].items():
-        require(sha256((SRC/f).read_bytes()).hexdigest() == key, '0.1.8-R '+f)
+        require(sha256((SRC/f).read_bytes()).hexdigest() == updated.get(f,key), f)
     bake = (SRC/'signals19/signal-shade.bin').read_bytes()
     require(len(bake)==10212+16236 and sha256(bake).hexdigest()==baseline['bake'], 'shade')
     lines=0
@@ -40,7 +46,7 @@ def audit(origin=None):
             lines+=n
     if origin:
         require(bake==(origin['nambu']/'data/signal-shade.bin').read_bytes(),'Nambu vertex order')
-    print('PASS',len(baseline['protected']),'preserved files,',lines,'matched lines,',len(bake),'baked vertices')
+    print('PASS',len(baseline['protected'])-len(updated),'preserved files, two updated door files,',lines,'matched lines,',len(bake),'baked vertices')
 
 
 if __name__=='__main__':

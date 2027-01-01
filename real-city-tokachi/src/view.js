@@ -98,6 +98,16 @@ for(const [name,[x,h,z,u,t,v]] of TERMINAL_VIEWS){
  const [X,Z]=Air18.point(x,z),[U,V]=Air18.point(u,v);
  stops.push(['空港・'+name,'OBO · INTERIOR',[X-57,81,Z+32,X,4,Z],[X,h,Z,U,t,V]])
 }
+// Seat approaches in the authored platform and airport frames. Preserve
+// existing place IDs and the sixteen interior views on I / Shift + I.
+const firstSeat19R2=stops.length;
+for(const [name,en,ref,point,x,z,Z,h,H] of [
+ ['帯広駅・ホームのベンチ','OBIHIRO · SEATING',58,StationWalk18R.point,71.55,11.46,10.36,11.01,10.3],
+ ['空港・搭乗待合席','OBO · SEATING',133,Air18.point,18.68,-28.52,-27.32,6.29,5.54]
+]){
+ const [a,b]=point(x,z),[c,d]=point(x,Z);
+ stops.push([name,en,stops[ref][2].slice(),[a,h,b,c,H,d]])
+}
 const overviewCount12=stops.length;
 let dirty=true,low=false,fullRender=true;
 function base(){
@@ -115,13 +125,15 @@ function base(){
 let state={area:0,air:false,cab:false,x:0,z:0,h:0,yaw:0,pitch:0,drive:false,run:false,s:0,v:0,rate:4,look:0,tilt:0,slide:0,forward:0};
 const S=state;
 function pose(x,y,z,X,Y,Z){
+ Seats19R2.reset();
  Seiryu18.reset();
  Object.assign(S,{x,z,h:y,yaw:atan2(Z-z,X-x),pitch:atan2(Y-y,hypot(X-x,Z-z)),look:0,v:0});
  dirty=true
 }
 function jump(area,air=S.air,progressive=false){
+ Seats19R2.reset();
  Air18.resetTrip?.();
- Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);if(!S.air&&Air18.inside())S.cab=false;refresh(true,progressive)
+ Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);if(!S.air&&(Air18.inside()||area>=firstSeat19R2&&area<firstSeat19R2+2))S.cab=false;refresh(true,progressive)
 }
 function focus(){
  let d=S.air?S.h/max(.13,-Math.tan(S.pitch)):0;
@@ -150,7 +162,7 @@ function placeCamera17(camera){
    cz+=before*sin(S.yaw)-after*sin(yaw)
   }
  }
- if(!S.air&&!S.cab&&!S.drive)eye+=Mobility17.eyeOffset();
+ if(!S.air&&!S.cab&&!S.drive)eye+=Mobility17.eyeOffset()+Seats19R2.eyeOffset();
  camera.position.set(cx,eye+elevation,cz);
  camera.lookAt(cx+cos(yaw)*cos(pitch),eye+elevation+sin(pitch),cz+sin(yaw)*cos(pitch));
  return {height:S.h,field:S.air?50:S.cab?64:61,force:fullRender}

@@ -56,16 +56,23 @@ const skyMaterial = (forEnvironment) => new THREE.ShaderMaterial({
       vec3 sky = mix(haze, zenith, pow(up, 0.5));
       sky += vec3(1.0, 0.93, 0.84) * (0.2 * pow(facing, 6.0) + 0.5 * pow(facing, 80.0));
       vec2 p = d.xz / (up + 0.14) * 1.1 + vec2(0.0, drift);
-      float cover = smoothstep(0.5, 0.8, fbm(p)) * smoothstep(0.02, 0.22, up);
-      float lit = clamp(fbm(p) - fbm(p + sun.xz * 0.12) + 0.5, 0.0, 1.0); // 太陽側の縁が明るい
-      sky = mix(sky, mix(vec3(0.62, 0.67, 0.74), vec3(1.25, 1.22, 1.18), lit), cover * 0.8);
+      if (up > 0.02) {
+        float cloud = fbm(p);
+        if (cloud > 0.5) {
+          float cover = smoothstep(0.5, 0.8, cloud) * smoothstep(0.02, 0.22, up);
+          float lit = clamp(cloud - fbm(p + sun.xz * 0.12) + 0.5, 0.0, 1.0);
+          sky = mix(sky, mix(vec3(0.62, 0.67, 0.74), vec3(1.25, 1.22, 1.18), lit), cover * 0.8);
+        }
+      }
       sky += vec3(1.0, 0.96, 0.9) * smoothstep(0.9994, 0.9998, facing) * 12.0 * (1.0 - environment);
       if (environment > 0.5) {
         sky = mix(vec3(dot(sky, vec3(0.3, 0.55, 0.15))), sky, 0.24); // 日陰が青くなりすぎないようにする
         sky = mix(ground * 0.7, sky, smoothstep(-0.05, 0.04, d.y));
       }
       // 日高山脈側の起伏を強調した遠景。地表 DEM の外側のみ。
-      if (environment < .5 && d.y < .14) {
+      if (environment < .5 && d.y <= -.026) {
+        sky = haze;
+      } else if (environment < .5 && d.y < .14) {
         float west = smoothstep(-.3,.94,-d.x);
         float crest = (.055+.078*west)*fbm(d.xz*8.)+.013*noise(d.xz*74.);
         float ridge = .024*fbm(d.xz*21.)+.017*west+.006*noise(d.xz*116.);

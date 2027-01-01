@@ -76,7 +76,10 @@ class Post {
       }
       void main() {
         vec3 sum = take(vec2(0.0)) * 0.25;
-        for (int i = 0; i < 4; i++) { vec2 d = vec2(i < 2 ? -1.0 : 1.0, i % 2 == 0 ? -1.0 : 1.0); sum += take(d) * 0.125 + take(d * vec2(2.0, 0.0)) * 0.03125 + take(d * vec2(0.0, 2.0)) * 0.03125; }
+        // Each axial tap occurred twice in the four quadrants. Group them
+        // after the nonlinear highlight mapping, retaining all nine offsets.
+        sum += (take(vec2(1.,1.))+take(vec2(-1.,1.))+take(vec2(-1.,-1.))+take(vec2(1.,-1.))) * 0.125;
+        sum += (take(vec2(2.,0.))+take(vec2(-2.,0.))+take(vec2(0.,2.))+take(vec2(0.,-2.))) * 0.0625;
         gl_FragColor = vec4(sum, 1.0);
       }`);
     this.spread = this.shader(image(), `
@@ -122,7 +125,10 @@ class Post {
         vec3 round_ = vec3(0.0);
         for (int i = 0; i < 4; i++) round_ += texture2D(color, vUv + (i < 2 ? vec2(float(i) * 2.0 - 1.0, 0.0) : vec2(0.0, float(i) * 2.0 - 5.0)) / size).rgb * 0.25;
         light = max(light + clamp((light - round_) * 0.45, -0.18 * light, 0.18 * light), 0.0);
-        if (amount > 0.0) {
+        // A pixel beyond the GI horizon needs no 25-tap bilateral filter
+        // when all its neighbours are sky. Geometry near the far skyline can
+        // still be in range, but its bilateral weight at 900 m is below 1e-11.
+        if (amount > 0.0 && -place.z < 900.0) {
           // ざらつきを、同じ奥行きの画素どうしでならす
           float z = place.z, weight = 0.0;
           vec4 sum = vec4(0.0);

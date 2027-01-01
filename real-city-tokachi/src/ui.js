@@ -1,4 +1,4 @@
-const keys=new Set(),$on=(id,f)=>$(id).onclick=f,modal=()=> $('connectHelp').open||$('guide').open||$('atlas').open||$('directory').open;
+const keys=new Set(),$on=(id,f)=>$(id).onclick=f,modal=()=> AirLink18.blocked()||$('connectHelp').open||$('guide').open||$('atlas').open||$('directory').open;
 let msgTimer,lastHUD=-100,mapAt=[0,0,1],drag,freeMoved=false;
 function notify(s){
  $('msg').textContent=s;$('msg').hidden=false;
@@ -12,6 +12,7 @@ function resetTourView(){
  S.look=S.tilt=S.slide=S.forward=0
 }
 function changeMode(air){
+ Seats19R2.reset();
  if(S.drive){resetTourView();S.air=air;setTourPose();refresh(true,true);return}
  if(!freeMoved){selectSpot(S.area,air);return}
  let [x,z]=focus();S.air=air;S.v=0;S.look=0;
@@ -33,6 +34,7 @@ function setTourPose(){
  dirty=true
 }
 function beginTour(s=0,play=true,air=false){
+ Seats19R2.reset();
  resetTourView();
  Object.assign(S,{drive:true,run:play,air,s:clamp(s,0,pathLength),v:0,look:0});
  setTourPose();fullRender=true;refresh(true,true)
@@ -73,6 +75,7 @@ function mapMove(e,id,at){
  moveToRoad17(p)
 }
 function moveToRoad17(p){
+ Seats19R2.reset();
  $('atlas').close();freeMoved=true;S.area=nearArea(...p);S.drive=S.run=false;S.v=0;S.look=0;
  let d=S.air?max(50,min(320,S.h)):0;S.yaw=S.air?-pi/2:p[2];S.pitch=S.air?-pi/4:.025;
  Air18.resetTrip();S.x=p[0];S.z=p[1]+d;S.h=S.air?d:1.92;refresh(true,true)
@@ -137,7 +140,7 @@ function hud(force=false){
  if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
   mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
  }
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.9-R</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.9-R2</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
@@ -149,7 +152,7 @@ function advanceTokachi17(dt){
    S.s=min(pathLength,S.s+dt*S.rate*speedAt(S.s)/3.6);setTourPose();
    if(S.s>=pathLength){S.run=false;sync();notify('とかち帯広空港の降車レーンに到着しました')}
   }else if(!S.drive&&!S.air){
-   if(Mobility17.move(dt))dirty=freeMoved=true
+   if(!Seats19R2.active&&Mobility17.move(dt))dirty=freeMoved=true
   }else if(!S.drive){
    const k=(a,b)=>keys.has(a)||keys.has(b)?1:0,b=k('KeyW','ArrowUp')-k('KeyS','ArrowDown'),u=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');
    if(u||b){
@@ -158,16 +161,17 @@ function advanceTokachi17(dt){
     S.x=clamp(S.x,-6900,5350);S.z=clamp(S.z,-3600,22500);dirty=freeMoved=true
    }
   }
-  if(!S.drive&&!S.air&&S.z>20650)Air18.resolve(lastX,lastZ,dt);
+  if(!Seats19R2.active&&!S.drive&&!S.air&&S.z>20650)Air18.resolve(lastX,lastZ,dt);
   Hall16.tick(dt,lastX,lastZ);
   Mobility17.tick(dt);
+  Seats19R2.tick(dt);
  }
 
 }
 function controls(){
  Routes18.controls();AirLink18.controls();
- Hall16.controls();
- stops.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s[0];b.dataset.index=i;b.onclick=()=>selectSpot(i);$('places').appendChild(b)});
+ Hall16.controls();Seats19R2.controls();
+ stops.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s[0];b.dataset.index=i;b.onclick=()=>selectSpot(i,i>=firstSeat19R2&&i<firstSeat19R2+2?false:S.air);$('places').appendChild(b)});
  $on('place',()=>{
   let options=$('places');options.hidden=!options.hidden;
   if(!options.hidden)options.querySelector('.on')?.scrollIntoView({block:'nearest'})
@@ -187,6 +191,7 @@ function controls(){
  window.addEventListener('keydown',e=>{
   if(modal())return;
   let k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(Seats19R2.key(e))return;
   if(k==='KeyG'||Hall16.active){
    if(!e.repeat)Hall16.key(k);
    if(k!=='Tab'&&k!=='Enter')e.preventDefault();
@@ -236,7 +241,7 @@ function controls(){
   drag.x=e.clientX;drag.y=e.clientY;
   if(!dx&&!dy)return;
   if(drag.pan){
-   if(Hall16.active)return;
+   if(Hall16.active||Seats19R2.active)return;
    const oldX=S.x,oldZ=S.z;
    // Grab the map in screen coordinates without changing yaw, pitch or eye height.
    const scale=(S.air?S.h:10)/dom.clientHeight;

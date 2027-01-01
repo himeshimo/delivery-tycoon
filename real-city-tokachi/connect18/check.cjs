@@ -51,13 +51,31 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
      const fixed=Air18.canTransfer();
      go(26,-74);go(25.64,-74);
      S.pitch=-.1;draw();
-     return {deck,jumped,fixed,beforeDoor:Air18.canTransfer(),loading:!document.getElementById('transferScreen').hidden}
+     return {deck,jumped,fixed,beforeDoor:Air18.canTransfer(),prompted:$('transferChoice').open,loading:!$('transferScreen').hidden}
    });
    assert(Object.values(trip).every(v=>v===false));
    await shot('pbb');
+   const dialog=p.getByRole('dialog',{name:'川崎へ移動しますか？'});
+   const enterDoor=async()=>{
+     await p.keyboard.down('w');
+     try{await dialog.waitFor({state:'visible',timeout:8000})}
+     finally{await p.keyboard.up('w')}
+     assert(await p.evaluate(()=>Air18.canTransfer()&&modal()&&!$('connectHelp').open&&$('transferScreen').hidden))
+   };
+   await enterDoor();
+   await shot('confirm');
+   await dialog.getByRole('button',{name:'キャンセル'}).click();
+   await p.waitForTimeout(600);
+   assert.equal(p.url(),base);
+   assert(await p.evaluate(()=>!modal()&&$('transferScreen').hidden&&Air18.canTransfer()));
+   await p.keyboard.down('s');
+   try{await p.waitForFunction(()=>Air18.uv()[0]>25.5,null,{timeout:6000})}
+   finally{await p.keyboard.up('s')}
+   await p.waitForFunction(()=>Math.abs(S.v)<.01,null,{timeout:3000});
+   await enterDoor();
    const started=Date.now();
-   await Promise.all([p.waitForURL(base+'arrival',{waitUntil:'domcontentloaded',timeout:60000}),p.keyboard.down('w')]);
-   await p.keyboard.up('w');
+   await Promise.all([p.waitForURL(base+'arrival',{waitUntil:'domcontentloaded',timeout:60000}),
+     dialog.getByRole('button',{name:'移動する'}).click()]);
    assert((await p.title()).includes('京急川崎'));
    await shot('connection');
    await p.waitForFunction(()=>document.body.dataset.arrival,null,{timeout:260000});
@@ -74,7 +92,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
        stationMenu:doc.contentDocument.getElementById('jump')?.selectedOptions[0]?.textContent,
        staleHint:doc.contentDocument.getElementById('message')?.textContent.includes('エスカレーター')}
    });
-   console.log(JSON.stringify({edge:browser.version(),loadMs:Date.now()-started,trip,result,remote,issues}));
+   console.log(JSON.stringify({edge:browser.version(),loadMs:Date.now()-started,trip,cancelledAndReentered:true,result,remote,issues}));
    assert.equal(result.station,'京急川崎');assert(result.walk&&result.view==='walk'&&result.ready==='1'&&result.focus);
    assert(Math.abs(result.fromCenter-95)<2&&Math.abs(result.offset+2.8)<1&&Math.abs(result.relativeY+.36)<1.2);
    assert.equal(result.staleHint,false);assert.match(result.stationMenu,/京急川崎駅/);

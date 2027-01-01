@@ -113,6 +113,13 @@ function obihiro(g){
         S.sign(j,11.68,v-.071,3.35,.98,'お び ひ ろ',white,gun,true);
         S.box(j,11.32,v,3.35,.15,.16,jade);
       }
+      // Two independent faces of the same bench. The two central
+      // modules receive a timber topper in station16/platform.js.
+      if(typeof Seats19R2!=='undefined')Seats19R2.register({
+        id:'k31:'+v+':'+j, title:'ホーム', origin:S.point(j+4.55,v), yaw:axis,
+        count:5, pitch:.596, floor:9.4, height:j===0||j===67?.5725:.5305,
+        offset:.31, clearance:1.14, both:true
+      });
       for(let k=-2;k<=2;k++){
         const x=j+4.55+k*.596;
         S.box(x,9.863,v,.562,.135,1.08,0x547e91);
@@ -801,6 +808,10 @@ if(!pass){
   }
   for(let [u,v] of [[72.4,44.76],[68.46,43.82],[66.87,40.86],[70.54,37.78],[77.79,44.64],[80.77,42.7]]){
     let a=atan2(v-41,u-74.4),[x,z]=S.point(u,v),b=local(g,x,z,axis+a+PI/2);
+    if(typeof Seats19R2!=='undefined')Seats19R2.register({
+      id:'south:'+u, title:'南口広場', origin:[x,z], yaw:axis+a+PI/2,
+      count:3, pitch:.61, floor:.14, height:.6115, both:true
+    });
     for(let j of [-1,1])b.box(j*.61,.381,0,.24,.485,.489,0x555654,11);
     b.box(0,.637,0,1.83,.229,.62,0x53585c,11);
   }
@@ -934,6 +945,10 @@ if(!pass){
   // Slatted seats, bollards and planters stay on the pedestrian islands.
   for(let [x,z,a] of [[205.9,204,axis],[171.5,192.5,axis],[225.2,204,axis+1.57],[149,168,1.52],[177,258,axis],[290,178.6,axis],[304.1,188,axis],[311.7,174.5,-.098]]){
     let b=local(g,x,z,a);
+    if(typeof Seats19R2!=='undefined')Seats19R2.register({
+      id:'plaza:'+x, title:'駅前広場', origin:b.point(0,.12), yaw:a,
+      count:5, pitch:.6, floor:.16, height:.4415
+    });
     b.box(0,.64,-.18,3,.44,.11,0x91634b);
     for(let j=0;j<3;j++)b.box(0,.56,-.04+j*.16,3,.083,.139,0xb38762);
     for(let s of [-1,1])b.box(s*1.2,.396,.095,.1,.48,.52,iron);

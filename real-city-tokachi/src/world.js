@@ -3,6 +3,7 @@ const cells=new Map(),degree=new Map(),signals=new Set(),TILE=Geography17.frame.
 const key=(x,z)=>floor(x/TILE)*2000+floor(z/TILE),pk=(x,z)=>round(x*10)*1e6+round(z*10);
 function add(x,z,code,info){
  let i=key(x,z);if(!cells.has(i))cells.set(i,{x:(floor(x/TILE)+.5)*TILE,z:(floor(z/TILE)+.5)*TILE,b:[],r:[],t:[],l:[],p:[],bank:[]});
+ if(code==='r'&&typeof roadBins19!=='undefined'&&roadBins19.size)roadBins19.clear();
  cells.get(i)[code].push(info)
 }
 function bounds(f){
@@ -162,16 +163,50 @@ function indexWorld(){
 const bigAreas=[];
 function overRoad(x,z,margin=1,rank=1){
  const u=floor(x/TILE),v=floor(z/TILE);
- for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
-  let cell=cells.get(i*2000+j);if(!cell)continue;
-  for(let k=0;k<cell.r.length;k++){
-   const piece=cell.r[k],r=piece[2];if(r[1]<rank)continue;
-   const a=piece[0],b=piece[1],reach=margin+r[2]*.5;
-   if(x<min(a[0],b[0])-reach||x>max(a[0],b[0])+reach||
-      z<min(a[1],b[1])-reach||z>max(a[1],b[1])+reach)continue;
-   let dx=b[0]-a[0],dz=b[1]-a[1],s=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);
-   if((x-a[0]-dx*s)**2+(z-a[1]-dz*s)**2<(margin+r[2]/2)**2)return true
+ // Repeated props in one street query the same nine source cells. Keep
+ // only segment references, never answers: widths, rank, margin and the
+ // original projection test apply to every query.
+ if(margin<=8&&Number.isFinite(u+v)){
+  const id=u*2000+v;
+  let bins=roadBins19.get(id);
+  if(!bins){
+   bins=new Array(36);
+   const startX=u*TILE,startZ=v*TILE,inv=6/TILE;
+   for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
+    const cell=cells.get(i*2000+j);if(!cell)continue;
+    for(const piece of cell.r){
+     const [a,b,r]=piece,delta=8.001+r[2]*.5;
+     const x0=max(0,floor((min(a[0],b[0])-startX-delta)*inv));
+     const x1=min(5,floor((max(a[0],b[0])-startX+delta)*inv));
+     const z0=max(0,floor((min(a[1],b[1])-startZ-delta)*inv));
+     const z1=min(5,floor((max(a[1],b[1])-startZ+delta)*inv));
+     for(let iz=z0;iz<=z1;iz++)for(let ix=x0;ix<=x1;ix++)
+       (bins[iz*6+ix]??=[]).push(piece)
+    }
+   }
+   if(roadBins19.size>=192)roadBins19.delete(roadBins19.keys().next().value);
+   roadBins19.set(id,bins)
   }
+  const ix=clamp(floor((x-u*TILE)*(6/TILE)),0,5);
+  const iz=clamp(floor((z-v*TILE)*(6/TILE)),0,5);
+  const pieces=bins[iz*6+ix];
+  return !!pieces&&roadHits19(pieces,x,z,margin,rank)
+ }
+ for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
+  const cell=cells.get(i*2000+j);
+  if(cell&&roadHits19(cell.r,x,z,margin,rank))return true
+ }
+ return false
+}
+const roadBins19=new Map();
+function roadHits19(pieces,x,z,margin,rank){
+ for(let k=0;k<pieces.length;k++){
+  const piece=pieces[k],r=piece[2];if(r[1]<rank)continue;
+  const a=piece[0],b=piece[1],reach=margin+r[2]*.5;
+  if(x<min(a[0],b[0])-reach||x>max(a[0],b[0])+reach||
+     z<min(a[1],b[1])-reach||z>max(a[1],b[1])+reach)continue;
+  const dx=b[0]-a[0],dz=b[1]-a[1],s=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);
+  if((x-a[0]-dx*s)**2+(z-a[1]-dz*s)**2<reach*reach)return true
  }
  return false
 }

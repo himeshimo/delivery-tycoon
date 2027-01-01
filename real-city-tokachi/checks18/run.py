@@ -1,4 +1,4 @@
-"""Run the 0.1.9-R regression suite in sequence. From the module root on Windows
+"""Run the 0.1.9-R2 regression suite in sequence. From the module root on Windows
 with Playwright, Edge, Node.js and sharp available. Keep local log files outside Git.
 """
 import hashlib
@@ -10,18 +10,19 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-out = 'REAL-CITY-TOKACHI-0.1.9-R.html'
+out = 'REAL-CITY-TOKACHI-0.1.9-R2.html'
 before = Path(sys.argv[1]).resolve()
 logs = Path(sys.argv[2]).resolve()
 logs.mkdir(parents=True,exist_ok=True)
 (logs/'gates').mkdir(exist_ok=True)
 (logs/'maps').mkdir(exist_ok=True)
-assert hashlib.sha256(before.read_bytes()).hexdigest() == 'fa47c062838765d1e627c92f0a15dfb89d6f88cdf8fa94b5cf61154887dc31eb'
+assert hashlib.sha256(before.read_bytes()).hexdigest() == 'ea026d16f449ac162e3155c237c84120694c51ec000a7056620faddc76748eb2'
 subprocess.run([sys.executable,'verify.py'],check=True)
 env = dict(os.environ,BEFORE=str(before),OUT=out)
 for option in ('LITE','SKIPUI','PREVIEW','CURRENT_ONLY'):
     env.pop(option,None)
 tests = {
+    'seats':['seats19r2/check.cjs',out,str(logs/'seats')],
     'models':['air19r/test.cjs',out,str(logs)],
     'signal19':['signals19/verify.cjs',out],
     'shops19':['shops19/check.cjs',out,str(logs/'shops')],

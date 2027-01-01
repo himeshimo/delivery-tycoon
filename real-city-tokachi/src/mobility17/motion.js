@@ -1202,5 +1202,12 @@ function stats(){
     people:people?.meshes.flat().reduce((sum,m)=>sum+m.count,0)||0,
     triangles:(actor?.solid.grid?.tris.length||0)/9};
 }
-return {key,stop,move,eyeOffset,populate,tick,stats};
+// Test a dismount with the same wall field and body as the Nambu walker.
+function canStand(x,y,z){
+  projectWalls(x,z);
+  const w=activeWalker();
+  w.solid.build(x,z);
+  return w.fits(x,y,z);
+}
+return {key,stop,move,eyeOffset,populate,tick,stats,canStand};
 })();

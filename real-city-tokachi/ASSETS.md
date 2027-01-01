@@ -1,4 +1,13 @@
-# 十勝 0.1.9-R　収録物と出典
+# 十勝 0.1.9-R2　収録物と出典
+
+## 0.1.9-R2　操作と描画
+
+| 原典 | 移植内容と調整 | 利用区分 |
+|---|---|---|
+| [南武 af340cc3](https://github.com/Himeyama/nambu-simulator/tree/af340cc3f68aa757d06a76080041c7ba3a898880/app) | cabin.js nearest、walker.js pose、avatar.js update の座席選択・姿勢・指数補間を [固定席向けに移植](seats19r2/README.md)。車両座標を家具ごとの座標に置き換え、地面、床、目高、離席を十勝の判定に接続 | 制作者のプロジェクト内流用・改変許諾。外部公開や素材単体での再配布は別途確認 |
+| [川崎 0.3.3-R](https://github.com/himeshimo/delivery-tycoon/tree/1cee5c66b3174af4216c23d2bbadcffb3a32e841/real-city-kawasaki/native033r) | opt.mjs、opt.py、opt-test.mjs の [移植と照合](perfengine19r2/README.md)。Three.js r160 に合わせビルド時に挿入。Three.js の MIT 表示を保持 | 同プロジェクトの許諾済み処理。川崎側の配布データ・個人データは同梱しない |
+| 十勝の地理・造形 | 空港GLBのSHA-256は fd91c30c5e44e392a4dafd5c7e45ae683bdee856d38915fc6a5c27f6e69f032b。採用版と一致。座る位置や視点高は試遊用のモデル設定 | 既存の出典と条件を維持。編集用Blender原本は旧版の保全先、今回のGLBと再生成用スクリプトは通常Git |
+| 十勝の追加制作物 | 操作案内と移動確認、視点、通路復帰、道路候補の索引、南武由来の空・陰影の重複計算削減、検査用の画面と実測 | 新規の外部画像・音声・動画・住宅データなし。画面画像とZIP、検査の生ログはGit外。計測値と画像ハッシュを登録。新規LFSなし |
 
 ## 0.1.9-R　空港の専用メッシュと描画処理
 

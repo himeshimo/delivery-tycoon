@@ -1,4 +1,4 @@
-// Hand off to the offline instructions at the real end of the path.
+// The offline help requires an explicit choice at the end of the path.
 // Only the initial boarding lounge is a bookmark. All motion uses W and mouse turns.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
@@ -17,7 +17,11 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
     jump(stops.findIndex(v=>v[0]===Air18.stops()[4][0]),false);
     hideUI(true,false);draw()
   });
-  const position=()=>p.evaluate(()=>[...Air18.uv(),S.h,S.yaw-Math.atan2(2448,922.5),S.pitch,$('connectHelp').open]);
+  const position=()=>p.evaluate(()=>[...Air18.uv(),S.h,S.yaw-Math.atan2(2448,922.5),S.pitch,$('transferChoice').open]);
+  const dialog=p.getByRole('dialog',{name:'川崎へ移動しますか？'});
+  const stillHere=async()=>{
+   assert(await p.evaluate(()=>!modal()&&$('transferScreen').hidden&&location.protocol==='file:'&&Air18.inside()&&!S.cab&&!S.drive))
+  };
   async function approach(x,z,name,pitch=-.07){
     const [u,v,h,a,e,dialog]=await position();
     assert(!dialog);
@@ -31,7 +35,7 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
     if(dir&&name)await p.screenshot({path:path.join(dir,name+'.jpg'),quality:95});
     await p.keyboard.down('w');
     try{
-      if(name==='door')await p.waitForFunction(()=>$('connectHelp').open,null,{timeout:6000});
+      if(name==='door')await p.waitForFunction(()=>$('transferChoice').open,null,{timeout:6000});
       else await p.waitForFunction(([x,z])=>{
         const [u,v]=Air18.uv();
         return Math.hypot(u-x,v-z)<.19
@@ -50,7 +54,36 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
     await approach(24.75,-74,'door',-.25)
   }catch(err){console.error(marks,await position());throw err}
   assert(Math.abs(marks.at(-1).at[2]-4.81)<.05);
+  assert(await dialog.isVisible());
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'transferStay');
+  if(dir)await p.screenshot({path:path.join(dir,'confirm.jpg'),quality:95});
+  const atDoor=await position();
+  await p.keyboard.press('m');await p.keyboard.press('c');
+  await p.keyboard.down('s');await p.waitForTimeout(450);await p.keyboard.up('s');
+  assert.deepEqual(await position(),atDoor);
+  await dialog.getByRole('button',{name:'キャンセル'}).click();
+  await stillHere();
+  // Continued pressure at the front wall must not issue a second invitation.
+  await p.keyboard.down('w');await p.waitForTimeout(620);await p.keyboard.up('w');
+  await stillHere();assert(await p.evaluate(()=>Air18.canTransfer()&&Pier18R.waiting()));
+  for(const action of ['Escape','move']){
+    await p.keyboard.down('s');
+    try{await p.waitForFunction(()=>Air18.uv()[0]>25.5,null,{timeout:6000})}
+    finally{await p.keyboard.up('s')}
+    await p.waitForFunction(()=>Math.abs(S.v)<.01,null,{timeout:3000});
+    await stillHere();
+    await approach(24.75,-74,'door',-.25);
+    if(action==='Escape'){
+      await p.keyboard.press('Escape');
+      await dialog.waitFor({state:'hidden'});
+      await stillHere()
+    }
+  }
+  await dialog.getByRole('button',{name:'移動する'}).click();
+  assert(await p.evaluate(()=>$('connectHelp').open&&!$('transferChoice').open&&$('transferScreen').hidden));
+  await p.locator('#connectHelp .close').click();
+  await stillHere();
   assert.deepEqual(issues,[]);
-  console.log(JSON.stringify({edge:b.version(),marks,issues}))
+  console.log(JSON.stringify({edge:b.version(),marks,issues,cancel:true,escape:true,holdSuppressed:true,offlineHelp:true}))
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
