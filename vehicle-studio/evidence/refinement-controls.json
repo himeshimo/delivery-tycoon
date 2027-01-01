@@ -1,0 +1,429 @@
+{
+  "release": "0.4-R",
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "platform": "Windows / Edge",
+  "method": "Actual GLB JSON chunks parsed from both levels of detail. Browser samples are taken synchronously immediately before and after changing the ordinary LOD selector.",
+  "stagedTestMediaAtCheck": [],
+  "stagedPathCountAtCheck": 43,
+  "glb": [
+    {
+      "file": "bus-high.glb",
+      "bytes": 8612372,
+      "nodes": 146,
+      "seats": 36,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        4
+      ]
+    },
+    {
+      "file": "bus-lite.glb",
+      "bytes": 3512176,
+      "nodes": 146,
+      "seats": 36,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        4
+      ]
+    },
+    {
+      "file": "rail-high.glb",
+      "bytes": 9726968,
+      "nodes": 141,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.8713671191959567,
+        0.8631572134510892,
+        0.8468732315065057,
+        1
+      ],
+      "orangeDoorMeshes": 0,
+      "greenPanelMeshes": 0,
+      "sign": "Tokachi_Obihiro"
+    },
+    {
+      "file": "rail-lite.glb",
+      "bytes": 934616,
+      "nodes": 136,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.8713671191959567,
+        0.8631572134510892,
+        0.8468732315065057,
+        1
+      ],
+      "orangeDoorMeshes": 0,
+      "greenPanelMeshes": 0,
+      "sign": "Tokachi_Obihiro"
+    },
+    {
+      "file": "rail-old-high.glb",
+      "bytes": 9722732,
+      "nodes": 140,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.13563332964548108,
+        0.20155625378383743,
+        0.6104955708001716,
+        1
+      ],
+      "orangeDoorMeshes": 4,
+      "greenPanelMeshes": 1,
+      "sign": "Super_Tokachi_Obihiro"
+    },
+    {
+      "file": "rail-old-lite.glb",
+      "bytes": 930376,
+      "nodes": 135,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.13563332964548108,
+        0.20155625378383743,
+        0.6104955708001716,
+        1
+      ],
+      "orangeDoorMeshes": 4,
+      "greenPanelMeshes": 1,
+      "sign": "Super_Tokachi_Obihiro"
+    },
+    {
+      "file": "air-high.glb",
+      "bytes": 1505648,
+      "nodes": 165,
+      "seats": 0,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 6,
+      "animations": [
+        "Gear retract",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        8
+      ]
+    },
+    {
+      "file": "air-lite.glb",
+      "bytes": 496376,
+      "nodes": 90,
+      "seats": 0,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 6,
+      "animations": [
+        "Gear retract",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        8
+      ]
+    }
+  ],
+  "browserChecks": {
+    "rows": [
+      {
+        "label": "rail-stopped-open-high-to-lite",
+        "before": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": false,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 0.9918399999999992,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 0,
+              "selectedDoorZ": [
+                -6.0810539200000004,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 21.67,
+              "selectedDoorZ": [
+                -7.06,
+                -6.0810539200000004
+              ]
+            }
+          ]
+        },
+        "after": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": true,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 0.9918399999999992,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 0,
+              "selectedDoorZ": [
+                -6.0810539200000004,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 21.67,
+              "selectedDoorZ": [
+                -7.06,
+                -6.0810539200000004
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "rail-moving-night-lite-to-high",
+        "before": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": true,
+          "run": true,
+          "time": 13.0167,
+          "distance": 51.2839,
+          "velocity": 17,
+          "doors": 0,
+          "phase": "走行",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -51.28390000000002,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -29.613900000000015,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            }
+          ]
+        },
+        "after": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": false,
+          "run": true,
+          "time": 13.0167,
+          "distance": 51.2839,
+          "velocity": 17,
+          "doors": 0,
+          "phase": "走行",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -51.28390000000002,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -29.613900000000015,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "bus-boarding-high-to-lite",
+        "before": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": false,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "cameraDistanceFromSeatM": 3.2192527514574705,
+          "units": []
+        },
+        "after": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": true,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "cameraDistanceFromSeatM": 3.20161596911025,
+          "units": []
+        }
+      },
+      {
+        "label": "bus-alighting-lite-to-high",
+        "before": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": true,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "cameraDistanceFromSeatM": 0.9207040932058892,
+          "units": []
+        },
+        "after": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": false,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "cameraDistanceFromSeatM": 0.922551036743795,
+          "units": []
+        }
+      }
+    ],
+    "seated": {
+      "mode": "bus",
+      "view": "passenger",
+      "low": true,
+      "run": false,
+      "time": 0,
+      "distance": 0,
+      "velocity": 0,
+      "doors": 1,
+      "phase": "停車・乗降",
+      "night": true,
+      "paint": 1,
+      "dest": 0,
+      "cameraDistanceFromSeatM": 0,
+      "units": []
+    },
+    "afterAlighting": {
+      "mode": "bus",
+      "view": "platform",
+      "low": false,
+      "run": false,
+      "time": 0,
+      "distance": 0,
+      "velocity": 0,
+      "doors": 1,
+      "phase": "停車・乗降",
+      "night": true,
+      "paint": 1,
+      "dest": 0,
+      "cameraDistanceFromSeatM": 12.140234758850424,
+      "units": []
+    }
+  },
+  "errors": [],
+  "external": []
+}

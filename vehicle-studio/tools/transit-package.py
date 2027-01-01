@@ -1,7 +1,6 @@
-"""Package tracked module files and optional private test renders. Verify CRC and each payload."""
+"""Package tracked module files and distribution review renders. Verify CRC and each payload."""
 import argparse
 import hashlib
-import shutil
 import subprocess
 import zipfile
 from pathlib import Path
@@ -15,15 +14,19 @@ args = parser.parse_args()
 paths = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=root).decode().split("\0")
 members = {s: root / s for s in paths if s and not s.startswith(".") and s != "AGENTS.md"}
 assert all((root / name).is_file() and name in members for name in ("Library.html","transit/rail.md","assets/transit/rail.blend"))
-for folder, prefix in ((args.gallery, "review"), (args.shots, "review/edge")):
-    if folder:
-        for f in folder.iterdir():
-            if f.suffix.lower() in (".html", ".jpg", ".json"):
-                members[prefix + "/" + f.name] = f
+if args.gallery:
+    gallery = args.gallery / "compare.html"
+    if '<meta name="vehicle-studio-review" content="public">' not in gallery.read_text(encoding="utf-8"):
+        raise ValueError("Select the distribution gallery generated without reference photos")
+    members["review/compare.html"] = gallery
+if args.shots:
+    for f in args.shots.iterdir():
+        if f.name == "results.json" or f.suffix.lower() == ".jpg":
+            members["review/edge/" + f.name] = f
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-base = "VEHICLE-STUDIO-0.4/"
+base = "VEHICLE-STUDIO-0.4-R/"
 manifest = []
 args.zip.parent.mkdir(parents=True, exist_ok=True)
 target = args.zip.with_suffix(".partial")

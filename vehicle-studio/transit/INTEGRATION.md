@@ -1,4 +1,8 @@
-# 公共交通車両の接続仕様　0.4
+# 公共交通車両の接続仕様　0.4-R
+
+0.4の原点・進行方向・乗降アンカー・制御入力を引き継ぐ。鉄道の `livery: 0` は新塗装、`livery: 1` は旧「スーパーとかち」塗装。編集原本は rail.blend と rail-old.blend、交換用モデルは rail-high/lite.glb と rail-old-high/lite.glb。塗装ごとに使用するメッシュと材質を選び、GLB単体でも表示を再現する。実行環境では同じ車体の材質と塗り分けを切り替える。昼夜の反射は描画環境側が与えるため、外部ビューアでもHDR環境またはスタジオ照明を設定する。
+
+展示環境は外部画像を要求せず、空・地平線・庇・窓明かりの輝度を合成した昼夜2種類の環境を使用する。粗さに応じた反射をPMREMで計算し、次回の照明切替で再利用する。車体周囲の影は1024ピクセルの方向光影マップを使用。走行・扉の変化に応じて更新し、着席時の夜間照明は室内灯と素材の発光で補う。実地の映り込みや走行位置別の鏡面映像は将来の都市側で扱う。
 
 試遊はフォルダー直下の `Library.html` から開始する。起動時は十勝バス。ROADを選ぶと0.3の展示・テストコースを同じ画面内で開く。BUS・RAIL・AIRは自動運行する車両で、利用者向けの操作は鑑賞、乗降の実演、状態の確認に限る。
 
@@ -48,6 +52,7 @@ WindowsでNode.js、Python 3、Edge、Blenderまたはbpyを使う。試遊に�
 node tools/transit-export.cjs
 python -B -X utf8 tools/transit-blender.py
 node tools/transit-test.cjs . path-to-local-results
+node tools/refinement-test.cjs . path-to-fixed-views-and-timings
 ```
 
 詳細・軽量モデルの切替は手動。試験記録は `evidence/transit-*.json`。市街地多数台、Mac実機・長時間運行と自動距離LODは継続課題。

@@ -3,11 +3,19 @@
  const T=THREE,$=id=>document.getElementById(id),canvas=$('viewport');
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;
- renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
  const world=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.055,16000);
  world.background=new T.Color(0xccdbdf);world.fog=new T.FogExp2(0xccdbdf,.0008);
- const hemi=new T.HemisphereLight(0xf4fbff,0x939381,2.15),sun=new T.DirectionalLight(0xfff2da,2.4);
- sun.position.set(-38,68,-46);world.add(hemi,sun);
+ const hemi=new T.HemisphereLight(0xf3f8ff,0x998d79,.78),sun=new T.DirectionalLight(0xffe7c5,2.35);
+ const sunOffset=new T.Vector3(-29,42,-31);
+ sun.position.copy(sunOffset);world.add(hemi,sun,sun.target);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+ sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{near:.5,far:160,left:-35,right:35,top:35,bottom:-35});
+ sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;
+ const sky=TransitLighting(renderer,world);
+ let shadowAge=1,shadowPosition=new T.Vector3(Infinity,Infinity,Infinity),shadowDoors=-1;
+ const saloonLight=new T.PointLight(0xffe9c6,0,10,2);world.add(saloonLight);
  const cache=new Map(),grounds=new Map(),routeFor=TransitGrounds.track;
  const pos=new T.Vector3(),aim=new T.Vector3(),eye=new T.Vector3(),point=new T.Vector3(),look=new T.Vector3();
  let mode='bus',vehicle,route,view='outside',low=false,run=false,manualDoor=false,night=false,paint=0,dest=0,paired=false,second=null;
@@ -41,9 +49,9 @@
   if(vehicle)world.remove(vehicle.root);
   if(second)world.remove(second.root);second=null;paired=false;
   for(const ground of grounds.values())ground.visible=false;
-  if(!grounds.has(key)){const ground=TransitGrounds.build(key);grounds.set(key,ground);world.add(ground)}
+  if(!grounds.has(key)){const ground=TransitGrounds.build(key);ground.traverse(o=>{if(o.isMesh)o.receiveShadow=true});grounds.set(key,ground);world.add(ground)}
   grounds.get(key).visible=true;
-  vehicle=getVehicle(key,low);world.add(vehicle.root);
+  shadowDoors=-1;vehicle=getVehicle(key,low);world.add(vehicle.root);
   const air=key==='air';camera.far=air?20000:4000;camera.updateProjectionMatrix();world.fog.density=air?.00015:.0013;
   route=routeFor(key);time=distance=velocity=doors=0;run=manualDoor=false;paint=dest=0;
   const colors=vehicle.meta.liveries||vehicle.meta.liveryNames||['実車参考色','試験塗装'];
@@ -57,7 +65,8 @@
   setView('outside');resize();advance(0);render()
  }
  function reset(){time=distance=velocity=0;run=manualDoor=false;doors=0;boardStart=null;buttons()}
- function setLight(){night=!night;hemi.intensity=night?.62:2.15;sun.intensity=night?.24:2.4;world.background.set(night?0x465467:0xccdbdf);world.fog.color.copy(world.background);buttons()}
+ function setLight(){night=!night;sky.apply(night);hemi.intensity=night?.25:.78;sun.intensity=night?.13:2.35;
+  sun.color.set(night?0xc6ddff:0xffe7c5);renderer.toneMappingExposure=night?1.12:1.04;shadowDoors=-1;world.background.set(night?0x465467:0xccdbdf);world.fog.color.copy(world.background);buttons()}
  function damping(x,to,dt,max){return x+Math.sign(to-x)*Math.min(Math.abs(to-x),dt*max)}
  // Integrated cosine ramps start and finish at rest at the platform once per lap.
  function groundMotion(t){
@@ -96,7 +105,14 @@
   }
   contact.position.set(pose.x,mode==='rail'?.015:.018,pose.z);contact.rotation.z=pose.yaw;
   contact.scale.set(vehicle.meta.width*1.65,vehicle.meta.length*1.22,1);contact.material.opacity=mode==='air'?Math.max(0,.86-(pose.y||0)/18):.85;
-  vehicle.root.updateMatrixWorld(true)
+  vehicle.root.updateMatrixWorld(true);
+  saloonLight.intensity=night&&mode!=='air'?9:0;
+  saloonLight.position.set(0,vehicle.meta.height*.76,0);vehicle.root.localToWorld(saloonLight.position);
+  shadowAge+=dt;
+  if(shadowDoors<0||Math.abs(shadowDoors-doors)>.1||shadowAge>.08&&shadowPosition.distanceToSquared(vehicle.root.position)>.04){
+   sun.target.position.copy(vehicle.root.position);sun.position.copy(vehicle.root.position).add(sunOffset);
+   renderer.shadowMap.needsUpdate=true;shadowAge=0;shadowDoors=doors;shadowPosition.copy(vehicle.root.position)
+  }
  }
  function render(){
   const m=vehicle.meta,r=vehicle.root,air=mode==='air',scale=Math.max(m.length,m.width);
@@ -124,7 +140,7 @@
  const board=document.createElement('button');board.id='board';board.textContent='乗車実演';$('door').after(board);
  const leave=document.createElement('button');leave.id='leave';leave.textContent='降車実演';board.after(leave);
  const pair=document.createElement('button');pair.id='pair';pair.textContent='2両連結試験';$('reset').after(pair);
- pair.onclick=()=>{paired=!paired;if(paired){if(!trailers.has(low))trailers.set(low,TransitModels.rail(low));second=trailers.get(low);world.add(second.root)}else{world.remove(second.root);second=null}pair.setAttribute('aria-pressed',String(paired));advance(0)};
+ pair.onclick=()=>{shadowDoors=-1;paired=!paired;if(paired){if(!trailers.has(low))trailers.set(low,TransitModels.rail(low));second=trailers.get(low);world.add(second.root)}else{world.remove(second.root);second=null}pair.setAttribute('aria-pressed',String(paired));advance(0)};
  const seek=document.createElement('button');seek.id='seek';seek.textContent='次の運行区間';$('reset').after(seek);
  function walk(exit){if(velocity>.05||run)return;manualDoor=true;setView('passenger');
   const entry=new T.Vector3(-vehicle.meta.width/2,0,-vehicle.meta.length*.32);
@@ -140,7 +156,12 @@
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
  $('door').onclick=()=>{manualDoor=!manualDoor;buttons()};
  $('paint').onchange=e=>paint=e.target.selectedIndex;$('dest').onclick=()=>{dest=1-dest;buttons()};$('light').onclick=setLight;
- $('detail').onchange=e=>{low=!!e.target.selectedIndex;select(mode)};$('play').onclick=()=>{run=!run;manualDoor=false;if(!run&&doors>.5)manualDoor=true;buttons()};$('reset').onclick=reset;
+ $('detail').onchange=e=>{
+  low=!!e.target.selectedIndex;world.remove(vehicle.root);
+  vehicle=getVehicle(mode,low);world.add(vehicle.root);
+  if(paired){world.remove(second.root);if(!trailers.has(low))trailers.set(low,TransitModels.rail(low));second=trailers.get(low);world.add(second.root)}
+  shadowDoors=-1;advance(0);render()
+ };$('play').onclick=()=>{run=!run;manualDoor=false;if(!run&&doors>.5)manualDoor=true;buttons()};$('reset').onclick=reset;
  let drag=null;canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(!drag)return;const dx=(e.clientX-drag[0])*.007,dy=(e.clientY-drag[1])*.007;drag=[e.clientX,e.clientY];if(view==='outside'){angle-=dx;elev=T.MathUtils.clamp(elev+dy,.025,1.45)}else{pan-=dx;tilt=T.MathUtils.clamp(tilt-dy,-1,1)}};
  canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(e.deltaY*.001),.38,4) };

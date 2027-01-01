@@ -6,7 +6,7 @@ import bpy
 root = Path(__file__).resolve().parents[1]
 assets = root / "assets" / "transit"
 results = []
-for mode in ("bus", "rail", "air"):
+for mode in ("bus", "rail", "rail-old", "air"):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(assets / (mode + "-high.glb")), import_pack_images=True)
     scene = bpy.context.scene

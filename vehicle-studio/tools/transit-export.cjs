@@ -11,10 +11,11 @@ async function main(){
   const p=await browser.newPage({offline:true,viewport:{width:960,height:620}});
   await p.goto(pathToFileURL(path.resolve('Library.html')).href);await p.waitForFunction(()=>!!window.TransitStudio);
   await p.addScriptTag({content:code});
-  for(const mode of ['bus','rail','air'])for(const low of [false,true]){
-   const id=mode+(low?'-lite':'-high'),data=await p.evaluate(async({mode,low})=>{
+  for(const asset of ['bus','rail','rail-old','air'])for(const low of [false,true]){
+   const mode=asset==='rail-old'?'rail':asset,livery=Number(asset==='rail-old');
+   const id=asset+(low?'-lite':'-high'),data=await p.evaluate(async({mode,low,livery})=>{
     const T=THREE,v=TransitModels[mode](low),root=v.root;
-    const rest={time:0,speed:0,distance:0,steer:0,doors:0,lights:false,livery:0,destination:0,gear:1,platformSide:-1};
+    const rest={time:0,speed:0,distance:0,steer:0,doors:0,lights:false,livery,destination:0,gear:1,platformSide:-1};
     v.update(rest);root.updateMatrixWorld(true);const nodes=[];
     root.traverse(o=>{nodes.push(o);if(o.geometry?.attributes.normal)o.geometry.normalizeNormals()});
     const clips=[];
@@ -39,18 +40,24 @@ async function main(){
     if(mode==='air')sample('Gear retract',u=>({gear:1-u}));
     else sample('Open passenger doors',u=>({doors:u}));
     sample('Rolling',u=>({distance:u*1.2,speed:2,time:u*.6}));
-    const result=await new transitExport.GLTFExporter().parseAsync(root,{binary:true,onlyVisible:false,animations:clips});
+    const exporter=new transitExport.GLTFExporter();
+    // r160 writes the Three.js UV channel key on packed metal/rough maps.
+    exporter.register(()=>({writeMaterial(material,definition){
+     const map=definition.pbrMetallicRoughness?.metallicRoughnessTexture;
+     if(map&&Object.hasOwn(map,'channel')){map.texCoord=map.channel;delete map.channel}
+    }}));
+    const result=await exporter.parseAsync(root,{binary:true,onlyVisible:true,animations:clips});
     const bytes=new Uint8Array(result);let str='';
     for(let i=0;i<bytes.length;i+=16384)str+=String.fromCharCode(...bytes.subarray(i,i+16384));
     return {bytes:btoa(str),clips:clips.map(c=>c.name),meta:v.meta}
-   },{mode,low});
+   },{mode,low,livery});
    const buffer=Buffer.from(data.bytes,'base64');
    const result=await validator.validateBytes(new Uint8Array(buffer),{uri:id+'.glb',maxIssues:64});
    const {numErrors,numWarnings,messages}=result.issues;
    records.push({id,bytes:buffer.length,clips:data.clips,numErrors,numWarnings,issues:[...new Set(messages.map(x=>x.code))]});
    console.log(id,buffer.length,'errors',numErrors,'warnings',numWarnings,records.at(-1).issues);
    fs.writeFileSync(path.join(output,id+'.glb'),buffer);
-   if(!low)fs.writeFileSync(path.join(output,mode+'.json'),JSON.stringify(data.meta,null,2)+'\n')
+   if(!low&&!livery)fs.writeFileSync(path.join(output,mode+'.json'),JSON.stringify(data.meta,null,2)+'\n')
   }
  }finally{await browser.close()}
  fs.writeFileSync('evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');

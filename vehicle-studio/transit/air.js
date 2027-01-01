@@ -22,12 +22,26 @@
     }
     ribbon(blue,[[-.8,0],[.3,3,1.6,4.3,3.9,5.65],[6,6.45,10.4,6.5,12,8.8],[14,12.4],[17,13],[17,11.6],[14.5,10,12.2,8.7,9.4,7.5],[6.5,6.6,5.5,5.95,4.65,5.26],[2.8,3.8,2.1,1.5,1.6,0]]);
     ribbon(gold,[[2.1,0],[3,3.3,4.3,4.9,6.5,5.8],[9,6.8,12.7,6.9,16.7,10.45],[16.7,8.05],[13,7.2,10,6.7,7.35,6.0],[5.9,4.8,5.4,2.2,5.1,0]]);
-    // Plain identification text. No company logo artwork or manufacturer photos.
-    g.save();g.translate(-7.4,3.75);g.scale(starboard?-1:1,-1);
-    g.fillStyle='#243340';g.textAlign='center';g.font='bold 0.85px Arial';g.fillText(alternate?'STUDIO 04':'AIRDO',0,0,4.55);g.restore();
-    g.save();g.translate(14.69,8.72);g.scale(starboard?-1:1,-1);
-    g.fillStyle='#263843';g.textAlign='center';g.font='bold 0.54px Arial';
-    g.fillText(alternate?'04':'AIRDO',0,0,2.02);g.restore();
+    // Typeset the identifier independently; the supplied carrier photo remains external.
+    function identifier(z,y,w,h,word){
+      g.save();g.translate(z,y);g.font='500 100px Arial';g.textAlign='center';g.fillStyle='#27333c';
+      g.scale((starboard?-1:1)*w/g.measureText(word).width,-h/72);
+      g.fillText(word,0,0);g.restore();
+    }
+    identifier(-7.48,3.49,5.78,1.28,alternate?'STUDIO 04':'AIR DO');
+    identifier(14.35,8.91,2.50,.52,alternate?'04':'AIR DO');
+    // Fine printed access joins on the nacelle-facing side of the shell.
+    g.strokeStyle='#c1c8c9';g.lineWidth=low?.021:.012;
+    for(const z of [-15.60,-13.1,-10.65,-5.45,.10,5.7,9.9,13.1]){
+      g.beginPath();g.moveTo(z,1.95);g.lineTo(z,6.06);g.stroke();
+    }
+    if(starboard){
+      for(const z of [-6.8,7.26]){
+        g.beginPath();g.roundRect(z-1.06,1.64,2.12,1.13,.095);g.stroke();
+        g.fillStyle='#738089';g.fillRect(z-.16,2.40,.32,.045);
+        for(const edge of [-1,1])g.fillRect(z+edge*.77,1.75,.12,.03);
+      }
+    }
     // Window cut-outs, rounded interior reveal, reflected sky and sill.
     for(let i=0;i<34;i++){
       const z=-10.88+i*.645;
@@ -42,6 +56,8 @@
       g.fillStyle='#e9ebea';g.beginPath();g.roundRect(left,bottom,width,height,.10);g.fill();
       g.strokeStyle='#626c71';g.lineWidth=.014;g.stroke();
       g.fillStyle='#3b4f5b';g.beginPath();g.roundRect(z-.085,top-.42,.17,.20,.07);g.fill();
+      g.strokeStyle='#b9c4c6';g.lineWidth=.028;g.beginPath();g.moveTo(left+.08,bottom+.20);g.lineTo(left+width-.08,bottom+.20);g.stroke();
+      g.fillStyle='#667782';g.fillRect(z-.085,bottom+.60,.17,.032);
       g.fillStyle='#8c9497';g.fillRect(z-.145,bottom+.82,.29,.06);
       g.fillStyle='#d76557';g.fillRect(z-.14,bottom+.80,.10,.028);
     }
@@ -57,11 +73,19 @@
     [7.9,4.02,1.88,2.0],[9.5,4.07,1.83,1.94],[11.15,4.16,1.65,1.73],
     [12.8,4.34,1.37,1.37],[14.2,4.56,.96,.99],[15.60,4.69,.55,.55],
     [16.5,4.76,.23,.24],[16.8,4.78,.12,.13]
-  ];
+  ].map(([z,y,w,h])=>[z,y-.52,w,h]);
   function section(z) {
-    const i=Math.max(1,fuselage.findIndex(r=>r[0]>=z));
-    const a=fuselage[i-1],b=fuselage[i],t=clamp((z-a[0])/(b[0]-a[0]));
-    return a.slice(1).map((v,j)=>v+t*(b[j+1]-v));
+    const last=fuselage.length-1;
+    const i=z>=fuselage[last][0]?last:Math.max(1,fuselage.findIndex(r=>r[0]>=z));
+    const a=fuselage[i-1],b=fuselage[i],step=b[0]-a[0],u=clamp((z-a[0])/step);
+    function slope(j,k){
+      const l=fuselage[Math.max(0,j-1)],c=fuselage[j],r=fuselage[Math.min(last,j+1)];
+      if(j===0||j===last)return (r[k]-l[k])/(r[0]-l[0]);
+      const d0=(c[k]-l[k])/(c[0]-l[0]),d1=(r[k]-c[k])/(r[0]-c[0]);
+      return d0*d1>0?2*d0*d1/(d0+d1):0;
+    }
+    return [1,2,3].map(k=>(2*u**3-3*u*u+1)*a[k]+(u**3-2*u*u+u)*step*slope(i-1,k)
+      +(-2*u**3+3*u*u)*b[k]+(u**3-u*u)*step*slope(i,k));
   }
   function geom(points,indices,uv) {
     const g=new T.BufferGeometry();
@@ -86,6 +110,10 @@
     const green=material('Position light green',0x1c9552,.06,.39,{emissive:0x32e277});
     const beacon=material('Anti-collision beacon',0xa92713,.06,.39,{emissive:0xff3020});
     const landing=material('Landing lights',0xffeedc,.03,.32,{emissive:0xfff2d6});
+    const skinSeal=material('Cabin window pressure seal',0x49575b,.08,.54);
+    const windowBezel=material('Window surround satin',0xc7cfd1,.28,.35);
+    const windowGlass=material('Cabin window glazing',0x273b4a,.30,.16);
+    const paintChrome=material('Oleo polished steel',0xdce4e6,.89,.22);
     const skins=[false,true].map(alt=>[false,true].map(right=>skinMap(low,alt,right)));
     const skinMat=skins[0].map((map,i)=>material(i?'Airframe right':'Airframe left',0xffffff,.08,.39,{map}));
     function mesh(p,name,g,m){const o=new T.Mesh(g,m);o.name=name;p.add(o);o.castShadow=true;o.receiveShadow=true;return o;}
@@ -101,18 +129,58 @@
       return mesh(p,name,geom(vertices.flat(),Array.from({length:vertices.length-2},(_,j)=>[0,j+1,j+2]).flat()),m);
     }
     for (const side of [-1,1]) {
-      const pos=[],uv=[],ind=[],n=low?12:28;
-      for(const [z,cy,rx,ry] of fuselage){
+      const pos=[],uv=[],ind=[],normals=[],n=low?16:32,stations=[fuselage[0][0]];
+      for(let i=1;i<fuselage.length;i++){
+        const z0=fuselage[i-1][0],z1=fuselage[i][0];
+        const divisions=Math.max(1,Math.ceil((z1-z0)/(low?1.2:.45)));
+        for(let j=1;j<=divisions;j++)stations.push(z0+(z1-z0)*j/divisions);
+      }
+      for(const z of stations){
+        const [cy,rx,ry]=section(z);
+        const left=Math.max(-16.8,z-.006),right=Math.min(16.8,z+.006),prev=section(left),next=section(right);
+        const dz=right-left;
         for(let j=0;j<=n;j++){
           const a=(j/n-.5)*Math.PI, x=side*rx*Math.cos(a), y=cy+ry*Math.sin(a);
           pos.push(x,y,z);uv.push((z+17)/34,y/13);
+          const nx=side*Math.cos(a)/rx, ny=Math.sin(a)/ry;
+          const nz=-(nx*side*Math.cos(a)*(next[1]-prev[1])+ny*((next[0]-prev[0])+Math.sin(a)*(next[2]-prev[2])))/dz;
+          const len=Math.hypot(nx,ny,nz);normals.push(nx/len,ny/len,nz/len);
         }
       }
-      for(let i=0;i<fuselage.length-1;i++)for(let j=0;j<n;j++){
+      for(let i=0;i<stations.length-1;i++)for(let j=0;j<n;j++){
         const a=i*(n+1)+j,b=a+1,c=b+n+1,d=a+n+1;
         ind.push(...(side>0?[a,b,c,a,c,d]:[a,c,b,a,d,c]));
       }
-      mesh(root,'PressureHull'+(side>0?'R':'L'),geom(pos,ind,uv),skinMat[side>0?1:0]);
+      const hull=geom(pos,ind,uv);hull.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+      mesh(root,'PressureHull'+(side>0?'R':'L'),hull,skinMat[side>0?1:0]);
+      // Window reveal, rubber seal and gently convex clear outer pane. One buffered mesh per side.
+      const win=[],ix=[],bands=[[],[],[]],segs=low?12:24;
+      for(let i=0;i<34;i++){
+        const z=-10.88+i*.645;if(Math.abs(z-.64)<.48)continue;
+        const base=win.length/3;
+        for(const [w,h,lift] of [[.154,.227,.010],[.143,.216,.025],[.132,.201,.034],[.121,.19,.036]]){
+          for(let j=0;j<segs;j++){
+            const angle=j*TAU/segs,co=Math.cos(angle),si=Math.sin(angle);
+            const wz=z+w*Math.sign(co)*Math.abs(co)**.72,wy=4.26+h*Math.sign(si)*Math.abs(si)**.80;
+            const [cy,rx,ry]=section(wz);win.push(side*(rx*Math.sqrt(1-((wy-cy)/ry)**2)+lift),wy,wz);
+          }
+        }
+        const [cy,rx,ry]=section(z),center=win.length/3;win.push(side*(rx*Math.sqrt(1-((4.26-cy)/ry)**2)+.039),4.26,z);
+        for(let j=0;j<segs;j++){
+          const next=(j+1)%segs;
+          for(let k=0;k<3;k++){
+            const a=base+k*segs+j,b=base+k*segs+next;bands[k===0?0:1].push(a,b,b+segs,a,b+segs,a+segs);
+          }
+          bands[2].push(base+3*segs+j,base+3*segs+next,center);
+        }
+      }
+      const glassGeom=geom(win,[],null);
+      for(let g=0;g<bands.length;g++){
+        const faces=bands[g];if(side>0)for(let i=0;i<faces.length;i+=3)[faces[i+1],faces[i+2]]=[faces[i+2],faces[i+1]];
+        glassGeom.addGroup(ix.length,faces.length,g);ix.push(...faces);
+      }
+      glassGeom.setIndex(ix);glassGeom.computeVertexNormals();
+      mesh(root,'PassengerWindowAssemblies'+side,glassGeom,[windowBezel,skinSeal,windowGlass]);
       // Individual cockpit panes lie directly on the sloping nose cross-sections.
       const pane=(z,u)=>{const [cy,rx,ry]=section(z);return [side*(rx+.025)*Math.cos(u),cy+(ry+.028)*Math.sin(u),z];};
       const cockpit=[
@@ -136,9 +204,20 @@
       // Airfoil sections, expressed as span, elevation, leading edge Z, chord, thickness.
       function foil(name,sections,m){
         const pos=[],idx=[];
-        const ring=[[0,0],[.035,.55],[.13,.90],[.33,1],[.72,.47],[1,.025],[1,-.04],[.68,-.26],[.22,-.40],[.045,-.29]];
+        const ring=[],sample=low?8:17;
+        function profile(k,upper){
+          const x=(1-Math.cos(Math.PI*k/sample))*.5;
+          const t=(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4)*10;
+          return [x,(upper?.94:-.49)*t+.10*Math.sin(Math.PI*x)];
+        }
+        for(let j=0;j<=sample;j++)ring.push(profile(j,true));
+        for(let j=sample;j>0;j--)ring.push(profile(j,false));
         const n=ring.length;
-        for(const [span,y,z,chord,thick] of sections)for(const [c,h] of ring)pos.push(side*span,y+h*thick,z+c*chord);
+        for(let k=0;k<sections.length;k++){
+          const [span,y,z,chord,thick]=sections[k],a=sections[Math.max(0,k-1)],b=sections[Math.min(k+1,sections.length-1)];
+          const ds=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(ds,dy);
+          for(const [c,h] of ring)pos.push(side*(span-h*thick*dy/length),y+h*thick*ds/length,z+c*chord);
+        }
         for(let a=0;a<sections.length-1;a++)for(let j=0;j<n;j++){
           const v=a*n+j,w=a*n+(j+1)%n;idx.push(v,w,w+n,v,w+n,v+n);
         }
@@ -151,14 +230,30 @@
         [10.9,3.55,.52,3.24,.25],[15.96,4.06,3.24,1.32,.14],[16.70,4.23,3.63,1.07,.10]];
       foil('MainWing',wing,panel);
       foil('Winglet',[[16.55,4.18,3.58,1.12,.10],[16.97,4.49,3.85,.96,.09],[17.29,5.20,4.18,.77,.071],
-        [17.90,6.76,4.91,.33,.04]],finTip);
+        [17.8846,6.76,4.91,.33,.04]],finTip);
       foil('HorizontalStabilizer',[[.67,4.53,11.21,4.15,.32],[2.6,4.75,12.10,3.07,.23],[6.95,5.31,14.10,1.06,.11]],panel);
       // Inboard trailing edge, spoilers, aileron and three flap track fairings.
       if(!low){
-        [[3.55,2.96,1.85,4.49],[5.42,3.14,2.12,3.42],[9.86,3.55,2.31,3.73],[15.72,4.10,3.96,4.57]].slice(0,-1).forEach(([sx,y,z,end],i)=>{
-          const next=[[5.42,3.14,2.12,3.42],[9.86,3.55,2.31,3.73],[15.72,4.10,3.96,4.57]][i];
-          sheet(root,'Flap'+side+i,[[side*sx,y+.16,z],[side*next[0],next[1]+.1,next[2]],[side*next[0],next[1]+.056,next[3]],[side*sx,y+.06,end]],flap);
-        });
+        const strips=[],indices=[];
+        function wingPoint(span,chord){
+          const i=wing.findIndex(row=>row[0]>=span),a=wing[i-1],b=wing[i],t=(span-a[0])/(b[0]-a[0]);
+          const [,y,z,c,h]=a.map((v,k)=>T.MathUtils.lerp(v,b[k],t));
+          const camber=(.2969*Math.sqrt(chord)-.126*chord-.3516*chord**2+.2843*chord**3-.1015*chord**4)*9.4+.10*Math.sin(Math.PI*chord);
+          return [side*span,y+camber*h+.004,z+c*chord];
+        }
+        function strip(x1,x2,c1,c2){
+          const offset=strips.length/3;
+          for(const [x,c] of [[x1,c1],[x2,c1],[x2,c2],[x1,c2]])strips.push(...wingPoint(x,c));
+          indices.push(offset,offset+1,offset+2,offset,offset+2,offset+3);
+        }
+        // Narrow hinge gaps and differentiated control-surface panels.
+        const bounds=[2.0,3.52,5.45,7.2,9.2,10.9,13.45,15.96];
+        for(let j=1;j<bounds.length;j++){
+          strip(bounds[j-1],bounds[j],.686,.692);
+          strip(bounds[j-1],bounds[j],.143,.149);
+          strip(bounds[j]-0.012,bounds[j],.69,.988);
+        }
+        mesh(root,'WingPanelLines'+side,geom(strips,indices),flap);
         for(const [sx,y,z] of [[5.0,2.99,3.74],[8.2,3.18,3.59],[11.0,3.46,3.98]])
           sphere(root,'FlapFairing'+side+sx,side*sx,y-.13,z,.15,.20,.98,panel);
         for(let j=0;j<wing.length-1;j++){
@@ -168,7 +263,7 @@
       sphere(root,'WingtipLight'+side,side*16.68,4.27,3.73,.10,.074,.18,side>0?green:sun);
     }
     // A fin with a swept leading edge, root fillet and a separate rear rudder seam.
-    const fin=[[5.5,6.10,15.9,.43],[6.15,7.38,15.7,.39],[6.55,9.35,15.6,.32],
+    const fin=[[4.98,6.10,15.9,.43],[5.63,7.38,15.7,.39],[6.10,9.35,15.6,.32],
       [7.20,10.35,15.60,.32],[12.37,14.10,16.30,.11],[12.50,14.36,16.14,.035]];
     for(const side of [-1,1]){
       const vertices=[],indices=[],uv=[];
@@ -181,23 +276,28 @@
       for(let j=0;j<fin.length-1;j++)for(let k=0;k<4;k++){
         const i=j*5+k;indices.push(i,i+5,i+6,i,i+6,i+1);
       }
+      if(side<0)for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2],indices[i+1]];
       mesh(root,'VerticalFin'+side,geom(vertices,indices,uv),skinMat[side>0?1:0]);
       if(!low)for(let j=0;j<fin.length-1;j++){
         const line=([y,a,b,h])=>[side*(h*.82+.005),y,a+(b-a)*.76];
         strut(root,'RudderHinge'+side+j,line(fin[j]),line(fin[j+1]),.014,flap);
       }
     }
-    strut(root,'APUExhaust',[0,4.78,16.50],[0,4.78,16.80],.18,liner,.11);
+    strut(root,'APUExhaust',[0,4.26,16.50],[0,4.26,16.80],.18,liner,.11);
     const fans=[];
     for(const side of [-1,1]){
-      const e=group(root,'Engine'+(side>0?'R':'L'),side*4.86,1.97,-1.88);
-      sheet(e,'Pylon',[[-.16,1.05,-.94],[.12,1.34,-.25],[.16,1.44,2.70],[.04,.71,2.04],[-.12,.69,.12]],panel);
+      const e=group(root,'Engine'+(side>0?'R':'L'),side*4.86,1.46,-1.88);
+      const pylonY=[[-1.55,.86,.96,.07],[-.92,.81,1.49,.15],[-.26,.80,1.84,.195],[1.05,.72,2.01,.185],[2.57,.67,1.97,.05]];
+      const pp=[],pi=[];
+      for(const [z,bot,top,hw] of pylonY)pp.push(-hw,bot,z,hw,bot,z,hw,top,z,-hw,top,z);
+      for(let i=0;i<pylonY.length-1;i++)for(let j=0;j<4;j++){const v=i*4+j,w=i*4+(j+1)%4;pi.push(v,w,w+4,v,w+4,v+4);}
+      pi.push(0,2,1,0,3,2,16,17,18,16,18,19);mesh(e,'EnginePylon',geom(pp,pi),panel);
       // CFM56 nacelle has a flattened lower inlet lip. Interior tunnel runs back to the fan.
       const profile=[[-2.59,.81],[-2.65,.92],[-2.56,1.01],[-2.29,1.08],[-1.62,1.13],[-.47,1.13],[.27,1.08],
         [1.27,.96],[1.37,.93],[1.36,.77],[.87,.65],[-1.56,.75],[-2.59,.81]];
-      const pos=[],idx=[];const n=low?18:36;
+      const pos=[],idx=[];const n=low?24:48;
       for(const [z,r] of profile)for(let j=0;j<n;j++){
-        const a=j*TAU/n;pos.push(Math.cos(a)*r,Math.max(-.80,Math.sin(a))*r,z);
+        const a=j*TAU/n;pos.push(Math.cos(a)*r,(Math.sin(a)+.19*Math.max(0,-Math.sin(a))**5)*r,z);
       }
       const g=geom(pos,[],null);
       for(let i=0;i<profile.length-1;i++){
@@ -207,7 +307,7 @@
       g.setIndex(idx);g.computeVertexNormals();mesh(e,'FanCowling',g,[white,edge,liner]);
       const fan=group(e,'FanRotor',0,0,-1.59);fans.push(fan);
       strut(fan,'FanDisc',[0,0,.11],[0,0,.15],.77,liner);
-      const blades=low?10:22,fp=[],fi=[];
+      const blades=low?16:30,fp=[],fi=[];
       for(let j=0;j<blades;j++){
         const a=j*TAU/blades,b=a+TAU/blades*.70,base=fp.length/3;
         [[.18,a,0],[.76,a+.20,.065],[.77,b+.23,.10],[.26,b,0]].forEach(([r,t,z])=>fp.push(r*Math.cos(t),r*Math.sin(t),z));
@@ -215,6 +315,22 @@
       }
       mesh(fan,'FanStage',geom(fp,fi),fanMat);
       strut(fan,'Spinner',[0,0,-.31],[0,0,.04],.055,metal,.22);
+      if(!low){
+        const seams=[],tris=[];
+        for(const [z,r] of [[-2.25,1.087],[-.46,1.136],[.31,1.082],[1.21,.977]]){
+          const start=seams.length/3;
+          for(let j=0;j<=n;j++){
+            const a=TAU*j/n,y=(Math.sin(a)+.19*Math.max(0,-Math.sin(a))**5)*r;
+            seams.push(Math.cos(a)*r,y,z,Math.cos(a)*r,y,z+.025);
+            if(j<n){const v=start+2*j;tris.push(v,v+2,v+3,v,v+3,v+1);}
+          }
+        }
+        mesh(e,'NacelleServiceSeams',geom(seams,tris),flap);
+        for(const z of [-1.72,-1.25,-.79]){
+          const tab=mesh(e,'Latch',new T.BoxGeometry(.025,.07,.19),metal);
+          tab.position.set(side*1.117,-.18,z);
+        }
+      }
       strut(e,'HotNozzle',[0,0,1.12],[0,.08,2.06],.67,metal,.43);
       strut(e,'ExhaustCone',[0,.08,1.88],[0,.12,2.50],.33,liner,.09);
       sphere(root,'LandingLight'+side,side*2.37,3.05,-3.76,.21,.095,.12,landing);
@@ -224,26 +340,35 @@
     function gear(name,x,z,top,r,half,nose){
       const pivot=group(root,name+'Hinge',x,top,z);pivots.push({pivot,nose,side:Math.sign(x)});
       const y=r-top;
+      const doorSide=nose?.19:.29;
+      const shield=mesh(pivot,name+'Door',new T.BoxGeometry(nose?.035:.05,nose?.72:.85,nose?.66:.91),white);
+      shield.position.set(nose?.23:Math.sign(x)*doorSide,-.45,.10);
+      strut(pivot,name+'SlidingTube',[0,y+.05,0],[0,y+.58,0],nose?.102:.137,paintChrome);
+      strut(pivot,name+'TorqueLinkA',[0,y+.22,-.055],[0,y+.39,-.27],.043,metal);
+      strut(pivot,name+'TorqueLinkB',[0,y+.39,-.27],[0,y+.61,-.06],.046,metal);
       strut(pivot,name+'Strut',[0,0,0],[0,y,0],nose?.088:.13,metal);
       strut(pivot,name+'Brace',[0,.06,.61],[0,y+.33,.05],.065,panel);
       strut(pivot,name+'Axle',[-half-.05,y,0],[half+.05,y,0],nose?.07:.10,metal);
       for(const side of [-1,1]){
         const g=group(pivot,name+'Wheel'+(side>0?'R':'L'),side*half,y,0);wheels.push({pivot:g,r});
-        const t=mesh(g,'WheelTyre',new T.CylinderGeometry(r,r,nose?.19:.27,low?12:28),rubber);
+        const halfWidth=nose?.098:.20;
+        const profile=[[.46,-1],[.75,-.96],[.93,-.72],[.992,-.42],[1,0],[.992,.42],[.93,.72],[.75,.96],[.46,1]]
+          .map(([radius,w])=>new T.Vector2(radius*r,w*halfWidth));
+        const t=mesh(g,'WheelTyre',new T.LatheGeometry(profile,low?16:32),rubber);
         t.rotation.z=Math.PI/2;
-        const hub=mesh(g,'WheelHub',new T.CylinderGeometry(r*.62,r*.62,nose?.198:.279,low?10:20),panel);
+        const hub=mesh(g,'WheelHub',new T.CylinderGeometry(r*.62,r*.62,nose?.199:.408,low?10:20),panel);
         hub.rotation.z=Math.PI/2;
         if(!low)for(let j=0;j<6;j++){
-          const a=TAU*j/6;sphere(g,'HubOpening'+j,side*(nose?.102:.145),r*.40*Math.cos(a),r*.40*Math.sin(a),.009,.046,.043,liner);
+          const a=TAU*j/6;sphere(g,'HubOpening'+j,side*(nose?.103:.206),r*.40*Math.cos(a),r*.40*Math.sin(a),.009,.046,.043,liner);
         }
       }
     }
-    gear('Nose',0,-10.65,2.45,.342,.138,true);gear('MainL',-2.85,2.40,2.78,.56,.215,false);gear('MainR',2.85,2.40,2.78,.56,.215,false);
-    sphere(root,'DorsalBeacon',0,6.04,-.4,.11,.093,.14,beacon);
-    sphere(root,'BellyBeacon',0,2.0,-1.3,.10,.07,.13,beacon);
+    gear('Nose',0,-10.20,2.45,.342,.205,true);gear('MainL',-2.86,2.40,2.78,.56,.43,false);gear('MainR',2.86,2.40,2.78,.56,.43,false);
+    sphere(root,'DorsalBeacon',0,5.52,-.4,.11,.093,.14,beacon);
+    sphere(root,'BellyBeacon',0,1.47,-1.3,.10,.07,.13,beacon);
     if(!low){
-      sphere(root,'BellyFairing',0,2.48,1.52,2.10,.42,5.51,panel);
-      for(const z of [-5.7,6.55])sheet(root,'Antenna'+z,[[0,5.98,z-.20],[0,6.37,z+.04],[0,6.36,z+.16],[0,5.98,z+.20]],white);
+      sphere(root,'BellyFairing',0,1.96,1.52,2.10,.42,5.51,panel);
+      for(const z of [-5.7,6.55])sheet(root,'Antenna'+z,[[0,5.46,z-.20],[0,5.85,z+.04],[0,5.84,z+.16],[0,5.46,z+.20]],white);
     }
     group(root,'Boarding_L1',-1.83,2.72,-11.85);group(root,'Boarding_L2',-1.62,2.86,11.37);
     group(root,'BaggageHold_Fwd',1.74,2.91,-6.70);

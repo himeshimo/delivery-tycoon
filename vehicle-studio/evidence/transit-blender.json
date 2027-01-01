@@ -1,26 +1,35 @@
 [
   {
     "mode": "bus",
-    "meshes": 77,
-    "objects": 138,
-    "packedImages": 9,
+    "meshes": 85,
+    "objects": 146,
+    "packedImages": 13,
     "actions": 2,
     "version": "5.2.6 LTS",
     "reopened": true
   },
   {
     "mode": "rail",
-    "meshes": 61,
-    "objects": 134,
-    "packedImages": 3,
+    "meshes": 68,
+    "objects": 141,
+    "packedImages": 4,
+    "actions": 2,
+    "version": "5.2.6 LTS",
+    "reopened": true
+  },
+  {
+    "mode": "rail-old",
+    "meshes": 67,
+    "objects": 140,
+    "packedImages": 4,
     "actions": 2,
     "version": "5.2.6 LTS",
     "reopened": true
   },
   {
     "mode": "air",
-    "meshes": 129,
-    "objects": 147,
+    "meshes": 147,
+    "objects": 165,
     "packedImages": 2,
     "actions": 2,
     "version": "5.2.6 LTS",

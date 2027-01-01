@@ -1,3 +1,9 @@
+# 0.4-R 引き継ぎ
+
+ユーザー受入待ち。0.4の比較基点は `74d027aa3566e580371503702a8a9609fca913d8`。正式承認済み0.3から引き継いだROADと、改修した公共交通3車種を [Library.html](Library.html) で試遊する。開発先は dev/vehicle-studio の vehicle-studio/。受入時は [試験結果](transit/REPORT.md) と配布版の review/compare.html、提供写真を含む個人確認用別冊を併用する。
+
+実車の根拠と推定箇所は車種別資料、塗装番号・GLB・生成と再取得方法は [接続仕様](transit/INTEGRATION.md) を参照。Gitからの復元では `git lfs pull` で実体を取得後に Library.html を開く。配布ZIPでは SHA256.txt に全収録ファイルの照合値がある。正式承認と main への統合は統合管理室で取り扱う。
+
 # 0.4 引き継ぎ
 
 専用枝 dev/vehicle-studio。基点 a7430ae7734434ccd6319603907742f4c8cc4371。0.4はユーザー受入待ち。0.3の正式承認・標章保留は継続。新しい入口は [Library.html](Library.html)。[試験条件・残課題](transit/REPORT.md)と[接続仕様](transit/INTEGRATION.md)を参照。各モデルの資料・ライセンスは同階層のbus.md、rail.md、air.md。車体生成器からGLBとBlenderを生成する。移行時のMIGRATION.tsvは0.3の照合記録。0.4の配布内容の照合には今回のZIP内のSHA256.txtを用いる。都市側は扉・座席・カメラのローカル座標をワールドへ変換し、行路と時刻を管理する。

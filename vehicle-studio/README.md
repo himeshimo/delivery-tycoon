@@ -1,8 +1,10 @@
-# VEHICLE STUDIO 0.4　公共交通ライブラリ
+# VEHICLE STUDIO 0.4-R　公共交通ライブラリ
 
-**ユーザー受入待ち。** Windows・Mac共通ZIPをすべて展開し、[Library.html](Library.html)をWebGL 2対応ブラウザで開く。Windowsは Start-VEHICLE-STUDIO-0.4.bat からでも起動できる。試遊はオフライン対応。ROADで0.3の3車種、BUS・RAIL・AIRで公共交通の3車種を選ぶ。
+**ユーザー受入待ち。** Windows・Mac共通ZIPをすべて展開し、[Library.html](Library.html)をWebGL 2対応ブラウザで開く。Windowsでは同じ場所の Start-VEHICLE-STUDIO-0.4-R.bat からも起動できる。ROADでPCX・DURVAN・GYRO CANOPY、BUS・RAIL・AIRで公共交通の3車種を選ぶ。
 
-[乗降・自動運行・接続仕様](transit/INTEGRATION.md) ／ [BUS](transit/bus.md) ／ [RAIL](transit/rail.md) ／ [AIR](transit/air.md) ／ [試験結果](transit/REPORT.md)。配布ZIPの review/compare.html で実車資料と試作の比較を開く。新規モデルは assets/transit/、実行時の生成器は transit/ にある。Mac実機は今後の試験対象。
+RAILを選び、停車した状態で「塗装」を切り替えると、同じ視点から旧「スーパーとかち」と新塗装の前頭部・側扉・帯を比較できる。客室は「乗車実演」で入る。「照明」で昼夜、「モデル」で高精細・軽量を切り替える。AIRでは「展望デッキ」から連続運行を観察できる。
+
+[乗降・自動運行・接続仕様](transit/INTEGRATION.md) ／ [BUS](transit/bus.md) ／ [RAIL](transit/rail.md) ／ [AIR](transit/air.md) ／ [試験結果](transit/REPORT.md)。配布ZIPの review/compare.html に0.4との同一視点比較、新旧塗装、昼夜の比較を収録。提供写真・南武線モデルとの比較は個人確認用の別冊に収録した。3Dデータは assets/transit/、実行時の生成器は transit/ にある。
 
 ## 以下は0.3提出時の記録
 
