@@ -25,7 +25,7 @@ jobs:
       - name: Checkout pinned Tokachi source
         uses: actions/checkout@v4
         with:
-          ref: e3475d531be57390cfb865d63ba6741e77016ca0
+          ref: 891db16c5a6188cd246e4695aab5407d9eba710e
           path: development
           persist-credentials: false
           sparse-checkout: real-city-tokachi
@@ -68,7 +68,7 @@ jobs:
           python -B assemble.py final
           python -B verify.py
           python -B engine17/verify.py
-          python -B gate3/verify.py
+          python -B vehicle20/verify.py
       - name: Stage public site
         run: |
           mkdir -p public/kawasaki public/tokachi
@@ -76,15 +76,15 @@ jobs:
           rm public/kawasaki/.gitattributes
           cp site/.nojekyll public/
           cp site/index.html public/index.html
-          cp development/real-city-tokachi/REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html public/tokachi/index.html
+          cp development/real-city-tokachi/REAL-CITY-TOKACHI-0.2.0.html public/tokachi/index.html
           python - <<'PY'
           from pathlib import Path
           import hashlib
           path = Path('public/index.html')
           html = path.read_text('utf8')
           assert '北海道帯広市・十勝 · 0.1.6' in html
-          html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.1.9-R2 Gate3')
-          html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。街路・運転席・座席・搭乗口3を体験。')
+          html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.2.0')
+          html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。乗り物メニュー（T）で十勝バス、鉄道、航空機、自動車・二輪車を体験。')
           assert '神奈川県川崎市 · 0.3 Stations' in html
           html = html.replace('神奈川県川崎市 · 0.3 Stations','神奈川県川崎市 · 0.3.3-R2 Public Preview')
           html = html.replace('駅設備、街歩き、道路と鉄道の探索。','道路改修、駅構内、車両走行と列車への乗降を体験。')
@@ -93,7 +93,7 @@ jobs:
           html = html.replace('川崎の素材台帳','川崎の出典・利用条件')
           html = html.replace('本展示は非公式','川崎は公開用に一部看板等を代替しています。初回読み込みは通信環境によって時間がかかります。十勝の川崎への接続はローカル配布版向けです。</p><p>本展示は非公式')
           path.write_text(html,encoding='utf8')
-          expected='4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995'
+          expected='f3f350f9719a707381d2632a987aa4d68a7a2671f91bb7216743dbbbb690bbcf'
           assert hashlib.sha256(Path('public/tokachi/index.html').read_bytes()).hexdigest()==expected
           print('Verified exact Tokachi release:',expected)
           size = sum(p.stat().st_size for p in Path('public').rglob('*') if p.is_file())
