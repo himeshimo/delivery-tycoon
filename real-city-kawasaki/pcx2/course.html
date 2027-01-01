@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>REAL CITY · PCX 125 試験路</title>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<style>
+body{margin:0;background:#17232a;color:#f3ffff;font:14px system-ui;overflow:hidden}
+canvas{display:block}aside,footer{position:fixed;background:#0a1c28ea;border:1px solid #61737b;border-radius:12px;padding:14px 19px}
+aside{left:20px;top:18px}footer{bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}
+small{color:#80e1cb;letter-spacing:.11em;font-weight:700}strong{font-size:32px;font-variant-numeric:tabular-nums}
+button,select{color:white;background:#234254;border:none;border-radius:6px;padding:8px;margin:5px;cursor:pointer}
+output{font-variant-numeric:tabular-nums}#msg{color:#fee38b;margin:6px 0}
+</style></head>
+<body><aside><small>REAL CITY　/　PCX 125　専用試験路</small><br>
+<strong id="speed">0</strong> km/h　<output id="rpm"></output> rpm<br><output id="run">読込中</output><div id="msg"></div>
+<select id="slope"><option value="0">平坦</option><option value=".06">上り 6%</option><option value="-.06">下り 6%</option></select>
+<button id="reset">開始点に戻る</button><button id="sound">音を入れる</button></aside>
+<footer>W　加速　　A D　操舵　　Space　制動　　R　リセット　　│　　全長 2 km　ゲーム内の試験用区間</footer>
+<script type="module" src="./app/vehicle/course.js"></script></body></html>

@@ -1,3 +1,11 @@
+# REAL CITY 川崎 0.4-PCX.2　Riding Experience
+
+[個人試遊版の起動・操作と復元](pcx2/README.md) ｜ [実測報告](pcx2/REPORT.md) ｜ [車両と共通接続仕様](pcx2/CONTRACT.md) ｜ [音源と権利](pcx2/SOUND.md)
+
+PCX.1 と同じ Studio モデルに、速度・勾配に応じた制御、左右の鏡、計器・灯火と合成音を接続。運転席は 5、ミラーと音量は走行設定で変更できる。ゲーム上の上限105 km/hの確認は専用試験路で行う。ユーザー受入待ち。公開試遊版の更新なし。
+
+## 過去の版
+
 # REAL CITY 川崎 0.4-PCX.1　車両連携の初回試作
 
 [個人用試遊版の組立と操作](native04pcx/README.md) ・ [接地と視点の実測](native04pcx/REPORT.md)。0.3.3-R2 の個人版を別フォルダに復元し、VEHICLE STUDIO の PCX 125 を接続。従来の開発・公開版は以下の履歴と別ブランチに保全。
