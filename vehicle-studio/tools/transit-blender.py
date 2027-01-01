@@ -7,7 +7,8 @@ import bpy
 root = Path(__file__).resolve().parents[1]
 assets = root / "assets" / "transit"
 results = []
-for mode in ("bus", "rail", "rail-old", "air"):
+fleet = ["bus-kawasaki","bus-tokyu","bus-odakyu","bus-takushoku","air-jal","air-ana","rail-middle1200","rail-middle1100","rail-green","rail-middle1200-old","rail-middle1100-old","rail-green-old"]
+for mode in (fleet if "--fleet-only" in sys.argv else ["bus","rail","rail-old","air",*fleet]):
     if "--bus-only" in sys.argv and mode != "bus":
         bpy.ops.wm.open_mainfile(filepath=str(assets / (mode + ".blend")), load_ui=False, use_scripts=False)
         objects = bpy.context.scene.objects
@@ -38,4 +39,4 @@ for mode in ("bus", "rail", "rail-old", "air"):
     assert all(im.packed_file for im in images)
     results.append(dict(mode=mode, meshes=meshes, objects=objects, packedImages=len(images),
                         actions=len(bpy.data.actions), version=bpy.app.version_string, reopened=True))
-(root / "evidence" / "transit-blender.json").write_text(json.dumps(results, indent=2)+"\n", encoding="utf8")
+(root / "evidence" / ("fleet-blender.json" if "--fleet-only" in sys.argv else "transit-blender.json")).write_text(json.dumps(results, indent=2)+"\n", encoding="utf8")

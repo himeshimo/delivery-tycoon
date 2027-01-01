@@ -23,12 +23,12 @@ if args.gallery:
         members["review/" + name] = args.gallery / name
 if args.shots:
     for f in args.shots.iterdir():
-        if f.name == "results.json" or f.suffix.lower() == ".jpg":
+        if f.name in ("results.json", "fleet.webm", "index.html") or f.suffix.lower() == ".jpg":
             members["review/edge/" + f.name] = f
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-base = "VEHICLE-STUDIO-0.4-R3/"
+base = "VEHICLE-STUDIO-0.5/"
 manifest = []
 args.zip.parent.mkdir(parents=True, exist_ok=True)
 target = args.zip.with_suffix(".partial")

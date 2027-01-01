@@ -1,3 +1,9 @@
+# VEHICLE STUDIO 0.5　ユーザー受入待ち
+
+専用枝 dev/vehicle-studio、担当 vehicle-studio/。0.4-R3基点 e0988bda6bf8bb1562100f3c683b12b2db360d38、モニター実装済みの開発起点 271cd823787fa5439fc0d195b020a1df514bc803。0.5の正本はこの枝のソースと assets/transit の編集原本。配布は Library.html から開始する。
+
+バス構成と路線接続は transit/fleet.js、車体・表示器と乗客動線は transit/bus*.js と transit/fleet-monitor.js。鉄道・航空機の生成は transit/rail.js と transit/air.js。再生成は tools/transit-export.cjs --fleet-only、続いて tools/transit-blender.py --fleet-only。[接続例](transit/FLEET-05-API.md)、[測定記録](transit/FLEET-05-REPORT.md)、[課題](BACKLOG.md)を参照。正式統合・タグ管理は承認後に統合管理室が担当。
+
 # 0.4-R3　十勝バス客室／ユーザー受入待ち
 
 開発先は dev/vehicle-studio の vehicle-studio/。比較原本はR2コミット `6e6dd0d1ed1bd6f7f65222bce27bb60e5c42e4e6`。配布版は Library.html から起動。床面・座席・乗降経路は transit/bus-layout.js、筐体・表示面・案内は transit/bus-signs.js、乗客・停車状態は transit/bus-ride.js に集約した。REAL CITYにはメートル単位のローカル座標と路線表示入力を渡す。[試遊結果](transit/BUS-R3-REPORT.md) と [車種別の根拠](transit/BUS-R3-REFERENCES.md) を確認して再開する。

@@ -6,8 +6,8 @@ const {chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const output=path.resolve(process.argv[3]||path.join(root,'evidence','bus-interior-audit.json'));
 
-function measure(low){
-  const T=THREE,m=TransitModels.bus(low),r=m.root,L=m.meta.layout;
+function measure({low,id}){
+  const T=THREE,m=TransitModels.bus(low,id),r=m.root,L=m.meta.layout;
   const V=(x,y,z)=>new T.Vector3(x,y,z),round=x=>Math.round(x*10000)/10000;
   r.updateMatrixWorld(true);
   const all=[];r.traverse(o=>{if(o.isMesh)all.push(o)});
@@ -45,7 +45,8 @@ function measure(low){
     }else for(const dz of [-.123,.145])bearing(s.id,x+sign*s.width*.29+.034,z+dz+.027,s.floorY,metal);
   }
   const bench=all.filter(n=>n.parent.name==='Bench_base'&&n.material.name==='Step_riser_graphite');
-  for(const x of [-.85,.85])bearing('rearBench',x,5.04,1.115,bench);
+  const zMap=id==='odakyu'?TransitFleet.shortZ:id?TransitFleet.longZ:z=>z;
+  for(const x of [-.85,.85])bearing('rearBench',x,zMap(5.04),1.115,bench);
   // Compare upholstery against conservative rectangular envelopes containing both front wheels/housings.
   const frontBoxes=L.wheelhouses.filter(w=>w.axleZ<0).map(w=>
     new T.Box3(V(w.center[0]-w.size[0]/2,.35,w.axleZ-w.size[2]/2),V(w.center[0]+w.size[0]/2,1.0925,w.axleZ+w.size[2]/2)));
@@ -53,7 +54,7 @@ function measure(low){
   const fabric=all.filter(n=>['Moquette_Blue','Priority_weave_cobalt','Blue_Head_Cover','Moulded_seat_back'].includes(n.material.name));
   let strapSeatHits=0;
   const rearStraps=[];
-  for(const x of [-.223,.223])for(const z of [2.32,3.15,4.09])
+  for(const x of [-.223,.223])for(const z of [2.32,3.15,4.09].map(zMap))
     rearStraps.push(new T.Box3(V(x-.018,2.092,z-.095),V(x+.018,2.303,z+.095)));
   for(const n of fabric)triangles(n,t=>{
     upholsteryTriangles++;
@@ -84,8 +85,8 @@ function measure(low){
     });
     return {segments:segments.length,minimumCenterToSurfaceM:round(minimum),closest};
   }
-  const board=routeClearance(L.boardPath,{frontDoor:0,middleDoor:1});
-  const exit=routeClearance(L.exitPath,{frontDoor:1,middleDoor:0});
+  const board=routeClearance(L.boardPath,{frontDoor:+L.frontEntry,middleDoor:+!L.frontEntry});
+  const exit=routeClearance(L.exitPath,{frontDoor:+!L.frontEntry,middleDoor:+L.frontEntry});
   const seat=L.seats.find(x=>x.id===L.boardingSeat),eye=V(...seat.eye),qSeat=V(0,0,0);let seatClearance=10,nearest='';
   for(const n of all)triangles(n,t=>{const d=t.closestPointToPoint(eye,qSeat).distanceTo(eye);if(d<seatClearance){seatClearance=d;nearest=n.name}});
   function same(a,b){return a.length===b.length&&a.every((n,i)=>Math.abs(n-b[i])<1e-8)}
@@ -102,13 +103,13 @@ async function main(){
     const p=await browser.newPage({offline:true,viewport:{width:1280,height:800}});
     await p.goto(pathToFileURL(path.join(root,'Library.html')).href);
     await p.waitForFunction(()=>!!window.TransitStudio);
-    const rows=[];for(const low of [false,true])rows.push(await p.evaluate(measure,low));
+    const rows=[];for(const id of (process.argv.includes('--fleet')?['kawasaki','tokyu','odakyu','takushoku']:['']))for(const low of [false,true])rows.push({id,...await p.evaluate(measure,{low,id})});
     const result={platform:'Windows / Microsoft Edge',browser:browser.version(),offline:true,rows,
       method:'Fresh procedural geometry with neutral orientation in metres, both levels. Actual underside-to-floor ray hits at 28 fixed seat feet plus two bearing points of the rear bench. Negative gap means a small assembly overlap. Folded wall-hinged positions are excluded from floor supports. Conservative front-wheel boxes and six rear strap boxes tested against upholstered seat triangles. Exact closest segment-to-triangle distance for the full eye polyline with the applicable door open. Eye clearance is not a whole-body collision or wheelchair manoeuvring test.'};
     fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');
     for(const r of rows){
       console.log(r.lod,r.minGapMm,r.maxGapMm,r.frontHousingHits,r.strapSeatHits,r.boarding,r.alighting,r.seated);
-      assert.equal(r.supportProbes,30);assert(r.minGapMm>=-3&&r.maxGapMm<=3);assert.equal(r.frontHousingHits,0);
+      assert(r.id?r.supportProbes>=24:r.supportProbes===30);assert(r.minGapMm>=-3&&r.maxGapMm<=3);assert.equal(r.frontHousingHits,0);
       assert.equal(r.strapSeatHits,0);assert(r.boarding.minimumCenterToSurfaceM>=.09&&r.alighting.minimumCenterToSurfaceM>=.09);
       assert(r.seated.clearanceM>=.10);assert(r.cameraMatches);
     }

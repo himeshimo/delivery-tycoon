@@ -1,0 +1,132 @@
+{
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "seen": [
+    {
+      "mode": "bus",
+      "low": false,
+      "name": "日野ブルーリボン",
+      "length": 11.28
+    },
+    {
+      "mode": "bus",
+      "low": true,
+      "name": "日野ブルーリボン",
+      "length": 11.28
+    },
+    {
+      "mode": "bus",
+      "low": false,
+      "name": "川崎市バス S-3469",
+      "length": 11.13
+    },
+    {
+      "mode": "bus",
+      "low": true,
+      "name": "川崎市バス S-3469",
+      "length": 11.13
+    },
+    {
+      "mode": "bus",
+      "low": false,
+      "name": "東急バス AO1622",
+      "length": 11.13
+    },
+    {
+      "mode": "bus",
+      "low": true,
+      "name": "東急バス AO1622",
+      "length": 11.13
+    },
+    {
+      "mode": "bus",
+      "low": false,
+      "name": "小田急バス 16-F9377",
+      "length": 10.43
+    },
+    {
+      "mode": "bus",
+      "low": true,
+      "name": "小田急バス 16-F9377",
+      "length": 10.43
+    },
+    {
+      "mode": "bus",
+      "low": false,
+      "name": "北海道拓殖バス 60",
+      "length": 11.13
+    },
+    {
+      "mode": "bus",
+      "low": true,
+      "name": "北海道拓殖バス 60",
+      "length": 11.13
+    },
+    {
+      "mode": "rail",
+      "low": false,
+      "name": "キハ261系1000番台",
+      "length": 21.67
+    },
+    {
+      "mode": "rail",
+      "low": true,
+      "name": "キハ261系1000番台",
+      "length": 21.67
+    },
+    {
+      "mode": "air",
+      "low": false,
+      "name": "Boeing 737-700",
+      "length": 33.6
+    },
+    {
+      "mode": "air",
+      "low": true,
+      "name": "Boeing 737-700",
+      "length": 33.6
+    },
+    {
+      "mode": "air",
+      "low": false,
+      "name": "Boeing 737-800 · JAL",
+      "length": 39.5
+    },
+    {
+      "mode": "air",
+      "low": true,
+      "name": "Boeing 737-800 · JAL",
+      "length": 39.5
+    },
+    {
+      "mode": "air",
+      "low": false,
+      "name": "Boeing 737-800 · ANA",
+      "length": 39.5
+    },
+    {
+      "mode": "air",
+      "low": true,
+      "name": "Boeing 737-800 · ANA",
+      "length": 39.5
+    },
+    "pcx",
+    "gyro",
+    "van"
+  ],
+  "adapter": {
+    "cars": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "gapM": [
+      1.831026719408895e-15,
+      0,
+      1.0048591735576161e-14
+    ]
+  },
+  "errors": [],
+  "remote": []
+}
