@@ -1,3 +1,9 @@
+# REAL CITY 川崎 0.3.3-R2　Road Final Adjustment
+
+**個人試遊用・ユーザー受入待ち。** [起動・検証手順](native033r2/README.md) ｜ [修正と実機試験](native033r2/REPORT.md) ｜ [固定コースの計測](native033r2/performance.md) ｜ [参照資料](native033r2/SOURCES.md)
+
+登戸交差点と陸橋南西端の間に地上の分岐を復元した。堰の標示と多摩水道橋交差点の起伏も調整。開始地点の「登戸陸橋・側方道路」を選び、5 で運転席、W で前進、A・D で操舵、Space で制動。現地規制と推定部分は [登戸](native033r2/nobo.md)、[堰](native033r2/seki.md)、[多摩水道橋](native033r2/tama.md) を参照。以下は前版の記録。
+
 # REAL CITY 川崎 0.3.3-R　Performance Stabilization & Road Refinement
 
 [試遊と検証](native033r/README.md) ｜ [堰の実景照合](native033r/seki.md) ｜ [道路監査](native033r/terrain.md) ｜ [交互走行比較](native033r/final.md) ｜ [処理別診断](native033r/diagnostics.md) ｜ [車両接続仕様](native033r/VEHICLE.md) ｜ [十勝への引き継ぎ](engine-prep/MIGRATION.md)

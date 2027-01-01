@@ -1,0 +1,211 @@
+{
+  "baseCityFiles": 2526,
+  "package": {
+    "files": 2535,
+    "bytes": 279329858,
+    "sha256": "028f80d4ee98126cb8d904e09f83cf752dd499b1b24fa43c76f3bc1efeb52c5e"
+  },
+  "previewChanges": [
+    "index.html",
+    "app/cars.js",
+    "app/ground.js",
+    "app/main.js",
+    "app/nobo-route.mjs",
+    "app/overpasses.js",
+    "app/paint-r2.mjs",
+    "app/route.js",
+    "app/data/field.bin",
+    "app/data/grades.bin",
+    "app/data/ink.bin",
+    "app/data/network.bin",
+    "app/data/overpasses.json",
+    "app/data/roads.json",
+    "app/data/traffic.json"
+  ],
+  "ink": {
+    "size": [
+      4096,
+      2856
+    ],
+    "pixelsPerM": 24,
+    "bytes": 23396352,
+    "sections": [
+      {
+        "layer": "ground",
+        "centre": [
+          -7089.414905138271,
+          -6394.482785481618
+        ],
+        "size": [
+          1680,
+          1224
+        ],
+        "area": 725.86,
+        "painted": 91.76,
+        "sampled": 91.78
+      },
+      {
+        "layer": "ground",
+        "centre": [
+          -9775.554504802767,
+          -7274.4956536120835
+        ],
+        "size": [
+          3808,
+          1064
+        ],
+        "area": 3414.18,
+        "painted": 237.57,
+        "sampled": 238.42
+      },
+      {
+        "layer": "deck",
+        "centre": [
+          -9374.398958050575,
+          -7610.997493916535
+        ],
+        "size": [
+          2968,
+          568
+        ],
+        "area": 2337.02,
+        "painted": 183.88,
+        "sampled": 183.89
+      },
+      {
+        "layer": "ground",
+        "centre": [
+          -9325.700472835659,
+          -7653.057912887894
+        ],
+        "size": [
+          568,
+          320
+        ],
+        "area": 262.79,
+        "painted": 11.03,
+        "sampled": 10.86
+      },
+      {
+        "layer": "deck",
+        "centre": [
+          -9702.55369937049,
+          -7336.679268041658
+        ],
+        "size": [
+          928,
+          280
+        ],
+        "area": 328.05,
+        "painted": 19.7,
+        "sampled": 19.69
+      },
+      {
+        "layer": "deck",
+        "centre": [
+          -7118.1588658217825,
+          -6380.2518070191545
+        ],
+        "size": [
+          400,
+          272
+        ],
+        "area": 147.75,
+        "painted": 12.76,
+        "sampled": 12.75
+      }
+    ]
+  },
+  "pack": {
+    "triangles": 1165549,
+    "blocks": 507,
+    "oldBytes": 89389506,
+    "bytes": 68862756,
+    "checks": 48464,
+    "misses": 0,
+    "error": 3.907985046680551e-13
+  },
+  "movies": {
+    "bridge": {
+      "metres": 137.12160398599588,
+      "seconds": 20.155199999999997,
+      "air": 0,
+      "off": 0,
+      "error": 0.16108643481223076,
+      "close": 0,
+      "minGap": null,
+      "light": null,
+      "braking": 13,
+      "encodedSeconds": 20.033333,
+      "frames": 601,
+      "captured": 90,
+      "stop": false,
+      "rear": 0
+    },
+    "nobo": {
+      "metres": 121.62802854060735,
+      "seconds": 41.789799999999985,
+      "air": 0,
+      "off": 0,
+      "error": 0.16319993888818785,
+      "close": 0,
+      "minGap": 2.373044858736806,
+      "light": 0,
+      "braking": 853,
+      "encodedSeconds": 42.4,
+      "frames": 1272,
+      "captured": 450,
+      "stop": false,
+      "rear": 0
+    },
+    "side": {
+      "metres": 113.31093079399365,
+      "seconds": 19.509400000000024,
+      "air": 0,
+      "off": 0,
+      "error": 0.11076751450822007,
+      "close": 0,
+      "minGap": null,
+      "light": null,
+      "braking": 52,
+      "encodedSeconds": 20.033008,
+      "frames": 601,
+      "captured": 522,
+      "stop": true,
+      "rear": 0
+    },
+    "seki": {
+      "metres": 90.51054931821635,
+      "seconds": 15.897799999999988,
+      "air": 0,
+      "off": 0,
+      "error": 0.04691588222656873,
+      "close": 0,
+      "minGap": 4.398720157344432,
+      "light": 0,
+      "braking": 206,
+      "encodedSeconds": 16.4,
+      "frames": 492,
+      "captured": 75,
+      "stop": null,
+      "rear": null
+    },
+    "tama": {
+      "metres": 168.32929352408797,
+      "seconds": 26.260100000000005,
+      "air": 0,
+      "off": 0,
+      "error": 0.1120703943109027,
+      "close": 0,
+      "minGap": 5.923327507831022,
+      "light": 0,
+      "braking": 231,
+      "encodedSeconds": 26.833333,
+      "frames": 805,
+      "captured": 622,
+      "stop": false,
+      "rear": 0
+    }
+  },
+  "seconds": 125.699674
+}
