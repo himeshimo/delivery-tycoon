@@ -1,0 +1,531 @@
+{
+  "release": "0.4-R3",
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "platform": "Windows / Edge",
+  "method": "Actual GLB JSON chunks parsed from both levels of detail. Browser samples are taken synchronously immediately before and after changing the ordinary LOD selector.",
+  "stagedTestMediaAtCheck": [],
+  "stagedPathCountAtCheck": 37,
+  "glb": [
+    {
+      "file": "bus-high.glb",
+      "bytes": 13411824,
+      "nodes": 307,
+      "seats": 30,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        4
+      ]
+    },
+    {
+      "file": "bus-lite.glb",
+      "bytes": 5272464,
+      "nodes": 304,
+      "seats": 30,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        4
+      ]
+    },
+    {
+      "file": "rail-high.glb",
+      "bytes": 6640208,
+      "nodes": 158,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.8713671191959567,
+        0.8631572134510892,
+        0.8468732315065057,
+        1
+      ],
+      "orangeDoorMeshes": 0,
+      "greenPanelMeshes": 0,
+      "sign": "Tokachi_Obihiro"
+    },
+    {
+      "file": "rail-lite.glb",
+      "bytes": 1503848,
+      "nodes": 149,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.8713671191959567,
+        0.8631572134510892,
+        0.8468732315065057,
+        1
+      ],
+      "orangeDoorMeshes": 0,
+      "greenPanelMeshes": 0,
+      "sign": "Tokachi_Obihiro"
+    },
+    {
+      "file": "rail-old-high.glb",
+      "bytes": 6635972,
+      "nodes": 157,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.13563332964548108,
+        0.20155625378383743,
+        0.6104955708001716,
+        1
+      ],
+      "orangeDoorMeshes": 4,
+      "greenPanelMeshes": 1,
+      "sign": "Super_Tokachi_Obihiro"
+    },
+    {
+      "file": "rail-old-lite.glb",
+      "bytes": 1499608,
+      "nodes": 148,
+      "seats": 52,
+      "boardingOrAlightingAnchors": 4,
+      "wheelOrWheelsetPivots": 4,
+      "animations": [
+        "Open passenger doors",
+        "Rolling"
+      ],
+      "channels": [
+        4,
+        4
+      ],
+      "cabColorLinear": [
+        0.13563332964548108,
+        0.20155625378383743,
+        0.6104955708001716,
+        1
+      ],
+      "orangeDoorMeshes": 4,
+      "greenPanelMeshes": 1,
+      "sign": "Super_Tokachi_Obihiro"
+    },
+    {
+      "file": "air-high.glb",
+      "bytes": 1606380,
+      "nodes": 173,
+      "seats": 0,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 6,
+      "animations": [
+        "Gear retract",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        8
+      ]
+    },
+    {
+      "file": "air-lite.glb",
+      "bytes": 533408,
+      "nodes": 98,
+      "seats": 0,
+      "boardingOrAlightingAnchors": 2,
+      "wheelOrWheelsetPivots": 6,
+      "animations": [
+        "Gear retract",
+        "Rolling"
+      ],
+      "channels": [
+        3,
+        8
+      ]
+    }
+  ],
+  "browserChecks": {
+    "rows": [
+      {
+        "label": "rail-stopped-open-high-to-lite",
+        "before": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": false,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 0.9953599999999987,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 0,
+              "selectedDoorZ": [
+                -6.077579680000001,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 21.67,
+              "selectedDoorZ": [
+                -7.06,
+                -6.077579680000001
+              ]
+            }
+          ]
+        },
+        "after": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": true,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 0.9953599999999987,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 0,
+              "selectedDoorZ": [
+                -6.077579680000001,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": 21.67,
+              "selectedDoorZ": [
+                -7.06,
+                -6.077579680000001
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "rail-moving-night-lite-to-high",
+        "before": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": true,
+          "run": true,
+          "time": 13.083400000000001,
+          "distance": 52.417800000000014,
+          "velocity": 17,
+          "doors": 0,
+          "phase": "走行",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -52.41779999999994,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -30.74779999999994,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            }
+          ]
+        },
+        "after": {
+          "mode": "rail",
+          "view": "passenger",
+          "low": false,
+          "run": true,
+          "time": 13.083400000000001,
+          "distance": 52.417800000000014,
+          "velocity": 17,
+          "doors": 0,
+          "phase": "走行",
+          "night": true,
+          "paint": 1,
+          "dest": 1,
+          "cameraDistanceFromSeatM": 0,
+          "units": [
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -52.41779999999994,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            },
+            {
+              "orange": 4,
+              "x": 0,
+              "z": -30.74779999999994,
+              "selectedDoorZ": [
+                -7.06,
+                -7.06
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "bus-boarding-high-to-lite",
+        "before": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": false,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "passenger": "boarding",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 0,
+          "middleDoor": 1,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 1.8394088806383588,
+          "units": []
+        },
+        "after": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": true,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "passenger": "boarding",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 0,
+          "middleDoor": 1,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 1.8394088806383588,
+          "units": []
+        }
+      },
+      {
+        "label": "bus-alighting-lite-to-high",
+        "before": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": true,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "passenger": "alighting",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 1,
+          "middleDoor": 0,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 0.7972735174293929,
+          "units": []
+        },
+        "after": {
+          "mode": "bus",
+          "view": "passenger",
+          "low": false,
+          "run": false,
+          "time": 0,
+          "distance": 0,
+          "velocity": 0,
+          "doors": 1,
+          "phase": "停車・乗降",
+          "night": true,
+          "paint": 1,
+          "dest": 0,
+          "passenger": "alighting",
+          "stopRequested": false,
+          "requested": null,
+          "index": 0,
+          "atStop": true,
+          "frontDoor": 1,
+          "middleDoor": 0,
+          "busService": {
+            "routeNumber": "60",
+            "via": [
+              "中札内",
+              "大樹"
+            ],
+            "destination": "広尾営業所前",
+            "nextStop": "中札内",
+            "currentStop": "帯広駅バスターミナル"
+          },
+          "cameraDistanceFromSeatM": 0.7972735174293929,
+          "units": []
+        }
+      }
+    ],
+    "seated": {
+      "mode": "bus",
+      "view": "passenger",
+      "low": true,
+      "run": false,
+      "time": 0,
+      "distance": 0,
+      "velocity": 0,
+      "doors": 0,
+      "phase": "停車・乗降",
+      "night": true,
+      "paint": 1,
+      "dest": 0,
+      "passenger": "seated",
+      "stopRequested": false,
+      "requested": null,
+      "index": 0,
+      "atStop": true,
+      "frontDoor": 0,
+      "middleDoor": 0,
+      "busService": {
+        "routeNumber": "60",
+        "via": [
+          "中札内",
+          "大樹"
+        ],
+        "destination": "広尾営業所前",
+        "nextStop": "中札内",
+        "currentStop": "帯広駅バスターミナル"
+      },
+      "cameraDistanceFromSeatM": 0,
+      "units": []
+    },
+    "afterAlighting": {
+      "mode": "bus",
+      "view": "platform",
+      "low": false,
+      "run": false,
+      "time": 0,
+      "distance": 0,
+      "velocity": 0,
+      "doors": 0.9886149999999976,
+      "phase": "停車・乗降",
+      "night": true,
+      "paint": 1,
+      "dest": 0,
+      "passenger": "outside",
+      "stopRequested": false,
+      "requested": null,
+      "index": 0,
+      "atStop": true,
+      "frontDoor": 0.9886149999999976,
+      "middleDoor": 0,
+      "busService": {
+        "routeNumber": "60",
+        "via": [
+          "中札内",
+          "大樹"
+        ],
+        "destination": "広尾営業所前",
+        "nextStop": "中札内",
+        "currentStop": "帯広駅バスターミナル"
+      },
+      "cameraDistanceFromSeatM": 4.026989446224065,
+      "units": []
+    }
+  },
+  "errors": [],
+  "external": []
+}

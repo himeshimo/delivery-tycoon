@@ -1,0 +1,127 @@
+{
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "views": {
+    "front": {
+      "eye": [
+        -0.225,
+        1.7,
+        -3.34
+      ],
+      "look": [
+        0.152,
+        1.092,
+        -4.82
+      ],
+      "fov": 64
+    },
+    "middle": {
+      "eye": [
+        -0.54,
+        1.535,
+        1.265
+      ],
+      "look": [
+        -0.245,
+        1.04,
+        -0.21
+      ],
+      "fov": 76
+    },
+    "aisle": {
+      "eye": [
+        -0.102,
+        1.72,
+        -3.48
+      ],
+      "look": [
+        0.012,
+        1.44,
+        3.54
+      ],
+      "fov": 66
+    },
+    "reverse": {
+      "eye": [
+        0.012,
+        2.1,
+        3.96
+      ],
+      "look": [
+        -0.01,
+        1.47,
+        -3.74
+      ],
+      "fov": 60
+    },
+    "seat": {
+      "eye": [
+        0.388,
+        1.274,
+        -1.923
+      ],
+      "look": [
+        -0.872,
+        0.99,
+        -1.14
+      ],
+      "fov": 49
+    },
+    "seated": {
+      "eye": [
+        -0.872,
+        1.53,
+        -1.14
+      ],
+      "look": [
+        -0.48,
+        1.37,
+        -4.54
+      ],
+      "fov": 65
+    },
+    "side": {
+      "eye": [
+        -4.5,
+        1.84,
+        1.68
+      ],
+      "look": [
+        -1.21,
+        2.17,
+        2.1
+      ],
+      "fov": 31
+    },
+    "boarding": {
+      "eye": [
+        -2.85,
+        1.63,
+        0.38
+      ],
+      "look": [
+        0.95,
+        1.14,
+        0.67
+      ],
+      "fov": 72
+    }
+  },
+  "ride": {
+    "sampleCount": 661,
+    "movingWithOpenDoor": 0,
+    "middleOnly": true,
+    "inMotionRequest": true,
+    "nextStops": [
+      "中札内",
+      "大樹コスモール前"
+    ],
+    "frontAtDestination": true,
+    "alighted": true,
+    "endView": "platform",
+    "durationSeconds": 45.917
+  },
+  "lowDetailBoardAndRequest": true,
+  "errors": [],
+  "network": []
+}

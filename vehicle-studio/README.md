@@ -1,3 +1,28 @@
+# VEHICLE STUDIO 0.4-R3　十勝バスの客室と乗降
+
+**ユーザー受入待ち。** 共通ZIPを展開し、Windowsでは Start-VEHICLE-STUDIO-0.4-R3.bat、Macでは [Library.html](Library.html) を開く。サーバーは不要。
+
+1. BUSで「中扉から乗車」を押す。整理券機の横を通り、前方の優先席に着く。
+2. 「自動運行」で発車する。「降車ボタン」または車内の押しボタンをクリックし、赤い表示と次停留所を確認する。
+3. 次の停留所で「前扉から降車」を押す。運賃箱の横を抜けて歩道に降りる。「停車位置へ」で初期状態に戻る。
+4. 「客室を詳しく見る」で前輪付近、段床、優先席、車椅子スペース、側面表示を確認できる。「照明」「行先」「モデル」で昼夜・方面・LODを切り替える。「音声・ドア音」は任意。日本語の端末内音声がある場合に停留所名を読み上げる。
+
+[今回の検証と再現範囲](transit/BUS-R3-REPORT.md) ／ [資料・車両差](transit/BUS-R3-REFERENCES.md) ／ [接続仕様](transit/INTEGRATION.md)。配布版の review/compare.html に同一画角の比較、平面図、乗降動画を収録。
+
+## 0.4-R2の記録
+
+# VEHICLE STUDIO 0.4-R2　車体表記と客室の改修版
+
+**ユーザー受入待ち。** Windows・Mac共通ZIPをすべて展開し、[Library.html](Library.html)をWebGL 2対応ブラウザで開く。Windowsでは同じ場所の Start-VEHICLE-STUDIO-0.4-R2.bat からも起動できる。ROADでPCX・DURVAN・GYRO CANOPY、BUS・RAIL・AIRで公共交通の3車種を選ぶ。
+
+ブルーリボンは「客室通路」で前から後部段床へ、「車体表記」で十勝バスの側面文字へ移動する。キハ261系の「客室通路」は青い座席の正面と車端扉を見通せる位置。AIRの「車体表記」では胴体の文字と窓列を近くで見られる。ドラッグで周囲を見回せる。
+
+RAILを選び、停車した状態で「塗装」を切り替えると、同じ視点から旧「スーパーとかち」と新塗装の前頭部・側扉・帯を比較できる。客室は「乗車実演」で入る。「照明」で昼夜、「モデル」で高精細・軽量を切り替える。AIRでは「展望デッキ」から連続運行を観察できる。
+
+[乗降・自動運行・接続仕様](transit/INTEGRATION.md) ／ [BUS](transit/bus.md) ／ [RAIL](transit/rail.md) ／ [AIR](transit/air.md) ／ [今回の検証](transit/CABIN-REPORT.md)。配布ZIPの review/compare.html に0.4-Rとの同一視点比較を収録。写真とモデルの対照は個人確認用別冊に収録した。3Dデータは assets/transit/、実行時の生成器は transit/ にある。
+
+## 以下は0.3提出時の記録
+
 # VEHICLE STUDIO 0.3
 
 Git用派生版の復元・承認原本との差分は [初回移行記録](HANDOFF.md) を参照。以下は提出時の説明。

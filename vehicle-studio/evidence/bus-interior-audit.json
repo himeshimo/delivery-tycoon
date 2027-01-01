@@ -1,0 +1,302 @@
+{
+  "platform": "Windows / Microsoft Edge",
+  "browser": "159.0.4402.78",
+  "offline": true,
+  "rows": [
+    {
+      "lod": "high",
+      "supportProbes": 30,
+      "minGapMm": -0.5001,
+      "maxGapMm": -0.5,
+      "feet": [
+        {
+          "what": "Seat_01",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_01",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_02",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_02",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_03",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_03",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_04",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_04",
+          "gapMm": -0.5
+        },
+        {
+          "what": "low_R2",
+          "gapMm": -0.5
+        },
+        {
+          "what": "low_R2",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_07",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_07",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_L2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_R2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_R2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_L3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "rearBench",
+          "gapMm": -0.5
+        },
+        {
+          "what": "rearBench",
+          "gapMm": -0.5
+        }
+      ],
+      "frontHousingHits": 0,
+      "strapSeatHits": 0,
+      "upholsteryTriangles": 46132,
+      "boarding": {
+        "segments": 8,
+        "minimumCenterToSurfaceM": 0.2098,
+        "closest": "Passenger_Saloon_Ceiling"
+      },
+      "alighting": {
+        "segments": 10,
+        "minimumCenterToSurfaceM": 0.2221,
+        "closest": "SeatInspection_Seat_04_Priority_weave_cobalt"
+      },
+      "seated": {
+        "clearanceM": 0.2221,
+        "nearest": "SeatInspection_Seat_04_Priority_weave_cobalt",
+        "seat": "Seat_04"
+      },
+      "cameraMatches": true
+    },
+    {
+      "lod": "game",
+      "supportProbes": 30,
+      "minGapMm": -0.5001,
+      "maxGapMm": -0.5,
+      "feet": [
+        {
+          "what": "Seat_01",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_01",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_02",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_02",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_03",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_03",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_04",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_04",
+          "gapMm": -0.5
+        },
+        {
+          "what": "low_R2",
+          "gapMm": -0.5
+        },
+        {
+          "what": "low_R2",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_07",
+          "gapMm": -0.5
+        },
+        {
+          "what": "Seat_07",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R1",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_L2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_R2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_R2",
+          "gapMm": -0.5001
+        },
+        {
+          "what": "raised_L3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R3",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_L4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "raised_R4",
+          "gapMm": -0.5
+        },
+        {
+          "what": "rearBench",
+          "gapMm": -0.5
+        },
+        {
+          "what": "rearBench",
+          "gapMm": -0.5
+        }
+      ],
+      "frontHousingHits": 0,
+      "strapSeatHits": 0,
+      "upholsteryTriangles": 17244,
+      "boarding": {
+        "segments": 8,
+        "minimumCenterToSurfaceM": 0.2122,
+        "closest": "Passenger_Saloon_Ceiling"
+      },
+      "alighting": {
+        "segments": 10,
+        "minimumCenterToSurfaceM": 0.2242,
+        "closest": "SeatInspection_Seat_04_Priority_weave_cobalt"
+      },
+      "seated": {
+        "clearanceM": 0.2242,
+        "nearest": "SeatInspection_Seat_04_Priority_weave_cobalt",
+        "seat": "Seat_04"
+      },
+      "cameraMatches": true
+    }
+  ],
+  "method": "Fresh procedural geometry with neutral orientation in metres, both levels. Actual underside-to-floor ray hits at 28 fixed seat feet plus two bearing points of the rear bench. Negative gap means a small assembly overlap. Folded wall-hinged positions are excluded from floor supports. Conservative front-wheel boxes and six rear strap boxes tested against upholstered seat triangles. Exact closest segment-to-triangle distance for the full eye polyline with the applicable door open. Eye clearance is not a whole-body collision or wheelchair manoeuvring test."
+}

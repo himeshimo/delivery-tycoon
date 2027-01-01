@@ -1,0 +1,165 @@
+{
+  "browser": "159.0.4402.78",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "canvas": [
+    1440,
+    585
+  ],
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "framesPerCase": 120,
+  "results": [
+    {
+      "mode": "bus",
+      "low": false,
+      "fps": 143.98848092152633,
+      "p95ms": 7.100000000000364,
+      "worstMs": 7.100000000000364,
+      "triangles": 104922,
+      "drawCalls": 108
+    },
+    {
+      "mode": "bus",
+      "low": true,
+      "fps": 143.98848092152633,
+      "p95ms": 7.100000000000364,
+      "worstMs": 7.299999999999272,
+      "triangles": 48254,
+      "drawCalls": 108
+    },
+    {
+      "mode": "rail",
+      "low": false,
+      "fps": 144.00576023040935,
+      "p95ms": 7.100000000002183,
+      "worstMs": 7.200000000000728,
+      "triangles": 139989,
+      "drawCalls": 94
+    },
+    {
+      "mode": "rail",
+      "low": true,
+      "fps": 143.98848092152602,
+      "p95ms": 7.100000000002183,
+      "worstMs": 7.200000000000728,
+      "triangles": 44545,
+      "drawCalls": 89
+    },
+    {
+      "mode": "air",
+      "low": false,
+      "fps": 143.9712057588476,
+      "p95ms": 7.099999999998545,
+      "worstMs": 7.100000000005821,
+      "triangles": 52802,
+      "drawCalls": 181
+    },
+    {
+      "mode": "air",
+      "low": true,
+      "fps": 144.00576023040873,
+      "p95ms": 7.099999999998545,
+      "worstMs": 7.100000000005821,
+      "triangles": 21614,
+      "drawCalls": 106
+    }
+  ],
+  "flight": {
+    "duration": 300.3357108163769,
+    "dt": 0.05,
+    "maxStep": 3.800000000005639,
+    "minY": 0,
+    "gearMin": 0,
+    "gearMax": 1,
+    "maxAcceleration": 3.807988967299565,
+    "phases": [
+      {
+        "name": "駐機",
+        "time": 0,
+        "duration": 9
+      },
+      {
+        "name": "駐機場を出発",
+        "time": 9,
+        "duration": 14.4
+      },
+      {
+        "name": "誘導路へ",
+        "time": 23.4,
+        "duration": 6.283185307179586
+      },
+      {
+        "name": "誘導路走行",
+        "time": 29.683185307179585,
+        "duration": 8
+      },
+      {
+        "name": "滑走路へ進入",
+        "time": 37.683185307179585,
+        "duration": 6.283185307179586
+      },
+      {
+        "name": "離陸滑走",
+        "time": 43.96637061435917,
+        "duration": 25.405405405405407
+      },
+      {
+        "name": "上昇",
+        "time": 69.37177601976458,
+        "duration": 18.4
+      },
+      {
+        "name": "周回旋回",
+        "time": 87.77177601976459,
+        "duration": 28.93572180937967
+      },
+      {
+        "name": "ダウンウィンド",
+        "time": 116.70749782914426,
+        "duration": 59.21052631578947
+      },
+      {
+        "name": "最終進入旋回",
+        "time": 175.91802414493372,
+        "duration": 31.19311854628163
+      },
+      {
+        "name": "最終進入",
+        "time": 207.11114269121535,
+        "duration": 20.47244094488189
+      },
+      {
+        "name": "着陸滑走",
+        "time": 227.58358363609725,
+        "duration": 22.058823529411764
+      },
+      {
+        "name": "滑走路を離脱",
+        "time": 249.642407165509,
+        "duration": 5.711986642890533
+      },
+      {
+        "name": "駐機場へ",
+        "time": 255.35439380839955,
+        "duration": 8
+      },
+      {
+        "name": "スポットへ旋回",
+        "time": 263.35439380839955,
+        "duration": 6.981317007977318
+      },
+      {
+        "name": "スポットへ進入",
+        "time": 270.3357108163769,
+        "duration": 30
+      }
+    ]
+  },
+  "legacy": [
+    "pcx",
+    "van",
+    "gyro",
+    "gyro-course"
+  ],
+  "errors": [],
+  "network": []
+}

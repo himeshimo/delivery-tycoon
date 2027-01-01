@@ -1,0 +1,109 @@
+[
+  {
+    "id": "bus-high",
+    "bytes": 13411824,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-lite",
+    "bytes": 5272464,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "rail-high",
+    "bytes": 6640208,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "rail-lite",
+    "bytes": 1503848,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "IMAGE_NPOT_DIMENSIONS"
+    ]
+  },
+  {
+    "id": "rail-old-high",
+    "bytes": 6635972,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "rail-old-lite",
+    "bytes": 1499608,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "IMAGE_NPOT_DIMENSIONS"
+    ]
+  },
+  {
+    "id": "air-high",
+    "bytes": 1606380,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-lite",
+    "bytes": 533408,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "NODE_EMPTY"
+    ]
+  }
+]

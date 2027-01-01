@@ -1,0 +1,883 @@
+{
+  "release": "0.4-R",
+  "status": "pass",
+  "scope": "Read-only verification of approval archives, previous 0.4 ZIP and the rights-reviewed Git road runtime. Public and individual-use asset sets have different baseline marks.",
+  "archiveBase": "outputs/",
+  "historicalArtifacts": {
+    "VEHICLE-STUDIO-0.3-Approved.zip": {
+      "sha256": "7ab868d796efa16e6da37bcbe9d91f279e1d0549460f523eaddbbf582a25dfbe",
+      "bytes": 147097993
+    },
+    "VEHICLE-STUDIO-0.3-Windows-Mac.zip": {
+      "sha256": "ee541cc2631dbf81eff6067926a5bcee7161a605be0b1f27297466c079c2358f",
+      "bytes": 57218625
+    },
+    "VEHICLE-STUDIO-0.3-Approval/original/VEHICLE-STUDIO-0.3-Windows-Mac.zip": {
+      "sha256": "d99d9ac54d1767ed6eb15b3a0f2ff50051526e2af15aec327e5d5fce335d3725",
+      "bytes": 57214952
+    },
+    "VEHICLE-STUDIO-0.3-Play.html": {
+      "sha256": "b5ccf9188cfd5f88f56a04a8c51e7af55bd9e740648e8cb8f76fcc52d2a94589",
+      "bytes": 951554
+    },
+    "VEHICLE-STUDIO-0.4-Windows-Mac.zip": {
+      "sha256": "d0941ab9afdf633cfd919fabdc15b44e6110d1da7204c379e70a4dad5c83db9b",
+      "bytes": 48878868
+    }
+  },
+  "archivalConfirmation": {
+    "approved": "OK approved 290 files, 283 ZIP entries, 282 internal hashes, 20 external hashes, 85 views, playable HTML",
+    "original": "OK original 290 files, 283 ZIP entries, 282 internal hashes, 20 external hashes, 85 views, playable HTML"
+  },
+  "zip04ManifestRecordsVerified": 225,
+  "repoBase": "vehicle-studio/",
+  "roadGitReference": "a7430ae7734434ccd6319603907742f4c8cc4371",
+  "transitGitReference": "74d027aa3566e580371503702a8a9609fca913d8",
+  "scopeOfGitComparison": "The rights-reviewed 0.3 tree supplies all legacy root JS, index, CSS, launcher, assets, vendor runtime, approval record and approved regression evidence. Included names are listed below.",
+  "method": "Each selected 0.3 Git blob ID is identical in 0.4. Current files match Git bytes or text with Windows checkout CRLF folded to LF; LFS payload SHA-256 and length are checked against the historical pointer. All selected current files also match their 0.4 distribution ZIP bytes exactly.",
+  "legacyFilesCompared": 127,
+  "matchMethods": {
+    "gitExactBytes": 38,
+    "gitTextCRLF": 1,
+    "lfsPayload": 88
+  },
+  "legacyFiles": {
+    "APPROVAL.md": {
+      "bytes": 5954,
+      "sha256": "e22d1f778bcc26d043a30f587332741ae1c32e2a4006e10ebe7720e56a3d3b32"
+    },
+    "Start-VEHICLE-STUDIO.bat": {
+      "bytes": 55,
+      "sha256": "b101f5ae4d561fcc5c06460bd57a0062a6f62f2bf960e68c38e752574f22d017"
+    },
+    "approval-verification.json": {
+      "bytes": 6600,
+      "sha256": "1d8ba9ea88aaa9e8abd9f6829831fbc8d131cbdce686e5c7dfd16bc9e620bb6e"
+    },
+    "assets/DURVAN-game.glb": {
+      "bytes": 3098872,
+      "sha256": "f8e148e9861cee6df3f732dbc18c1c795802f57027d6290f29ac7d7e76b9f982"
+    },
+    "assets/DURVAN-game.json": {
+      "bytes": 14723,
+      "sha256": "05677f1d71ccc06a2ac580b787b079b819b8279214337ed6c79be9cbe2644c23"
+    },
+    "assets/DURVAN.blend": {
+      "bytes": 9057174,
+      "sha256": "c551825135cf92cd7cdf8883f4137e7c226622823b9e90ab8a2e28191d04b1b7"
+    },
+    "assets/DURVAN.glb": {
+      "bytes": 14289692,
+      "sha256": "864f12f71f9b76da6c1eb4c9c99830e8fc92e6e70172487736f0f33a3359d933"
+    },
+    "assets/DURVAN.json": {
+      "bytes": 19540,
+      "sha256": "8c4b452907746aa1181e6ff689a1c8833fee0ba1ccbef5128271c47cafa9da2f"
+    },
+    "assets/DeliveryBag.blend": {
+      "bytes": 147685,
+      "sha256": "2f3483c78d00c3fbc3698e420e759c2bce71da79c953f488cb6275f8c9ff0a75"
+    },
+    "assets/DeliveryBag.glb": {
+      "bytes": 211612,
+      "sha256": "7dce285ef80e25cfddef5846814e363b0be2f19e1a7af80992987566e535a6ca"
+    },
+    "assets/DeliveryBag.json": {
+      "bytes": 1407,
+      "sha256": "a1423f4e29215b781ed884a36d4effe9d94c381c54b2dd9158aab64c897ac84d"
+    },
+    "assets/GYRO-CANOPY-game.glb": {
+      "bytes": 2275996,
+      "sha256": "9a63e55b68fae1e7f186a353022e82f0dc174547b4c0a9b1731e594a379fc14d"
+    },
+    "assets/GYRO-CANOPY-game.json": {
+      "bytes": 13306,
+      "sha256": "76d58a5c6fcf973f3a8396169a0b066dd2dacb3c5395f553ca7d5e618d2f2e4e"
+    },
+    "assets/GYRO-CANOPY.blend": {
+      "bytes": 4638601,
+      "sha256": "b749332b2134c76ab636d36898dbed605c1c842b10d12c8a41607fa5332323eb"
+    },
+    "assets/GYRO-CANOPY.glb": {
+      "bytes": 10597604,
+      "sha256": "ea7c56a73ff50e6f0c449d05feff65d662572674049042a0589f193dbefde952"
+    },
+    "assets/GYRO-CANOPY.json": {
+      "bytes": 13875,
+      "sha256": "c8c898b40423ce4bfa928bc913b9e7af99b64e336c11bd57498585001bb0f837"
+    },
+    "assets/PCX-125-game.glb": {
+      "bytes": 997584,
+      "sha256": "8a3d655517e1d35000683338f8d99b6390c0ce714a2679e4ac7be367ba8b75c3"
+    },
+    "assets/PCX-125-game.json": {
+      "bytes": 8850,
+      "sha256": "25bd4eadf395f0bac0ec2a1a974bc0f4845652939ac0812cfdf8d352f88550f3"
+    },
+    "assets/PCX-125.blend": {
+      "bytes": 2791675,
+      "sha256": "dfa38dc38c2dfa0138134c069dccf7b3b87a57b1e03c521c88efddd66fc15d53"
+    },
+    "assets/PCX-125.glb": {
+      "bytes": 5393704,
+      "sha256": "e53cb9d2234520931c0b706f1267ce7b205a3971ca36398032e0e9d2ef73f93a"
+    },
+    "assets/PCX-125.json": {
+      "bytes": 10485,
+      "sha256": "7564d100be26b477312e70e8ae4f412771b1e9167fd65348a296368034c141d5"
+    },
+    "assets/Plate-DURVAN.glb": {
+      "bytes": 161108,
+      "sha256": "2127f8c93fbe4faf911d77f8884e40ba4a10f6192a9c324a853097f4523eb723"
+    },
+    "assets/Plate-DURVAN.json": {
+      "bytes": 1247,
+      "sha256": "27a3f0469520853a65ad470e78d118162d060102826bd2f76ea5fdabc91fb26e"
+    },
+    "assets/Plate-GYRO.glb": {
+      "bytes": 191132,
+      "sha256": "ca876943b60f729f9c801d1467a00862e36254d5f0053816773f0adda08317fa"
+    },
+    "assets/Plate-GYRO.json": {
+      "bytes": 1273,
+      "sha256": "845e0db0794a0b6d68f1e8c1487d368f785654844e1c61d03612c8764f118a83"
+    },
+    "assets/Plate-PCX.glb": {
+      "bytes": 191012,
+      "sha256": "bcee6a952db17bd71d07d26db205549a804a4bd2e58378e9a66ff7b058bfeafb"
+    },
+    "assets/Plate-PCX.json": {
+      "bytes": 1268,
+      "sha256": "c6bcb4aff488c681a8430a71d133b5b2616ef553bf34d282f31181411acda53b"
+    },
+    "assets/textures/01c2c2423f1aa9e5.png": {
+      "bytes": 84991,
+      "sha256": "01c2c2423f1aa9e51b4436c3b9b6d65afab0aa35c1bd7cab2149a46a175db3bd"
+    },
+    "assets/textures/049b6b6fcf456083.png": {
+      "bytes": 77824,
+      "sha256": "049b6b6fcf45608301fc4f36dd52771f6330424b769a4b44488a68824ee69fc3"
+    },
+    "assets/textures/08897ccf6a0b2f0b.png": {
+      "bytes": 48161,
+      "sha256": "08897ccf6a0b2f0b889f9ab966f40d75856f5a6f4e6b2f7ff8dd1c5c1911b36b"
+    },
+    "assets/textures/08a39336cd17d968.png": {
+      "bytes": 45234,
+      "sha256": "08a39336cd17d968d2dd040f4f3e3fb08be7924eea596a7a8e7ef94533e37e0b"
+    },
+    "assets/textures/0b862ee3f51e6e46.png": {
+      "bytes": 6523,
+      "sha256": "0b862ee3f51e6e4687e833bccbb4ca71a846958b063fac3cfc66154564bc1b83"
+    },
+    "assets/textures/0e14b21852be72ae.png": {
+      "bytes": 87158,
+      "sha256": "0e14b21852be72ae5b0dc34eb1478a688ed39e3cfc7dff6eac056abc5d3804f0"
+    },
+    "assets/textures/1056bcc8425cd745.png": {
+      "bytes": 4228,
+      "sha256": "1056bcc8425cd7454b6c2215668b46a87474782c6b06feb347b3a6e4cd821892"
+    },
+    "assets/textures/1a0ea5eeb2a817ec.png": {
+      "bytes": 82567,
+      "sha256": "1a0ea5eeb2a817ec3187455c23f80a3f79461b6507e2437cc032e3de706e9e36"
+    },
+    "assets/textures/1bf61ef8476d1207.png": {
+      "bytes": 78045,
+      "sha256": "1bf61ef8476d12071db254993bc67a5e94e793ce19d0a41fd60422873e5e30bb"
+    },
+    "assets/textures/1d7902e92ec911c3.png": {
+      "bytes": 8489,
+      "sha256": "1d7902e92ec911c334afdff7713c1503d60438ff219fbc629396f96722312baf"
+    },
+    "assets/textures/20bae5446130d63f.png": {
+      "bytes": 109017,
+      "sha256": "20bae5446130d63f64434d0a844f5cc0dda1de0b181383e203601a669d0c8478"
+    },
+    "assets/textures/26cc2381fe01021e.png": {
+      "bytes": 44154,
+      "sha256": "26cc2381fe01021e9b37d24bf56e8efea37fc13c34b8570f6d2c78b23a0da072"
+    },
+    "assets/textures/26cf06244cf0d8d6.png": {
+      "bytes": 19786,
+      "sha256": "26cf06244cf0d8d6495e58691162e0485f5a0a89c3338b6c87b7f1fa53131cfd"
+    },
+    "assets/textures/27029ccacd30e9af.png": {
+      "bytes": 2272380,
+      "sha256": "27029ccacd30e9af2f5eb30f224f1afc6c98c278336b618cb5847dd17862d021"
+    },
+    "assets/textures/27af51cc377d9b67.png": {
+      "bytes": 18779,
+      "sha256": "27af51cc377d9b67be58a18d74d468bb109c2fc1c47e313b91d49e418b605a20"
+    },
+    "assets/textures/2a75c1e56cae674e.png": {
+      "bytes": 29960,
+      "sha256": "2a75c1e56cae674e1bf9985d57f25948e084a34248526d3906b4bd256b41de2d"
+    },
+    "assets/textures/34f434e6b03dd725.png": {
+      "bytes": 36074,
+      "sha256": "34f434e6b03dd72562175482739ddad5a4599c4590712ba54c9d846b3e8863e5"
+    },
+    "assets/textures/3a69c44a03eb509b.png": {
+      "bytes": 2379,
+      "sha256": "3a69c44a03eb509bffa1d36fa3b135ad225c57ffab0b9f34123ae62dd75c564e"
+    },
+    "assets/textures/3c9100b98eda02c4.png": {
+      "bytes": 274893,
+      "sha256": "3c9100b98eda02c470aa926f1e2d7c8a686687b111676dca41e11e9b0a97b4b5"
+    },
+    "assets/textures/419a611d69ee1cae.png": {
+      "bytes": 82544,
+      "sha256": "419a611d69ee1cae5f2f7ac3d6e39c519e2e70dd88e652ccf3dbdaff61f82755"
+    },
+    "assets/textures/443b937b1084f28f.png": {
+      "bytes": 10054,
+      "sha256": "443b937b1084f28f3b288cdc340b51c2593411350a1940ac6dd00a40caadb6dd"
+    },
+    "assets/textures/46ce732a8ed3bcad.png": {
+      "bytes": 19371,
+      "sha256": "46ce732a8ed3bcadb43f2029d19869d178e6517e0d6fab4864e042a940c98c38"
+    },
+    "assets/textures/4b03e700ace20071.png": {
+      "bytes": 5476,
+      "sha256": "4b03e700ace200712c206d280193512bbda839dfc447bde7656a88426a44d0b6"
+    },
+    "assets/textures/4ef4432e2e0b1c71.png": {
+      "bytes": 53161,
+      "sha256": "4ef4432e2e0b1c715037a53bdff45715750b1d4247329f3d01009a9f979a4493"
+    },
+    "assets/textures/5758aedf243ada05.png": {
+      "bytes": 4403,
+      "sha256": "5758aedf243ada0524887f349e0b3d545b13f6382359eefe7653c470c1b30410"
+    },
+    "assets/textures/5985e9e9fce358fd.png": {
+      "bytes": 5899,
+      "sha256": "5985e9e9fce358fdb14ac45a996162ad969bb64853403ec01ac51bee88692582"
+    },
+    "assets/textures/60eb2b275b7c175c.png": {
+      "bytes": 3848,
+      "sha256": "60eb2b275b7c175c11529e6c7741226f67dadf4baa66fc6e870709d80fc88e77"
+    },
+    "assets/textures/626b868c73007c19.png": {
+      "bytes": 62442,
+      "sha256": "626b868c73007c19bfdb8a0111a84e5949b01f3edebbe5eb829efed647b7a19a"
+    },
+    "assets/textures/6313a7414ef05a4d.png": {
+      "bytes": 2980,
+      "sha256": "6313a7414ef05a4d7404787899df84e082769ceff8fa3fdb25311d0b18faa011"
+    },
+    "assets/textures/687f09eacf1b96db.png": {
+      "bytes": 4857,
+      "sha256": "687f09eacf1b96dbe7a013031c2910a54538bd6a8ae212ce6845aeeda8cd601c"
+    },
+    "assets/textures/6cb7c0be9e686ebd.png": {
+      "bytes": 77876,
+      "sha256": "6cb7c0be9e686ebd6496cafae1753a45b2d63bafa6b105e47287ad13ca914676"
+    },
+    "assets/textures/6f43140f73397df0.png": {
+      "bytes": 165950,
+      "sha256": "6f43140f73397df0d1cbf9502409da2fdc1711e2e3771db51b766781e983083d"
+    },
+    "assets/textures/6fbbe0ed594295cb.png": {
+      "bytes": 7305,
+      "sha256": "6fbbe0ed594295cbf2ff16e75542a18ae5aec631758e508bcaf62a5eb871632d"
+    },
+    "assets/textures/7413754939dbac11.png": {
+      "bytes": 32911,
+      "sha256": "7413754939dbac114abcc3e05a70a491c2f2ef5366b0b63fceeb05a01f61497a"
+    },
+    "assets/textures/75ba909bd0c82eb3.png": {
+      "bytes": 84904,
+      "sha256": "75ba909bd0c82eb30b2e57e29b180bb0f502e2edda257eea82a6cc20e614b986"
+    },
+    "assets/textures/76ccd8026ee5ba8b.png": {
+      "bytes": 11439,
+      "sha256": "76ccd8026ee5ba8b8c2e0834ad94a6b0f0bb9438fc8cb1f8e91889bdca6534ef"
+    },
+    "assets/textures/775ea3621bf5de8b.png": {
+      "bytes": 88550,
+      "sha256": "775ea3621bf5de8bdf9d08cbbb6fa50e378334140901bacc3f03dd63de60b9f6"
+    },
+    "assets/textures/77a1e4dc2a2ddc06.png": {
+      "bytes": 4691,
+      "sha256": "77a1e4dc2a2ddc06061f4237a5dbe9fc43ed3fbc375645e52f21e3a411f2eacb"
+    },
+    "assets/textures/7c040a9b2ce29902.png": {
+      "bytes": 45177,
+      "sha256": "7c040a9b2ce29902c4a7a3a8918498384d80b6d3b7ccb4130a4943b47433d027"
+    },
+    "assets/textures/7fbe836171fc892d.png": {
+      "bytes": 77798,
+      "sha256": "7fbe836171fc892d09a173290076a9256e3a1e66190ddae505c4aa0f41d66f5e"
+    },
+    "assets/textures/82b128481d9336db.png": {
+      "bytes": 81997,
+      "sha256": "82b128481d9336db28b52e46a6528fca881654f2863576069f8809a69b2192a5"
+    },
+    "assets/textures/836ee1b94952c53b.png": {
+      "bytes": 15011,
+      "sha256": "836ee1b94952c53b97187ad1be57b9a1684b54a6b66e4b70b24aef877356ce72"
+    },
+    "assets/textures/88666d5e52acdaa2.png": {
+      "bytes": 4144,
+      "sha256": "88666d5e52acdaa233887de01793bc9d16e77ba77b9ec44227c4f518af41fe61"
+    },
+    "assets/textures/8c52a630eabfd9b5.png": {
+      "bytes": 36109,
+      "sha256": "8c52a630eabfd9b54fbc789c23d08d8cce9ae30f94bf2e8a506ff9aba27e4635"
+    },
+    "assets/textures/8cd966d48f22fa01.png": {
+      "bytes": 84921,
+      "sha256": "8cd966d48f22fa01e0ef64015283c0fb7dd356953c76f9b93586bc9430908d85"
+    },
+    "assets/textures/90c60eb3cde65a9e.png": {
+      "bytes": 517927,
+      "sha256": "90c60eb3cde65a9e2f1c3984de8673604e0fff09930a6d5f4582448882b0eb5f"
+    },
+    "assets/textures/93e02ac42c7fd3ed.png": {
+      "bytes": 9808,
+      "sha256": "93e02ac42c7fd3ed19266d129cd223354d4e2f9ee5d149d98261651c8da5c604"
+    },
+    "assets/textures/987b36b882af9310.png": {
+      "bytes": 7131,
+      "sha256": "987b36b882af9310da443870f3c8d90be447da46296950dc0c864669c6f061c7"
+    },
+    "assets/textures/9bf6ec4719ca0089.png": {
+      "bytes": 5081,
+      "sha256": "9bf6ec4719ca00893cb201be93ef5a3898f2309ad913701f4daa60454c5b27c0"
+    },
+    "assets/textures/9d3ecb64d1dbd282.png": {
+      "bytes": 31276,
+      "sha256": "9d3ecb64d1dbd28204bd58660de922398e92443334c4c957eab583ef435f8cd5"
+    },
+    "assets/textures/9febfb200b9eb191.png": {
+      "bytes": 22838,
+      "sha256": "9febfb200b9eb191a48f32ea9702a66b821711dd7835734580d1b839cac1fc54"
+    },
+    "assets/textures/a0ec2442aa14e97b.png": {
+      "bytes": 12291,
+      "sha256": "a0ec2442aa14e97bf7c53f6647842c12a4e3fb8bba7d1a7e5ef77d5f4f8ac510"
+    },
+    "assets/textures/a3f53948ba5a0abd.png": {
+      "bytes": 12430,
+      "sha256": "a3f53948ba5a0abd714a0507fab8cb0cd3d087ebbcf137fdf4220252cb8f7e23"
+    },
+    "assets/textures/a6f3c953df7425a9.png": {
+      "bytes": 10960,
+      "sha256": "a6f3c953df7425a914dff350a6979347bd06df66f56ce593cbe8b7b959b344d3"
+    },
+    "assets/textures/a783b5b36de4c2ef.png": {
+      "bytes": 77387,
+      "sha256": "a783b5b36de4c2ef0db9a01f3b0c4f9df90f9db2135a171dc5c13489935a1d1d"
+    },
+    "assets/textures/b3345eb60c82267a.png": {
+      "bytes": 91501,
+      "sha256": "b3345eb60c82267a8c71700388289e2e8768d6fea0c80b0ea8ac4497be050655"
+    },
+    "assets/textures/bc555fd9cf150f3a.png": {
+      "bytes": 17085,
+      "sha256": "bc555fd9cf150f3a3c8a316ad089056143447490d203d0dd07d3e4b4c9611dd0"
+    },
+    "assets/textures/c58d4a0087caea3a.png": {
+      "bytes": 5328,
+      "sha256": "c58d4a0087caea3a25906007743fe3aeb5bae876bc638d11f5680e2b053363e5"
+    },
+    "assets/textures/c63cf2681209c570.png": {
+      "bytes": 19717,
+      "sha256": "c63cf2681209c570af6ba27773e1af073253f9dc5bd2a36dd028824c13f88eaf"
+    },
+    "assets/textures/caed38e7eba28849.png": {
+      "bytes": 5396,
+      "sha256": "caed38e7eba28849ef4f46090db65255cdbe49babe0d451ca807635e683bf342"
+    },
+    "assets/textures/cc16a77e974f6f80.png": {
+      "bytes": 9917,
+      "sha256": "cc16a77e974f6f8043f8ee1436d5d9dbc3a904e7b69370d577d3d25b60ed7e80"
+    },
+    "assets/textures/d7db6c7a71f9aefb.png": {
+      "bytes": 6555,
+      "sha256": "d7db6c7a71f9aefbd23f88b47ad44ec2f26f6fd5209e420c1ec829e5ec04d2f3"
+    },
+    "assets/textures/d8a8a021a1a4047d.png": {
+      "bytes": 160641,
+      "sha256": "d8a8a021a1a4047d869c8b1f33bcaf42af342b590e5aae58d9e46276be1947c8"
+    },
+    "assets/textures/d93a2adf5a1d056f.png": {
+      "bytes": 626424,
+      "sha256": "d93a2adf5a1d056f09c1a90d9c16a41a2dc52424bb0ea132cd927226329f8b1e"
+    },
+    "assets/textures/dbc79b05522c6862.png": {
+      "bytes": 15757,
+      "sha256": "dbc79b05522c68625be14faec4301a840f7a4fe3168b83f96d4eaa94668207c4"
+    },
+    "assets/textures/dd5a35fdc2ac9af7.png": {
+      "bytes": 93242,
+      "sha256": "dd5a35fdc2ac9af749a7d7d9c07e7428dab8f67d300a9bfd109fea5e64e983f5"
+    },
+    "assets/textures/df9b3d01ee836bc4.png": {
+      "bytes": 3185,
+      "sha256": "df9b3d01ee836bc4c851d2319e9c3df16abd9392b1cf725ce77cb4941d902950"
+    },
+    "assets/textures/e175df166a7c2f54.png": {
+      "bytes": 10670,
+      "sha256": "e175df166a7c2f549725cd9bf4c6f6315cda5abc51054bb6fb1c2a46d6d24d70"
+    },
+    "assets/textures/f1174d19b36bf908.png": {
+      "bytes": 5463,
+      "sha256": "f1174d19b36bf908a9d38a905a1b079e71d48331c25238aed34046514758c46b"
+    },
+    "assets/textures/f23bb1cc62daf848.png": {
+      "bytes": 5573,
+      "sha256": "f23bb1cc62daf848e6fa8410db9d035e8d087f0b409c5b4a6208b369d71af88a"
+    },
+    "assets/textures/f555458ce99c4e99.png": {
+      "bytes": 82374,
+      "sha256": "f555458ce99c4e9962a963dd8bed7286676d64ed41817548dc6847adeedd8ff2"
+    },
+    "assets/textures/f700f8ba88ceb5a4.png": {
+      "bytes": 19890,
+      "sha256": "f700f8ba88ceb5a49e6a7d5daf73e36f906567456021c0ca8bf9034bc08829b0"
+    },
+    "assets/textures/f7dfda3c928f552c.png": {
+      "bytes": 50211,
+      "sha256": "f7dfda3c928f552cbdc4cdb1f5428b99b2f6b3c6dd43e735f04dbb23abab4a53"
+    },
+    "assets/textures/f97515cc67664365.png": {
+      "bytes": 13257,
+      "sha256": "f97515cc67664365ac25af5f415a5b680f459276286cc617b56b7e257731eb07"
+    },
+    "badges-honda.js": {
+      "bytes": 5110,
+      "sha256": "c3f85d9a4bc1375add2106390945030e28fc6e0f7350bab231cd1e2478ce279c"
+    },
+    "cabin.js": {
+      "bytes": 35712,
+      "sha256": "f3579b8c3c21fa4301ef04ddddacc87c2eda094662faabb51fda0b7b3419d141"
+    },
+    "course.js": {
+      "bytes": 24908,
+      "sha256": "46785e02d5609229af3d2a6f45ff2759c34d5dff8ea8d4be400cf844057d1bb6"
+    },
+    "evidence/approval/bench.json": {
+      "bytes": 5766,
+      "sha256": "078ea6ff522b90521c6f346c76f78ea26cd41b73fd90d4ac1da4564a6fd6d74e"
+    },
+    "evidence/approval/city-test.json": {
+      "bytes": 120979,
+      "sha256": "0228655d9e51e7afa306e47d88fb26dfe5d5c7576966d2e84643604c8a63141b"
+    },
+    "evidence/approval/gyro.json": {
+      "bytes": 27240,
+      "sha256": "1e3905b874c9b8a22d61bd9c084b6063c059b7fd75320851f7c26ae781299022"
+    },
+    "evidence/approval/lap.json": {
+      "bytes": 35853,
+      "sha256": "c34e9a5a8c163a6b116f18ffbc9856405bc5dbd39df5aa2e4a706e528cb8dd2a"
+    },
+    "evidence/approval/roundtrip.json": {
+      "bytes": 4707,
+      "sha256": "ca35188b6710e182d54836c9db57f9cbe41333f4d559882881b485cb74ec0b10"
+    },
+    "evidence/approval/screens.json": {
+      "bytes": 2684,
+      "sha256": "077b000c3ba5f05ad3600dd6ff64f0c596bdd7aef685034c7157b666971c707c"
+    },
+    "evidence/approval/stitch-glb.json": {
+      "bytes": 2220,
+      "sha256": "f195c7f7aac45564a50bba659e738de6765496be18021a07b2d8563b36ceeb5c"
+    },
+    "evidence/approval/switch.json": {
+      "bytes": 36008,
+      "sha256": "96663bbcf3653fb58ad5a5533c777b67524be8fce03a4c9b59e15a758d996179"
+    },
+    "gyro-cockpit.js": {
+      "bytes": 21347,
+      "sha256": "c3a80d09acbede1f435bfefe0e87f8b74b3d7d694754f3bbe757c746d0b55ed1"
+    },
+    "gyro.js": {
+      "bytes": 28507,
+      "sha256": "8182fd135d7d538c57d5b3d531d85ec9193819e74bb452c8c4f4487756a61e9e"
+    },
+    "index.html": {
+      "bytes": 10895,
+      "sha256": "28ee66e036ecb701196d5741fa2c052f3c53c80b94e673b846d4273f3d8f34a6"
+    },
+    "instruments.js": {
+      "bytes": 7781,
+      "sha256": "068e85336d1a6ef05b13cab4c9706faecdb4375204be9b1db82b26bd628279f7"
+    },
+    "kit.js": {
+      "bytes": 4679,
+      "sha256": "51a9b762308e52e7e5e7618b59113f0bdf391dadef7d00676dc16fbdd983d210"
+    },
+    "mirrors.js": {
+      "bytes": 2777,
+      "sha256": "43430aba1359f88fe2b3c82379a1c50a5d0dcc0e0d645c1e0772149d16eab8c4"
+    },
+    "pcx.js": {
+      "bytes": 39427,
+      "sha256": "f9a44a80c730e366eb3a3fbecb62053a5608a4ae27812523bbbe0f459739f837"
+    },
+    "plates.js": {
+      "bytes": 6017,
+      "sha256": "f8eda1c30cc8a7fc098fed9b56597f6216514f1a155f9daf9c6d4df04d8979cd"
+    },
+    "stage.js": {
+      "bytes": 7512,
+      "sha256": "71fefe10dc2eadaa7ff7f89edd9661b3fe7ebbe6d9f2147b8c885a6491e96651"
+    },
+    "studio.js": {
+      "bytes": 20226,
+      "sha256": "f979a4930c3d27418d5535190252f8f02f8b204ffa06001ce6955bb710a442cb"
+    },
+    "style.css": {
+      "bytes": 12096,
+      "sha256": "378360f6fd08ed9045b435057b6fb5561dd0565686707192e147797932c3d7ab"
+    },
+    "van.js": {
+      "bytes": 33138,
+      "sha256": "bb3d617964bdcdb30653c1c2977d7c6c862330a3889d379e6b6c711a9db71f5e"
+    },
+    "vehicles.js": {
+      "bytes": 13492,
+      "sha256": "abeef3abd5ab5c3013303b180071802a481951a7f14562ed54efe7fb730069a3"
+    },
+    "vendor/LICENSE-three.txt": {
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    "vendor/three.min.js": {
+      "bytes": 669884,
+      "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+    }
+  },
+  "browserRegression": {
+    "platform": "Windows / Microsoft Edge headless",
+    "browser": "159.0.4402.78",
+    "entry": "Library.html → ROAD → index.html",
+    "offline": true,
+    "viewport": [
+      1440,
+      900
+    ],
+    "errors": [],
+    "external": [],
+    "rows": [
+      {
+        "id": "gyro",
+        "cockpit": {
+          "camera": "driver",
+          "testCourse": true,
+          "lighting": "night",
+          "mirrors": 2,
+          "triangles": 369885
+        },
+        "articulation": [
+          {
+            "lod": "high",
+            "angles": {
+              "wheels": [
+                [
+                  "WheelF",
+                  1.927713
+                ],
+                [
+                  "WheelRL",
+                  0.99956
+                ],
+                [
+                  "WheelRR",
+                  0.490314
+                ]
+              ],
+              "steering": [
+                [
+                  "Steer",
+                  0.244346
+                ]
+              ],
+              "wipers": [
+                [
+                  "WiperL",
+                  0.141205
+                ],
+                [
+                  "WiperR",
+                  0.141205
+                ]
+              ],
+              "meters": [
+                [
+                  "SpeedNeedle",
+                  0.928515
+                ],
+                [
+                  "FuelNeedle",
+                  0.51941
+                ]
+              ],
+              "swing": [
+                [
+                  "Swing",
+                  0.209518
+                ]
+              ]
+            },
+            "head": 2.3,
+            "brake": 3.2,
+            "contactsMm": [
+              0.0033,
+              0.071,
+              0.1067
+            ]
+          },
+          {
+            "lod": "game",
+            "angles": {
+              "wheels": [
+                [
+                  "WheelF",
+                  1.927713
+                ],
+                [
+                  "WheelRL",
+                  0.99956
+                ],
+                [
+                  "WheelRR",
+                  0.490314
+                ]
+              ],
+              "steering": [
+                [
+                  "Steer",
+                  0.244346
+                ]
+              ],
+              "wipers": [
+                [
+                  "WiperL",
+                  0.141205
+                ],
+                [
+                  "WiperR",
+                  0.141205
+                ]
+              ],
+              "meters": [
+                [
+                  "SpeedNeedle",
+                  0.928515
+                ],
+                [
+                  "FuelNeedle",
+                  0.51941
+                ]
+              ],
+              "swing": [
+                [
+                  "Swing",
+                  0.209549
+                ]
+              ]
+            },
+            "head": 2.3,
+            "brake": 3.2,
+            "contactsMm": [
+              0,
+              0.0306,
+              0.9169
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pcx",
+        "cockpit": {
+          "camera": "driver",
+          "testCourse": true,
+          "lighting": "night",
+          "mirrors": 2,
+          "triangles": 251326
+        },
+        "articulation": [
+          {
+            "lod": "high",
+            "angles": {
+              "wheels": [
+                [
+                  "WheelF",
+                  2.096895
+                ],
+                [
+                  "WheelR",
+                  2.118146
+                ]
+              ],
+              "steering": [
+                [
+                  "Steer",
+                  0.244346
+                ]
+              ],
+              "wipers": [],
+              "meters": [],
+              "swing": []
+            },
+            "head": 2.4,
+            "brake": 3.2,
+            "contactsMm": [
+              -0.0047,
+              0.0115
+            ]
+          },
+          {
+            "lod": "game",
+            "angles": {
+              "wheels": [
+                [
+                  "WheelF",
+                  2.096895
+                ],
+                [
+                  "WheelR",
+                  2.118146
+                ]
+              ],
+              "steering": [
+                [
+                  "Steer",
+                  0.244346
+                ]
+              ],
+              "wipers": [],
+              "meters": [],
+              "swing": []
+            },
+            "head": 2.4,
+            "brake": 3.2,
+            "contactsMm": [
+              -0.0345,
+              0.0102
+            ]
+          }
+        ]
+      },
+      {
+        "id": "van",
+        "cockpit": {
+          "camera": "driver",
+          "testCourse": true,
+          "lighting": "night",
+          "mirrors": 3,
+          "triangles": 385769
+        },
+        "articulation": [
+          {
+            "lod": "high",
+            "angles": {
+              "wheels": [
+                [
+                  "WheelFL",
+                  2.72763
+                ],
+                [
+                  "WheelFR",
+                  2.72763
+                ],
+                [
+                  "WheelRL",
+                  2.72763
+                ],
+                [
+                  "WheelRR",
+                  2.72763
+                ]
+              ],
+              "steering": [
+                [
+                  "SteerFL",
+                  0.260847
+                ],
+                [
+                  "SteerFR",
+                  0.229774
+                ]
+              ],
+              "wipers": [
+                [
+                  "WiperL",
+                  0.193746
+                ],
+                [
+                  "WiperR",
+                  0.226092
+                ]
+              ],
+              "meters": [],
+              "swing": []
+            },
+            "head": 3.9,
+            "brake": 3.8,
+            "contactsMm": [
+              null,
+              null
+            ]
+          },
+          {
+            "lod": "game",
+            "angles": {
+              "wheels": [
+                [
+                  "WheelFL",
+                  2.72763
+                ],
+                [
+                  "WheelFR",
+                  2.72763
+                ],
+                [
+                  "WheelRL",
+                  2.72763
+                ],
+                [
+                  "WheelRR",
+                  2.72763
+                ]
+              ],
+              "steering": [
+                [
+                  "SteerFL",
+                  0.260847
+                ],
+                [
+                  "SteerFR",
+                  0.229774
+                ]
+              ],
+              "wipers": [
+                [
+                  "WiperL",
+                  0.193746
+                ],
+                [
+                  "WiperR",
+                  0.226092
+                ]
+              ],
+              "meters": [],
+              "swing": []
+            },
+            "head": 3.9,
+            "brake": 3.8,
+            "contactsMm": [
+              null,
+              null
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "browserTestMethod": "From the 0.4-R file URL entered ROAD and opened each vehicle using its UI. In its driver view on the test course switched to night and observed live mirror count. Invoked retained vehicle control API at 24 km/h, steer 14°, lean 12° for two/three wheelers, zero for van, brake, headlamp and wiper, dt 0.16 s, fuel 34%, on both levels of detail. Angles are joint changes in radians; tyre-contact samples are mm when available."
+}
