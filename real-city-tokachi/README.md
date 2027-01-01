@@ -1,5 +1,11 @@
 # REAL CITY — TOKACHI 0.2.0　乗り物の試遊
 
+## 0.2.0　GitHub Pages から京急川崎駅へ
+
+[搭乗口3から試遊](https://himeshimo.github.io/delivery-tycoon/tokachi/#gate3=left) → Eで認証 → 開いたゲートを通過 → 搭乗橋の奥で左を向き、機体ドアへ → 「移動する」。京急川崎駅中央口から徒歩で再開します。ブラウザだけで利用でき、初回は読み込みに数分かかることがあります。[接続方法](connect18/README.md)
+
+## ローカル配布版
+
 **速度・川崎接続 更新版**　自由走行は **T → 道路車両** から選択。DURVAN は 140 km/h、PCX 125 は 98 km/h まで加速します。Shift を押し続けると 30 km/h へ減速します。
 
 **川崎へ飛ぶ**　Windows で ZIP を展開し、[connect18/Start-Kawasaki.cmd](connect18/Start-Kawasaki.cmd) をダブルクリックしてください。Python 3.11 以降と別途展開した川崎版 0.3.3-R2 を使います。起動した黒い画面は開いたままにします。搭乗口3で **E** → 開いたゲートを抜けて搭乗橋を進む → 左側の航空機ドアで「移動する」→ 京急川崎駅中央口。HTML 単体は十勝専用です。

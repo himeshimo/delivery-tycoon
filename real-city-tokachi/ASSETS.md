@@ -1,5 +1,8 @@
 # 十勝 0.2.0　収録物と出典
 
+## 0.2.0　公開版の接続
+- 接続先は [川崎 0.4-PCX.2-R Public Preview](https://github.com/himeshimo/delivery-tycoon/tree/a9147f09db2f5ab6c17dd1c8f518bfa895e28ddc/kawasaki-web)。既存の公開ページを同一サイトのフレームで起動し、試遊用の RC031 を使用する。川崎版の素材の複製・再加工・十勝への同梱はない。個人用版は公開対象外。
+
 ## 速度・川崎接続 更新分
 
 - PCX 125 の上限は [Honda 欧州 25YM Honda PCX125 Press Kit](https://hondanews.eu/eu/en/motorcycles/media/pressreleases/503766/25ym-honda-pcx125-press-kit) の Max Speed 98 km/h をゲーム用に採用。日本仕様の実測値を示すものではない。DURVAN はユーザー指定の 140 km/h。

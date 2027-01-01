@@ -24,30 +24,36 @@
 <h1>川崎へ移動しています…</h1>
 <header>とかち帯広空港<i></i>京急川崎駅</header>
 <p id="step" role="status">川崎版を起動しています。しばらくお待ちください。</p>
-<a href="/">十勝版の起動地点へ戻る</a>
+<a href="./">十勝版の起動地点へ戻る</a>
 </section>
 </main>
 <aside hidden>京急川崎駅　中央口に到着しました</aside>
 <script>
 'use strict';
 const frame=document.querySelector('iframe'),step=document.querySelector('#step');
+// Both adapters and their return links stay within the deployment that served them.
+const pages=location.pathname.endsWith('/arrival.html');
+const target=new URL(pages?'../kawasaki/index.html?playtest':'/city/index.html?playtest',location.href);
 function fail(){
  if(document.body.dataset.arrival)return;
  document.body.dataset.arrival='error';
  frame.remove();
  document.querySelector('h1').textContent='川崎版へ接続できませんでした';
- step.textContent='川崎版 0.3.3-R2 の city 一式があることを確認し、接続用サーバーを再起動してください。';
+ step.textContent=pages?'通信状態を確認して、もう一度お試しください。読み込みに数分かかる場合があります。':'川崎版 0.3.3-R2 の city 一式があることを確認し、接続用サーバーを再起動してください。';
  document.querySelector('i').remove();
+ const retry=document.createElement('a');
+ retry.href=location.href;retry.textContent='川崎版を再読み込み';
+ step.after(retry,document.createElement('br'));
 }
-const guard=setTimeout(fail,240000);
+const guard=setTimeout(fail,pages?480000:240000);
 const tick=ms=>new Promise(done=>setTimeout(done,ms));
 async function transfer(){
- frame.src='/city/index.html?playtest';
+ frame.src=target.href;
  while(!document.body.dataset.arrival){
    await tick(220);
    const doc=frame.contentDocument;
    if(doc?.body?.dataset.ready==='1')break;
-   if(doc?.URL.includes('/city/')&&doc.readyState==='complete'&&!doc.querySelector('#loading'))throw Error('Missing city');
+   if(!doc||(doc.URL===target.href&&doc.readyState==='complete'&&!doc.querySelector('#loading')&&!frame.contentWindow.RC031))throw Error('Missing city');
    const pct=doc?.querySelector('#loading')?.getAttribute('aria-valuenow');
    if(pct)step.textContent='川崎版を起動しています　'+pct+'%';
  }
@@ -57,7 +63,7 @@ async function transfer(){
  const {route,lines}=city.rides.find(r=>r.id==='keikyu');
  const first=lines.stations[0];
  if(first.name!=='京急川崎'||!city.walker.on)throw Error('Incompatible station');
- // 0.3.3-R2 app/main.js standAt and app/keikyu-kawasaki.js central exit.
+ // 0.3.3-R2 local / 0.4-PCX.2-R public app/main.js standAt and app/keikyu-kawasaki.js central exit.
  // Use the route frame, not an absolute point or JR Kawasaki's station origin.
  const t=first.middle+95,p=route.at(t),a=route.angle(t),u=-2.8;
  const pose=[p.x+Math.cos(a)*u,p.g-.36,p.z-Math.sin(a)*u,a+Math.PI];
@@ -79,6 +85,7 @@ async function transfer(){
    jump.addEventListener('change',()=>label.remove(),{once:true});
  }
  await tick(450);
+ if(document.body.dataset.arrival)return;
  // Kawasaki normally starts at Noborito. Do not present its initial JR
  // directions over Keikyu's gates while the original message timer expires.
  const msg=frame.contentDocument.getElementById('message');

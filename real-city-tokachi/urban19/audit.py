@@ -26,7 +26,7 @@ def audit(origin=None):
     # Retain both previous hashes in source.json for auditing older packages.
     updated={
         'air18/pier.js':'c2ef0c07ea186d2a3b50e0c2093db84090ff426888ef1bd4c3ea47f33a7122d2',
-        'air18/link.js':'e7ee94a14e080d5e774609e45613dad4da0be7772957061b1a917c601903fc38',
+        'air18/link.js':'e067b044e5bfc65779e027d70526dd634976bbb7731df604687c12c74a01cdce',
     }
     for f, key in baseline['protected'].items():
         require(sha256((SRC/f).read_bytes()).hexdigest() == updated.get(f,key), f)

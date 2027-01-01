@@ -1,7 +1,10 @@
-// Optional local bridge. Personal Kawasaki files are never embedded or uploaded.
+// Same-origin Pages and optional local bridge. Personal Kawasaki files are never embedded or uploaded.
 const AirLink18=(()=>{
  let leaving=false,choice;
- const linked=()=>location.protocol==='http:'&&location.hostname==='127.0.0.1'&&location.pathname==='/';
+ const pages=location.origin==='https://himeshimo.github.io'&&
+   ['/delivery-tycoon/tokachi/','/delivery-tycoon/tokachi/index.html'].includes(location.pathname);
+ const local=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&location.pathname==='/';
+ const destination=pages?'./arrival.html':local?'/arrival':null;
  const blocked=()=>leaving||!!choice?.open;
  function controls(){
   choice=document.createElement('dialog');
@@ -31,7 +34,7 @@ const AirLink18=(()=>{
    <p id="transferNote"></p>
    <footer><button id="transferStay" autofocus>キャンセル</button><button id="transferGo">移動する</button></footer>`;
   document.body.appendChild(choice);
-  $('transferNote').textContent=linked()?'京急川崎駅の中央口から徒歩で再開します。':'十勝版を単体で起動しています。「移動する」を選ぶと、川崎版への接続方法を表示します。';
+  $('transferNote').textContent=destination?'京急川崎駅の中央口から徒歩で再開します。':'十勝版を単体で起動しています。「移動する」を選ぶと、川崎版への接続方法を表示します。';
   $('transferStay').onclick=()=>choice.close();
   $('transferGo').onclick=depart;
   $('airAlight').onclick=()=>{if(Air18.alight())notify('正面入口へ　W で歩く・右ドラッグで方向転換')};
@@ -45,10 +48,10 @@ const AirLink18=(()=>{
  function depart(){
   if(!choice.open||!Air18.canTransfer())return;
   choice.close();
-  if(linked()){
+  if(destination){
     leaving=true;
     $('transferScreen').hidden=false;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>location.assign('/arrival')))
+    requestAnimationFrame(()=>requestAnimationFrame(()=>location.assign(destination)))
   }else if(!$('connectHelp').open)$('connectHelp').showModal()
  }
  function hud(){
