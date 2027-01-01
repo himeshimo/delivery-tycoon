@@ -1,0 +1,42 @@
+#views,#desk,#place,#frame,#stroll p,#board,#scooter,#gate,body:not(.walk) #stroll,
+body.quiet #city,body.quiet #minimap,body.quiet #message,body.quiet #stroll,body[aria-busy] #city {display:none!important}
+#loading {background:radial-gradient(ellipse at 25% 90%,#154052,#0c1722 75%);z-index:20}
+#loading strong{font:850 clamp(30px,5vw,55px) Arial,sans-serif;letter-spacing:.025em}
+#loading small{font:600 16px system-ui;color:#90e2d2}
+#loading .sheet span{font-size:12px;letter-spacing:.12em}
+#loading .track i,#loading .run b{background:#64dac1}
+#city{font:500 14px/1.5 system-ui,"Yu Gothic UI",sans-serif;color:#f5fafb}
+#city header,#city nav,#city footer,#city aside,#message,.walk #stroll{
+ position:fixed;background:#0c1a26ea;box-shadow:0 4px 24px #0b111939;border:1px solid #ffffff29;border-radius:12px;color:#f6fafc}
+#city header,#city nav,#city footer{display:flex;align-items:center}
+#city header{left:20px;top:18px;padding:10px 12px 10px 17px;gap:12px}
+#city .brand{font:900 18px/1.05 Arial;letter-spacing:.035em}
+#city .brand small{display:block;font-size:9px;font-weight:600;color:#99bac9;letter-spacing:.07em;margin-top:5px}
+#city .mark{display:flex;transform:skewY(-24deg);align-items:end;gap:3px}
+#city .mark i{width:6px;height:20px;background:#6fe4c4}
+#city .mark i:first-child{height:14px}
+#city .mark i:nth-child(2){height:27px}
+#city .spot{border-left:1px solid #ffffff30;padding-left:10px}
+#city select,#city button{font:inherit;font-weight:600;background:transparent;color:inherit;padding:8px 12px;border-radius:7px;border:0;cursor:pointer}
+#city option{background:#142432;color:white}
+#city nav{top:18px;right:20px;padding:6px;gap:2px}
+#city select:hover,#city button:hover,#city button[aria-expanded=true]{background:#334453}
+#city button:focus-visible,#city select:focus-visible{outline:2px solid #8ae2ce}
+#city #guide,#city b,#city #credits{color:#88e8cf}
+#city #how{top:80px;right:20px;padding:22px 26px;max-width:min(370px,95vw);max-height:calc(100vh - 128px);overflow:auto;z-index:9}
+#city h2{font-weight:650;font-size:18px;margin:0}
+#city p{color:#d5e1e5;line-height:1.8}
+#city dl{display:grid;grid-template-columns:1fr 1.15fr;gap:10px 5px;font-size:13px;border-block:1px solid #ffffff26;padding:15px 0}
+#city dt{color:#98ead3}#city dd{margin:0}
+#city label{display:flex;align-items:center;justify-content:space-between}
+#city #credits{padding-left:0}
+#city footer{left:20px;bottom:18px;font-size:13px;padding:12px 16px;gap:18px}
+#city #travel{font-weight:bold;border-left:4px solid #72e9c4;padding-left:10px}
+.walk #stroll{bottom:72px;padding:6px}
+.walk #stroll:not(:has(#act:not([hidden]),#grab:not([hidden]))){display:none}
+#message {top:94px;font-size:13px;pointer-events:none}
+.walk #minimap{border-radius:14px;right:20px;bottom:18px}
+@media(max-width:940px){
+ #city nav{top:86px;left:20px;right:auto}#city #how{top:144px}#message{top:150px}
+ #city .brief{display:none}#city select,#city button{padding:6px;font-size:12px}}
+@media(max-width:530px){#city header,#city nav{left:6px;padding:5px;gap:0}#city nav{top:70px}#city .mark{display:none}#minimap{max-width:135px;max-height:135px}}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.webp -text
+*.bin -text
+*.jpg -text
+*.hdr -text
+*.glb -text
+*.png -text
+*.woff2 -text
+*.vrm -text
+*.mp3 -text
