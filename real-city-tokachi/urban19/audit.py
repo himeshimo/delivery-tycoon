@@ -21,10 +21,11 @@ def block(file, first, last):
 
 
 def audit(origin=None):
-    # 0.1.9-R2 changes the door confirmation, not the bridge shape or path.
+    # 0.2.0 slopes the last PBB span down to the Studio 737 L1 sill.
+    # R2-Gate3 widens the threshold for two lanes and requires a verified crossing.
     # Retain both previous hashes in source.json for auditing older packages.
     updated={
-        'air18/pier.js':'c8f5afed1a0f75582400753c52909c8d1e291f089ba3a802ebce50c762232a66',
+        'air18/pier.js':'c2ef0c07ea186d2a3b50e0c2093db84090ff426888ef1bd4c3ea47f33a7122d2',
         'air18/link.js':'e7ee94a14e080d5e774609e45613dad4da0be7772957061b1a917c601903fc38',
     }
     for f, key in baseline['protected'].items():

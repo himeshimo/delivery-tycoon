@@ -27,8 +27,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    const shot=async name=>{
      if(process.env.PREVIEW)await p.screenshot({path:path.join(process.env.PREVIEW,name+'.jpg'),quality:93})
    };
-   await p.goto(base,{timeout:120000});
+   const launch=base+"#gate3=left";
+   await p.goto(launch,{timeout:120000});
    await p.waitForFunction(()=>window.ready,null,{timeout:120000});
+   assert(await p.evaluate(()=>stops[S.area][0]==="搭乗口3・左レーン"&&!S.cab&&!S.air&&Math.hypot(...Air18.uv().map((v,i)=>v-[40.72,-30.62][i]))<.2));
+   await p.keyboard.press('e');
    const trip=await p.evaluate(()=>{
      function visit(i){selectSpot(stops.findIndex(s=>s[0]===Air18.stops()[i][0]),false);draw()}
      function go(u,v){
@@ -41,13 +44,22 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
        Mobility17.key('KeyW',false);Mobility17.stop();
        if(Math.hypot(x-S.x,z-S.z)>.08)throw Error(JSON.stringify({target:[u,v],actual:Air18.uv(),h:S.h}));
      }
+     for(let j=0;j<16;j++)advanceTokachi17(.05);
+     go(40.72,-34.9);
+     if(!Pier18R.armed()||Air18.canTransfer()||$('transferChoice').open)throw Error('left lane');
      visit(6);
      const deck=Air18.canTransfer();
      visit(5);
      go(42,-53);go(26,-74);go(24.76,-74);
      const jumped=Air18.canTransfer();
      visit(4);
-     go(42,-29.5);go(42,-43);go(42,-53);
+     // Use the right-hand lane here. The offline keyboard test uses the left.
+     go(43.28,-29.5);go(43.28,-30.6);
+     Boarding3.interact();
+     for(let j=0;j<16;j++)advanceTokachi17(.05);
+     go(43.28,-34.9);
+     if(!Pier18R.armed()||Air18.canTransfer()||$('transferChoice').open)throw Error('gate 3');
+     go(42,-43);go(42,-53);
      const fixed=Air18.canTransfer();
      go(26,-74);go(25.64,-74);
      S.pitch=-.1;draw();
@@ -66,7 +78,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    await shot('confirm');
    await dialog.getByRole('button',{name:'キャンセル'}).click();
    await p.waitForTimeout(600);
-   assert.equal(p.url(),base);
+   assert.equal(p.url(),launch);
    assert(await p.evaluate(()=>!modal()&&$('transferScreen').hidden&&Air18.canTransfer()));
    await p.keyboard.down('s');
    try{await p.waitForFunction(()=>Air18.uv()[0]>25.5,null,{timeout:6000})}

@@ -390,10 +390,11 @@ function airport(g) {
   for(const [n,x,v,u] of [[1,-64,-86,-102],[2,-32,-32,-45],[3,42,42,26]]) {
     bridge(x,-32,v,-53,true); bridge(v,-53,u,-74,false);
     if(n===3){
-      box(u,2.94,-74,3.3,.3,3.28,ink);
-      box(u,5.88,-74,3.27,.4,3.28,metal);
-      box(u,4.37,-75.54,3.3,2.72,.17,metal);
-      box(u+1.54,4.37,-74.86,.17,2.72,1.4,metal);
+      const joint=Pier18R.sill-3.2;
+      box(u,2.94+joint,-74,3.3,.3,3.28,ink);
+      box(u,5.88+joint,-74,3.27,.4,3.28,metal);
+      box(u,4.37+joint,-75.54,3.3,2.72,.17,metal);
+      box(u+1.54,4.37+joint,-74.86,.17,2.72,1.4,metal);
     }else box(u,5,-74,3.9,3.6,3.9,ink);
     sign(v,7.79,-55.98,2.4,1.6,String(n),'#ffcb40','#242f37',PI);
   }
@@ -736,39 +737,11 @@ function airport(g) {
     const t=i*PI/3;
     pole(-96+6.69*Math.cos(t),-33+6.69*Math.sin(t),24.8,4,.17,ink);
   }
-  // Two parked short-haul aircraft. Fuselages and engines use axial sections.
-  function aircraft(x,z,livery){
-    const part=(u,y,v,w,h,d,col)=>box(x+u,y,z+v,w,h,d,col);
-    const panel=(p,col)=>face(p.map(([u,y,v])=>[x+u,y,z+v]),col);
-    function hull(x0,y0,rings,n) {
-      const p=([v,r,h],i)=>[x0+r*Math.cos(i*2*PI/n),y0+h+r*Math.sin(i*2*PI/n),v];
-      for(let j=1;j<rings.length;j++) for(let i=0;i<n;i++) {
-        const A=rings[j-1],B=rings[j];
-        panel([p(A,i),p(A,i+1),p(B,i+1),p(B,i)],B[3]);
-      }
-    }
-    hull(0,3.65,[[18.5,.06,-.55],[17.4,1.24,-.37,white],[15.3,1.87,-.1,white],[12.8,1.98,0,white],[-11,1.98,0,white],[-16,1.05,.37,metal],[-20,.15,1,white]],14);
-    for(const h of [-1,1]) {
-      const f=(p,col)=>panel(p.map(([u,y,v])=>[u*h,y,v]),col);
-      f([[1.5,2.7,3.7],[17.5,3.72,-5.3],[17.45,3.72,-6.65],[1.5,2.7,-4]],metal);
-      f([[1.5,2.7,-4],[17.45,3.72,-6.65],[17.45,3.57,-6.65],[1.5,2.38,-4]],zinc);
-      f([[17.5,3.72,-5.3],[17.45,3.72,-6.65],[18.3,5.6,-7.3],[18.27,5.6,-6.65]],livery);
-      f([[0,4.5,-14.5],[6.8,5.2,-18.5],[6.8,5.2,-19.5],[0,4.5,-18.5]],metal);
-      hull(h*5.75,2.34,[[3.1,.05,0],[3.1,.98,0,ink],[3.1,1.11,0,metal],[2.65,1.17,0,white],[0,1,0,livery],[-1,.73,0,ink]],10);
-      part(h*2.6,1.2,-1,.29,2.2,.42,zinc);
-      part(h*2.6,.64,-1,1.4,1.19,1.33,ink);
-      for(let i=-10;i<=12;i+=1.05) part(1.97*h,4.06,i,.06,.35,.21,ink);
-      f([[0,4.09,17.61],[1.71,4.11,15.62],[1.35,4.85,15.52],[0,4.73,16.62]],ink);
-      f([[.13,5,-10],[.13,11.8,-17.3],[.13,11.76,-19.25],[.13,4.7,-18.9]],livery);
-      f([[.145,7,-14],[.145,9.5,-16.6],[.145,9,-18.1],[.145,7.5,-16.9]],white);
-    }
-    part(0,1.16,13,.26,1.7,.26,zinc);part(0,.54,13,.92,.95,.95,ink);
-  }
+  // Vehicle Studio aircraft are streamed separately by Air20.
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(panes,3));
   geometry.computeVertexNormals();
   const skin=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:glass}));
   skin.name='OBO · Apron glass';skin.position.set(1024,ground(1024,20860),20860);
   skin.rotation.y=-a;g.curtainWall=skin;
-  aircraft(-48,-87,0x227491);aircraft(22.5,-87,0xb34438);
 }

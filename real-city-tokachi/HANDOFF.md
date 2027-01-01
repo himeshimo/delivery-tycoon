@@ -1,4 +1,35 @@
-# REAL CITY 十勝版　0.1.9-R2 引き継ぎ
+# REAL CITY 十勝版　0.2.0 引き継ぎ
+
+## 0.2.0　速度・川崎接続 更新版
+
+[初版 5cd5aa96](https://github.com/himeshimo/delivery-tycoon/commit/5cd5aa96fb102eeb0be448b64f5f46ee68d938ca) と outputs/TOKACHI-0.2.0 を保全。更新版も正式受入前。十勝だけなら単体 HTML、接続試遊は [起動ファイル](connect18/Start-Kawasaki.cmd)。Windows で `connect18\Start-Kawasaki.cmd --check` を実行すると、ブラウザを開かずに両都市のファイルを検査できる。[検証報告](vehicle20/REPORT.md) の更新版の節から再試験する。
+
+## 正本　0.2.0　正式受入前
+
+[初版の親 d513a8f8](https://github.com/himeshimo/delivery-tycoon/commit/d513a8f89fd5d899b61ffaabea531c522369bb3d) は0.1.9-R3。親と以前の試遊版は別保存。今回の正本は dev/tokachi の real-city-tokachi/。他室と共通ルートは変更していない。生成HTML・配布ZIPは作業場所の outputs/TOKACHI-0.2.0-Drive に保管。試遊入口は vehicle20/index.html。
+
+1. Python 3.11以降で `python -B assemble.py final`、`python -B verify.py`、`python -B vehicle20/verify.py`。マップ・静的マテリアル・車両の組立にStudioの別チェックアウトやサーバーは不要。
+2. [車両の出典と試験手順](vehicle20/README.md) を確認。車両の原本は通常版14スクリプトを保持。取り込みを更新する場合は原本・正規化・交換GLBのハッシュを別管理。専用モデルは制作室で直す。
+3. 同梱テストの実行方法と段階別の条件は [試験報告](vehicle20/REPORT.md) を参照。試験結果の収集前に当該ビルドのSHAを確認。配布はステージ済みのモジュールで `python -B vehicle20/release.py <新規の配布先>`。旧版の配布先に重ねない。
+4. 車両の目視確認、駅前の試験運行、長時間の停止、川崎移動の待ち時間を次の受入で確認。川崎版の実体・私用素材・計測の生ログは登録しない。
+
+以下は過去版の記録。
+
+## 正本　0.1.9-R3 材質・照明試作　正式受入前
+
+- 作業範囲は dev/tokachi の real-city-tokachi/。親は [R2 Gate3](https://github.com/himeshimo/delivery-tycoon/commit/e3475d531be57390cfb865d63ba6741e77016ca0)。下の旧手順はそれぞれのコミットを別作業先に復元して使う。
+- OUTを指定せず `python -B assemble.py final` → `python -B verify.py` → `python -B engine17/verify.py` → `python -B bake19r3/verify.py`。Python 3.13標準ライブラリで再組立できる。成果は REAL-CITY-TOKACHI-0.1.9-R3.html、SHA-256 は ee6e5d63e444d2ee07d13c72f5bc24b7c22b1d79056d0533d70a2affaed206ff。
+- [共通制作ガイド](bake19r3/README.md) と [測定・復元手順](bake19r3/REPORT.md) を参照。編集原本3点と比較画像36枚は試遊ZIPに別途保管。Gitにはその検証値、再生成手順、確定PNG・GLB・配布用WebPパケット、実測値を保持する。旧 gate3/verify.py はR2の証跡検査専用。
+- 既定は軽量。空港内の時計・認証・左右の通行制御、座席、徒歩判定はR2を継承。両画質の試遊リンクは配布版のベイク比較.htmlにある。川崎版は別途 [接続手順](connect18/README.md) に従う。
+
+## 旧版　0.1.9-R2 搭乗口3詳細版・正式受入前
+
+- 担当は dev/tokachi の real-city-tokachi/ のみ。従来の0.1.9-R2は 4474f79b449efce076453557d47f7de6469bee29 に保存。下記の旧記録は各版のコミットで使用する。
+- OUTを指定せずに `python -B assemble.py final`、`python -B verify.py`、`python -B engine17/verify.py`、`python -B gate3/verify.py` を実行する。生成先は REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html。SHA-256 は 4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995。
+- [再現手順](gate3/README.md)と[川崎の接続](connect18/README.md)を参照。今回の画像と台帳は gate3 を使う。試遊画面は8枚に限定。比較用の提供写真は手元専用で、配布やGitへ含めない。
+- 合否は移動確認に加えて、別レーンの閉鎖、立ち止まり、引き返し、誤読取、音、キャンセルからの再接近を確認する。ゲートで移動させない。計測は搭乗口と市街地走行を区別する。
+
+## 以下は旧版ごとの保全記録
 
 ## 0.1.9-R2　正式受入前
 

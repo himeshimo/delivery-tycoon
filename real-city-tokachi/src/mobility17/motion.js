@@ -231,14 +231,25 @@ class Walker {
 
   #collide() {
     const { at, body, solid } = this;
+    const vehicle = this.riding && typeof Road20!=='undefined' && Road20.dimensions();
+    const reach = this.riding ? (vehicle ? vehicle.collision.size[0]*.5 : .84) : RADIUS;
+    const end = vehicle ? Math.max(0,vehicle.collision.size[2]*.5-reach) : 0;
+    const dx = end*Math.sin(this.face), dz = end*Math.cos(this.face);
     for (let round = 0; round < 3; round++) {
       let moved = 0;
-      const reach = this.riding ? 0.84 : RADIUS;
       for (const h of [(this.riding ? ROLL : STEP) + reach + 0.02, (STEP + TALL) / 2 + 0.05, TALL - RADIUS]) {
         moved += solid.push(body.set(at.x, at.y + h, at.z), reach);
         at.x = body.x;
         at.z = body.z;
       }
+      if(end){
+        for(let sign=-1;sign<=1;sign+=2){
+          moved += solid.push(body.set(at.x+sign*dx,at.y+ROLL+reach+.02,at.z+sign*dz),reach);
+          at.x=body.x-sign*dx;
+          at.z=body.z-sign*dz;
+        }
+      }
+      if(typeof Road20!=='undefined')moved+=Road20.pushParked(at,reach);
       if (moved < 0.001) break;
     }
 
@@ -302,7 +313,8 @@ class Walker {
   }
   /** 運転席の速さと向き。ahead は進む・止まる、right は右左。 */
   #steer(dt, ahead, right, slow, brake) {
-    const top = (slow ? 30 : 60) / 3.6, { velocity } = this;
+    const kmh = typeof Road20 === "undefined" ? 60 : Road20.topSpeed();
+    const top = (slow ? 30 : kmh) / 3.6, { velocity } = this;
     const toward = (to, rate) => { this.pace += clamp(to - this.pace, -rate * dt, rate * dt); };
     this.braking = brake || (ahead < 0 && this.pace > 0.1);
     if (this.braking) toward(0, 6);
@@ -310,9 +322,10 @@ class Walker {
     else if (ahead < 0) toward(-4, 2); // 後退
     else toward(0, 1.1);
     // 速いほど、ハンドルを切る角度を小さくする。横にかかる力を、体を倒して支えられる 4 m/s² までにする
-    const v = Math.abs(this.pace), most = Math.min(0.62, Math.atan((4 * BASE) / Math.max(0.1, v * v)));
+    const base = typeof Road20==='undefined' ? BASE : (Road20.dimensions()?.base??BASE);
+    const v = Math.abs(this.pace), most = Math.min(0.62, Math.atan((4 * base) / Math.max(0.1, v * v)));
     this.bend = lerp(this.bend, clamp(-right, -1, 1) * most, 1 - Math.exp(-dt * 6));
-    const spin = (this.pace * Math.tan(this.bend)) / BASE;
+    const spin = (this.pace * Math.tan(this.bend)) / base;
     if (this.grounded) this.face += spin * dt;
     this.lean = lerp(this.lean, Math.atan((spin * this.pace) / GRAVITY), 1 - Math.exp(-dt * 8));
     velocity.x = Math.sin(this.face) * this.pace;
@@ -732,6 +745,7 @@ class Cars {
       }
     }
     const { dummy, rows } = this;
+    if(typeof Road20!=='undefined')Road20.beginTraffic();
     rows.clear();
     for (const car of this.cars) {
       const lane = this.lanes[car.lane];
@@ -747,8 +761,11 @@ class Cars {
       // Leave the observer's space clear. No impact or player/traffic coupling.
       const distance = Math.hypot(dummy.position.x - here.x, dummy.position.z - here.z);
       if (distance < car.half + 1.2 && Math.abs(dummy.position.y - here.y) < 3) continue;
+      if (distance < 15 && typeof Road20!=='undefined' && Road20.obstructs(car,dummy)) continue;
       dummy.updateMatrix();
-      rows.add(car.kind, dummy.matrix, car.color, distance);
+      if(typeof Road20==='undefined'||car.kind===this.fleet.index['white-taxi-sedan']||
+         car.kind===this.fleet.index['white-box-truck']||!Road20.traffic(car,dummy,distance,dt))
+        rows.add(car.kind, dummy.matrix, car.color, distance);
     }
     rows.done();
   }
@@ -1209,5 +1226,6 @@ function canStand(x,y,z){
   w.solid.build(x,z);
   return w.fits(x,y,z);
 }
-return {key,stop,move,eyeOffset,populate,tick,stats,canStand};
+function steering(){return current()?actor:null}
+return {key,stop,move,eyeOffset,populate,tick,stats,canStand,steering};
 })();

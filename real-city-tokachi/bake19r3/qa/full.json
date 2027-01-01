@@ -1,0 +1,1257 @@
+{
+ "mode": "full",
+ "file": "REAL-CITY-TOKACHI-0.1.9-R3.html",
+ "sha256": "ee6e5d63e444d2ee07d13c72f5bc24b7c22b1d79056d0533d70a2affaed206ff",
+ "htmlBytes": 43177469,
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "scout": false,
+ "images": [
+  {
+   "id": "gate",
+   "initial": 603.3,
+   "fitted": 766.9,
+   "loaded": 779.3,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1064.0760904,
+    154.6299963,
+    20889.7809835,
+    0.0098242,
+    -0.5688921,
+    0.0067965,
+    0.8223254,
+    61
+   ],
+   "local": [
+    42,
+    -27,
+    6.29,
+    -0.3603813,
+    0.0238925
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 94,
+   "triangles": 336289,
+   "tex": 83,
+   "models": 18,
+   "grade": 0,
+   "heap": 634794432,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "aedc916240097edd5ce86b9aa88607cb9a1d96caeae8e909cd7069bdad6c0936"
+  },
+  {
+   "id": "reader",
+   "initial": 69.7,
+   "fitted": 81.4,
+   "loaded": 201.5,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1067.2645633,
+    154.5199963,
+    20887.0405929,
+    -0.1477126,
+    -0.8055348,
+    -0.2254911,
+    0.5276821,
+    61
+   ],
+   "local": [
+    40.56,
+    -30.95,
+    6.18,
+    0.4109333,
+    -0.5458824
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 84,
+   "triangles": 198834,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 588506482,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "7bd2b718a3241b5ff0de9341545650c22b76472bd165e264f31c19a8289db6bd"
+  },
+  {
+   "id": "desk",
+   "initial": 4.2,
+   "fitted": 20.2,
+   "loaded": 33.2,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1066.1176351,
+    154.6299963,
+    20887.0880863,
+    -0.0609972,
+    -0.7981221,
+    -0.0819905,
+    0.593766,
+    61
+   ],
+   "local": [
+    40.2,
+    -29.86,
+    6.29,
+    0.2915557,
+    -0.2047404
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 91,
+   "triangles": 297578,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 589411526,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "00b5be3ec7364bd7be14a39c04467b822ab3206445e1c50aae1db8f5ee0e1609"
+  },
+  {
+   "id": "lounge",
+   "initial": 7.1,
+   "fitted": 18.3,
+   "loaded": 39.9,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1051.0226345,
+    154.6299963,
+    20866.6266602,
+    0.009491,
+    0.9305978,
+    0.0241901,
+    -0.3651199,
+    61
+   ],
+   "local": [
+    15.73,
+    -22.95,
+    6.29,
+    0.8230082,
+    -0.0519765
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 98,
+   "triangles": 499725,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 591437478,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "a89f383d7226b781c218f59112ddb970327b2374c32688ec0e574e64d203b3d9"
+  },
+  {
+   "id": "chair",
+   "initial": 6.9,
+   "fitted": 17.7,
+   "loaded": 37.9,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1052.7235719,
+    154.1599963,
+    20866.8299133,
+    -0.0773499,
+    -0.8476536,
+    -0.1288594,
+    0.5088178,
+    61
+   ],
+   "local": [
+    16.52,
+    -24.47,
+    5.82,
+    0.4895658,
+    -0.3017277
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 114,
+   "triangles": 493644,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 581335767,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "00db5a744aec84d771fcf6421d7ffad40a01de52fdcccc7794198b56a539554a"
+  },
+  {
+   "id": "window",
+   "initial": 7.1,
+   "fitted": 18.5,
+   "loaded": 35.3,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1059.3610174,
+    154.6299963,
+    20866.1239975,
+    0.0026432,
+    0.942271,
+    0.0074401,
+    -0.3347582,
+    61
+   ],
+   "local": [
+    18.2,
+    -30.93,
+    6.29,
+    0.8880769,
+    -0.0157915
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 99,
+   "triangles": 451269,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 583508264,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "eefece74cef328acde797fb13fef08ad46d23bc29d0bd7d63cabc57fd0fb9f3e"
+  },
+  {
+   "id": "post",
+   "initial": 5.5,
+   "fitted": 18.4,
+   "loaded": 35.1,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1065.8866875,
+    154.6299963,
+    20887.5812021,
+    0.097239,
+    -0.3057095,
+    0.031403,
+    0.9466257,
+    61
+   ],
+   "local": [
+    40.58,
+    -29.47,
+    6.29,
+    -0.9460493,
+    0.2047253
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 96,
+   "triangles": 306915,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 584588576,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "5ad0f428f006db8bece5be6f1597e658f9d8f28da21b5825186199b67df8ba22"
+  },
+  {
+   "id": "carpet",
+   "initial": 4.8,
+   "fitted": 16.2,
+   "loaded": 38.6,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1067.3136048,
+    154.6299963,
+    20890.6020806,
+    -0.2775307,
+    -0.3931855,
+    -0.1257877,
+    0.8675018,
+    61
+   ],
+   "local": [
+    43.91,
+    -29.74,
+    6.29,
+    -0.7197081,
+    -0.6192598
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 65,
+   "triangles": 189892,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 585604284,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "070e807dd34ccbecbf0c7f3aaa36a6d669fa7e6db7990e11e3bb7de429e5cc6f"
+  },
+  {
+   "id": "walk",
+   "initial": 4.7,
+   "fitted": 20.5,
+   "loaded": 30.4,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1075.3992115,
+    154.6299963,
+    20885.0331072,
+    -0.0090336,
+    -0.589628,
+    -0.0065954,
+    0.8075975,
+    61
+   ],
+   "local": [
+    41.55,
+    -39.27,
+    6.29,
+    -0.3095087,
+    -0.0223705
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 81,
+   "triangles": 273743,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 586263040,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "d27bf31c6986e5b8bba108c8cb066e2733f9d96bb47083709839859b2079974f"
+  },
+  {
+   "id": "pier",
+   "initial": 9.6,
+   "fitted": 15.2,
+   "loaded": 38.5,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1091.5917547,
+    154.3258663,
+    20875.5114664,
+    -0.0468786,
+    -0.2758607,
+    -0.0134714,
+    0.9599593,
+    61
+   ],
+   "local": [
+    38.35,
+    -57.78,
+    5.98587,
+    -1.0111422,
+    -0.0975904
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 82,
+   "triangles": 225635,
+   "tex": 84,
+   "models": 18,
+   "grade": 0,
+   "heap": 590067680,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "71dff98544df3a7d1222d4ab7ab460557716fd099d6d5caf9201a4caa1db13af"
+  },
+  {
+   "id": "checkin",
+   "initial": 9.3,
+   "fitted": 16.6,
+   "loaded": 50.7,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1034.7446169,
+    150.1499963,
+    20863.0468356,
+    -0.0229082,
+    -0.4027978,
+    -0.0100851,
+    0.9149467,
+    61
+   ],
+   "local": [
+    6.64,
+    -8.98,
+    1.81,
+    -0.7413774,
+    -0.0500649
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 109,
+   "triangles": 569117,
+   "tex": 85,
+   "models": 18,
+   "grade": 0,
+   "heap": 592513454,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "2983c82b4eb4760bf99f57d6f191d42176cf8d8c63f138eae327cdd1f1dcff10"
+  },
+  {
+   "id": "column",
+   "initial": 532.2,
+   "fitted": 541.9,
+   "loaded": 557.8,
+   "bake": {
+    "mode": "full",
+    "ready": true,
+    "bytes": 6158362,
+    "gpuBytes": 78293676,
+    "width": 2048,
+    "loadMs": 672.7,
+    "loaded": 5,
+    "parts": 11
+   },
+   "camera": [
+    1030.2755256,
+    150.1499963,
+    20861.3112887,
+    0.0119757,
+    -0.177442,
+    0.0021594,
+    0.984056,
+    61
+   ],
+   "local": [
+    3.44,
+    -5.41,
+    1.81,
+    -1.2139964,
+    0.0243383
+   ],
+   "size": [
+    1440,
+    900
+   ],
+   "calls": 129,
+   "triangles": 582710,
+   "tex": 85,
+   "models": 18,
+   "grade": 0,
+   "heap": 596906778,
+   "gl": 0,
+   "lost": false,
+   "low": false,
+   "inside": true,
+   "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "credit": true,
+   "sha256": "5d9dc84c94e09aae10f3e204abdd32f46487d1426bc291050f1579480feb2415"
+  }
+ ],
+ "pans": [
+  {
+   "id": "gate",
+   "elapsed": 20002.9,
+   "frames": 2880,
+   "ticks": 2880,
+   "fps": 143.979123,
+   "p50": 6.9,
+   "p95": 7.6,
+   "p99": 8,
+   "max": 10.3,
+   "over50": 0,
+   "over1000": 0,
+   "calls": 93.6770833,
+   "triangles": 340478.515625,
+   "maxCalls": 138,
+   "maxTriangles": 1053331,
+   "heap": 666941691,
+   "maxQueue": 0,
+   "grade": 0,
+   "gl": 0
+  },
+  {
+   "id": "lounge",
+   "elapsed": 10001.7,
+   "frames": 1440,
+   "ticks": 1440,
+   "fps": 143.9755242,
+   "p50": 6.9,
+   "p95": 7.9,
+   "p99": 8.5,
+   "max": 9.4,
+   "over50": 0,
+   "over1000": 0,
+   "calls": 98.8944444,
+   "triangles": 526792.5923611,
+   "maxCalls": 145,
+   "maxTriangles": 1344745,
+   "heap": 604273494,
+   "maxQueue": 0,
+   "grade": 0,
+   "gl": 0
+  }
+ ],
+ "issues": [],
+ "edge": "159.0.4402.78",
+ "boot": 9490.6,
+ "gpuSamples": [
+  [
+   73,
+   "launch",
+   87,
+   2281,
+   8188
+  ],
+  [
+   594,
+   "launch",
+   30,
+   2266,
+   8188
+  ],
+  [
+   1108,
+   "boot",
+   27,
+   2285,
+   8188
+  ],
+  [
+   1617,
+   "boot",
+   34,
+   2348,
+   8188
+  ],
+  [
+   2130,
+   "boot",
+   37,
+   2582,
+   8188
+  ],
+  [
+   2636,
+   "boot",
+   31,
+   2621,
+   8188
+  ],
+  [
+   3148,
+   "boot",
+   34,
+   2621,
+   8188
+  ],
+  [
+   3660,
+   "boot",
+   32,
+   2621,
+   8188
+  ],
+  [
+   4169,
+   "boot",
+   39,
+   2621,
+   8188
+  ],
+  [
+   4679,
+   "boot",
+   33,
+   2645,
+   8188
+  ],
+  [
+   5191,
+   "boot",
+   37,
+   2579,
+   8188
+  ],
+  [
+   5704,
+   "boot",
+   36,
+   2897,
+   8188
+  ],
+  [
+   6237,
+   "boot",
+   43,
+   2770,
+   8188
+  ],
+  [
+   6863,
+   "boot",
+   19,
+   3249,
+   8188
+  ],
+  [
+   7353,
+   "boot",
+   27,
+   3360,
+   8188
+  ],
+  [
+   7863,
+   "boot",
+   46,
+   3433,
+   8188
+  ],
+  [
+   8375,
+   "boot",
+   32,
+   3444,
+   8188
+  ],
+  [
+   8890,
+   "boot",
+   29,
+   3444,
+   8188
+  ],
+  [
+   9403,
+   "boot",
+   30,
+   3463,
+   8188
+  ],
+  [
+   9916,
+   "boot",
+   47,
+   3845,
+   8188
+  ],
+  [
+   10429,
+   "setup-gate",
+   32,
+   3916,
+   8188
+  ],
+  [
+   10939,
+   "setup-gate",
+   32,
+   3980,
+   8188
+  ],
+  [
+   11453,
+   "pan-gate",
+   84,
+   4054,
+   8188
+  ],
+  [
+   11960,
+   "pan-gate",
+   93,
+   4055,
+   8188
+  ],
+  [
+   12472,
+   "pan-gate",
+   94,
+   4025,
+   8188
+  ],
+  [
+   12984,
+   "pan-gate",
+   93,
+   3805,
+   8188
+  ],
+  [
+   13496,
+   "pan-gate",
+   93,
+   3805,
+   8188
+  ],
+  [
+   14007,
+   "pan-gate",
+   92,
+   3805,
+   8188
+  ],
+  [
+   14522,
+   "pan-gate",
+   89,
+   3805,
+   8188
+  ],
+  [
+   15034,
+   "pan-gate",
+   92,
+   3834,
+   8188
+  ],
+  [
+   15544,
+   "pan-gate",
+   94,
+   3812,
+   8188
+  ],
+  [
+   16056,
+   "pan-gate",
+   94,
+   3608,
+   8188
+  ],
+  [
+   16569,
+   "pan-gate",
+   95,
+   3560,
+   8188
+  ],
+  [
+   17084,
+   "pan-gate",
+   94,
+   3535,
+   8188
+  ],
+  [
+   17594,
+   "pan-gate",
+   96,
+   3520,
+   8188
+  ],
+  [
+   18105,
+   "pan-gate",
+   98,
+   3512,
+   8188
+  ],
+  [
+   18617,
+   "pan-gate",
+   91,
+   3520,
+   8188
+  ],
+  [
+   19127,
+   "pan-gate",
+   94,
+   3520,
+   8188
+  ],
+  [
+   19637,
+   "pan-gate",
+   97,
+   3520,
+   8188
+  ],
+  [
+   20153,
+   "pan-gate",
+   96,
+   3507,
+   8188
+  ],
+  [
+   20667,
+   "pan-gate",
+   95,
+   3514,
+   8188
+  ],
+  [
+   21179,
+   "pan-gate",
+   95,
+   3514,
+   8188
+  ],
+  [
+   21690,
+   "pan-gate",
+   87,
+   3522,
+   8188
+  ],
+  [
+   22204,
+   "pan-gate",
+   86,
+   3521,
+   8188
+  ],
+  [
+   22715,
+   "pan-gate",
+   89,
+   3513,
+   8188
+  ],
+  [
+   23227,
+   "pan-gate",
+   95,
+   3513,
+   8188
+  ],
+  [
+   23739,
+   "pan-gate",
+   90,
+   3505,
+   8188
+  ],
+  [
+   24252,
+   "pan-gate",
+   89,
+   3505,
+   8188
+  ],
+  [
+   24753,
+   "pan-gate",
+   92,
+   3505,
+   8188
+  ],
+  [
+   25266,
+   "pan-gate",
+   97,
+   3505,
+   8188
+  ],
+  [
+   25777,
+   "pan-gate",
+   97,
+   3505,
+   8188
+  ],
+  [
+   26289,
+   "pan-gate",
+   96,
+   3585,
+   8188
+  ],
+  [
+   26799,
+   "pan-gate",
+   95,
+   3586,
+   8188
+  ],
+  [
+   27309,
+   "pan-gate",
+   98,
+   3587,
+   8188
+  ],
+  [
+   27821,
+   "pan-gate",
+   96,
+   3587,
+   8188
+  ],
+  [
+   28335,
+   "pan-gate",
+   98,
+   3558,
+   8188
+  ],
+  [
+   28847,
+   "pan-gate",
+   95,
+   3581,
+   8188
+  ],
+  [
+   29360,
+   "pan-gate",
+   96,
+   3581,
+   8188
+  ],
+  [
+   29872,
+   "pan-gate",
+   95,
+   3577,
+   8188
+  ],
+  [
+   30386,
+   "pan-gate",
+   96,
+   3577,
+   8188
+  ],
+  [
+   30897,
+   "pan-gate",
+   95,
+   3578,
+   8188
+  ],
+  [
+   31411,
+   "setup-reader",
+   96,
+   3565,
+   8188
+  ],
+  [
+   31926,
+   "pan-lounge",
+   51,
+   3808,
+   8188
+  ],
+  [
+   32439,
+   "pan-lounge",
+   94,
+   3808,
+   8188
+  ],
+  [
+   32952,
+   "pan-lounge",
+   93,
+   3808,
+   8188
+  ],
+  [
+   33460,
+   "pan-lounge",
+   96,
+   3812,
+   8188
+  ],
+  [
+   33971,
+   "pan-lounge",
+   93,
+   3780,
+   8188
+  ],
+  [
+   34484,
+   "pan-lounge",
+   94,
+   3780,
+   8188
+  ],
+  [
+   34984,
+   "pan-lounge",
+   93,
+   3773,
+   8188
+  ],
+  [
+   35497,
+   "pan-lounge",
+   93,
+   3781,
+   8188
+  ],
+  [
+   36008,
+   "pan-lounge",
+   94,
+   3781,
+   8188
+  ],
+  [
+   36517,
+   "pan-lounge",
+   95,
+   3782,
+   8188
+  ],
+  [
+   37028,
+   "pan-lounge",
+   94,
+   3578,
+   8188
+  ],
+  [
+   37541,
+   "pan-lounge",
+   93,
+   3574,
+   8188
+  ],
+  [
+   38049,
+   "pan-lounge",
+   95,
+   3574,
+   8188
+  ],
+  [
+   38562,
+   "pan-lounge",
+   94,
+   3570,
+   8188
+  ],
+  [
+   39072,
+   "pan-lounge",
+   94,
+   3570,
+   8188
+  ],
+  [
+   39586,
+   "pan-lounge",
+   93,
+   3570,
+   8188
+  ],
+  [
+   40098,
+   "pan-lounge",
+   93,
+   3568,
+   8188
+  ],
+  [
+   40610,
+   "pan-lounge",
+   96,
+   3568,
+   8188
+  ],
+  [
+   41124,
+   "pan-lounge",
+   94,
+   3568,
+   8188
+  ],
+  [
+   41637,
+   "pan-lounge",
+   94,
+   3568,
+   8188
+  ],
+  [
+   42151,
+   "setup-chair",
+   91,
+   3570,
+   8188
+  ],
+  [
+   42664,
+   "photo-pier",
+   54,
+   3576,
+   8188
+  ],
+  [
+   43171,
+   "setup-column",
+   28,
+   3581,
+   8188
+  ]
+ ]
+}

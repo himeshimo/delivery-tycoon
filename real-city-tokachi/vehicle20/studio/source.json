@@ -1,0 +1,50 @@
+{
+  "commit": "e0988bda6bf8bb1562100f3c683b12b2db360d38",
+  "version": "0.4-R3",
+  "code": {
+    "transit/bus.js": {
+      "source": "cfe440de5821c920e8c7e60413f80e021beb1ca066af2c9dc161bc690be3ca3d",
+      "lf": "cfe440de5821c920e8c7e60413f80e021beb1ca066af2c9dc161bc690be3ca3d"
+    },
+    "transit/bus-ride.js": {
+      "source": "d045f72a1cac260513201e7bf2be0f9a5669f6e819db1bee0b21b4211a7e4c16",
+      "lf": "d045f72a1cac260513201e7bf2be0f9a5669f6e819db1bee0b21b4211a7e4c16"
+    },
+    "transit/bus-layout.js": {
+      "source": "1a8acbde92e6f09f6ca059e9e4a07593e5aea26b7d4c93f59de111f2fcfe1c5e",
+      "lf": "1a8acbde92e6f09f6ca059e9e4a07593e5aea26b7d4c93f59de111f2fcfe1c5e"
+    },
+    "transit/bus-signs.js": {
+      "source": "b18374cd23a10983a56217b25bed75442dbefe3c7aed33047fe1733437bc96b5",
+      "lf": "e761d81efbffb7b762981e4c6d38ba0a291aef8e4e44df60ee8643f1e70caf2b"
+    },
+    "transit/rail.js": {
+      "source": "ce9d7ee11081a9fdc26ec1b58c97d6af8e554ad2e7ee754500fe78436430c5ca",
+      "lf": "46ddc7fd37217aef0f4353b60c9e96a34af1e79d946ca0956cde592a4443ec05"
+    },
+    "transit/air.js": {
+      "source": "851dabb7058d177f99e0bae7b4189c0a4e5b103ed6d3d7d33f8e3fd46e2090d0",
+      "lf": "80a9aa1d098dac8d65cf1d0e8f5ced1dc8b3dc0a797b8a3d596a8f0cb8999ed1"
+    }
+  },
+  "exchange": {
+    "assets/DURVAN-game.glb": "f8e148e9861cee6df3f732dbc18c1c795802f57027d6290f29ac7d7e76b9f982",
+    "assets/DURVAN.glb": "864f12f71f9b76da6c1eb4c9c99830e8fc92e6e70172487736f0f33a3359d933",
+    "assets/DeliveryBag.glb": "7dce285ef80e25cfddef5846814e363b0be2f19e1a7af80992987566e535a6ca",
+    "assets/GYRO-CANOPY-game.glb": "9a63e55b68fae1e7f186a353022e82f0dc174547b4c0a9b1731e594a379fc14d",
+    "assets/GYRO-CANOPY.glb": "ea7c56a73ff50e6f0c449d05feff65d662572674049042a0589f193dbefde952",
+    "assets/PCX-125-game.glb": "8a3d655517e1d35000683338f8d99b6390c0ce714a2679e4ac7be367ba8b75c3",
+    "assets/PCX-125.glb": "e53cb9d2234520931c0b706f1267ce7b205a3971ca36398032e0e9d2ef73f93a",
+    "assets/Plate-DURVAN.glb": "2127f8c93fbe4faf911d77f8884e40ba4a10f6192a9c324a853097f4523eb723",
+    "assets/Plate-GYRO.glb": "ca876943b60f729f9c801d1467a00862e36254d5f0053816773f0adda08317fa",
+    "assets/Plate-PCX.glb": "bcee6a952db17bd71d07d26db205549a804a4bd2e58378e9a66ff7b058bfeafb",
+    "assets/transit/air-high.glb": "6c98e5d01eece47a7add4f43bd0bcaa596471d8de827a352f85f99a5240394d0",
+    "assets/transit/air-lite.glb": "db812b4d4d92b70003da82cfc7c2f40707ce9e81eb37a239a91e5cae7a66fa14",
+    "assets/transit/bus-high.glb": "d463bd3ae5bb843e5306aef853407ddb302100bdefd788f210fede0cf91c8a66",
+    "assets/transit/bus-lite.glb": "60d481bda03549f2cf8d228580f3287d7364bcca4734464a67e6ef82c7e7ea4e",
+    "assets/transit/rail-high.glb": "38a730aaa67e65134c1c1b68686a8bde116d64ef04d0f474444a777d8a4c0f27",
+    "assets/transit/rail-lite.glb": "207b1642ecb6785e4ce220d9bb968d38af517fb28cf09b6792d96727794a4605",
+    "assets/transit/rail-old-high.glb": "f68a53d34a03aafbbfb1a0323044123bbbe76e68fcf4bdfb42dd541a8ff40703",
+    "assets/transit/rail-old-lite.glb": "f403fe076d88e052035ab0ee4db61ad99ccff73023d9d7b6980d470603db5e2b"
+  }
+}

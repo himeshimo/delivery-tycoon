@@ -1,0 +1,103 @@
+{
+  "sha256": "f3f350f9719a707381d2632a987aa4d68a7a2671f91bb7216743dbbbb690bbcf",
+  "baseline": "4ce57a987898ea7a89f489f5f621da6c4b73fab02aac83054edd551bb5e6fe86",
+  "step": 0.016666666666666666,
+  "cases": [
+    {
+      "id": "van",
+      "full": {
+        "kmh": 140,
+        "peak": 140,
+        "metres": 38.8889,
+        "hud": "140 km/h",
+        "studio": 140
+      },
+      "slow": {
+        "kmh": 30,
+        "peak": 30,
+        "metres": 8.3333,
+        "hud": "30 km/h",
+        "studio": 30
+      },
+      "reverse": {
+        "kmh": -14.4,
+        "peak": 0,
+        "metres": 4,
+        "hud": "-14 km/h",
+        "studio": -14.4
+      }
+    },
+    {
+      "id": "pcx",
+      "full": {
+        "kmh": 98,
+        "peak": 98,
+        "metres": 27.2222,
+        "hud": "98 km/h",
+        "studio": 98
+      },
+      "slow": {
+        "kmh": 30,
+        "peak": 30,
+        "metres": 8.3333,
+        "hud": "30 km/h",
+        "studio": 30
+      },
+      "reverse": {
+        "kmh": -14.4,
+        "peak": 0,
+        "metres": 4,
+        "hud": "-14 km/h",
+        "studio": -14.4
+      }
+    },
+    {
+      "id": "gyro",
+      "full": {
+        "kmh": 60,
+        "peak": 60,
+        "metres": 16.6667,
+        "hud": "60 km/h",
+        "studio": 60
+      },
+      "slow": {
+        "kmh": 30,
+        "peak": 30,
+        "metres": 8.3333,
+        "hud": "30 km/h",
+        "studio": 30
+      },
+      "reverse": {
+        "kmh": -14.4,
+        "peak": 0,
+        "metres": 4,
+        "hud": "-14 km/h",
+        "studio": -14.4
+      }
+    },
+    {
+      "id": "stock",
+      "full": {
+        "kmh": 60,
+        "peak": 60,
+        "metres": 16.6667,
+        "hud": "60 km/h",
+        "studio": null
+      },
+      "slow": {
+        "kmh": 30,
+        "peak": 30,
+        "metres": 8.3333,
+        "hud": "30 km/h",
+        "studio": null
+      },
+      "reverse": {
+        "kmh": -14.4,
+        "peak": 0,
+        "metres": 4,
+        "hud": "-14 km/h",
+        "studio": null
+      }
+    }
+  ]
+}

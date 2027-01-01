@@ -84,8 +84,10 @@ function driverRig12(){
 }
 let drawCab12;
 function mode12(cab){
+ if(typeof V20!=='undefined')V20.leave();
  Seats19R2.reset();
  if(cab&&Air18.inside()){notify('ターミナル内では徒歩移動です');return}
+ if(typeof Road20!=='undefined'&&!Road20.switchCab(cab))return;
  const air=S.air;S.cab=cab;
  if(air)changeMode(false);
  else {sync();dirty=true}

@@ -28,6 +28,10 @@ const TerminalKit=(()=>{
      transparent:glass,depthWrite:!glass,defines:glass?{PANE:1}:{},
      uniforms:{grain:{value:null},oak:{value:null},brush:{value:null}},
      vertexShader:`
+     uniform float b3Floor;
+     attribute vec2 oboUv1;
+     varying vec2 bakedCoord;
+     varying vec3 space3;
      attribute vec4 paint;
      attribute vec4 finish;
      varying vec4 coat;
@@ -35,7 +39,10 @@ const TerminalKit=(()=>{
      varying vec2 st;
      void main(){
        vec4 point=instanceMatrix*vec4(position,1.);
-       p=point.xyz;st=uv;
+       p=point.xyz;st=uv;bakedCoord=oboUv1;
+       vec3 w=(modelMatrix*point).xyz-vec3(1024.,b3Floor,20860.);
+       vec2 r=normalize(vec2(922.5,2448.));
+       space3=vec3(dot(w.xz,r),w.y,dot(w.xz,vec2(-r.y,r.x)));
        mat3 b=mat3(instanceMatrix);
        n=normalize(b*(normal/vec3(dot(b[0],b[0]),dot(b[1],b[1]),dot(b[2],b[2]))));
        eye=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz-p;
@@ -43,6 +50,8 @@ const TerminalKit=(()=>{
        coat=finish;gl_Position=projectionMatrix*modelViewMatrix*point;
      }`,
      fragmentShader:`
+     varying vec2 bakedCoord;
+     varying vec3 space3;
      uniform sampler2D grain,oak,brush;
      varying vec4 coat;
      varying vec3 rgb,p,n,eye;
@@ -61,6 +70,25 @@ const TerminalKit=(()=>{
        base*=mix(1.,.54+1.19*texture2D(oak,st.yx*vec2(.4,1.08)).r,wood);
        base*=mix(1.,.77+.41*texture2D(brush,st*vec2(.5,1.8)).r,metal);
        float ao=(.62+.38*smoothstep(-.025,.39,p.y))*(.83+.17*fine.a);
+       vec3 radiance=vec3(1.);
+       if(b3Ready>.5){
+         float id=cloth>.5?3.:wood>.5?2.:metal>.35?1.:0.;
+         float microAO;
+         vec2 repeatCoord=st;
+         // The original Blender Metres layer is v-down in GLB. Custom casing
+         // profiles store +v along the sweep and need no inversion.
+         if(coat.w<3.5)repeatCoord.y=-repeatCoord.y;
+         finish3(id,repeatCoord,p,N,base,rough,metal,microAO);
+         float staticAO=texture2D(b3_cavity,bakedCoord).r;
+         float hasMap=step(.00001,bakedCoord.x+bakedCoord.y);
+         float blend=hasMap*(1.-smoothstep(10.,22.,length(eye)));
+         ao=mix(ao,.29+.71*staticAO,blend)*microAO;
+         float side=exp(-.14*abs(space3.z+33.))+exp(-.17*abs(space3.z-1.));
+         float height=space3.y-(space3.y<4.52?.2:space3.y<10.4?4.68:11.55);
+         radiance=bounce3(roomLight3(space3),height,side,.32);
+         radiance*=mix(.72,1.,smoothstep(.0,.21,height));
+         radiance*=mix(.53,1.,rim3(space3,N));
+       }
        vec3 L=normalize(vec3(.21,1.,.38)),R=reflect(-v,N),H=normalize(v+L);
        float nv=max(.001,dot(N,v)),nl=max(.0,dot(N,L)),nh=max(0.,dot(N,H));
        vec3 f0=mix(vec3(.04),base,metal);
@@ -68,10 +96,11 @@ const TerminalKit=(()=>{
        float k=(rough+1.)*(rough+1.)*.125;
        float ggx=a2/max(.00001,3.14159*sq*sq)*.25/(mix(nv,1.,k)*mix(nl,1.,k));
        vec3 F=f0+(1.-f0)*pow(1.-nv,5.);
-       float wash=exp(-.112*abs(p.z+33.))+exp(-.12*abs(p.z-.8));
-       float daylight=wash*max(0.,N.z*(p.z< -18.?-1.:1.));
+       float wash=exp(-.112*abs(space3.z+33.))+exp(-.12*abs(space3.z-.8));
+       float daylight=wash*b3Day*max(0.,N.z*(space3.z< -18.?-1.:1.));
        float light=.57+.27*N.y+.12*N.x+.25*nl+.3*daylight;
        vec3 irradiance=vec3(1.,.98,.94)*light+vec3(.09,.12,.16)*wash;
+       irradiance*=radiance;
        // Analytic area-light reflection in the ceiling. No cubemap per fixture.
        vec2 proj=p.xz+R.xz*(4.08-p.y)/max(.06,R.y);
        float lines=abs(mod(proj.y+2.,4.)-2.);
@@ -80,6 +109,11 @@ const TerminalKit=(()=>{
        vec3 env=mix(vec3(.16,.13,.11),vec3(.89,.92,.95),smoothstep(-.25,.33,R.y))
                   +vec3(.96,.96,1.)*strip*(1.95-rough)
                   +vec3(.31,.4,.54)*pow(abs(R.z),5.);
+       env*=.18+.65*b3Lamp+.17*b3Day;
+       // Glass catches the luminous strips. Brushed trim also reflects the
+       // dark apron edge and narrow window jambs at oblique view angles.
+       float pane=abs(fract((space3.x+R.x*5.)/1.53)-.5);
+       env+=b3Day*vec3(.17,.22,.27)*wash*smoothstep(.55,.9,abs(R.z))*smoothstep(.01,.10,pane);
        vec3 result=(1.-metal)*base*irradiance*ao+F*env*ao*(1.-rough*.56)
                     +f0*min(3.,ggx)*nl*.32+coat.b*base;
        #ifdef PANE
@@ -91,6 +125,11 @@ const TerminalKit=(()=>{
        #include <colorspace_fragment>
      }`
    });
+   if(typeof RadianceR3!=='undefined'){
+     m.defaultAttributeValues.oboUv1=[0,0];
+     Object.assign(m.uniforms,BakeR3.uniforms);
+     m.fragmentShader=RadianceR3+m.fragmentShader;
+   }
    m.forceSinglePass=true;return m
  }
  function material(pane){
@@ -114,6 +153,7 @@ const TerminalKit=(()=>{
      for(const [key,a] of Object.entries(g.attributes))far.setAttribute(key,a);
      far.setIndex(new T.BufferAttribute(proxy,1));far.boundingSphere=g.boundingSphere;levels.push(far)
    }
+   if(typeof BakeR3!=='undefined')BakeR3.mesh(name,g);
    library.set(name,levels);return levels
  }
  function decode(name){
@@ -212,7 +252,7 @@ const TerminalKit=(()=>{
      b.lastX=x;b.lastZ=z;
      const counts=[0,0];
      for(const [mat,col] of b.items){
-       const m=mat.elements,idx=(m[12]-x)**2+(m[14]-z)**2>(low?14:25)**2?1:0,inst=b.pair[idx],n=counts[idx]++;
+       const m=mat.elements,idx=(m[12]-x)**2+(m[14]-z)**2>(low?14:BakeR3.mode==='lite'?16:25)**2?1:0,inst=b.pair[idx],n=counts[idx]++;
        inst.setMatrixAt(n,mat);inst.setColorAt(n,col)
      }
      b.pair.forEach((inst,i)=>{
@@ -224,5 +264,5 @@ const TerminalKit=(()=>{
     for(const name of Object.keys(INTERIOR19R.models))if(!library.has(name)){decode(name);return true}
     return false
  }
- return {variants,begin,update,warm,add,library,batches,decode}
+ return {variants,begin,update,warm,add,library,batches,decode,material}
 })();

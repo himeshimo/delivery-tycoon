@@ -1,0 +1,144 @@
+{
+  "assets/DURVAN-game.glb": {
+    "bytes": 3098872,
+    "nodes": 257,
+    "meshes": 143,
+    "textures": 12,
+    "animations": 0,
+    "anchors": []
+  },
+  "assets/DURVAN.glb": {
+    "bytes": 14289692,
+    "nodes": 1473,
+    "meshes": 1359,
+    "textures": 35,
+    "animations": 0,
+    "anchors": []
+  },
+  "assets/GYRO-CANOPY-game.glb": {
+    "bytes": 2275996,
+    "nodes": 231,
+    "meshes": 147,
+    "textures": 16,
+    "animations": 0,
+    "anchors": []
+  },
+  "assets/GYRO-CANOPY.glb": {
+    "bytes": 10597604,
+    "nodes": 1302,
+    "meshes": 1218,
+    "textures": 19,
+    "animations": 0,
+    "anchors": []
+  },
+  "assets/PCX-125-game.glb": {
+    "bytes": 997584,
+    "nodes": 106,
+    "meshes": 72,
+    "textures": 2,
+    "animations": 0,
+    "anchors": []
+  },
+  "assets/PCX-125.glb": {
+    "bytes": 5393704,
+    "nodes": 693,
+    "meshes": 659,
+    "textures": 11,
+    "animations": 0,
+    "anchors": []
+  },
+  "assets/transit/air-high.glb": {
+    "bytes": 1606380,
+    "nodes": 173,
+    "meshes": 155,
+    "textures": 5,
+    "animations": 2,
+    "anchors": [
+      "Boarding_L1"
+    ]
+  },
+  "assets/transit/air-lite.glb": {
+    "bytes": 533408,
+    "nodes": 98,
+    "meshes": 80,
+    "textures": 5,
+    "animations": 2,
+    "anchors": [
+      "Boarding_L1"
+    ]
+  },
+  "assets/transit/bus-high.glb": {
+    "bytes": 13411824,
+    "nodes": 307,
+    "meshes": 219,
+    "textures": 23,
+    "animations": 2,
+    "anchors": [
+      "Boarding_Middle",
+      "Camera_driver",
+      "Camera_passenger",
+      "Door_Middle_Slide_Enamel_Yellow",
+      "Door_Middle_Slide_Laminated_Glazing",
+      "Door_Middle_Slide_Window_Gaskets"
+    ]
+  },
+  "assets/transit/bus-lite.glb": {
+    "bytes": 5272464,
+    "nodes": 304,
+    "meshes": 216,
+    "textures": 23,
+    "animations": 2,
+    "anchors": [
+      "Boarding_Middle",
+      "Camera_driver",
+      "Camera_passenger",
+      "Door_Middle_Slide_Enamel_Yellow",
+      "Door_Middle_Slide_Laminated_Glazing",
+      "Door_Middle_Slide_Window_Gaskets"
+    ]
+  },
+  "assets/transit/rail-high.glb": {
+    "bytes": 6640208,
+    "nodes": 158,
+    "meshes": 81,
+    "textures": 9,
+    "animations": 2,
+    "anchors": [
+      "Camera_driver",
+      "Camera_passenger"
+    ]
+  },
+  "assets/transit/rail-lite.glb": {
+    "bytes": 1503848,
+    "nodes": 149,
+    "meshes": 72,
+    "textures": 8,
+    "animations": 2,
+    "anchors": [
+      "Camera_driver",
+      "Camera_passenger"
+    ]
+  },
+  "assets/transit/rail-old-high.glb": {
+    "bytes": 6635972,
+    "nodes": 157,
+    "meshes": 80,
+    "textures": 9,
+    "animations": 2,
+    "anchors": [
+      "Camera_driver",
+      "Camera_passenger"
+    ]
+  },
+  "assets/transit/rail-old-lite.glb": {
+    "bytes": 1499608,
+    "nodes": 148,
+    "meshes": 71,
+    "textures": 8,
+    "animations": 2,
+    "anchors": [
+      "Camera_driver",
+      "Camera_passenger"
+    ]
+  }
+}

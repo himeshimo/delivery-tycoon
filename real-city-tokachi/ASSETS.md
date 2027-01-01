@@ -1,4 +1,34 @@
-# 十勝 0.1.9-R2　収録物と出典
+# 十勝 0.2.0　収録物と出典
+
+## 速度・川崎接続 更新分
+
+- PCX 125 の上限は [Honda 欧州 25YM Honda PCX125 Press Kit](https://hondanews.eu/eu/en/motorcycles/media/pressreleases/503766/25ym-honda-pcx125-press-kit) の Max Speed 98 km/h をゲーム用に採用。日本仕様の実測値を示すものではない。DURVAN はユーザー指定の 140 km/h。
+- 仕様値のみ参照し、写真・資料本文の転載なし。車両原本と南武の出典は従前通り。川崎版はローカルで既存の配布物を読み込む。川崎版の素材、個別の保存先、個人用データは同梱しない。
+
+## 0.2.0　乗り物
+
+- [受入仕様](vehicle20/README.md)、[交換GLBの検査](vehicle20/exchange.json)、[原本と正規化後のハッシュ](vehicle20/studio/source.json)、[道路車・権利の詳細](vehicle20/road/README.md)、[鉄道](vehicle20/rail/README.md)、[航空機](vehicle20/air/README.md) を参照。VEHICLE STUDIO 0.4-R3、dev/vehicle-studio、e0988bda6bf8bb1562100f3c683b12b2db360d38 の共有版。オリジナル形状・塗装・表示・動作生成器を直接内蔵した。
+- 制作者許諾済み [南武の車体座標](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/app/cabin.js) の変換、Journey、Formation.placeを移植。既存の南武の歩行、交通、川崎の事前コンパイルに接続した。十勝側の試験経路は既存の © OpenStreetMap contributors の道路・線路、標高と駅モデルを使用。従来のデータと出典の取り出しは維持。
+- 車内表示・灯火はStudioの制御と十勝の状態を連携。音はWeb Audioによる合成。布法線は本モジュールのR3の自作ベイクを再利用。プレビューは開発用の試遊画面のみ。既存の第三者ライセンスと公開前確認を継承。
+- 共同開発の承認と商標・塗装の一般公開判断は別。外部公開は統合管理室で権利を再確認する。実写画像、実録音、実プレイ記録、ナンバー・個人図案部品、川崎の都市とフォント、別管理のGLBを追加配布しない。個人用版を読まず共有原本とゲーム用LODのみを登録する。
+
+## 0.1.9-R3　ベイクの原本と利用範囲
+
+| 内容 | 出典・改変・扱い |
+|---|---|
+| Cyclesの受光面、材質、平滑化と焼き込み | 制作者の直接流用許諾により [南武 af340cc3](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/scripts/bake_room.py) から [cycles_room.py](bake19r3/light/cycles_room.py) へ移植。直接一致を検査した行と除外判定の変更は [照明台帳](bake19r3/light/README.md) に記載。南武の地理形状や照明画像の追加収録なし。 |
+| 室内の縁の暗さ、仮テクスチャと初回読込 | 同コミットの [app/bake.js](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/app/bake.js) の室内減衰式を空港座標に改変。[app/roomlight.js](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/app/roomlight.js) の処理を5枚のローカル読込へ適用。従来の南武由来の材質・露出・改札処理を継承。 |
+| 8材質、部品と空港の投影照明 | 十勝で数式と既存の許諾済み形状から生成。外部撮影画像・音声・素材集の新規収録なし。寸法や反射率は推定。[原本と仕様](bake19r3/README.md) を参照。Blender、Pillow、NumPy、Edge、Playwrightは制作と試験に使用し配布しない。 |
+| Git外の成果 | 編集原本は保存履歴や個人パスを除去して開き直し、配布ZIP内のBlender/に保管。比較画像は自作ワールドの実機出力のみ。素材の利用は従来の許諾・出典条件を引き継ぎ、外部への単体素材再配布は別途確認する。試遊HTML・ZIP、比較画面・画像、原本、途中ファイル、外部ゲーム本体、ローカル実行ログはGit外。 |
+
+## 0.1.9-R2　搭乗口3の追加分
+
+| 出典・原本 | 対応と利用範囲 |
+|---|---|
+| [南武 f55cace](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187/app) | 制作者許諾に基づく直接移植。[帯広駅の移植台帳](station/WICKETS16.md)から passage.js のレーン軸投影、通過・閉鎖判定、wickets.js の曲線と表示、led.js の描画、sound.js の音声出力を使用。空港の左右・透明引き戸・手動読取・独自の音に対応。第三者の素材や録音の新規収録なし。 |
+| [専用メッシュ](src/air18/gateHardware.js)・[周辺造作](src/air18/gateHall.js)・[動作](src/air18/boarding.js)・[効果音](src/air18/boardingAudio.js) | 上記移植分を含む十勝版の編集原本。形状、表示画像、サウンドは実行時に生成。既存のTerminalKitとThree.jsを使用。新規GLBやLFSファイルなし。 |
+| ご提供の帯広搭乗口3写真・[新千歳の搭乗映像](https://www.youtube.com/watch?v=XeRietVpXg8&t=455s)・[帯広の過去の写真](https://blog.livedoor.jp/takahappy/archives/23294037.html) | 位置関係、表示、動作と音を参照。過去の機器は復元しない。原写真、動画、音声、ロゴの転写は配布・Gitの対象外。提供写真を含む手元用の比較ページは再配布しない。 |
+| [検証画像の照合値](gate3/results.json) | Gitには試遊画面のハッシュと試験結果を収録。配布版の比較は自作試遊画面だけを使用。個人情報、実際の搭乗記録や認証用データは使わない。 |
 
 ## 0.1.9-R2　操作と描画
 

@@ -97,5 +97,5 @@ const GateAudio16 = (() => {
       audio.bus.gate.gain.setTargetAtTime(muted ? 0 : volume, audio.ctx.currentTime, .005);
     }
   }
-  return { unlock, play, setMuted, get muted() { return muted; } };
+  return { unlock, play, setMuted, get muted() { return muted; }, get output() { return audio?.bus.gate; } };
 })();

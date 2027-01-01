@@ -1,0 +1,446 @@
+{
+  "sha256": "4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995",
+  "checks": {
+    "gate3": "b5d1d361bf945033ad79076b4ec46614b77199c497bbb533d3cddba328ce8f65",
+    "boarding": "e3a97e9cdc74f3be18f6d5e0a61d1e96c8dca271243baa40f78585917cbb9206",
+    "transfer": "0edf463c0f0bd023e684ee2059117e1c7653073a4a837ec51a4008d404ecb870",
+    "airwalk": "e07b24acc4946ebd4d24edbf12e5ba34beba66fa57f21e6af3573a4d736510fd",
+    "seats": "30872d0a4cb2cf106608f1acaf1b0cb4410012ecaa9d50472ff2126005e7668d",
+    "models": "a66e63b9788769d2b6e4c3baf93419d4d78a972f29ea472be737d6a34d326dc7",
+    "airport": "d2e429bbbb85670b5339d7a08fbf5d77c85ccde087640cdffa3e4f262bd51f6f",
+    "gates": "92cb41fe2ae69fd7b2d0635764aed30a64b340e6be0e78bdd3b1f7f7b3b8d6b3"
+  },
+  "before": {
+    "edge": "159.0.4402.78",
+    "html": "b8471178b05216c36896a4cdf157ff68ea2b494de470126e61fcfaee803c5043",
+    "issues": [],
+    "view": [
+      41.99999999999988,
+      -27.000000000000114,
+      6.29,
+      0.023892511421714464,
+      61,
+      0
+    ]
+  },
+  "after": {
+    "edge": "159.0.4402.78",
+    "html": "4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995",
+    "issues": [],
+    "view": [
+      41.99999999999988,
+      -27.000000000000114,
+      6.29,
+      0.023892511421714464,
+      61,
+      0
+    ],
+    "lanes": [
+      {
+        "closed": {
+          "at": [
+            40.72000000000036,
+            -30.61999999999994
+          ],
+          "g": [
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            },
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            }
+          ],
+          "prompt": false,
+          "armed": false,
+          "events": [
+            "error"
+          ]
+        },
+        "opened": {
+          "at": [
+            40.72000000000036,
+            -30.61999999999994
+          ],
+          "g": [
+            {
+              "turn": 1,
+              "used": true,
+              "open": true,
+              "crossed": false,
+              "failed": 0
+            },
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            }
+          ],
+          "prompt": false,
+          "armed": false,
+          "events": [
+            "error",
+            "ok",
+            "open"
+          ]
+        },
+        "passed": {
+          "at": [
+            40.720000001628925,
+            -34.25625642699611
+          ],
+          "g": [
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            },
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            }
+          ],
+          "prompt": false,
+          "armed": true,
+          "events": [
+            "error",
+            "ok",
+            "open",
+            "close"
+          ]
+        }
+      },
+      {
+        "closed": {
+          "at": [
+            43.28000000000024,
+            -30.61999999999997
+          ],
+          "g": [
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            },
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            }
+          ],
+          "prompt": false,
+          "armed": false,
+          "events": [
+            "error",
+            "ok",
+            "open",
+            "close"
+          ]
+        },
+        "opened": {
+          "at": [
+            43.28000000000024,
+            -30.61999999999997
+          ],
+          "g": [
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            },
+            {
+              "turn": 1,
+              "used": true,
+              "open": true,
+              "crossed": false,
+              "failed": 0
+            }
+          ],
+          "prompt": false,
+          "armed": false,
+          "events": [
+            "error",
+            "ok",
+            "open",
+            "close",
+            "ok",
+            "open"
+          ]
+        },
+        "passed": {
+          "at": [
+            43.280000001454674,
+            -34.25451052998489
+          ],
+          "g": [
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            },
+            {
+              "turn": 0,
+              "used": false,
+              "open": false,
+              "crossed": false,
+              "failed": 0
+            }
+          ],
+          "prompt": false,
+          "armed": true,
+          "events": [
+            "error",
+            "ok",
+            "open",
+            "close",
+            "ok",
+            "open",
+            "close"
+          ]
+        }
+      }
+    ],
+    "audio": [
+      [
+        0.36,
+        "running",
+        0.2807941734790802
+      ],
+      [
+        0.19,
+        "running",
+        0.2223796546459198
+      ],
+      [
+        0.42,
+        "running",
+        0.2678186893463135
+      ],
+      [
+        0.42,
+        "running",
+        0.4044346511363983
+      ],
+      [
+        0.19,
+        "running",
+        0.2223796546459198
+      ],
+      [
+        0.42,
+        "running",
+        0.2678186893463135
+      ],
+      [
+        0.42,
+        "running",
+        0.4044346511363983
+      ]
+    ]
+  },
+  "boarding": {
+    "edge": "159.0.4402.78",
+    "marks": [
+      {
+        "name": "gate",
+        "x": 40.72,
+        "z": -29.5,
+        "at": [
+          40.68369521349479,
+          -29.50386324622825,
+          6.29,
+          -0.08841950027071865,
+          -0.07004355165041844,
+          false
+        ]
+      },
+      {
+        "name": "reader",
+        "x": 40.72,
+        "z": -30.6,
+        "at": [
+          40.7198634648312,
+          -30.55556015038986,
+          6.29,
+          -1.5364195002707186,
+          -0.24104355165041846,
+          false
+        ]
+      },
+      {
+        "name": "lane",
+        "x": 40.72,
+        "z": -34.9,
+        "at": [
+          40.71287574079767,
+          -34.86053394323841,
+          6.29,
+          -1.5724195002707186,
+          -0.24104355165041846,
+          false
+        ]
+      },
+      {
+        "name": "fixed",
+        "x": 42,
+        "z": -43,
+        "at": [
+          42.007059792036955,
+          -42.963645816280874,
+          6.29,
+          -1.4124195002707187,
+          -0.07004355165041842,
+          false
+        ]
+      },
+      {
+        "x": 42,
+        "z": -53,
+        "at": [
+          41.99082782965655,
+          -52.96377925260282,
+          6.29,
+          -1.5724195002707186,
+          -0.07004355165041842,
+          false
+        ]
+      },
+      {
+        "name": "pier",
+        "x": 34,
+        "z": -63.5,
+        "at": [
+          34.00925928379534,
+          -63.47123551733703,
+          5.551728131915217,
+          -2.2204195002707188,
+          -0.1090435516504184,
+          false
+        ]
+      },
+      {
+        "name": "sill",
+        "x": 26,
+        "z": -74,
+        "at": [
+          26.02768955312802,
+          -73.9786933421137,
+          4.8100000000000005,
+          -2.2204195002707188,
+          -0.1000435516504184,
+          false
+        ]
+      },
+      {
+        "name": "door",
+        "x": 24.75,
+        "z": -74,
+        "at": [
+          24.900287552117998,
+          -73.9980562928867,
+          4.8100000000000005,
+          -3.1244195002707187,
+          -0.2500435516504184,
+          true
+        ]
+      },
+      {
+        "name": "door",
+        "x": 24.75,
+        "z": -74,
+        "at": [
+          24.909711548616247,
+          -73.99891191259779,
+          4.8100000000000005,
+          -3.1404195002707187,
+          -0.2500435516504184,
+          true
+        ]
+      },
+      {
+        "name": "door",
+        "x": 24.75,
+        "z": -74,
+        "at": [
+          24.904546836185688,
+          -73.99891797164634,
+          4.8100000000000005,
+          -3.1404195002707187,
+          -0.2500435516504184,
+          true
+        ]
+      }
+    ],
+    "issues": [],
+    "cancel": true,
+    "escape": true,
+    "holdSuppressed": true,
+    "offlineHelp": true
+  },
+  "transfer": {
+    "edge": "159.0.4402.78",
+    "loadMs": 82299,
+    "trip": {
+      "deck": false,
+      "jumped": false,
+      "fixed": false,
+      "beforeDoor": false,
+      "prompted": false,
+      "loading": false
+    },
+    "cancelledAndReentered": true,
+    "result": {
+      "station": "京急川崎",
+      "fromCenter": 96,
+      "offset": -2.7993150460985037,
+      "relativeY": -0.35750589794163545,
+      "view": "walk",
+      "walk": true,
+      "ready": "1",
+      "focus": true,
+      "stationMenu": "京急川崎駅　中央口",
+      "staleHint": false
+    },
+    "remote": 0,
+    "issues": []
+  },
+  "airport": {
+    "steps": 15075,
+    "peakRiseM": 0.032377025037275686,
+    "shots": 7,
+    "returnTrips": 2,
+    "blocked": 7
+  },
+  "pictures": {
+    "gate3/before.jpg": "00218759877ac3272f82f768152169180b9d07ec67d86ab64ea6c51498d54b88",
+    "gate3/front.jpg": "8b78836e5c0c0d7cfe6cbcabd8424a0277b8e0284e27bb23b8f99fe9c56f821f",
+    "gate3/angle.jpg": "94016e25ed1e17905f5fdf0cc3ecaf2f721520e435b9c842a4dba7d6d21557e6",
+    "gate3/detail.jpg": "b5c67004ef418078651ccec95324d344b652e07c594bc205988bfda3644e78b3",
+    "gate3/open.jpg": "83278d433d0b110b85abbe47a4400e121c3ff20b6bd65db769317eb3a9cedea1",
+    "gate3/play.jpg": "169cfadb7a7b53dd64a35ab24f9c6259811b9fabf198db32023841a07a04022d",
+    "gate3/denied.jpg": "2b9263509d54b56cbbef444c4a174e371d540a9617731d652d64db0eb8c762a7",
+    "boarding/confirm.jpg": "c35c2cd9c20e6ba825d574fde917e26ffe6c1fc5c896e8036e3b1c6479044529"
+  }
+}

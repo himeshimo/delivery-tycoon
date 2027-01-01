@@ -72,7 +72,8 @@ class Pen {
  for(const [x,n] of [[-22.3,5],[-3,10]])for(let i=1;i<n;i+=2)for(const z of [-10.41,-8.07])shade(0,x+(i-n*.5)*2.4,z,.485,.4);
  for(const x of [-23.5,48.4])shade(0,x,-3.53,3.2,1.18);
  for(const x of [37,39.8])shade(0,x,-12.66,.86,.85);
- for(const x of [-25,42])for(const s of [-1,1])for(const dx of [.79,1.76,2.54])shade(1,x+s*dx,-32.54,dx<1?.54:1.3,1.);
+ for(const x of [-25])for(const s of [-1,1])for(const dx of [.79,1.76,2.54])shade(1,x+s*dx,-32.54,dx<1?.54:1.3,1.);
+ for(const x of [39.94,41.44,42,42.56,44.06])shade(1,x,-32.44,.66,1.24,.86);
  for(const x of [-26,-19,-12,5,12,19,26,33])for(let j=-2.5;j<3;j++)for(const z of [-27.32,-25.7])shade(1,x+j*.64,z,.69,.56,.65);
  for(const x of [1.3,13.74,23.89])shade(2,x,-32.54,.99,.79);
  for(const [x,z,w] of [[-18,-17.7,13],[-31,-11.75,3],[-18.7,-3.17,7],[6.12,-30.57,6],[50,-25.9,5],[26,-14,12],[31,-16.73,9]])shade(1,x,z,w,1.28);
@@ -81,6 +82,7 @@ class Pen {
  return cached=maps
 }
 function shader(program){
+ Object.assign(program.uniforms,BakeR3.uniforms);
  const inputs=Object.entries(samplers);
  for(const [name,value] of inputs)program.uniforms['obo_'+name]=value;
  const decl='varying float oboKind; varying vec3 eye18;\n';
@@ -102,6 +104,19 @@ function shader(program){
          vec2 tile=hp.xz/1.24;
          vec3 t=hp.y<1.?texture2D(obo_floor,tile).rgb:texture2D(obo_marble,hp.xz/1.76).rgb;
          base18*=t*1.19;
+         bool woven=hp.y>4.65&&hp.y<4.73&&hp.x>36.&&hp.x<48.&&hp.z< -25.5;
+         if(woven){
+           // Square striped carpet tiles, quarter-turn installation.
+           vec2 p=(hp.xz+vec2(.25,.0))*2.;
+           vec2 q=fract(p);
+           float pattern=mod(floor(p.x)+floor(p.y),2.);
+           vec2 dirt=mix(q,q.yx,pattern);
+           float fibre=dot(texture2D(obo_carpet,dirt).rgb,vec3(.35,.50,.15));
+           float yarn=.033*sin(dirt.x*133.)+.038*cos(dirt.x*57.);
+           float tileShade=fract(sin(dot(floor(p),vec2(8.37,17.4)))*139.77);
+           base18=vec3(.478,.444,.407)*(.69+.83*fibre+yarn+.195*tileShade-.072*pattern);
+           base18*=.90+.10*smoothstep(.0,.009,min(min(q.x,q.y),min(1.-q.x,1.-q.y)));
+         }
          vec2 uv19=fract(tile*2.);
          vec2 seam=min(uv19,1.-uv19);
          vec2 micro=(vec2(t.g-t.r,t.r-t.b)*.25+.0055*sin(hp.xz*123.8));
@@ -113,7 +128,7 @@ function shader(program){
          float fres=pow(1.-facing,3.);
          float daylight=max(0.,1.-abs(hp.z-1.0)/11.)*smoothstep(-8.,-2.,hp.x)*(1.-smoothstep(22.,30.,hp.x));
          float joint=smoothstep(.14,.68,t.g);
-         base18+=vec3(.83,.91,1.)*joint*(.054*fres+(.19+.38*fres)*lightLine+.22*daylight);
+         if(!woven)base18+=vec3(.83,.91,1.)*joint*(.054*fres+(.19+.38*fres)*lightLine*b3Lamp+.22*daylight*b3Day);
        }else if(oboKind>1.5&&oboKind<2.5){
          float weave=dot(texture2D(obo_carpet,planeCoord/.68).rgb,vec3(.35,.50,.15));
          base18*=.62+3.2*weave;
@@ -154,8 +169,54 @@ function shader(program){
          float sky19=.15*exp(-abs(hp.z+32.)*.28)+.112*exp(-abs(hp.z-1.)*.25);
          light*=.79+sky19+.11*lit+.052*exp(-abs(grid.y)*.7);
        }
+       if(hp.y>4.63&&hp.y<8.9&&hp.x>36.&&hp.x<48.&&hp.z< -25.5){
+         // Local soffit cuts off skylight, leaving the central luminaires.
+         float pool=exp(-.14*pow(abs(hp.x-42.),2.)-.085*pow(abs(hp.z+31.9),2.));
+         float rim=1.-smoothstep(4.3,6.,abs(hp.x-42.));
+         light*=mix(1.,.71+.38*pool,rim);
+         if(oboKind>2.5&&oboKind<3.5&&hn.y<-.7)light*=.77+.055*sin(planeCoord.y*331.);
+         if(oboKind>6.5&&oboKind<7.5)light*=.8+.16*smoothstep(4.7,6.4,hp.y);
+       }
+       if(b3Ready>.5 && oboKind>.5 && oboKind<7.5){
+         bool jet=hp.z< -34.&&hp.y>2.7;
+         bool carpet=oboKind<1.5&&hp.y>4.65&&hp.y<4.73&&hp.x>36.&&hp.x<48.&&hp.z< -25.5;
+         float id=oboKind<1.5?(carpet?4.:6.):oboKind<2.5?4.:oboKind<3.5?7.:
+             oboKind<4.5?1.:oboKind<5.5?5.:oboKind<6.5?0.:2.;
+         float raised=jet?mix(4.68,3.2,clamp((-hp.z-53.8)/19.45,0.,1.))-.375*clamp((-hp.z-68.91)/4.295,0.,1.):slabY;
+         float up=hp.y-raised;
+         vec3 detail=normalize(hn);
+         float rough=id==1.?.31:id==6.?.37:.68;
+         float metal=id==1.?.85:0.;
+         float occ=1.;
+         if(oboKind<5.5||oboKind>6.5){
+           vec2 coord=planeCoord;
+           if(carpet&&mod(floor((hp.x+.25)*2.)+floor(hp.z*2.),2.)>.5)coord=coord.yx;
+           finish3(id,coord,hp,detail,base18,rough,metal,occ);
+         }
+         vec3 area=roomLight3(hp);
+         float side=jet?.67:exp(-.14*abs(hp.z+33.))+exp(-.17*abs(hp.z-1.));
+         float deck=abs(hn.y)>.9&&abs(up)<.075?1.:0.;
+         // The floor irradiance already includes large diffuse shadows.
+         if(deck>.5&&hp.y<10.)light=mix(light,vec3(1.),.87);
+         // Broad penumbra and fine contact live on independent scales.
+         // Preserve the indirect falloff at chairs and along the sill.
+         if(deck>.5)area.r*=.61+.39*area.g;
+         vec3 spill=bounce3(area,up,side,deck);
+         light*=spill*occ*mix(.50,1.,rim3(hp,hn));
+         float slope=dot(detail-hn,normalize(vec3(.44,1.,.73)));
+         light*=clamp(1.+slope*1.25,.68,1.29);
+         if(id==1.||id==2.||id==6.){
+           vec3 reflected=reflect(-eye,detail);
+           float fresnel=pow(1.-min(1.,abs(dot(eye,detail))),4.);
+           float glint=abs(fract((hp.x+reflected.x*4.6)*.52)-.5);
+           float frame=smoothstep(.02,.045+rough*.2,glint);
+           float gleam=mix(.028,.35,metal)*(.35+.65*frame);
+           base18+=vec3(.79,.88,1.)*gleam*(.28+.72*side)*(.14+fresnel+smoothstep(.21,1.,reflected.y))*(1.-rough);
+         }
+       }
        diffuseColor.rgb=base18*light;
  `);
+ program.fragmentShader=RadianceR3+program.fragmentShader;
 }
 // The terminal uses luminous bilingual strips. Original icon silhouettes,
 // with independent letter sizes, arrows and gate number fields.

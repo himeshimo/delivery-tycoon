@@ -14,22 +14,25 @@ const {createHash}=require('node:crypto');
   p.on('pageerror',()=>errors++);
   p.on('console',m=>{if(m.type()==='error')errors++});
   const start=Date.now();
-  await p.goto(pathToFileURL(path.resolve(html)).href,{timeout:120000});
+  const vehicles=process.env.TOKACHI_BENCH_VEHICLES==='off'?'off':'on';
+  await p.goto(pathToFileURL(path.resolve(html)).href+(vehicles==='off'?'#vehicles=off':''),{timeout:120000});
   await p.waitForFunction(()=>window.ready,null,{timeout:120000});
   // A second comparison may pin the original grade 0 on both builds.
   // Only the automatic grade controller reads this predicate.
   const fixed=process.env.FIXED_QUALITY==='1';
   if(fixed)await p.evaluate(()=>{engine17.quality();Tokachi17.moving=()=>false});
-  const report={fixed,title:await p.title(),sha256,edge:b.version(),viewport,boot:Date.now()-start,runs:[]};
+  const fromMetres=Number(process.env.TOKACHI_BENCH_FROM||0);
+  assert(fromMetres>=0&&fromMetres<24000);
+  const report={fromMetres,vehicles,fixed,title:await p.title(),sha256,edge:b.version(),viewport,boot:Date.now()-start,runs:[]};
   for(const duration of durations){
    assert(Number(duration)>0);
    const sinceLaunch=Date.now()-start;
-   const r=await p.evaluate(async ([duration,fixed])=>{
+   const r=await p.evaluate(async ([duration,fixed,fromMetres])=>{
     const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
     const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
     const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null;
     const heap=()=>performance.memory.usedJSHeapSize;
-    mode12(true);beginTour(0,false);S.rate=1;
+    mode12(true);beginTour(fromMetres,false);S.rate=1;
     for(let i=0;i<100&&(queue.length||i<5);i++)await tick();
     const m=engine17.metrics,city=engine17.city;
     const phases=['movement','blocks','terrain','facilities','render','other','outside'].map(name=>({name,sum:0,max:0}));
@@ -111,13 +114,13 @@ const {createHash}=require('node:crypto');
     const count=frames.length,seconds=(old-begin)/1000;
     frames.sort((a,b)=>a-b);
     const q=p=>frames[Math.floor(count*p)];
-    return {gpu,timing,seconds,frames:count,fps:count/seconds,p50:q(.5),p95:q(.95),p99:q(.99),max:frames.at(-1),
+    return {fleet:window.V20?.status().loads,gpu,timing,seconds,frames:count,fps:count/seconds,p50:q(.5),p95:q(.95),p99:q(.99),max:frames.at(-1),
       over50:events.length,over100:frames.filter(x=>x>100).length,over1000:frames.filter(x=>x>1000).length,
       worst:events.sort((a,b)=>b[2]-a[2]).slice(0,16),longTasks:tasks.length,longest:tasks.sort((a,b)=>b[1]-a[1]).slice(0,12),
       initial,final:snapshots(),before,after:{...city.stats},transfers,phases,rendered:m.rendered-startFrame,calls:calls/count,triangles:tri/count,peakCalls,peakTri,
       heap:[startHeap,peakHeap,lastHeap],drops,maxDrop,missing,maxQueue,peakGeo,peakTex,programs:[...programs],
       grades:[...grades],lods:[...lods],distance:S.s,cab:S.cab,low,lost:gl.isContextLost(),error:gl.getError()}
-   },[Number(duration),fixed]);
+   },[Number(duration),fixed,fromMetres]);
    assert(r.cab&&!r.low&&!r.missing&&!r.error&&!r.lost);
    if(fixed)assert.deepEqual(r.grades,[0]);
    assert(r.seconds>=Number(duration)&&r.distance>0);

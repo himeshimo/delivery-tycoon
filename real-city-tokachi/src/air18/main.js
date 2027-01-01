@@ -36,6 +36,7 @@ const Air18=(()=>{
  ];
  const level=h=>h<(f[0]+f[1])*.5?0:h<(f[1]+f[2])*.5?1:2;
  function walk(x,z,h,car=false){
+   if(h<1&&typeof Air20!=='undefined'&&Air20.blocked(x,z,car))return null;
    if(car){
      return between(z,-34.6,5.97)&&between(x,-35.45,56.9)||between(z,-34.6,2.2)&&between(x,-68,-35)?null:h;
    }
@@ -50,7 +51,8 @@ const Air18=(()=>{
      }
      return h>f[0]+1?null:f[0];
    }
-   if(z< -33&&h>2.8&&h<5.05){
+   if(!Boarding3.passable(x,z,h))return null;
+   if(z< -33&&h>Pier18R.sill-.25&&h<5.05){
      const floor=Pier18R.floor(x,z);
      return floor!==null&&Math.abs(floor-h)<.31?floor:null;
    }
@@ -75,13 +77,13 @@ const Air18=(()=>{
    if(k===0){
      if(!between(x,-33.85,55.3)||z< -33.03||z>.93&&!entrance(x))return null;
    }else if(k===1){
-     if(!between(x,-33.8,55.25)||z>.84||z< -32.04&&x>39.5&&x<44.5&&Math.abs(x-42)>.58)return null;
+     if(!between(x,-33.8,55.25)||z>.84)return null;
    }else if(!between(x,-5.97,25.85)||z< -33.12||z> -6.54)return null;
    if(!k&&Math.abs(z+10.9)<.63&&[-30,-20,-10,0,10,19,29,48].some(q=>Math.hypot(q-x,z+10.9)<.63))return null;
    if(blocked[k].some(([l,r,b,t])=>between(x,l,r)&&between(z,b,t)))return null;
    return f[k];
  }
- function resetTrip(){Pier18R.reset()}
+ function resetTrip(pan=false){Pier18R.reset();if(!pan)Boarding3.reset()}
  function resolve(oldX,oldZ,dt=0){
    if(dt&&carriage&&!S.air&&!S.drive&&!S.cab&&Math.abs(oldZ-20860)<29){
      const ride=Lift18R.carry(oldX,oldZ,liftBase+S.h-eye,dt);
@@ -90,8 +92,8 @@ const Air18=(()=>{
    if(oldX===S.x&&oldZ===S.z||S.air||S.drive)return;
    let [x,z]=uv(oldX,oldZ);
    const [u,v]=uv();
-   if(Math.abs(u)>95||v>77||v< -81||Math.hypot(x-u,z-v)>120){resetTrip();return}
-   if(!dt||S.cab)resetTrip();
+   if(Math.abs(u)>95||v>77||v< -110||Math.hypot(x-u,z-v)>120){resetTrip();return}
+   if(!dt||S.cab)resetTrip(!dt&&!S.cab);
    const n=Math.max(1,Math.ceil(Math.hypot(x-u,z-v)/.15)),dx=(u-x)/n,dz=(v-z)/n;
    let h=inPlan(x,z)&&!S.cab?S.h-eye:f[0];
    if(h<f[0]||h>f[2]+.3)h=f[0];
@@ -101,7 +103,7 @@ const Air18=(()=>{
      if(X!==null){h=X;x+=dx}
      const Z=walk(x,z+dz,h,S.cab);
      if(Z!==null){h=Z;z+=dz}
-     if(dt&&!S.cab)Pier18R.step(px,pz,x,z,h);
+     if(dt&&!S.cab)Pier18R.step(px,pz,x,z,h,Boarding3.step(px,pz,x,z,h));
    }
    [S.x,S.z]=point(x,z);
    if(!S.cab)S.h=h+eye;
@@ -111,7 +113,7 @@ const Air18=(()=>{
  }
  function canTransfer(){
    if(!inside()||S.cab)return false;
-   return Pier18R.ready()&&Pier18R.onDoor(...uv())&&Math.abs(S.h-eye-3.2)<.05;
+   return Pier18R.ready()&&Pier18R.onDoor(...uv())&&Math.abs(S.h-eye-Pier18R.sill)<.05;
  }
  function near(){
    if(S.z<20725||S.z>21160||S.air)return false;
@@ -122,7 +124,7 @@ const Air18=(()=>{
    if(!near())return '';
    if(!inside())return S.cab||S.drive?'空港　降車':'空港　旅客ターミナル';
    const [x,z]=uv(),h=S.h-eye,k=level(h);
-   if(z< -33&&h>2.8&&h<5.05)return !Pier18R.armed()?'搭乗口3を通過すると川崎へ接続':z< -71?'機体乗降口　← 川崎へ':z< -51?'搭乗橋 3　↖ 機体乗降口へ':'搭乗橋 3　機体乗降口から川崎へ';
+   if(z< -33&&h>Pier18R.sill-.25&&h<5.05)return !Pier18R.armed()?'搭乗口3で認証してから機体の乗降口へ':z< -71?'機体乗降口　← 川崎へ':z< -51?'搭乗橋 3　↖ 機体乗降口へ':'搭乗橋 3　機体乗降口から川崎へ';
    if(Math.abs(h-f[k])>.15)return h<f[1]?'1F ↔ 2F　出発ロビー':'2F ↔ 3F　展望ホール';
    if(k===2)return '3F　展望ホール';
    if(k===1)return z< -33?'2F　搭乗橋 3':z< -21?'2F　搭乗待合室':'2F　出発ロビー';
@@ -299,6 +301,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    function board(x,y,z,w,h,text,bg=sea,fg=0xffffff,r=0){
      signs.add(x,y,z,w,h,text,bg,fg,r)
    }
+   if(typeof BakeR3!=='undefined')BakeR3.uniforms.b3Floor.value=base;
    const kit=TerminalKit.begin(room,base+H,a,k),{put,rod}=kit;
    const design=TerminalDesign(kit,k,H,top,b,board,g,point);
    function hung(x,y,z,w,text,rot=0){
@@ -557,7 +560,8 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        for(const side of [-1,1])b(x+side*2.24,.016,-26.5,.065,.008,3.72,0x8ba3ad);
        seats(x,-27.32,6,0xb29883);seats(x,-25.7,6,0x947861);
      }
-     for(const [x,text] of [[-25,'2   AIRDO'],[42,'3   JAL']]){
+     Gate3Hall.install({room,point,a,base:base+H,kit,b,picture,glowing});
+     for(const [x,text] of [[-25,'2   AIRDO']]){
        for(const side of [-1,1]){
          b(x+side*1.76,1.55,-32.74,.21,3.1,.58,chrome);
 
@@ -576,7 +580,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      hung(12.85,2.94,-24.63,6.97,'← ２　 搭乗口　 ３ →');
      hung(21,3.31,-24,6.7,'← ３　 搭乗口　 ２ →',pi);
      // The fixed gallery and the telescopic jetway share the same walk surface.
-     // End of the PBB follows the authored aircraft at (22.5,-87).
+     // End of the PBB terminates at Boarding_L1 of the parked 737-700.
      b(42,-.071,-43.23,4.99,.142,19.47,0xbdb7ac,0,2);
      b(42,3.05,-43.21,4.96,.15,19.68,cream,0,3);
      for(const d of [-1,1]){
@@ -603,7 +607,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
        g.face(quads.map(([x,y,z])=>{const [X,Z]=point(x,z);return [X,y,Z]}),col);
        material(i,m)
      },true);
-     const foot=3.2-H;
+     const foot=Pier18R.sill-H;
      b(25.49,foot-.061,-74,2.19,.121,2.138,stone,0,2);
      b(25.49,foot+2.315,-74,2.19,.12,2.138,cream,0,3);
      b(25.82,foot+2.219,-74,.32,.106,.781,bright);
@@ -626,13 +630,6 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
      b(24.577,foot+1.992,-74,.078,.037,.675,chrome);
      b(24.647,foot+2.104,-74,.035,.124,.389,ink);
      board(24.675,foot+2.104,-74,.368,.107,'搭乗口',0x9b2636,0xffffff,-pi/2);
-     // Partial galley beyond the threshold. The handoff fires before the jamb.
-     b(24.485,foot+1,-74,.03,1.934,1.006,0x7b858b);
-     for(let i=0;i<3;i++)for(let j=0;j<2;j++){
-       b(24.508,foot+.371+.578*i,-74.201+.398*j,.02,.552,.366,cream);
-       b(24.524,foot+.523+.578*i,-74.201+.398*j,.018,.078,.236,chrome)
-     }
-     b(24.524,foot+1.84,-74,.018,.064,.79,bright);
      b(24.732,foot+.561,-74.668,.194,.757,.148,0x962737);
      b(24.732,foot+.931,-74.668,.226,.069,.154,ink);
    }
@@ -684,6 +681,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
  function update(){
    const nearby=S.z>20000&&Math.hypot(S.x-1024,S.z-20860)<650;
    if(nearby&&!S.air){
+     BakeR3.load();
      if(!drained)prepare();
      else if(S.drive||S.cab){
        const i=rooms[0]?1:0;
