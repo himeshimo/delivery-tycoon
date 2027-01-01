@@ -178,7 +178,7 @@ function frame(now) {
 async function boot() {
   resize();
   addEventListener("resize", resize);
-  await cartridge.load(stage, gradually);
+  await cartridge.load(stage, gradually, !TABLET && !!post);
   await stage(0.94, "空と街の色を整えています");
   world.traverse(adopt);
   // Kawasaki native032r/performance.py. Overlap parallel link and texture upload.

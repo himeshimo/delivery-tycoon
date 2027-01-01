@@ -135,11 +135,30 @@ function parkDetails(g){
 function stationSteps12(g,F){
  const a=-.097;
  // The rail surface is 8.40 m above the local ground here. Keep the stair well open.
- for(let [u,w,v,d] of [[-35,51,6.17,4.64],[34,53,6.17,4.64],[-1,17,4.65,1.6],[-1,17,8.22,.54]]){
+ // The centreline drifts 29 cm towards the western end of the platform.
+ // Taper only the track edge and tactile strip, retaining the stair and wall.
+ function west(y,v,h,d,c,tex=-1,strip=false){
+  const corners=[];
+  for(const level of [y-h/2,y+h/2])for(const [u,side] of [[-60.5,-1],[-9.5,-1],[-9.5,1],[-60.5,1]]){
+   const shift=u===-60.5&&(side<0||strip)?.30:0;
+   const [X,Z]=F.point(u,v+side*d*.5+shift);
+   corners.push([X,level,Z])
+  }
+  for(const k of [0,2,3]){
+   const r=(k+1)%4;
+   g.face([corners[r],corners[k],corners[k+4],corners[r+4]],c,tex,k===3?1:15,1)
+  }
+  g.face(corners.slice(4).reverse(),c,tex,51/.38,d/.38);
+  g.face(corners.slice(0,4),c)
+ }
+ west(8.73,6.17,1.16,4.64,0xb0b2af,11);
+ west(9.31,6.17,.067,4.64,0xbebab4,12);
+ west(9.37,4.53,.067,.39,0xe8b741,-1,true);
+ for(let [u,w,v,d] of [[34,53,6.17,4.64],[-1,17,4.65,1.6],[-1,17,8.22,.54]]){
   F.box(u,8.73,v,w,1.16,d,0xb0b2af,11);
   F.box(u,9.31,v,w,.067,d,0xbebab4,12)
  }
- F.box(0,9.37,4.53,121,.067,.39,0xe8b741);
+ F.box(25.5,9.37,4.53,70,.067,.39,0xe8b741);
  F.box(0,9.95,8.41,121,1.38,.21,0xbbbebd,11);
  F.box(0,10.65,8.41,121,.098,.27,0xe2e4dc);
  for(let i=-56;i<60;i+=11.15){

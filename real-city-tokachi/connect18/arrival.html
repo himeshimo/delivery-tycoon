@@ -36,7 +36,7 @@ function fail(){
  document.body.dataset.arrival='error';
  frame.remove();
  document.querySelector('h1').textContent='川崎版へ接続できませんでした';
- step.textContent='川崎版 0.3.2-R の city 一式があることを確認し、接続用サーバーを再起動してください。';
+ step.textContent='川崎版 0.3.3-R2 の city 一式があることを確認し、接続用サーバーを再起動してください。';
  document.querySelector('i').remove();
 }
 const guard=setTimeout(fail,240000);
@@ -57,7 +57,7 @@ async function transfer(){
  const {route,lines}=city.rides.find(r=>r.id==='keikyu');
  const first=lines.stations[0];
  if(first.name!=='京急川崎'||!city.walker.on)throw Error('Incompatible station');
- // 0.3.2-R app/main.js standAt and app/keikyu-kawasaki.js central exit.
+ // 0.3.3-R2 app/main.js standAt and app/keikyu-kawasaki.js central exit.
  // Use the route frame, not an absolute point or JR Kawasaki's station origin.
  const t=first.middle+95,p=route.at(t),a=route.angle(t),u=-2.8;
  const pose=[p.x+Math.cos(a)*u,p.g-.36,p.z-Math.sin(a)*u,a+Math.PI];

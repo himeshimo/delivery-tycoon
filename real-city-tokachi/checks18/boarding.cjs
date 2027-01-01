@@ -62,7 +62,7 @@ const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('n
     await approach(26,-74,'sill',-.1);
     await approach(24.75,-74,'door',-.25)
   }catch(err){console.error(marks,await position());throw err}
-  assert(Math.abs(marks.at(-1).at[2]-4.81)<.05);
+  assert(Math.abs(marks.at(-1).at[2]-4.435)<.05);
   assert(await dialog.isVisible());
   assert.equal(await p.evaluate(()=>document.activeElement.id),'transferStay');
   if(dir)await p.screenshot({path:path.join(dir,'confirm.jpg'),quality:95});

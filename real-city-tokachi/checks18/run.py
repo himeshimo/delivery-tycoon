@@ -1,4 +1,4 @@
-"""Run the 0.1.9-R3 regression suite in sequence. From the module root on Windows
+"""Run the 0.2.0 regression suite in sequence. From the module root on Windows
 with Playwright, Edge, Node.js and sharp available. Keep local log files outside Git.
 """
 import hashlib
@@ -10,13 +10,13 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-out = 'REAL-CITY-TOKACHI-0.1.9-R3.html'
+out = 'REAL-CITY-TOKACHI-0.2.0.html'
 before = Path(sys.argv[1]).resolve()
 logs = Path(sys.argv[2]).resolve()
 logs.mkdir(parents=True,exist_ok=True)
 (logs/'gates').mkdir(exist_ok=True)
 (logs/'maps').mkdir(exist_ok=True)
-assert hashlib.sha256(before.read_bytes()).hexdigest() == '4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995'
+assert hashlib.sha256(before.read_bytes()).hexdigest() == 'ee6e5d63e444d2ee07d13c72f5bc24b7c22b1d79056d0533d70a2affaed206ff'
 subprocess.run([sys.executable,'verify.py'],check=True)
 env = dict(os.environ,BEFORE=str(before),OUT=out)
 for option in ('LITE','SKIPUI','PREVIEW','CURRENT_ONLY'):
@@ -35,7 +35,7 @@ tests = {
     'stairs':['station18r/geometry.cjs',str(logs/'stairs')],
     'walk':['station18r/walk.cjs',str(logs/'walk')],
     'boarding':['checks18/boarding.cjs',out,str(logs/'boarding')],
-    'transfer':['connect18/check.cjs','--html',out,'--city',os.environ.get('KAWASAKI_CITY','../../../outputs/REAL-CITY-0.3.2-R/REAL-CITY-0.3.2-R/city')],
+    'transfer':['connect18/check.cjs','--html',out,'--city',os.environ.get('KAWASAKI_CITY','../../../outputs/REAL-CITY-0.3.3-R2/REAL-CITY-0.3.3-R2/city')],
     'visit':['checks18/revisit.cjs',out,str(logs/'revisit.json')],
     'retain':['checks18/retention.cjs',out,str(logs/'retention.json')],
     'free':['checks18/free.cjs',out],

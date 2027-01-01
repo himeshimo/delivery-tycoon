@@ -1,11 +1,14 @@
 // Gate 3. Reuse the authored endpoints of the OBO connector and aircraft.
 // Heights and articulation are approximations. See air18/README.md.
 const Pier18R=(()=>{
- const H=4.68, sill=3.2, span=Math.hypot(16,21);
+ const H=4.68, sill=2.825, span=Math.hypot(16,21);
  const dx=-16/span,dz=-21/span;
  const split=16/(span+21),last=21/(span+16);
  const along=(x,z)=>(x-42)*dx+(z+53)*dz;
- const height=d=>H+(sill-H)*Math.max(0,Math.min(1,(d-1)/(span-2)));
+ // 737-700 Boarding_L1, 2.72 m above the 0.105 m apron. Articulate
+ // only the last section. The same function drives render and movement.
+ const height=d=>H+(3.2-H)*Math.max(0,Math.min(1,(d-1)/(span-2)))+
+   (sill-3.2)*Math.max(0,Math.min(1,(d-span+6.4)/5.4));
  // Mitered edges at each bend give the same intersection on adjacent panels.
  // d is measured on the centreline, u positive on the right facing the plane.
  function at(d,u){
@@ -45,7 +48,7 @@ const Pier18R=(()=>{
  function draw(face,inside){
    const white=0xe5e3dc,steel=0xabb5b9,trim=0x656467,seal=0x313235;
    const band=(d,r,y,t,u,v,col,m=0)=>{
-     for(const knot of [1,1.7,span-1.7,span-1])if(d<knot&&r>knot){
+     for(const knot of [1,1.7,span-6.4,span-1.7,span-1])if(d<knot&&r>knot){
        band(d,knot,y,t,u,v,col,m);band(knot,r,y,t,u,v,col,m);return
      }
      function p(i,w,h){
@@ -106,5 +109,5 @@ const Pier18R=(()=>{
      band(j+.05,j+1.3,2.376,2.376,-.076,.076,0xfffee2)
    }
  }
- return {floor,height,along,onDoor,draw,step,reset,take,ready:()=>stage===3,armed:()=>stage>0,waiting:()=>stage===3&&issued};
+ return {sill,floor,height,along,onDoor,draw,step,reset,take,ready:()=>stage===3,armed:()=>stage>0,waiting:()=>stage===3&&issued};
 })();

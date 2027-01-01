@@ -1,4 +1,15 @@
-# REAL CITY 十勝版　0.1.9-R3 引き継ぎ
+# REAL CITY 十勝版　0.2.0 引き継ぎ
+
+## 正本　0.2.0　正式受入前
+
+[親 d513a8f8](https://github.com/himeshimo/delivery-tycoon/commit/d513a8f89fd5d899b61ffaabea531c522369bb3d) は0.1.9-R3。親と以前の試遊版は別保存。今回の正本は dev/tokachi の real-city-tokachi/。他室と共通ルートは変更していない。生成HTML・配布ZIPは作業場所の outputs/TOKACHI-0.2.0 に保管。試遊入口は vehicle20/index.html。
+
+1. Python 3.11以降で `python -B assemble.py final`、`python -B verify.py`、`python -B vehicle20/verify.py`。マップ・静的マテリアル・車両の組立にStudioの別チェックアウトやサーバーは不要。
+2. [車両の出典と試験手順](vehicle20/README.md) を確認。車両の原本は通常版14スクリプトを保持。取り込みを更新する場合は原本・正規化・交換GLBのハッシュを別管理。専用モデルは制作室で直す。
+3. 同梱テストの実行方法と段階別の条件は [試験報告](vehicle20/REPORT.md) を参照。試験結果の収集前に当該ビルドのSHAを確認。配布はステージ済みのモジュールで `python -B vehicle20/release.py <新規の配布先>`。旧版の配布先に重ねない。
+4. 車両の目視確認、駅前の試験運行、長時間の停止、川崎移動の待ち時間を次の受入で確認。川崎版の実体・私用素材・計測の生ログは登録しない。
+
+以下は過去版の記録。
 
 ## 正本　0.1.9-R3 材質・照明試作　正式受入前
 

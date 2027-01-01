@@ -182,7 +182,7 @@ function shader(program){
          bool carpet=oboKind<1.5&&hp.y>4.65&&hp.y<4.73&&hp.x>36.&&hp.x<48.&&hp.z< -25.5;
          float id=oboKind<1.5?(carpet?4.:6.):oboKind<2.5?4.:oboKind<3.5?7.:
              oboKind<4.5?1.:oboKind<5.5?5.:oboKind<6.5?0.:2.;
-         float raised=jet?mix(4.68,3.2,clamp((-hp.z-53.8)/19.45,0.,1.)):slabY;
+         float raised=jet?mix(4.68,3.2,clamp((-hp.z-53.8)/19.45,0.,1.))-.375*clamp((-hp.z-68.91)/4.295,0.,1.):slabY;
          float up=hp.y-raised;
          vec3 detail=normalize(hn);
          float rough=id==1.?.31:id==6.?.37:.68;

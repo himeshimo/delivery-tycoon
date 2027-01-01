@@ -174,7 +174,7 @@ function TerminalDesign(kit,k,H,top,b,board,g,point){
      }
    }
    for(let t=1.8;t<len-1.15;t+=1.84)put('bezel',...pt(t-.34,0,2.353),steel,.336,1.39,.039,angle,Math.PI/2);
-   put('lip',24.699,4.205-H,-74,0x9c9b97,1.23,2.23,.091,-Math.PI/2)
+   put('lip',24.699,Pier18R.sill+1.005-H,-74,0x9c9b97,1.23,2.23,.091,-Math.PI/2)
  }
  function details(){
    if(k===0){

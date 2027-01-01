@@ -1,4 +1,11 @@
-# 十勝 0.1.9-R3　収録物と出典
+# 十勝 0.2.0　収録物と出典
+
+## 0.2.0　乗り物
+
+- [受入仕様](vehicle20/README.md)、[交換GLBの検査](vehicle20/exchange.json)、[原本と正規化後のハッシュ](vehicle20/studio/source.json)、[道路車・権利の詳細](vehicle20/road/README.md)、[鉄道](vehicle20/rail/README.md)、[航空機](vehicle20/air/README.md) を参照。VEHICLE STUDIO 0.4-R3、dev/vehicle-studio、e0988bda6bf8bb1562100f3c683b12b2db360d38 の共有版。オリジナル形状・塗装・表示・動作生成器を直接内蔵した。
+- 制作者許諾済み [南武の車体座標](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/app/cabin.js) の変換、Journey、Formation.placeを移植。既存の南武の歩行、交通、川崎の事前コンパイルに接続した。十勝側の試験経路は既存の © OpenStreetMap contributors の道路・線路、標高と駅モデルを使用。従来のデータと出典の取り出しは維持。
+- 車内表示・灯火はStudioの制御と十勝の状態を連携。音はWeb Audioによる合成。布法線は本モジュールのR3の自作ベイクを再利用。プレビューは開発用の試遊画面のみ。既存の第三者ライセンスと公開前確認を継承。
+- 共同開発の承認と商標・塗装の一般公開判断は別。外部公開は統合管理室で権利を再確認する。実写画像、実録音、実プレイ記録、ナンバー・個人図案部品、川崎の都市とフォント、別管理のGLBを追加配布しない。個人用版を読まず共有原本とゲーム用LODのみを登録する。
 
 ## 0.1.9-R3　ベイクの原本と利用範囲
 

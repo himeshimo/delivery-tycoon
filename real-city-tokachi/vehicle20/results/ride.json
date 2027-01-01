@@ -1,0 +1,3199 @@
+[
+  {
+    "name": "door",
+    "s": {
+      "bus": {
+        "near": true,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "standing": false,
+        "walkZ": 0,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 1,
+        "stop": 0,
+        "current": "帯広駅バスターミナル",
+        "next": "駅前北・試験停留所",
+        "speed": 0,
+        "at": 0,
+        "phase": "停車・乗降",
+        "position": [
+          291.1,
+          41.46620070648193,
+          157.15
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 1
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 290.13500829333077,
+    "z": 153.47929414408,
+    "h": 1.7144814715600774,
+    "ms": 11360
+  },
+  {
+    "name": "aboard",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "seated",
+        "seat": "Seat_04",
+        "standing": false,
+        "walkZ": -1.14,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 1,
+        "stop": 0,
+        "current": "帯広駅バスターミナル",
+        "next": "駅前北・試験停留所",
+        "speed": 0,
+        "at": 0,
+        "phase": "停車・乗降",
+        "position": [
+          291.1,
+          41.46620070648193,
+          157.15
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 1
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 292.14938352465305,
+    "z": 156.16581033670852,
+    "h": 1.6369117792786483,
+    "ms": 15452.300000011921
+  },
+  {
+    "name": "aisle",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "seated",
+        "seat": "Seat_04",
+        "standing": true,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 1,
+        "stop": 0,
+        "current": "帯広駅バスターミナル",
+        "next": "駅前北・試験停留所",
+        "speed": 0,
+        "at": 0,
+        "phase": "停車・乗降",
+        "position": [
+          291.1,
+          41.46620070648193,
+          157.15
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 1
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 290.8560163045886,
+    "z": 157.15191291774318,
+    "h": 1.981302632200915,
+    "ms": 16425.80000001192
+  },
+  {
+    "name": "reseat",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "seated",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 1,
+        "stop": 0,
+        "current": "帯広駅バスターミナル",
+        "next": "駅前北・試験停留所",
+        "speed": 0,
+        "at": 0,
+        "phase": "停車・乗降",
+        "position": [
+          291.1,
+          41.46620070648193,
+          157.15
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 1
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 291.36400963938337,
+    "z": 156.27768460101586,
+    "h": 1.6483937812661296,
+    "ms": 16902.100000023842
+  },
+  {
+    "name": "rolling",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "seated",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": 1,
+        "front": 0,
+        "mid": 0,
+        "stop": 0,
+        "current": "帯広駅バスターミナル",
+        "next": "駅前北・試験停留所",
+        "speed": 3.0226592623663286,
+        "at": 1.671438362401553,
+        "phase": "発車",
+        "position": [
+          292.7664420043273,
+          41.45901821243373,
+          157.0208595898982
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 2,
+        "bell": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 293.06316956047567,
+    "z": 156.11916273886052,
+    "h": 1.6355447831715821,
+    "ms": 19625.19999998808
+  },
+  {
+    "name": "exit",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "seated",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": true,
+        "requested": 1,
+        "front": 0.9626100000000014,
+        "mid": 0.5822666666682701,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0,
+        "at": 167.69999999999476,
+        "phase": "停車・乗降",
+        "position": [
+          326.3140434225686,
+          40.48321695339195,
+          28.97399071551534
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": false,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 6.00059199996782,
+        "doors": 0,
+        "s": 12445.86761724975,
+        "dir": 1,
+        "cars": []
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 325.41067179517967,
+    "z": 28.67890660879731,
+    "h": 1.6300439524279398,
+    "ms": 41267.60000002384
+  },
+  {
+    "name": "frontDoor",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "alighting",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": true,
+        "requested": 1,
+        "front": 1,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0,
+        "at": 167.69999999999476,
+        "phase": "停車・乗降",
+        "position": [
+          326.3140434225686,
+          40.48321695339195,
+          28.97399071551534
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 6.345351999967204,
+        "doors": 0,
+        "s": 12448.99731405373,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              248.53748980246692,
+              49.815001525878905,
+              271.7338977747319
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              229.9657745705495,
+              49.815001525878905,
+              260.5746537369653
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 326.03442202071636,
+    "z": 28.620622540654942,
+    "h": 1.6316411938449846,
+    "ms": 41774
+  },
+  {
+    "name": "outside",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 1,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0,
+        "at": 167.69999999999476,
+        "phase": "停車・乗降",
+        "position": [
+          326.3140434225686,
+          40.48321695339195,
+          28.97399071551534
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 10.837635999963748,
+        "doors": 0,
+        "s": 12505.755300865658,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              298.38246171150377,
+              49.815001525878905,
+              298.86812470469204
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              279.2230266029306,
+              49.815001525878905,
+              288.7436520606333
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 323.4137004986011,
+    "z": 24.37616818645837,
+    "h": 1.6100081192624884,
+    "ms": 49436.39999997616
+  },
+  {
+    "name": "railSeat",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0.7634999999999978,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0,
+        "at": 167.69999999999476,
+        "phase": "停車・乗降",
+        "position": [
+          326.3140434225686,
+          40.48321695339195,
+          28.97399071551534
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": true,
+        "seated": true,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": true
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 1
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 223.83027538567592,
+    "z": 256.29435985262677,
+    "h": 10.860280134723354,
+    "ms": 50934.30000001192
+  },
+  {
+    "name": "railAisle",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0.26675532896842596,
+        "at": 167.73933451839892,
+        "phase": "発車",
+        "position": [
+          326.31038389323106,
+          40.48298928375402,
+          28.934826801217532
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": true,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "帯広",
+        "next": "札内",
+        "speed": 0,
+        "doors": 1,
+        "s": 12419.391805227635,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.21600905527043,
+              49.815001525878905,
+              256.4017691450071
+            ],
+            "detail": true
+          },
+          {
+            "position": [
+              204.78399392914804,
+              49.81500152587891,
+              245.00660708427625
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 1
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 223.75599925168476,
+    "z": 256.41450371876385,
+    "h": 10.933473188419448,
+    "ms": 52617.89999997616
+  },
+  {
+    "name": "railMoving",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": false,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 343.4340000000032,
+        "phase": "走行",
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": true,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 1.0036119999915514,
+        "doors": 0,
+        "s": 12420.132420703023,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.84595993874962,
+              49.815001525878905,
+              256.79122153848806
+            ],
+            "detail": true
+          },
+          {
+            "position": [
+              205.41394481262722,
+              49.81500152587891,
+              245.39605947775723
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 224.24232906882685,
+    "z": 257.0362674785112,
+    "h": 11.075000000000003,
+    "ms": 74159.10000002384
+  },
+  {
+    "name": "platform",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": false,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 343.6221000000031,
+        "phase": "走行",
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 1.01782399999154,
+        "doors": 0,
+        "s": 12420.153544709221,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              223.863927543815,
+              49.815001525878905,
+              256.8023295898955
+            ],
+            "detail": true
+          },
+          {
+            "position": [
+              205.43191241769262,
+              49.81500152587891,
+              245.40716752916467
+            ],
+            "detail": true
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 235.7969097164021,
+    "z": 268.6941962265385,
+    "h": 11.010000000000005,
+    "ms": 74187.39999997616
+  },
+  {
+    "name": "van-park",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 351.0840000000037,
+        "phase": "走行",
+        "position": [
+          441.15414841754966,
+          40.00413672578937,
+          -48.93222082157635
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "van",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": true,
+        "loaded": [
+          "van"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 1.5816119999915284,
+        "doors": 0,
+        "s": 12421.231140903015,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              224.78050665520726,
+              49.815001525878905,
+              257.36898317846556
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              206.34849152908487,
+              49.815001525878905,
+              245.97382111773476
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 240.3749658038637,
+    "z": 101.3254756970157,
+    "h": 1.61,
+    "ms": 75384.60000002384
+  },
+  {
+    "name": "van-drive",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 355.3968000000041,
+        "phase": "走行",
+        "position": [
+          445.2051642684817,
+          40.00359074147018,
+          -49.205258809693035
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "van",
+        "active": true,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 1.9074679999915611,
+        "doors": 0,
+        "s": 12422.06712447101,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              225.49157549556134,
+              49.815001525878905,
+              257.80858485070416
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              207.05956036943894,
+              49.815001525878905,
+              246.4134227899733
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 240.23230389875476,
+    "z": 99.9553830611583,
+    "h": 1.61,
+    "ms": 75857.69999998808
+  },
+  {
+    "name": "van-move",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 367.39830000000507,
+        "phase": "走行",
+        "position": [
+          456.0247746447235,
+          40.023311106712,
+          -44.672218638138624
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "van",
+        "active": true,
+        "chase": false,
+        "speed": 3.7142,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 2.8142479999915717,
+        "doors": 0,
+        "s": 12425.215328614,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              228.1693672068542,
+              49.815001525878905,
+              259.46406691852314
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              209.7373520807318,
+              49.815001525878905,
+              248.0689048577923
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        }
+      ]
+    },
+    "x": 242.7213259089998,
+    "z": 99.69621181058281,
+    "h": 1.61,
+    "ms": 77195.39999997616
+  },
+  {
+    "name": "pcx-park",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 379.48890000000495,
+        "phase": "走行",
+        "position": [
+          459.36837866379966,
+          40.08206747731995,
+          -33.11147063314122
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "pcx",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": true,
+        "loaded": [
+          "van",
+          "pcx"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 3.727759999991515,
+        "doors": 0,
+        "s": 12429.609595387588,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              231.9070317956406,
+              49.815001525878905,
+              261.7747905928714
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              213.4750166695182,
+              49.815001525878905,
+              250.37962853214057
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 240.12770242931012,
+    "z": 98.95081423196339,
+    "h": 1.61,
+    "ms": 78681.19999998808
+  },
+  {
+    "name": "pcx-drive",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 9,
+        "at": 383.67660000000484,
+        "phase": "走行",
+        "position": [
+          459.7553746840378,
+          40.10524506042969,
+          -29.066440802556798
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "pcx",
+        "active": true,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 4.04416399999137,
+        "doors": 0,
+        "s": 12431.417733506183,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              233.44499345471124,
+              49.815001525878905,
+              262.72559940180423
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              215.01297832858884,
+              49.81500152587891,
+              251.33043734107338
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 240.23230389875476,
+    "z": 99.9553830611583,
+    "h": 1.61,
+    "ms": 79145.10000002384
+  },
+  {
+    "name": "pcx-move",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 8.972038744872252,
+        "at": 395.67677584793137,
+        "phase": "減速",
+        "position": [
+          460.9160273692396,
+          40.15792596235766,
+          -16.934856783424145
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "pcx",
+        "active": true,
+        "chase": false,
+        "speed": 3.714480000000015,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 4.9509439999912255,
+        "doors": 0,
+        "s": 12437.415221765172,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              238.57341743851896,
+              49.815001525878905,
+              265.8336195937667
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              220.11430709224499,
+              49.815001525878905,
+              254.48421448313667
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 242.72114094997502,
+    "z": 99.69623106957745,
+    "h": 1.61,
+    "ms": 80478.80000001192
+  },
+  {
+    "name": "gyro-park",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 6.404451067086685,
+        "at": 406.0874251831384,
+        "phase": "減速",
+        "position": [
+          461.9168662173521,
+          40.20377288637596,
+          -6.473707871009804
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "gyro",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": true,
+        "loaded": [
+          "van",
+          "pcx",
+          "gyro"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 5.836031999991038,
+        "doors": 0,
+        "s": 12444.435385745957,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              244.61286352205892,
+              49.815001525878905,
+              269.4099095533578
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              226.08550084774612,
+              49.815001525878905,
+              258.17576530242434
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 240.1204528225169,
+    "z": 98.88119064974197,
+    "h": 1.61,
+    "ms": 81964.19999998808
+  },
+  {
+    "name": "gyro-drive",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 4.821660160640959,
+        "at": 408.705021866504,
+        "phase": "減速",
+        "position": [
+          462.16177072313315,
+          40.214991032022894,
+          -3.9138726796318117
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "gyro",
+        "active": true,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx",
+          "gyro"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 6.152435999991008,
+        "doors": 0,
+        "s": 12447.224502826153,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              247.01234055316928,
+              49.815001525878905,
+              270.83077257555067
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              228.45786117126715,
+              49.815001525878905,
+              259.64242156154694
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 240.23230389875476,
+    "z": 99.9553830611583,
+    "h": 1.61,
+    "ms": 82430.30000001192
+  },
+  {
+    "name": "gyro-move",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": true,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0.7733542590991528,
+        "at": 412.2023709352863,
+        "phase": "減速",
+        "position": [
+          462.5072234122978,
+          40.230815749044424,
+          -0.30306957145896973
+        ],
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "gyro",
+        "active": true,
+        "chase": false,
+        "speed": 3.7142,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx",
+          "gyro"
+        ],
+        "parked": 0,
+        "traffic": true,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 7.059215999991018,
+        "doors": 0,
+        "s": 12456.03337179714,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              254.6587147407846,
+              49.815001525878905,
+              275.2032716864446
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              235.9504872034446,
+              49.815001525878905,
+              264.2745622858734
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 242.72132576975238,
+    "z": 99.69621182508189,
+    "h": 1.61,
+    "ms": 83766.60000002384
+  },
+  {
+    "name": "garage",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": false,
+        "other": "southBus",
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0.20163075882218806,
+        "at": 412.374208462602,
+        "phase": "減速",
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx",
+          "gyro"
+        ],
+        "parked": 3,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": true,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 7.31421599999098,
+        "doors": 0,
+        "s": 12458.728390297138,
+        "dir": 1,
+        "cars": [
+          {
+            "position": [
+              257.0034406270544,
+              49.815001525878905,
+              276.5319496886641
+            ],
+            "detail": false
+          },
+          {
+            "position": [
+              238.26643537684765,
+              49.815001525878905,
+              265.6518385413748
+            ],
+            "detail": false
+          }
+        ]
+      },
+      "air": {
+        "stand": false,
+        "flight": false,
+        "anchor": null
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        }
+      ]
+    },
+    "x": 120.46262528426335,
+    "z": 272.1124367387595,
+    "h": 1.67,
+    "ms": 84139.60000002384
+  },
+  {
+    "name": "airDoor",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": false,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0.20163075882218806,
+        "at": 412.374208462602,
+        "phase": "減速",
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx",
+          "gyro"
+        ],
+        "parked": 0,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": false,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 7.561599999990959,
+        "doors": 0,
+        "s": 12461.434301227535,
+        "dir": 1,
+        "cars": []
+      },
+      "air": {
+        "stand": true,
+        "flight": true,
+        "anchor": [
+          24.530000000000207,
+          2.8249999999999886,
+          -74.00000000000007
+        ],
+        "paint": "AIRDO 参考配色",
+        "x": 1249.7423801149707,
+        "z": 20768.519798053305,
+        "phase": "誘導路走行",
+        "speed": 9.999803540840634,
+        "height": 0,
+        "gear": 1
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        },
+        {
+          "kind": "air",
+          "lite": false,
+          "count": 155,
+          "triangles": 45200,
+          "reused": 0,
+          "ms": 25.80000001192093
+        },
+        {
+          "kind": "air",
+          "lite": true,
+          "count": 80,
+          "triangles": 13424,
+          "reused": 0,
+          "ms": 8.800000011920929
+        }
+      ]
+    },
+    "x": 1110.6632984022278,
+    "z": 20863.675963825503,
+    "h": 8.8,
+    "ms": 85231.89999997616
+  },
+  {
+    "name": "airRise",
+    "s": {
+      "bus": {
+        "near": false,
+        "visible": false,
+        "other": null,
+        "passenger": "outside",
+        "seat": "Seat_07",
+        "standing": false,
+        "walkZ": 0.2498250000000004,
+        "ready": false,
+        "requested": null,
+        "front": 0,
+        "mid": 0,
+        "stop": 1,
+        "current": "駅前北・試験停留所",
+        "next": "国道236号・試験停留所",
+        "speed": 0.20163075882218806,
+        "at": 412.374208462602,
+        "phase": "減速",
+        "length": 891.5090860546251,
+        "stops": [
+          0,
+          167.69999999999476,
+          412.4000000000253,
+          706.200000000092
+        ]
+      },
+      "road": {
+        "id": "",
+        "active": false,
+        "chase": false,
+        "speed": 0,
+        "steer": 0,
+        "lean": 0,
+        "signal": "off",
+        "brake": false,
+        "stopped": false,
+        "loaded": [
+          "van",
+          "pcx",
+          "gyro"
+        ],
+        "parked": 0,
+        "traffic": false,
+        "trafficMeshes": 7
+      },
+      "rail": {
+        "visible": false,
+        "following": false,
+        "seated": false,
+        "livery": 0,
+        "model": "KiHa261-1200",
+        "station": "",
+        "next": "札内",
+        "speed": 12.959847999990153,
+        "doors": 0,
+        "s": 12542.890084773848,
+        "dir": 1,
+        "cars": []
+      },
+      "air": {
+        "stand": true,
+        "flight": true,
+        "anchor": [
+          24.530000000000207,
+          2.8249999999999886,
+          -74.00000000000007
+        ],
+        "paint": "AIRDO 参考配色",
+        "preview": "airRise",
+        "x": 1356.116678395761,
+        "z": 20529.009056330444,
+        "phase": "上昇",
+        "speed": 69.03436662754577,
+        "height": 0.6467744086943146,
+        "gear": 1
+      },
+      "audio": {
+        "busDoor": 3,
+        "bell": 2,
+        "railDoor": 2
+      },
+      "loads": [
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 0,
+          "ms": 120.59999996423721
+        },
+        {
+          "kind": "rail",
+          "lite": false,
+          "count": 86,
+          "triangles": 105027,
+          "reused": 0,
+          "ms": 74.19999998807907
+        },
+        {
+          "kind": "rail",
+          "lite": true,
+          "count": 77,
+          "triangles": 23699,
+          "reused": 0,
+          "ms": 31.600000023841858
+        },
+        {
+          "kind": "bus",
+          "lite": false,
+          "count": 219,
+          "triangles": 181568,
+          "reused": 0,
+          "ms": 124.09999996423721
+        },
+        {
+          "kind": "bus",
+          "lite": true,
+          "count": 216,
+          "triangles": 68404,
+          "reused": 216,
+          "ms": 50.09999996423721
+        },
+        {
+          "kind": "air",
+          "lite": false,
+          "count": 155,
+          "triangles": 45200,
+          "reused": 0,
+          "ms": 25.80000001192093
+        },
+        {
+          "kind": "air",
+          "lite": true,
+          "count": 80,
+          "triangles": 13424,
+          "reused": 0,
+          "ms": 8.800000011920929
+        }
+      ]
+    },
+    "x": 1277.552616484853,
+    "z": 20456.64646444886,
+    "h": 5.1,
+    "ms": 92936.19999998808
+  }
+]

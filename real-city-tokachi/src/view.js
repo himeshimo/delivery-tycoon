@@ -136,7 +136,7 @@ function pose(x,y,z,X,Y,Z){
  dirty=true
 }
 function jump(area,air=S.air,progressive=false){
- Seats19R2.reset();
+ V20.leave();Seats19R2.reset();
  Air18.resetTrip?.();
  Object.assign(S,{area,air,drive:false,run:false});pose(...stops[area][air?2:3]);if(!S.air&&(Air18.inside()||area>=firstSeat19R2&&area<firstSeat19R2+2))S.cab=false;refresh(true,progressive)
 }
@@ -151,6 +151,7 @@ function refresh(force=false,progressive=false){
 }
 function placeCamera17(camera){
  reflectionQuality14.value=!low;
+ if(Studio20.enabled&&S.cab&&!S.air&&Road20.camera(camera))return {height:1.5,field:68,force:fullRender};
  let [x,z]=focus();
  let elevation=S.air?ground(x,z):roadElevation(S.x,S.z)+(window.stationRamp12?.(S.x,S.z)||0);
  const platform15=S.h>9.4&&S.h<12.1&&S.x>100&&S.x<280&&S.z>165&&S.z<295;
@@ -205,15 +206,15 @@ const Tokachi17 = {
  around(){Air18.update();Hall16.visible();parking13();Mobility17.populate()},
  overlay(){
   fullRender=false;
-  if(S.cab&&!S.air)(drawCab12||(drawCab12=driverRig12()))();
+  if(S.cab&&!S.air&&(!Studio20.enabled||!Road20.active()))(drawCab12||(drawCab12=driverRig12()))();
   dirty=false
  },
  step:dt=>advanceTokachi17(dt),
  visible:()=>!modal()&&(dirty||queue.length),
  moving:()=>S.drive&&S.run||abs(S.v)>.2,
  hud:()=>hud(),controls:()=>startInterface17(),
- finish(){ $('loading').hidden=true;window.ready=true },
- async load(stage,gradually){
+ finish(){ $('loading').hidden=true;V20.start();window.ready=true },
+ async load(stage,gradually,precompile){
  await Promise.all(decoded);
  await stage(.07,'道路・鉄道・建物を索引化しています',()=>{indexWorld();setSpecial();engine17.city.load(cells,TILE)});
  await stage(.21,'根室本線と河川を組み立てています',railwater17.build);
@@ -226,5 +227,12 @@ const Tokachi17 = {
   const area=heavy.shift();if(area)buildArea16(area);
   return heavy.length!==0
  });
+ // Submit the original Studio paint, glazed surfaces and destination boards to
+ // Kawasaki's existing async compiler before a moving camera first sees them.
+ // Keep special interiors and aircraft lazy. No second render loop.
+ if(Studio20.enabled&&precompile){
+   await stage(.81,'駅前の試験循環を準備しています',()=>Bus20.step(0,0));
+   await stage(.85,'根室本線の試験編成を準備しています',()=>Rail20.prime());
+ }
  }
 };

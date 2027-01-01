@@ -7,20 +7,20 @@ from shutil import copyfileobj
 import os
 
 BASE = Path(__file__).resolve().parent
-TOKACHI = BASE.parent / 'REAL-CITY-TOKACHI-0.1.9-R3.html'
-KAWASAKI = Path('REAL-CITY-0.3.2-R')
+TOKACHI = BASE.parent / 'REAL-CITY-TOKACHI-0.2.0.html'
+KAWASAKI = Path('REAL-CITY-0.3.3-R2')
 TYPES = {
     '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
     '.mjs':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
     '.json':'application/json', '.webp':'image/webp', '.jpg':'image/jpeg',
     '.png':'image/png', '.svg':'image/svg+xml', '.glb':'model/gltf-binary',
     '.bin':'application/octet-stream', '.vrm':'application/octet-stream',
-    '.hdr':'application/octet-stream', '.mp3':'audio/mpeg', '.mid':'audio/midi'
+    '.hdr':'application/octet-stream', '.mp3':'audio/mpeg', '.mid':'audio/midi', '.ttf':'font/ttf'
 }
 
 def find_city():
     for root in [*BASE.parents[1:3], *(p/'outputs' for p in BASE.parents[2:4])]:
-        for suffix in [KAWASAKI/KAWASAKI/'city', KAWASAKI/'city']:
+        for suffix in [KAWASAKI/KAWASAKI/'city', KAWASAKI/'city', Path('REAL-CITY-0.3.2-R/REAL-CITY-0.3.2-R/city'),Path('REAL-CITY-0.3.2-R/city')]:
             if (root/suffix/'app/main.js').is_file():
                 return root/suffix
     return None
@@ -32,17 +32,21 @@ def routes(html, city):
         raise ValueError('試遊版HTMLを指定してください。--html')
     if city is None or not all((city/f).is_file() for f in
                                ('index.html','app/main.js','app/keikyu-kawasaki.js','vendor/three.module.js')):
-        raise ValueError('川崎版0.3.2-Rの city を指定してください。--city')
+        raise ValueError('川崎版0.3.3-R2の city を指定してください。--city')
     city = city.resolve()
     files = {'/':html.resolve(), '/arrival':BASE/'arrival.html'}
     for folder, dirs, names in os.walk(city):
         parent = Path(folder)
-        dirs[:] = [d for d in dirs if (parent!=city or d in ('vendor','app','photos','models'))
+        dirs[:] = [d for d in dirs if (parent!=city or d in ('vendor','app','photos','models','fonts'))
                    and not d.startswith('.') and not (parent/d).is_symlink() and
                    not getattr(parent/d, 'is_junction', lambda: False)()]
         for name in names:
             p = parent/name
             if name.startswith('.') or p.is_symlink() or p.resolve()!=p or p.suffix not in TYPES:
+                continue
+            if p.suffix=='.ttf' and p.relative_to(city).as_posix() not in ('fonts/jp.ttf','fonts/sc.ttf','fonts/kr.ttf'):
+                continue
+            if city/'fonts' in p.parents and p.suffix!='.ttf':
                 continue
             if parent==city:
                 if name not in ('index.html','city.css','views.css','favicon.svg') and p.suffix!='.glb':

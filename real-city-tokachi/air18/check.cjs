@@ -49,7 +49,7 @@ if(require.main===module){
    place(...trip[0]);go(trip);
    assert(Math.abs(S.h-y)<.001);assert(!A.canTransfer());assert(A.inside());
    if(name==='gate'){
-     go(tunnel);assert(A.canTransfer());assert(Math.abs(S.h-4.81)<.001);
+     go(tunnel);assert(A.canTransfer());assert(Math.abs(S.h-4.435)<.001);
      go([...tunnel].reverse().concat([gate.at(-1)]));assert(!A.canTransfer());
      A.resetTrip();go(tunnel);assert(!A.canTransfer());go(tunnel.slice().reverse().concat([gate.at(-1)]))
    }

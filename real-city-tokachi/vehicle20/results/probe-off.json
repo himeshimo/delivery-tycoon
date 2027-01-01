@@ -1,0 +1,254 @@
+{
+  "fromMetres": 2250,
+  "vehicles": "off",
+  "fixed": true,
+  "title": "REAL CITY — TOKACHI 0.2.0",
+  "sha256": "4ce57a987898ea7a89f489f5f621da6c4b73fab02aac83054edd551bb5e6fe86",
+  "edge": "159.0.4402.78",
+  "viewport": {
+    "width": 1360,
+    "height": 768
+  },
+  "boot": 8638,
+  "runs": [
+    {
+      "sinceLaunch": 8638,
+      "fleet": [],
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "timing": {
+        "gpu": {
+          "count": 680,
+          "median": 4.306944,
+          "p95": 6.203392,
+          "max": 11.83232
+        },
+        "submit": {
+          "count": 681,
+          "median": 2.300000011920929,
+          "p95": 3.800000011920929,
+          "max": 10.399999976158142
+        },
+        "disjoint": 0,
+        "pending": 1
+      },
+      "seconds": 38.004700000047684,
+      "frames": 5455,
+      "fps": 143.534878580627,
+      "p50": 6.900000035762787,
+      "p95": 8.699999988079071,
+      "p99": 11.900000035762787,
+      "max": 34.5,
+      "over50": 0,
+      "over100": 0,
+      "over1000": 0,
+      "worst": [],
+      "longTasks": 0,
+      "longest": [],
+      "initial": {
+        "optimization": {
+          "built": 124,
+          "omitted": 144,
+          "tested": 48669290,
+          "trimmed": 13463656,
+          "skipped": 2255,
+          "bytes": 666800,
+          "hidden": 143433
+        },
+        "cache": {
+          "bytes": 19877048,
+          "hits": 0,
+          "evictions": 18,
+          "limit": 100663296,
+          "retiring": 0,
+          "peakRetiring": 8307864,
+          "retired": 85,
+          "maxReleaseMs": 0.20000004768371582,
+          "deferred": 85,
+          "pressure": 46
+        },
+        "visibility": {
+          "tested": 57640,
+          "rejected": 15302,
+          "skipped": 354,
+          "transfers": 1380,
+          "bytes": 452344,
+          "reused": 2255,
+          "savedBytes": 666800
+        }
+      },
+      "final": {
+        "optimization": {
+          "built": 179,
+          "omitted": 8995,
+          "tested": 2665531791,
+          "trimmed": 887193926,
+          "skipped": 163070,
+          "bytes": 57949188,
+          "hidden": 8568008
+        },
+        "cache": {
+          "bytes": 43670624,
+          "hits": 0,
+          "evictions": 51,
+          "limit": 100663296,
+          "retiring": 0,
+          "peakRetiring": 8307864,
+          "retired": 169,
+          "maxReleaseMs": 0.20000004768371582,
+          "deferred": 169,
+          "pressure": 46
+        },
+        "visibility": {
+          "tested": 3657948,
+          "rejected": 906051,
+          "skipped": 22361,
+          "transfers": 14811,
+          "bytes": 4594720,
+          "reused": 163070,
+          "savedBytes": 57949188
+        }
+      },
+      "before": {
+        "slices": 92,
+        "yields": 32,
+        "cancelled": 0,
+        "commits": 274,
+        "peakPending": 142,
+        "projected": 0,
+        "uploadYields": 30
+      },
+      "after": {
+        "slices": 317,
+        "yields": 175,
+        "cancelled": 0,
+        "commits": 349,
+        "peakPending": 142,
+        "projected": 10,
+        "uploadYields": 30
+      },
+      "transfers": {
+        "texImage2D": {
+          "n": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "texSubImage2D": {
+          "n": 8,
+          "sum": 0.6000000238418579,
+          "max": 0.19999998807907104
+        },
+        "texStorage2D": {
+          "n": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "compressedTexImage2D": {
+          "n": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "compileShader": {
+          "n": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "linkProgram": {
+          "n": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "deleteBuffer": {
+          "n": 144,
+          "sum": 0.20000004768371582,
+          "max": 0.10000002384185791
+        },
+        "deleteTexture": {
+          "n": 0,
+          "sum": 0,
+          "max": 0
+        },
+        "bufferData": {
+          "n": 692,
+          "sum": 8.399999976158142,
+          "max": 0.20000004768371582
+        },
+        "park": {
+          "n": 84,
+          "sum": 2.6999998688697815,
+          "max": 0.10000002384185791
+        }
+      },
+      "phases": [
+        {
+          "name": "movement",
+          "sum": 330.60000121593475,
+          "max": 1.600000023841858
+        },
+        {
+          "name": "blocks",
+          "sum": 348.99999886751175,
+          "max": 12.300000011920929
+        },
+        {
+          "name": "terrain",
+          "sum": 36.39999967813492,
+          "max": 0.3999999761581421
+        },
+        {
+          "name": "facilities",
+          "sum": 1295.5999985933304,
+          "max": 1.600000023841858
+        },
+        {
+          "name": "render",
+          "sum": 13189.900002539158,
+          "max": 20
+        },
+        {
+          "name": "other",
+          "sum": 1592.499998152256,
+          "max": 2.699999988079071
+        },
+        {
+          "name": "outside",
+          "sum": 21210.700001001358,
+          "max": 15.299999952316284
+        }
+      ],
+      "rendered": 5455,
+      "calls": 207.3334555453712,
+      "triangles": 430803.43043079745,
+      "peakCalls": 502,
+      "peakTri": 1395474,
+      "heap": [
+        674173024,
+        736956747,
+        712892299
+      ],
+      "drops": 34,
+      "maxDrop": 28979004,
+      "missing": 0,
+      "maxQueue": 11,
+      "peakGeo": 415,
+      "peakTex": 65,
+      "programs": [
+        52
+      ],
+      "grades": [
+        0
+      ],
+      "lods": [
+        2,
+        1,
+        0
+      ],
+      "distance": 2714.5018888882887,
+      "cab": true,
+      "low": false,
+      "lost": false,
+      "error": 0
+    }
+  ],
+  "errors": 0,
+  "requests": 0
+}
