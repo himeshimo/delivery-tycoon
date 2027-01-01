@@ -1,9 +1,13 @@
-REAL CITY KAWASAKI 0.3.3-R2   /   Public Preview
+REAL CITY KAWASAKI 0.4-PCX.2-R   /   Public Preview
 
 川崎版の原版とこの配信物
 himeshimo / DELIVERY TYCOON, REAL CITY KAWASAKI
 https://github.com/himeshimo/delivery-tycoon
-開発基準 5f959aac1978151e55f3b1d4ff73b72c7daf0ab7
+開発基準 a407e0180062e517adbcc5c3e9a0bd1627c2387d
+
+車両と走行
+VEHICLE STUDIO 0.4-R3（e0988bda6bf8bb1562100f3c683b12b2db360d38）の自作車体と計器・姿勢制御を使用。川崎版で Three.js の共有、運転制御、リアルタイムミラー、試験路、Web Audio による合成音を追加。車両の実録音は使用していません。
+公開用車体はメーカーマーク4組と登録番号板、関連する画像および形状データを除いた派生版。Honda、PCX などの名称は再現対象を説明するために使用しています。各商標は各権利者に帰属します。本作は非公式で、本田技研工業株式会社の監修や推奨を受けたものではありません。
 
 都市・駅・鉄道エンジン、モデル、加工データ、合成音
 Himeyama / 南武線シミュレーター

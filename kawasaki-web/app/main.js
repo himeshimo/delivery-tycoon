@@ -3,7 +3,7 @@ import {followTraffic,rearRoom} from './headway.module.js';
 import {sequence,preparePrograms} from "./render-prep.module.js";
 import {visibility as rcVisibility} from "./visibility.js";
 import { createViews } from "./views.js";
-let rcViews = null;
+let rcViews = null,rideKit=null;
 import { district } from "./rc-district.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -55,7 +55,8 @@ import { Gallery } from "./gallery.js?v=90";
 import { Minimap } from "./minimap.js?v=90";
 import { Turnstiles } from "./passage.js?v=90";
 import { Escalators } from "./escalators.js?v=90";
-import { Walker } from "./walker.js?v=90";
+import {setupRide} from "./vehicle/ride.js";
+import { Walker,vehicle } from "./walker.js?v=90";
 
 import { Water } from "./water.js?v=90";
 import { City } from "./city.js?v=90";
@@ -723,10 +724,10 @@ function showDeeds() {
   const { riding } = walker;
   if (document.body.classList.toggle("scooting", riding)) $("#pace").textContent = `${Math.round(Math.abs(walker.pace) * 3.6)} km/h`;
   $("#scooter").setAttribute("aria-pressed", riding);
-  label("#scooter", walker.ride ? "" : riding ? "スクーターを降りる" : "スクーターに乗る");
+  label("#scooter", walker.ride ? "" : riding ? "PCX 125を降りる" : "PCX 125に乗る");
   label("#gate", walker.ride ? (cabin.side(walker.ride.car) ? "降りる" : "") : platformNow() ? "" : "駅のホームに入る");
 }
-/** 街歩き中に、スクーターに乗り降りする。ホームでは乗れない。 */
+/** 街歩き中に、PCX 125に乗り降りする。ホームでは乗れない。 */
 import { frontLimit } from "./traffic-follow.js";
 walker.rcFrontLimit=frontLimit(streetcars,overpasses.chains.find(c=>c.rcFlare));
 const rcZone=[-7089,-6389.5,90]
@@ -734,11 +735,11 @@ const rcCorridors=[rcZone,[-9745,-7303,118],[-9658,-7376,90],[-9316.9,-7662.3,11
 for(const area of rcCorridors)walker.rcFrontLimit=followTraffic(streetcars,walker.rcFrontLimit,area);
 function rideScooter() {
   if (view !== "walk" || busy) return;
-  if (walker.ride) return say("電車を降りると、スクーターに乗れます");
-  if (walker.riding) { walker.mount(false); return say("スクーターを降りました"); }
-  if (platformNow()) return say("駅の外へ歩いて出ると、スクーターに乗れます", 4);
+  if (walker.ride) return say("電車を降りると、PCX 125に乗れます");
+  if (walker.riding) { walker.mount(false); return say("PCX 125を降りました"); }
+  if (platformNow()) return say("駅の外へ歩いて出ると、PCX 125に乗れます", 4);
   walker.mount(true);
-  say("スクーターに乗りました。W で進み、S で止まります");
+  say("PCX 125に乗りました。W で進み、S で止まります");
 }
 $("#scooter").onclick = (e) => { e.currentTarget.blur(); openPopup(null); rideScooter(); };
 $("#act").onclick = (e) => { e.currentTarget.blur(); act(0); };
@@ -923,7 +924,7 @@ async function setSound(on) {
 const firstTouch = async (e) => {
   removeEventListener("pointerdown", firstTouch);
   removeEventListener("keydown", firstTouch);
-  if (e.code !== "KeyM" && !e.target.closest?.("#sound, #change-sound")) await setSound(true);
+  if (e.code !== "KeyM" && !e.target.closest?.("#sound, #change-sound, #noise")) await setSound(true);
   if (e.code === "KeyF" || e.target.closest?.("#horn")) { // 最初の操作が警笛なら、音の準備ができたここで鳴らす
     sound.hornOn();
     if (!honking) sound.hornOff();
@@ -1630,7 +1631,7 @@ function frame(now) {
     gallery.draw(Math.min(0.1, (now - last) / 1000));
     return void (last = now);
   }
-  const dt = Math.min(0.1, (now - last) / 1000);
+  const dt = Math.min(view==="walk"&&walker.riding ? .25 : .1, Math.max(0,(now-last)/1000));
   last = now;
   clock += dt;
   const before = position;
@@ -1647,7 +1648,7 @@ function frame(now) {
     const gap = Math.max(0, Math.abs(way * t.center - (position - half())) - half()); // 自分の編成の横から離れた距離
     return t.way === -way ? Math.max(most, Math.min(1, (t.speed + speed / 3.6) / 45) / (1 + (gap / 14) ** 2)) : most;
   }, 0);
-  sound.update({ speed: Math.min(speed, 120 + Math.max(0, speed - 120) * 0.2), force, position, moved: position - before, dt, crossing, passing, ...(view === "walk" && !walker.ride ? listen() : {}), scooter: walker.riding ? walker.pace : null });
+  sound.update({ speed: Math.min(speed, 120 + Math.max(0, speed - 120) * 0.2), force, position, moved: position - before, dt, crossing, passing, ...(view === "walk" && !walker.ride && sound.ready ? listen() : {}), scooter: null });
   town.minutes = time / 60;
   showAround(at, reach);
   rails.update(at.here, time, reach, own ? null : line.path(way));
@@ -1679,6 +1680,8 @@ function frame(now) {
   } else if (view === "walk") {
     if(walker.ride)world.updateMatrixWorld();else world.updateWorldMatrix(true,false);
     turnstiles.update(dt, walker.ride ? null : walker.at, walker.velocity);
+    vehicle.time=START+clock;
+    vehicle.riderHidden=rcViews?.mode()==="driver";
     walker.update(dt, now);
     rcViews?.film(dt, now);
     if(now-rcMapPaint>65){showMap();rcMapPaint=now}
@@ -1690,10 +1693,11 @@ function frame(now) {
   town.hide(camera);
   showMessage(dt);
   if (now - told > 300) { told = now; showPlace(); townLight.halls([...town.platforms.values()].flatMap((g) => g?.userData?.rooms ?? []), at.here); if (view === "walk") { watchStation(); watchAcross(); } watchHailed(); }
+  camera.rcRiding=view==="walk" && walker.riding;
   light.update(clock, world.rotation.y);
   townLight.update(at.here, world, camera);
   if (view==="cab")showGauges(dt, crossing);
-  if(!rcWarmup)post.render();
+  if(!rcWarmup){post.render();rideKit?.update(view==="walk"?rcViews.mode():"other",now)}
   if (!pace.fixed) watchPace(now);
 }
 
@@ -1844,9 +1848,9 @@ function rcRefresh(){
  if(busy)return
  rcEl('noise').textContent=sound.on?'音を切る':'音を入れる'
  rcEl('eye').textContent=walker.far>.6?'一人称視点':'追従視点'
- rcEl('motor').textContent=walker.riding?'降りる':'スクーター'
+ rcEl('motor').textContent=walker.riding?'降りる':'PCX 125'
  rcEl('motor').disabled=!!walker.ride
- rcEl('travel').textContent=walker.ride?'乗車中　'+stations[next].name+'方面':walker.riding?'走行　'+Math.round(Math.abs(walker.pace)*3.6)+' km/h':'徒歩'
+ rcEl('travel').textContent=walker.ride?'乗車中　'+stations[next].name+'方面':walker.riding?'走行　'+Math.round(Math.abs(vehicle.drive.speed)*3.6)+' km/h':'徒歩'
 }
 async function rcVisit(key,initial=false){
  if(busy)return
@@ -1873,6 +1877,9 @@ async function rcVisit(key,initial=false){
 window.RealCity={night:rcSetNight,visit:rcVisit}
 rcViews = createViews({...rc031,places,spots:rcSpots,visit:rcVisit,say,rideScooter,getMap:()=>map})
 window.RCViews = rcViews.api
+ rideKit=setupRide({walker,bike:vehicle,world,camera,renderer,scene,sound,streetcars,terrain})
+ rideKit.mirrors.town=town
+ if(new URLSearchParams(location.search).has('playtest'))window.RideKit=Object.assign(rideKit,{places,sound,setSound})
 if(!rcTest){
  reopen('登戸駅前へ')
  await startWalk()
