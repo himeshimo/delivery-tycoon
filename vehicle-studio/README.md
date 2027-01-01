@@ -1,5 +1,7 @@
 # VEHICLE STUDIO 0.5-R2　試遊版
 
+0.5-R2の展開先では、個人確認版生成時に `--link-local-jal` を指定すると、いつもの Library.html からJALの鶴丸と胴体文字を表示できる。標章画像は個人用フォルダーに保存する。同じ展開先の Library-public.html は元の配布ページ。配布表示に戻すにはこれを Library.html にコピーする。再展開時は必要に応じて同じオプションで再設定する。
+
 ZIPの展開後、Windowsは Start-VEHICLE-STUDIO-0.5-R2.bat、Macは Library.html を開く。BUSで5台を選び「運転席」と「客室を詳しく見る → 前方・運賃箱」を確認できる。0.5-Rとの同一画角比較帳は配布版の review/cab/index.html。 [改修内容](transit/CAB-R2.md) ／ [性能](transit/CAB-R2-TESTS.md)
 
 # VEHICLE STUDIO 0.5-R　外装改修試遊版

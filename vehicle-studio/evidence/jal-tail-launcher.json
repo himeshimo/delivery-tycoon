@@ -1,0 +1,227 @@
+{
+  "browser": "159.0.4402.78",
+  "originalLauncherHash": "9a31a14cb68a2d105deed33a58997b180699cc6b6fddb6626814d9577d0e588a",
+  "publicZipSha256": "131a0b002954cfa3bd7128cad5b728db4d99f71c18f803fafb9303778ba5ca72",
+  "localTail": [
+    {
+      "side": -1,
+      "night": false,
+      "lod": "high",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19082,
+      "titleInk": 0.5385530462184874
+    },
+    {
+      "side": 1,
+      "night": false,
+      "lod": "high",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19082,
+      "titleInk": 0.5385530462184874
+    },
+    {
+      "side": -1,
+      "night": true,
+      "lod": "high",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19043,
+      "titleInk": 0.5385530462184874
+    },
+    {
+      "side": 1,
+      "night": true,
+      "lod": "high",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19072,
+      "titleInk": 0.5385530462184874
+    },
+    {
+      "side": -1,
+      "night": false,
+      "lod": "lite",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19042,
+      "titleInk": 0.5499659323188735
+    },
+    {
+      "side": 1,
+      "night": false,
+      "lod": "lite",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19036,
+      "titleInk": 0.5499659323188735
+    },
+    {
+      "side": -1,
+      "night": true,
+      "lod": "lite",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19042,
+      "titleInk": 0.5499659323188735
+    },
+    {
+      "side": 1,
+      "night": true,
+      "lod": "lite",
+      "personal": true,
+      "mismatch": 0,
+      "redPixels": 19036,
+      "titleInk": 0.5499659323188735
+    }
+  ],
+  "originalTail": [
+    {
+      "side": -1,
+      "night": false,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27375,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": 1,
+      "night": false,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27327,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": -1,
+      "night": true,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27173,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": 1,
+      "night": true,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27309,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": -1,
+      "night": false,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27458,
+      "titleInk": 0.5135871593878313
+    },
+    {
+      "side": 1,
+      "night": false,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27445,
+      "titleInk": 0.5135871593878313
+    },
+    {
+      "side": -1,
+      "night": true,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27385,
+      "titleInk": 0.5135871593878313
+    },
+    {
+      "side": 1,
+      "night": true,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27453,
+      "titleInk": 0.5135871593878313
+    }
+  ],
+  "preservedPublicTail": [
+    {
+      "side": -1,
+      "night": false,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27375,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": 1,
+      "night": false,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27327,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": -1,
+      "night": true,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27173,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": 1,
+      "night": true,
+      "lod": "high",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27309,
+      "titleInk": 0.5217596061779276
+    },
+    {
+      "side": -1,
+      "night": false,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27458,
+      "titleInk": 0.5135871593878313
+    },
+    {
+      "side": 1,
+      "night": false,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27445,
+      "titleInk": 0.5135871593878313
+    },
+    {
+      "side": -1,
+      "night": true,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27385,
+      "titleInk": 0.5135871593878313
+    },
+    {
+      "side": 1,
+      "night": true,
+      "lod": "lite",
+      "personal": false,
+      "mismatch": null,
+      "redPixels": 27453,
+      "titleInk": 0.5135871593878313
+    }
+  ]
+}
