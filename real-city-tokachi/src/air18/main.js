@@ -300,6 +300,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    function board(x,y,z,w,h,text,bg=sea,fg=0xffffff,r=0){
      signs.add(x,y,z,w,h,text,bg,fg,r)
    }
+   if(typeof BakeR3!=='undefined')BakeR3.uniforms.b3Floor.value=base;
    const kit=TerminalKit.begin(room,base+H,a,k),{put,rod}=kit;
    const design=TerminalDesign(kit,k,H,top,b,board,g,point);
    function hung(x,y,z,w,text,rot=0){
@@ -686,6 +687,7 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
  function update(){
    const nearby=S.z>20000&&Math.hypot(S.x-1024,S.z-20860)<650;
    if(nearby&&!S.air){
+     BakeR3.load();
      if(!drained)prepare();
      else if(S.drive||S.cab){
        const i=rooms[0]?1:0;

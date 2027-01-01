@@ -1,4 +1,4 @@
-"""Run the 0.1.9-R2-Gate3 regression suite in sequence. From the module root on Windows
+"""Run the 0.1.9-R3 regression suite in sequence. From the module root on Windows
 with Playwright, Edge, Node.js and sharp available. Keep local log files outside Git.
 """
 import hashlib
@@ -10,13 +10,13 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
-out = 'REAL-CITY-TOKACHI-0.1.9-R2-Gate3.html'
+out = 'REAL-CITY-TOKACHI-0.1.9-R3.html'
 before = Path(sys.argv[1]).resolve()
 logs = Path(sys.argv[2]).resolve()
 logs.mkdir(parents=True,exist_ok=True)
 (logs/'gates').mkdir(exist_ok=True)
 (logs/'maps').mkdir(exist_ok=True)
-assert hashlib.sha256(before.read_bytes()).hexdigest() == 'b8471178b05216c36896a4cdf157ff68ea2b494de470126e61fcfaee803c5043'
+assert hashlib.sha256(before.read_bytes()).hexdigest() == '4209826ab087765e45faf0edd5e4ce9c14843436b69dcb82ef45dcd129016995'
 subprocess.run([sys.executable,'verify.py'],check=True)
 env = dict(os.environ,BEFORE=str(before),OUT=out)
 for option in ('LITE','SKIPUI','PREVIEW','CURRENT_ONLY'):

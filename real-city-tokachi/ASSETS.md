@@ -1,4 +1,13 @@
-# 十勝 0.1.9-R2　収録物と出典
+# 十勝 0.1.9-R3　収録物と出典
+
+## 0.1.9-R3　ベイクの原本と利用範囲
+
+| 内容 | 出典・改変・扱い |
+|---|---|
+| Cyclesの受光面、材質、平滑化と焼き込み | 制作者の直接流用許諾により [南武 af340cc3](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/scripts/bake_room.py) から [cycles_room.py](bake19r3/light/cycles_room.py) へ移植。直接一致を検査した行と除外判定の変更は [照明台帳](bake19r3/light/README.md) に記載。南武の地理形状や照明画像の追加収録なし。 |
+| 室内の縁の暗さ、仮テクスチャと初回読込 | 同コミットの [app/bake.js](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/app/bake.js) の室内減衰式を空港座標に改変。[app/roomlight.js](https://github.com/Himeyama/nambu-simulator/blob/af340cc3f68aa757d06a76080041c7ba3a898880/app/roomlight.js) の処理を5枚のローカル読込へ適用。従来の南武由来の材質・露出・改札処理を継承。 |
+| 8材質、部品と空港の投影照明 | 十勝で数式と既存の許諾済み形状から生成。外部撮影画像・音声・素材集の新規収録なし。寸法や反射率は推定。[原本と仕様](bake19r3/README.md) を参照。Blender、Pillow、NumPy、Edge、Playwrightは制作と試験に使用し配布しない。 |
+| Git外の成果 | 編集原本は保存履歴や個人パスを除去して開き直し、配布ZIP内のBlender/に保管。比較画像は自作ワールドの実機出力のみ。素材の利用は従来の許諾・出典条件を引き継ぎ、外部への単体素材再配布は別途確認する。試遊HTML・ZIP、比較画面・画像、原本、途中ファイル、外部ゲーム本体、ローカル実行ログはGit外。 |
 
 ## 0.1.9-R2　搭乗口3の追加分
 

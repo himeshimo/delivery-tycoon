@@ -86,6 +86,7 @@ const GateHardware=(()=>{
      for(const [label,n,start] of [['position',3,0],['normal',3,3],['uv',2,6],['paint',4,8],['finish',4,12]])
        g.setAttribute(label,new T.InterleavedBufferAttribute(buf,n,start));
      g.setIndex(indices);
+     if(typeof BakeR3!=='undefined')BakeR3.mesh(name.slice('OBO 3 · '.length),g);
      const inst=new T.InstancedMesh(g,TerminalKit.material(pane),count);
      inst.name=name;
      const white=new T.Color(0xffffff);
@@ -182,6 +183,14 @@ const GateHardware=(()=>{
    s(ivory,...pos(.008),.169,.204,.056,.019,.008,readerAngle);
    s(joint,...pos(.035),.144,.178,.007,.006,.002,readerAngle);
    s(lens,...pos(.039),.142,.175,.006,.006,.001,readerAngle);
+   // Powder-coated read head, bezel gasket, screw recesses and service vents.
+   s(joint,0,.697,.8584,.164,.002,.002,.0008,.0003);
+   for(const side of [-1,1]){
+     for(let i=0;i<5;i++)s(joint,.1015*side,.65,.642+i*.012,.005,.022,.0015,.002,.0004,0,half);
+     const x=side*.0728,y=.091;
+     s(steel,x,1.074+Math.cos(readerAngle)*y+.036*Math.sin(readerAngle),.382-Math.sin(readerAngle)*y+.036*Math.cos(readerAngle),
+       .005,.005,.003,.0024,.0005,readerAngle);
+   }
    const terminals=m.mesh(root,'OBO 3 · optical readers',2);
    const mat=new T.Matrix4();
    for(let i=0;i<2;i++)terminals.setMatrixAt(i,mat.makeTranslation(readerX(i),0,0));
@@ -205,6 +214,14 @@ const GateHardware=(()=>{
    s(steel,0,.915,.079,1.191,1.136,.06,.016,.003,half);
    s(ivory,0,.967,.079,1.199,1.142,.049,.017,.004,half);
    s(ivory,0,.99,.113,1.198,1.136,.037,.02,.006,half);
+   // Two folded fascia panels with an inset lower trim and fixing buttons.
+   s(steel,0,.162,.6825,1.262,.012,.004,.002,.0007);
+   s(joint,0,.779,.682,1.259,.005,.003,.001,.0005);
+   s(steel,0,.785,.682,1.258,.003,.002,.001,.0004);
+   for(const x of [-.581,.581])for(const y of [.19,.748]){
+     s(steel,x,y,.683,.012,.012,.003,.0058,.0008);
+     s(joint,x,y,.685,.005,.001,.0005,.0003,.0001);
+   }
    // Lavender card holder and its folded foot on the passenger's right.
    s(pearl,.376,1.016,.519,.334,.124,.016,.01,.002,half);
    s([0xb79fbc,.37,.04],.376,1.111,.574,.314,.197,.009,.006,.002,.084);

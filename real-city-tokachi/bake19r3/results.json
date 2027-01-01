@@ -1,0 +1,495 @@
+{
+ "sha256": "ee6e5d63e444d2ee07d13c72f5bc24b7c22b1d79056d0533d70a2affaed206ff",
+ "checks": {
+  "gate3": "b5d1d361bf945033ad79076b4ec46614b77199c497bbb533d3cddba328ce8f65",
+  "boarding": "96a3a5fc331ae25663808d961c16204674017d80fab746e3efd7dd2ad052a9c4",
+  "transfer": "fd706544adad11b0983d0d88c462aac419234f3d32a3707018d6f6d0d46c088b",
+  "airwalk": "26ef1a86d043c34479097fd3e1ff2171914f2c1cfb668be740fd9d7f677c196a",
+  "seats": "30872d0a4cb2cf106608f1acaf1b0cb4410012ecaa9d50472ff2126005e7668d",
+  "models": "51cbd353362dfd15d75592c0ab7dea558c965d67e4aaa6641132efadf8ce735a",
+  "airport": "d2e429bbbb85670b5339d7a08fbf5d77c85ccde087640cdffa3e4f262bd51f6f",
+  "gates": "92cb41fe2ae69fd7b2d0635764aed30a64b340e6be0e78bdd3b1f7f7b3b8d6b3",
+  "stairs": "41f12c0da25fb2a651f3b85da3da3e11f6c2e136b450a5fa0dc2dbbba0c07652",
+  "walk": "ab7bfa9925b0d1e7a3862ba35f238b2a3104043b16ffa6f89b0c1b44424173a3",
+  "free": "1886c70a11f6fee31ec84fcb9a53a219a63fd507a9bf996fefcad72b7154a2af",
+  "movement": "15c0ad99ce3d4d607a9336d6bece017d7a1a16232c7bb1c0d77e0b4716abc8ed"
+ },
+ "after": {
+  "edge": "159.0.4402.78",
+  "html": "ee6e5d63e444d2ee07d13c72f5bc24b7c22b1d79056d0533d70a2affaed206ff",
+  "issues": [],
+  "view": [
+   41.99999999999988,
+   -27.000000000000114,
+   6.29,
+   0.023892511421714464,
+   61,
+   0
+  ],
+  "lanes": [
+   {
+    "closed": {
+     "at": [
+      40.72000000000036,
+      -30.61999999999994
+     ],
+     "g": [
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      },
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      }
+     ],
+     "prompt": false,
+     "armed": false,
+     "events": [
+      "error"
+     ]
+    },
+    "opened": {
+     "at": [
+      40.72000000000036,
+      -30.61999999999994
+     ],
+     "g": [
+      {
+       "turn": 1,
+       "used": true,
+       "open": true,
+       "crossed": false,
+       "failed": 0
+      },
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      }
+     ],
+     "prompt": false,
+     "armed": false,
+     "events": [
+      "error",
+      "ok",
+      "open"
+     ]
+    },
+    "passed": {
+     "at": [
+      40.720000001672645,
+      -34.25453169530716
+     ],
+     "g": [
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      },
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      }
+     ],
+     "prompt": false,
+     "armed": true,
+     "events": [
+      "error",
+      "ok",
+      "open",
+      "close"
+     ]
+    }
+   },
+   {
+    "closed": {
+     "at": [
+      43.28000000000024,
+      -30.61999999999997
+     ],
+     "g": [
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      },
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      }
+     ],
+     "prompt": false,
+     "armed": false,
+     "events": [
+      "error",
+      "ok",
+      "open",
+      "close"
+     ]
+    },
+    "opened": {
+     "at": [
+      43.28000000000024,
+      -30.61999999999997
+     ],
+     "g": [
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      },
+      {
+       "turn": 1,
+       "used": true,
+       "open": true,
+       "crossed": false,
+       "failed": 0
+      }
+     ],
+     "prompt": false,
+     "armed": false,
+     "events": [
+      "error",
+      "ok",
+      "open",
+      "close",
+      "ok",
+      "open"
+     ]
+    },
+    "passed": {
+     "at": [
+      43.28000000124922,
+      -34.26605853632816
+     ],
+     "g": [
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      },
+      {
+       "turn": 0,
+       "used": false,
+       "open": false,
+       "crossed": false,
+       "failed": 0
+      }
+     ],
+     "prompt": false,
+     "armed": true,
+     "events": [
+      "error",
+      "ok",
+      "open",
+      "close",
+      "ok",
+      "open",
+      "close"
+     ]
+    }
+   }
+  ],
+  "audio": [
+   [
+    0.36,
+    "running",
+    0.2807941734790802
+   ],
+   [
+    0.19,
+    "running",
+    0.2223796546459198
+   ],
+   [
+    0.42,
+    "running",
+    0.2678186893463135
+   ],
+   [
+    0.42,
+    "running",
+    0.4044346511363983
+   ],
+   [
+    0.19,
+    "running",
+    0.2223796546459198
+   ],
+   [
+    0.42,
+    "running",
+    0.2678186893463135
+   ],
+   [
+    0.42,
+    "running",
+    0.4044346511363983
+   ]
+  ]
+ },
+ "boarding": {
+  "edge": "159.0.4402.78",
+  "marks": [
+   {
+    "name": "gate",
+    "x": 40.72,
+    "z": -29.5,
+    "at": [
+     40.68408872286618,
+     -29.503898130633672,
+     6.29,
+     -0.08841950027071865,
+     -0.07004355165041844,
+     false
+    ]
+   },
+   {
+    "name": "reader",
+    "x": 40.72,
+    "z": -30.6,
+    "at": [
+     40.720262817817854,
+     -30.555764961908626,
+     6.29,
+     -1.5364195002707186,
+     -0.24104355165041846,
+     false
+    ]
+   },
+   {
+    "name": "lane",
+    "x": 40.72,
+    "z": -34.9,
+    "at": [
+     40.713275370641284,
+     -34.86056854453819,
+     6.29,
+     -1.5724195002707186,
+     -0.24104355165041846,
+     false
+    ]
+   },
+   {
+    "name": "fixed",
+    "x": 42,
+    "z": -43,
+    "at": [
+     42.00748648691617,
+     -42.96384987902666,
+     6.29,
+     -1.4124195002707187,
+     -0.07004355165041842,
+     false
+    ]
+   },
+   {
+    "x": 42,
+    "z": -53,
+    "at": [
+     41.9912545263076,
+     -52.96398263129912,
+     6.29,
+     -1.5724195002707186,
+     -0.07004355165041842,
+     false
+    ]
+   },
+   {
+    "name": "pier",
+    "x": 34,
+    "z": -63.5,
+    "at": [
+     34.013922218019395,
+     -63.46586203764749,
+     5.5521587849479275,
+     -2.2204195002707188,
+     -0.1090435516504184,
+     false
+    ]
+   },
+   {
+    "name": "sill",
+    "x": 26,
+    "z": -74,
+    "at": [
+     26.0323535672544,
+     -73.97331844089958,
+     4.8100000000000005,
+     -2.2204195002707188,
+     -0.1000435516504184,
+     false
+    ]
+   },
+   {
+    "name": "door",
+    "x": 24.75,
+    "z": -74,
+    "at": [
+     24.90504274405584,
+     -73.99719073310942,
+     4.8100000000000005,
+     -3.120419500270719,
+     -0.2500435516504184,
+     true
+    ]
+   },
+   {
+    "name": "door",
+    "x": 24.75,
+    "z": -74,
+    "at": [
+     24.900144441683366,
+     -73.99994561915724,
+     4.8100000000000005,
+     -3.136419500270719,
+     -0.2500435516504184,
+     true
+    ]
+   },
+   {
+    "name": "door",
+    "x": 24.75,
+    "z": -74,
+    "at": [
+     24.90245940560096,
+     -73.99993364347566,
+     4.8100000000000005,
+     -3.136419500270719,
+     -0.2500435516504184,
+     true
+    ]
+   }
+  ],
+  "issues": [],
+  "cancel": true,
+  "escape": true,
+  "holdSuppressed": true,
+  "offlineHelp": true
+ },
+ "transfer": {
+  "edge": "159.0.4402.78",
+  "loadMs": 51493,
+  "trip": {
+   "deck": false,
+   "jumped": false,
+   "fixed": false,
+   "beforeDoor": false,
+   "prompted": false,
+   "loading": false
+  },
+  "cancelledAndReentered": true,
+  "result": {
+   "station": "京急川崎",
+   "fromCenter": 96,
+   "offset": -2.7993150460985037,
+   "relativeY": -0.35750589794163545,
+   "view": "walk",
+   "walk": true,
+   "ready": "1",
+   "focus": true,
+   "stationMenu": "京急川崎駅　中央口",
+   "staleHint": false
+  },
+  "remote": 0,
+  "issues": []
+ },
+ "airport": {
+  "steps": 15075,
+  "peakRiseM": 0.032377025037275686,
+  "shots": 7,
+  "returnTrips": 2,
+  "blocked": 7
+ },
+ "roads": [
+  {
+   "i": 2,
+   "start": [
+    205.20000000000002,
+    191.10000000000002
+   ],
+   "end": [
+    995.0816144293947,
+    20835.461868813327
+   ],
+   "n": 25431,
+   "moving": 25426,
+   "d": 25381.895999985045,
+   "peak": 0.050546761253016825,
+   "stuck": null,
+   "arrived": true,
+   "cab": true,
+   "drive": false
+  },
+  {
+   "i": 1,
+   "start": [
+    205.20000000000002,
+    191.10000000000002
+   ],
+   "end": [
+    995.299602821276,
+    20836.054837109557
+   ],
+   "n": 27458,
+   "moving": 27453,
+   "d": 27408.89600001207,
+   "peak": 0.08628941235830467,
+   "stuck": null,
+   "arrived": true,
+   "cab": true,
+   "drive": false
+  },
+  {
+   "i": 0,
+   "start": [
+    205.2,
+    191.1
+   ],
+   "end": [
+    995.2031141041857,
+    20835.792359478837
+   ],
+   "n": 24809,
+   "moving": 24804,
+   "d": 24759.895999997418,
+   "peak": 0.33345865603554614,
+   "stuck": null,
+   "arrived": true,
+   "cab": true,
+   "drive": false
+  }
+ ],
+ "blender": {
+  "fittings.blend": "097d2b089df2f0db35372020bd02e43393fae21bad03ca2bb555ef3e4a0de6e5",
+  "terminal.blend": "082e92203425b9917996092b68a00c6346e6b98f70a6744b547ee6c43b499f0e",
+  "palette.blend": "1d56c999d6ac46d0216d2aa5192db875f24f14b43cc420cae92c86bdcfcb7727"
+ },
+ "views": {
+  "ベイク比較.html": "ba5cd26029210a9a45ba842ded95b108959bae3e148aec5f4f0c447d061ad33f",
+  "比較結果.md": "6e0e332e1123b87ec6c9625845c995bfe3a1c879cbbbe40580c4acadb9c9a047"
+ }
+}

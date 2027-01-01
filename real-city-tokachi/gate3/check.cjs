@@ -18,6 +18,10 @@ const [file,dir,baseline]=process.argv.slice(2);
      hideUI(true,false);
      const [X,Z]=Air18.point(x,z),[U,V]=Air18.point(u,v);
      jump(135,false);pose(X,6.29,Z,U,h,V);refresh(true);draw();
+     if(window.BakeR3){
+       await BakeR3.load();
+       if(!BakeR3.status().ready)throw Error(BakeR3.status().error)
+     }
      for(let i=0;i<4||queue.length&&i<80;i++)await new Promise(requestAnimationFrame);
      draw()
    },[x,z,u,h,v]);
