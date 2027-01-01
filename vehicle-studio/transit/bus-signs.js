@@ -1,5 +1,5 @@
 /* Passenger information equipment for the Tokachi demonstrator. All glyph masks and hardware are original. */
-window.TransitBusSigns = function createBusSigns({T,root,group,box,trim,face,mat,low}) {
+window.TransitBusSigns = function createBusSigns({T,root,group,box,trim,face,mat,low,operatorId}) {
   const PI = Math.PI;
   const housing = mat('PIS_Charcoal_case',0x272c2c,.17,.51);
   const carrier = mat('PIS_Aluminium_frame',0x787c79,.51,.39);
@@ -73,8 +73,10 @@ window.TransitBusSigns = function createBusSigns({T,root,group,box,trim,face,mat
   const stopMount=assembly('Cabin_Stop_Indicator',[-.558,2.334,-4.132],0,.262,.107,.070);
   const stop=panel('Cabin_Stop_Indicator',stopMount,.262,.107,makeCanvas(256,96));
   stop.node.userData.role='stopRequestedLamp';
-  const amber='#ffad4a',pale='#ffca74';
+  const white=operatorId==='kawasaki'||operatorId==='odakyu';
+  const amber=white?'#ebf1ee':'#ffad4a',pale=white?'#f2f6ff':'#ffca74';
   function routeNumber(c,value,w,h){
+    if(operatorId==='odakyu'){c.fillStyle='#3486c3';c.fillRect(1,1,w-2,h-2)}
     c.strokeStyle=amber;c.lineWidth=1;c.strokeRect(1.5,1.5,w-2,h-3);
     text(c,value,w/2,h/2+.5,w-5,h*.69,pale);
   }

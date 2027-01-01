@@ -21,8 +21,9 @@
       g.closePath();g.fill();
     }
     if(airline==='ana'){
-      ribbon('#18478b',[[-17.1,3.80],[-13,3.98],[6.8,4.12],[16.1,6.4],[19.8,13],[19.8,8.0],[9.1,3.58],[-13,3.57]]);
-      ribbon('#5ec6e3',[[-17,3.62],[-11,3.59],[7.2,3.68],[18.6,7.24],[18.0,5.72],[7.0,3.40],[-11,3.44]]);
+      ribbon('#cdd3d6',[[-20,0],[-20,2.83],[-12,3.12,4,3.05,9,3.23],[14,3.46,16,4.05,19.7,4.77],[20,0]]);
+      ribbon('#18478b',[[-18.1,3.83],[-12,4.02,2,4.00,6.8,4.08],[10.4,4.18,13.2,5.05,15.5,6.25],[19.8,12.9],[19.8,6.98],[14.3,4.08,11,3.67,6.8,3.52],[-11,3.48,-14.8,3.54,-18.1,3.78]]);
+      ribbon('#5ec6e3',[[-18.1,3.78],[-14.8,3.54,-11,3.48,6.8,3.52],[11,3.67,14.3,4.08,19.8,6.98],[19.8,6.22],[14.7,3.80,11,3.31,6.7,3.26],[-8,3.20,-14.8,3.34,-18.1,3.78]]);
       g.fillStyle='#124987';g.fillRect(9,6.1,11,7);
     }else if(!airline){
     ribbon(blue,[[-.8,0],[.3,3,1.6,4.3,3.9,5.65],[6,6.45,10.4,6.5,12,8.8],[14,12.4],[17,13],[17,11.6],[14.5,10,12.2,8.7,9.4,7.5],[6.5,6.6,5.5,5.95,4.65,5.26],[2.8,3.8,2.1,1.5,1.6,0]]);
@@ -83,6 +84,7 @@
     const door=location==='door',tail=location==='tail';
     canvas.width=door?256:(low?512:1024);
     canvas.height=door?128:(low?128:256);
+    if(airline&&!door){canvas.width=location==='fuselage'?(low?768:2048):(low?256:768);canvas.height=location==='tail'?canvas.width:(low?96:256)}
     const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
     if(door){
       // Handle locator and service legend use a dedicated service placard, independent of UV density.
@@ -96,9 +98,7 @@
     }else if(location==='registration'){
       g.textAlign='center';g.textBaseline='middle';g.fillStyle='#29333b';g.font='600 '+Math.round(h*.75)+'px sans-serif';g.fillText(airline==='jal'?'JA327J':'JA75AN',w/2,h/2,w*.94);
     }else if(airline){
-      g.textAlign='center';g.textBaseline='middle';g.font='italic 800 '+Math.round(h*.78)+'px sans-serif';
-      g.fillStyle=airline==='jal'?(tail?'#b82235':'#19202c'):(tail?'#ffffff':'#174588');
-      g.fillText(tail?airline.toUpperCase():(airline==='jal'?'JAPAN AIRLINES':'ANA'),w/2,h/2,w*.94);
+      TransitAirMarks.draw(g,w,h,airline,location);
     }else{
       const word=alternate?(tail?'04':'STUDIO 04'):'AIR DO';
       const glyphs=[];let pen=0;
@@ -174,7 +174,7 @@
     const windowBezel=material('Window surround satin',0xc7cfd1,.28,.35);
     const windowGlass=material('Cabin window glazing',0x273b4a,.30,.16);
     const paintChrome=material('Oleo polished steel',0xdce4e6,.89,.22);
-    const skins=[false,true].map(alt=>[false,true].map(right=>skinMap(low,alt,right,airline)));
+    const skins=[false,...(airline?[]:[true])].map(alt=>[false,true].map(right=>skinMap(low,alt,right,airline)));
     const skinMat=skins[0].map((map,i)=>material(i?'Airframe right':'Airframe left',0xffffff,.08,.39,{map}));
     function mesh(p,name,g,m){const o=new T.Mesh(g,m);o.name=name;p.add(o);o.castShadow=true;o.receiveShadow=true;return o;}
     function group(p,name,x,y,z){const g=new T.Group();g.name=name;g.position.set(x,y,z);p.add(g);return g;}
@@ -192,7 +192,7 @@
     // normals give paint the same curved surface and lighting at both LODs and all angles.
     const decals=[],decalMaps=new Map();
     function signOn(surface,side,label,z,y,width,height,location){
-      const key=location,hasAlternate=key!=='door';
+      const key=location,hasAlternate=!airline&&key!=='door';
       if(!decalMaps.has(key)){
         const primary=paintAtlas(low,false,key,airline);
         decalMaps.set(key,[primary,hasAlternate?paintAtlas(low,true,key,airline):primary]);
@@ -244,7 +244,12 @@
       }
       const hull=geom(pos,ind,uv);hull.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
       mesh(root,'PressureHull'+(side>0?'R':'L'),hull,skinMat[side>0?1:0]);
-      signOn(hull,side,side>0?'Title_R':'Title_L',-7.52-forward,airline?4.81:4.22,7.05,airline?.90:1.75,'fuselage');
+      signOn(hull,side,side>0?'Title_R':'Title_L',airline==='jal'?-7.95:airline==='ana'?-10.68:-7.52-forward,airline?4.94:4.22,airline==='jal'?9.0:airline==='ana'?3.05:7.05,airline==='jal'?.61:airline===''?1.75:.74,'fuselage');
+      if(airline){
+        signOn(hull,side,'Nationality_'+side,airline==='jal'?9.15:-12.8,airline==='jal'?3.71:4.91,.59,.42,'flag');
+        signOn(hull,side,'Type_'+side,11.8,3.06,2.0,.18,'detail');
+        if(airline==='ana')signOn(hull,side,'Motto_'+side,-7.24,4.91,3.26,.31,'slogan');
+      }
       if(airline)signOn(hull,side,'Registration_'+side,10.2+aft,3.51,2.42,.39,'registration');
       for(const [suffix,z,y] of [['1',-11.85-forward,3.66],['2',11.37+aft,3.80]])
         signOn(hull,side,(side>0?'Service_R':'Entry_L')+suffix,z,y,.295,.147,'door');
@@ -324,8 +329,9 @@
       const wing=[[.86,2.97,-4.52,9.55,.62],[3.52,2.93,-3.47,8.05,.50],[5.45,3.11,-2.39,5.94,.37],
         [10.9,3.55,.52,3.24,.25],[15.96,4.06,3.24,1.32,.14],[16.70,4.23,3.63,1.07,.10]];
       foil('MainWing',wing,panel);
-      foil('Winglet',[[16.55,4.18,3.58,1.12,.10],[16.97,4.49,3.85,.96,.09],[17.29,5.20,4.18,.77,.071],
+      const winglet=foil('Winglet',[[16.55,4.18,3.58,1.12,.10],[16.97,4.49,3.85,.96,.09],[17.29,5.20,4.18,.77,.071],
         [17.8846,6.76,4.91,.33,.04]],finTip);
+      if(airline==='ana')signOn(winglet.geometry,side,'Winglet_title_'+side,4.69,5.40,.59,.19,'winglet');
       foil('HorizontalStabilizer',[[.67,4.53,11.21,4.15,.32],[2.6,4.75,12.10,3.07,.23],[6.95,5.31,14.10,1.06,.11]],panel);
       // Inboard trailing edge, spoilers, aileron and three flap track fairings.
       if(!low){
@@ -374,7 +380,7 @@
       if(side<0)for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2],indices[i+1]];
       const finGeometry=geom(vertices,indices,uv);
       mesh(root,'VerticalFin'+side,finGeometry,skinMat[side>0?1:0]);
-      signOn(finGeometry,side,side>0?'Tail_R':'Tail_L',14.13+aft,8.71,3.11,.89,'tail');
+      signOn(finGeometry,side,side>0?'Tail_R':'Tail_L',(airline?13.53:14.13)+aft,airline?9.0:8.71,airline==='jal'?2.98:airline==='ana'?3.85:3.11,airline==='jal'?2.98:airline==='ana'?3.20:.89,'tail');
       if(!low)for(let j=0;j<fin.length-1;j++){
         const line=([y,a,b,h])=>[side*(h*.82+.005),y,a+(b-a)*.76+aft];
         strut(root,'RudderHinge'+side+j,line(fin[j]),line(fin[j+1]),.014,flap);
@@ -482,7 +488,7 @@
       }
       Object.assign(meta,{name:'Boeing 737-800 · '+airline.toUpperCase(),operator:airline.toUpperCase(),identifier:'air.boeing737-800.'+airline,length:39.5,capacity:airline==='jal'?165:166,liveryNames:[airline.toUpperCase()+' 通常塗装（試作）']});
       meta.anchors.boardingLeftFront[2]-=forward;meta.anchors.boardingLeftRear[2]+=aft;
-      finTip.color.setHex(airline==='ana'?0xdae0df:0xf0f1ed);
+      finTip.color.setHex(airline==='ana'?0x14468a:0xf0f1ed);
     }
     root.userData={...meta,lod:low?'game':'detail',registration:airline==='jal'?'JA327J':airline==='ana'?'JA75AN':'unspecified'};
     function update(s){

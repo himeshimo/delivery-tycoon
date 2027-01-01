@@ -1,0 +1,160 @@
+[
+  {
+    "id": "bus-high",
+    "bytes": 14518840,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-lite",
+    "bytes": 5643844,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-kawasaki-high",
+    "bytes": 14244296,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-kawasaki-lite",
+    "bytes": 5563080,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-tokyu-high",
+    "bytes": 14164268,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-tokyu-lite",
+    "bytes": 5541804,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-odakyu-high",
+    "bytes": 13710680,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-odakyu-lite",
+    "bytes": 5381668,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-takushoku-high",
+    "bytes": 14998260,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-takushoku-lite",
+    "bytes": 5805476,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-jal-high",
+    "bytes": 1710768,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-jal-lite",
+    "bytes": 571536,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "NODE_EMPTY",
+      "IMAGE_NPOT_DIMENSIONS"
+    ]
+  }
+]

@@ -1,3 +1,11 @@
+# 0.5-R2　ユーザー受入待ち
+
+基点は 2bcf83f8a552976c3d4debb03c29093550750b2b。5台の運転席、局所ベイク、個人版JAL胴体文字を改修した。受入は運賃箱越しの運転席、着席時の計器視認性、昼夜の左右胴体を優先。 [アセット・個人版生成](transit/CAB-R2.md) ／ [試験条件](transit/CAB-R2-TESTS.md)
+
+# 0.5-R　受入確認へ
+
+正式承認は保留。開発起点は0.5提出コミット 0d8a6ed814b15e9f240134896eca1852e5be2b89。受入時は比較帳で4台の扉塗装、左右の文字、尾翼と翼端の拡大を確認する。公開試遊と個人確認版で差のある標章はJALと川崎。 [復元手順と制約](transit/EXTERIOR-R.md) ／ [試験条件](transit/EXTERIOR-PERFORMANCE.md)
+
 # VEHICLE STUDIO 0.5　ユーザー受入待ち
 
 専用枝 dev/vehicle-studio、担当 vehicle-studio/。0.4-R3基点 e0988bda6bf8bb1562100f3c683b12b2db360d38、モニター実装済みの開発起点 271cd823787fa5439fc0d195b020a1df514bc803。0.5の正本はこの枝のソースと assets/transit の編集原本。配布は Library.html から開始する。

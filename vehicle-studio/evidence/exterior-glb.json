@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bus-kawasaki-high",
+    "bytes": 13141416,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-kawasaki-lite",
+    "bytes": 5195820,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-tokyu-high",
+    "bytes": 13061396,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-tokyu-lite",
+    "bytes": 5174544,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-odakyu-high",
+    "bytes": 12607852,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-odakyu-lite",
+    "bytes": 5014416,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-takushoku-high",
+    "bytes": 13890544,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "bus-takushoku-lite",
+    "bytes": 5433412,
+    "clips": [
+      "Open passenger doors",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-jal-high",
+    "bytes": 1710768,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-jal-lite",
+    "bytes": 571536,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "NODE_EMPTY",
+      "IMAGE_NPOT_DIMENSIONS"
+    ]
+  },
+  {
+    "id": "air-ana-high",
+    "bytes": 1804976,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT"
+    ]
+  },
+  {
+    "id": "air-ana-lite",
+    "bytes": 606336,
+    "clips": [
+      "Gear retract",
+      "Rolling"
+    ],
+    "numErrors": 0,
+    "numWarnings": 0,
+    "issues": [
+      "UNUSED_OBJECT",
+      "NODE_EMPTY",
+      "IMAGE_NPOT_DIMENSIONS"
+    ]
+  }
+]

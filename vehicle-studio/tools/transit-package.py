@@ -10,6 +10,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("zip", type=Path)
 parser.add_argument("--gallery", type=Path)
 parser.add_argument("--shots", type=Path)
+parser.add_argument("--exterior-review", type=Path)
+parser.add_argument("--cab-review",type=Path)
 args = parser.parse_args()
 paths = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=root).decode().split("\0")
 members = {s: root / s for s in paths if s and not s.startswith(".") and s != "AGENTS.md"}
@@ -25,10 +27,30 @@ if args.shots:
     for f in args.shots.iterdir():
         if f.name in ("results.json", "fleet.webm", "index.html") or f.suffix.lower() == ".jpg":
             members["review/edge/" + f.name] = f
+if args.exterior_review:
+    review = args.exterior_review
+    index = (review / "index.html").read_text(encoding="utf8")
+    if "<title>外装比較 0.5 / 0.5-R</title>" not in index or "../" in index or "data:image/" in index:
+        raise ValueError("Select the self-contained public model-only gallery")
+    members["review/exterior/index.html"] = review / "index.html"
+    members["review/exterior/exterior.webm"] = review / "exterior.webm"
+    for version in ("before","after"):
+        shots = list((review / version).glob("*.jpg"))
+        assert len(shots) == 56
+        for shot in shots:
+            members[f"review/exterior/{version}/{shot.name}"] = shot
+if args.cab_review:
+    folder=args.cab_review
+    if "<title>運転席と機体表記　0.5-R / 0.5-R2</title>" not in (folder/"index.html").read_text(encoding="utf8"):
+        raise ValueError("Select the public cockpit review without third-party material")
+    members["review/cab/index.html"]=folder/"index.html"
+    for version in ("before","after","jal-before","jal-after"):
+        for shot in (folder/version).glob("*.jpg"):
+            members["review/cab/"+version+"/"+shot.name]=shot
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-base = "VEHICLE-STUDIO-0.5/"
+base = "VEHICLE-STUDIO-0.5-R2/" if args.cab_review else "VEHICLE-STUDIO-0.5-R/"
 manifest = []
 args.zip.parent.mkdir(parents=True, exist_ok=True)
 target = args.zip.with_suffix(".partial")

@@ -6,9 +6,15 @@ import bpy
 
 root = Path(__file__).resolve().parents[1]
 assets = root / "assets" / "transit"
+private = "--private-jal" in sys.argv
+if private:
+    viewer = Path(sys.argv[sys.argv.index("--private-jal")+1]).resolve()
+    if viewer.is_relative_to(root.parent) or "window.VehicleLocalMarks={}" not in (viewer/"Library.html").read_text(encoding="utf8"):
+        raise ValueError("Select a personal viewer outside the Git worktree")
+    assets = viewer/"assets"
 results = []
 fleet = ["bus-kawasaki","bus-tokyu","bus-odakyu","bus-takushoku","air-jal","air-ana","rail-middle1200","rail-middle1100","rail-green","rail-middle1200-old","rail-middle1100-old","rail-green-old"]
-for mode in (fleet if "--fleet-only" in sys.argv else ["bus","rail","rail-old","air",*fleet]):
+for mode in (["air-jal"] if private else ["bus",*[s for s in fleet if s.startswith("bus-") or s=="air-jal"]] if "--cab-r2" in sys.argv else [s for s in fleet if not s.startswith("rail")] if "--exteriors" in sys.argv else fleet if "--fleet-only" in sys.argv else ["bus","rail","rail-old","air",*fleet]):
     if "--bus-only" in sys.argv and mode != "bus":
         bpy.ops.wm.open_mainfile(filepath=str(assets / (mode + ".blend")), load_ui=False, use_scripts=False)
         objects = bpy.context.scene.objects
@@ -39,4 +45,4 @@ for mode in (fleet if "--fleet-only" in sys.argv else ["bus","rail","rail-old","
     assert all(im.packed_file for im in images)
     results.append(dict(mode=mode, meshes=meshes, objects=objects, packedImages=len(images),
                         actions=len(bpy.data.actions), version=bpy.app.version_string, reopened=True))
-(root / "evidence" / ("fleet-blender.json" if "--fleet-only" in sys.argv else "transit-blender.json")).write_text(json.dumps(results, indent=2)+"\n", encoding="utf8")
+(assets / "blender-validation.json" if private else root / "evidence" / ("cab-r2-blender.json" if "--cab-r2" in sys.argv else "exterior-blender.json" if "--exteriors" in sys.argv else "fleet-blender.json" if "--fleet-only" in sys.argv else "transit-blender.json")).write_text(json.dumps(results, indent=2)+"\n", encoding="utf8")

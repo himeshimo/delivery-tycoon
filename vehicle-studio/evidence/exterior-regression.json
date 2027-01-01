@@ -1,0 +1,333 @@
+{
+  "browser": "159.0.4402.78",
+  "env": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "startupMs": 2680.7999999523163,
+    "canvas": [
+      1440,
+      585
+    ]
+  },
+  "records": [
+    {
+      "id": "kawasaki",
+      "low": false,
+      "switchMs": 42.30000001192093,
+      "fps": 144.02304368698995,
+      "p95ms": 7.099999999999909,
+      "worstMs": 7.199999999999818,
+      "draws": 240,
+      "triangles": 188820,
+      "name": "川崎市バス S-3469",
+      "length": 11.13,
+      "board": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "outside"
+      },
+      "seats": 29,
+      "wheelbase": 6,
+      "monitor": "kawasaki"
+    },
+    {
+      "id": "kawasaki",
+      "low": true,
+      "switchMs": 68.10000002384186,
+      "fps": 143.98848092152633,
+      "p95ms": 7.099999999999454,
+      "worstMs": 7.100000000000364,
+      "draws": 237,
+      "triangles": 78024,
+      "name": "川崎市バス S-3469",
+      "length": 11.13,
+      "board": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "outside"
+      },
+      "seats": 29,
+      "wheelbase": 6,
+      "monitor": "kawasaki"
+    },
+    {
+      "id": "tokyu",
+      "low": false,
+      "switchMs": 5.5,
+      "fps": 143.98848092152633,
+      "p95ms": 7.099999999999454,
+      "worstMs": 7.100000000000364,
+      "draws": 240,
+      "triangles": 188122,
+      "name": "東急バス AO1622",
+      "length": 11.13,
+      "board": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "outside"
+      },
+      "seats": 29,
+      "wheelbase": 6,
+      "monitor": "tokyu"
+    },
+    {
+      "id": "tokyu",
+      "low": true,
+      "switchMs": 9.599999964237213,
+      "fps": 143.95393474088286,
+      "p95ms": 7,
+      "worstMs": 7.099999999999454,
+      "draws": 237,
+      "triangles": 77902,
+      "name": "東急バス AO1622",
+      "length": 11.13,
+      "board": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "outside"
+      },
+      "seats": 29,
+      "wheelbase": 6,
+      "monitor": "tokyu"
+    },
+    {
+      "id": "odakyu",
+      "low": false,
+      "switchMs": 3.899999976158142,
+      "fps": 143.98848092152633,
+      "p95ms": 7.100000000000364,
+      "worstMs": 7.100000000000364,
+      "draws": 238,
+      "triangles": 181022,
+      "name": "小田急バス 16-F9377",
+      "length": 10.43,
+      "board": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "outside"
+      },
+      "seats": 27,
+      "wheelbase": 5.3,
+      "monitor": "odakyu"
+    },
+    {
+      "id": "odakyu",
+      "low": true,
+      "switchMs": 8.399999976158142,
+      "fps": 144.0576230492197,
+      "p95ms": 7,
+      "worstMs": 7.100000000000364,
+      "draws": 235,
+      "triangles": 75306,
+      "name": "小田急バス 16-F9377",
+      "length": 10.43,
+      "board": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "outside"
+      },
+      "seats": 27,
+      "wheelbase": 5.3,
+      "monitor": "odakyu"
+    },
+    {
+      "id": "takushoku",
+      "low": false,
+      "switchMs": 6.599999964237213,
+      "fps": 144.0576230492197,
+      "p95ms": 7.100000000000364,
+      "worstMs": 7.100000000000364,
+      "draws": 250,
+      "triangles": 198210,
+      "name": "北海道拓殖バス 60",
+      "length": 11.13,
+      "board": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "outside"
+      },
+      "seats": 31,
+      "wheelbase": 6,
+      "monitor": "takushoku"
+    },
+    {
+      "id": "takushoku",
+      "low": true,
+      "switchMs": 13.300000011920929,
+      "fps": 143.95393474088317,
+      "p95ms": 7.100000000000364,
+      "worstMs": 7.100000000000364,
+      "draws": 247,
+      "triangles": 81026,
+      "name": "北海道拓殖バス 60",
+      "length": 11.13,
+      "board": {
+        "front": 0,
+        "middle": 1,
+        "passenger": "seated"
+      },
+      "request": true,
+      "leave": {
+        "front": 1,
+        "middle": 0,
+        "passenger": "outside"
+      },
+      "seats": 31,
+      "wheelbase": 6,
+      "monitor": "takushoku"
+    },
+    {
+      "id": "jal",
+      "low": false,
+      "switchMs": 3,
+      "fps": 144.02304368698978,
+      "p95ms": 7.100000000000364,
+      "worstMs": 7.100000000000364,
+      "draws": 219,
+      "triangles": 57374,
+      "name": "Boeing 737-800 · JAL",
+      "length": 39.5,
+      "bridgeExtension": 1,
+      "gateZ": 135.15,
+      "targetZ": 135.15,
+      "registration": "JA327J"
+    },
+    {
+      "id": "jal",
+      "low": true,
+      "switchMs": 12.600000023841858,
+      "fps": 143.98848092152602,
+      "p95ms": 7,
+      "worstMs": 7.100000000000364,
+      "draws": 144,
+      "triangles": 23666,
+      "name": "Boeing 737-800 · JAL",
+      "length": 39.5,
+      "bridgeExtension": 1,
+      "gateZ": 135.15,
+      "targetZ": 135.15,
+      "registration": "JA327J"
+    },
+    {
+      "id": "ana",
+      "low": false,
+      "switchMs": 4.399999976158142,
+      "fps": 143.98848092152664,
+      "p95ms": 7,
+      "worstMs": 7.100000000000364,
+      "draws": 223,
+      "triangles": 57446,
+      "name": "Boeing 737-800 · ANA",
+      "length": 39.5,
+      "bridgeExtension": 1,
+      "gateZ": 135.15,
+      "targetZ": 135.15,
+      "registration": "JA75AN"
+    },
+    {
+      "id": "ana",
+      "low": true,
+      "switchMs": 8.5,
+      "fps": 143.98848092152602,
+      "p95ms": 7,
+      "worstMs": 7.100000000000364,
+      "draws": 148,
+      "triangles": 23714,
+      "name": "Boeing 737-800 · ANA",
+      "length": 39.5,
+      "bridgeExtension": 1,
+      "gateZ": 135.15,
+      "targetZ": 135.15,
+      "registration": "JA75AN"
+    },
+    {
+      "id": "formation",
+      "low": false,
+      "switchMs": 6.300000011920929,
+      "fps": 143.98848092152664,
+      "p95ms": 7,
+      "worstMs": 7.100000000000364,
+      "draws": 347,
+      "triangles": 395624,
+      "name": "キハ261系1000番台",
+      "length": 21.67,
+      "cars": [
+        "KiHa261_1200",
+        "KiHa260_1200",
+        "KiHa260_1100",
+        "KiRo261_1100"
+      ],
+      "gaps": [
+        1.7763568394002505e-15,
+        0,
+        1.3269048068761572e-15
+      ]
+    },
+    {
+      "id": "formation",
+      "low": true,
+      "switchMs": 12.399999976158142,
+      "fps": 143.98848092152602,
+      "p95ms": 7.099999999998545,
+      "worstMs": 7.100000000000364,
+      "draws": 311,
+      "triangles": 113008,
+      "name": "キハ261系1000番台",
+      "length": 21.67,
+      "cars": [
+        "KiHa261_1200",
+        "KiHa260_1200",
+        "KiHa260_1100",
+        "KiRo261_1100"
+      ],
+      "gaps": [
+        1.7763568394002505e-15,
+        0,
+        1.3269048068761572e-15
+      ]
+    }
+  ],
+  "errors": [],
+  "remote": []
+}

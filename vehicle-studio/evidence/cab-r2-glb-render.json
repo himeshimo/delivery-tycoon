@@ -1,0 +1,58 @@
+[
+  {
+    "lod": "high",
+    "side": -1,
+    "night": false,
+    "pixels": 12160,
+    "fill": 0.5477477477477477
+  },
+  {
+    "lod": "high",
+    "side": -1,
+    "night": true,
+    "pixels": 12160,
+    "fill": 0.5477477477477477
+  },
+  {
+    "lod": "high",
+    "side": 1,
+    "night": false,
+    "pixels": 12161,
+    "fill": 0.5477927927927928
+  },
+  {
+    "lod": "high",
+    "side": 1,
+    "night": true,
+    "pixels": 12161,
+    "fill": 0.5477927927927928
+  },
+  {
+    "lod": "lite",
+    "side": -1,
+    "night": false,
+    "pixels": 12214,
+    "fill": 0.5510986779768082
+  },
+  {
+    "lod": "lite",
+    "side": -1,
+    "night": true,
+    "pixels": 12214,
+    "fill": 0.5510986779768082
+  },
+  {
+    "lod": "lite",
+    "side": 1,
+    "night": false,
+    "pixels": 12215,
+    "fill": 0.5511437982222623
+  },
+  {
+    "lod": "lite",
+    "side": 1,
+    "night": true,
+    "pixels": 12215,
+    "fill": 0.5511437982222623
+  }
+]

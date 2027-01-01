@@ -3,7 +3,10 @@
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
 const {chromium}=require('playwright'),validator=require('gltf-validator'),esbuild=require('esbuild');
 async function main(){
- const output=path.resolve('assets/transit'),records=[];fs.mkdirSync(output,{recursive:true});
+ const privateArg=process.argv.indexOf('--private-jal');
+ const viewer=privateArg<0?process.cwd():path.resolve(process.argv[privateArg+1]);
+ if(privateArg>=0&&(!fs.readFileSync(path.join(viewer,'Library.html'),'utf8').includes('window.VehicleLocalMarks={}')||!path.relative(path.resolve('..'),viewer).startsWith('..'+path.sep)))throw Error('Select a personal viewer outside the Git worktree');
+ const output=privateArg<0?path.resolve('assets/transit'):path.join(viewer,'assets'),records=[];fs.mkdirSync(output,{recursive:true});
  const dependency=name=>JSON.stringify(require.resolve('three/examples/jsm/'+name));
  const input=[
   'export {GLTFExporter} from '+dependency('exporters/GLTFExporter.js'),
@@ -14,11 +17,11 @@ async function main(){
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
   const p=await browser.newPage({offline:true,viewport:{width:960,height:620}});
-  await p.goto(pathToFileURL(path.resolve('Library.html')).href);await p.waitForFunction(()=>!!window.TransitStudio);
+  await p.goto(pathToFileURL(path.join(viewer,'Library.html')).href);await p.waitForFunction(()=>!!window.TransitStudio);
   await p.addScriptTag({content:code});
   const fleet=["bus-kawasaki","bus-tokyu","bus-odakyu","bus-takushoku","air-jal","air-ana","rail-middle1200","rail-middle1100","rail-green","rail-middle1200-old","rail-middle1100-old","rail-green-old"];
   const only=process.argv.includes('--fleet-only');
-  for(const asset of only?fleet:['bus','rail','rail-old','air',...fleet])for(const low of [false,true]){
+  for(const asset of privateArg>=0?['air-jal']:process.argv.includes('--cab-r2')?['bus',...fleet.filter(id=>id.startsWith('bus-')||id==='air-jal')]:process.argv.includes('--exteriors')?fleet.filter(id=>!id.startsWith('rail')):only?fleet:['bus','rail','rail-old','air',...fleet])for(const low of [false,true]){
    if(process.argv.includes('--bus-only')&&asset!=='bus'){
     const id=asset+(low?'-lite':'-high'),bytes=fs.readFileSync(path.join(output,id+'.glb'));
     const result=await validator.validateBytes(new Uint8Array(bytes),{uri:id+'.glb',maxIssues:64});
@@ -79,7 +82,7 @@ async function main(){
    if(!low&&!livery)fs.writeFileSync(path.join(output,asset+'.json'),JSON.stringify(data.meta,null,2)+'\n')
   }
  }finally{await browser.close()}
- fs.writeFileSync(process.argv.includes('--fleet-only')?'evidence/fleet-glb.json':'evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');
+ fs.writeFileSync(privateArg>=0?path.join(output,'validation.json'):process.argv.includes('--cab-r2')?'evidence/cab-r2-glb.json':process.argv.includes('--exteriors')?'evidence/exterior-glb.json':process.argv.includes('--fleet-only')?'evidence/fleet-glb.json':'evidence/transit-glb.json',JSON.stringify(records,null,2)+'\n');
  if(records.some(x=>x.numErrors))throw Error('GLB validation failed')
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

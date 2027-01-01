@@ -54,7 +54,7 @@
   if((v==='aisle'||v==='marking')&&!vehicle.meta.cameras[v])return;
   view=v;pan=tilt=0;boardStart=null;$('inspect').value=mode==='bus'&&vehicle.meta.layout.views[v]?v:'';
   camera.fov=v==='aisle'?(vehicle.meta.aisleFov||53):v==='marking'?(vehicle.meta.markingFov||36):42;
-  if(mode==='bus')camera.fov=vehicle.meta.layout.views[v]?.fov||(v==='passenger'?65:camera.fov);
+  if(mode==='bus')camera.fov=vehicle.meta.layout.views[v]?.fov||(v==='passenger'?65:v==='driver'?65:camera.fov);
   camera.updateProjectionMatrix();buttons()
  }
  function select(key){

@@ -1,3 +1,13 @@
+# VEHICLE STUDIO 0.5-R2　試遊版
+
+ZIPの展開後、Windowsは Start-VEHICLE-STUDIO-0.5-R2.bat、Macは Library.html を開く。BUSで5台を選び「運転席」と「客室を詳しく見る → 前方・運賃箱」を確認できる。0.5-Rとの同一画角比較帳は配布版の review/cab/index.html。 [改修内容](transit/CAB-R2.md) ／ [性能](transit/CAB-R2-TESTS.md)
+
+# VEHICLE STUDIO 0.5-R　外装改修試遊版
+
+共通ZIPを展開し、Windowsは Start-VEHICLE-STUDIO-0.5-R.bat、Macは Library.html を開く。試遊画面の BUS / AIR で車両を選択する。配布ZIP内の review/exterior/index.html に0.5との同一画角比較、同フォルダーに動作動画がある。
+
+[外装と個人用ロゴの復元](transit/EXTERIOR-R.md) ／ [性能測定](transit/EXTERIOR-PERFORMANCE.md)
+
 # VEHICLE STUDIO 0.5　Fleet Expansion 試遊版
 
 Windows・Macとも共通ZIPを展開し、[Library.html](Library.html) をブラウザで開く。Windowsでは Start-VEHICLE-STUDIO-0.5.bat でも起動できる。ネット接続やサーバーは不要。
