@@ -215,6 +215,17 @@ function material(options, kind) {
   return m;
 }
 
+// Stretch Nambu's actual leaf cards and far CROWN in the same normalized
+// frame, to form a narrow windbreak. No supplementary foliage maps.
+function windbreak(geometry){
+ const p=geometry.attributes.position;
+ for(let i=0;i<p.count;i++){
+  const y=(p.getY(i)-.26)/.74;
+  const r=1.22-.72*Math.max(0,Math.min(1,y));
+  p.setXYZ(i,p.getX(i)*r,.17+.83*y,p.getZ(i)*r)
+ }
+ return geometry
+}
 let shared;
 function shapes() {
   if (shared) return shared;
@@ -227,6 +238,8 @@ function shapes() {
     lump: [lump(1, 1), material({ vertexColors: true, roughness: .95 }, 'lump')],
     grass: [tuft(), material({ map: blades(), alphaTest: .4, side: THREE.DoubleSide, roughness: .95 }, 'tuft')]
   };
+  shared.shelter=[windbreak(foliage(17,146)),leaf];
+  shared.shelterFar=[windbreak(lump(17,1)),shared.lump[1]];
   for (const [geo] of Object.values(shared)) geo.userData.shared13 = true;
   return shared;
 }
@@ -250,7 +263,7 @@ function attach(parent, cells, cast) {
       mesh.setMatrixAt(n, spot.matrix);
       if (kind !== 'trunk') mesh.setColorAt(n, tint.set(color).multiplyScalar(shade));
     });
-    mesh.castShadow = cast && kind !== 'grass' && kind !== 'lump';
+    mesh.castShadow = cast && kind !== 'grass' && kind !== 'lump' && kind !== 'shelterFar';
     mesh.receiveShadow = true;
     mesh.computeBoundingSphere();
     parent.add(mesh);
@@ -301,7 +314,15 @@ function hedge(g, F, at, v, w, h) {
     }
   }
 }
-return { canopy, hedge, grass, attach, leaves: () => shapes().leaf1[1] };
+function row(g,x,z,h,lod){
+ const rng=seeded((x*3367+z*19741)|0);
+ const item=[x,z,h*(.163+.047*rng()),h,rng()*6.283,
+  [0x4d733f,0x466537,0x537746,0x47603d][Math.floor(rng()*4)],1.15+rng()*.3];
+ if(!lod)contact12(g,x,z,h*.275,h*.275,item[4],.082,.23);
+ place(g,'trunk',item);
+ place(g,lod?'shelterFar':'shelter',item)
+}
+return { row, canopy, hedge, grass, attach, leaves: () => shapes().leaf1[1] };
 })();
 const leafSprays12 = nature16.leaves, canopy12 = nature16.canopy, hedge12 = nature16.hedge;
 let leafMat12;

@@ -553,10 +553,14 @@ class Cars {
   }
 
   /** 信号 id の、group の向きの色。 */
-  state(id, group) {
+  state(id, group, pedestrian=false) {
     const { cross } = this.signals[id], plan = cross ? CYCLE : WALK, total = plan.reduce((a, b) => a + b);
     let t = (this.clock + id * 17.3) % total, phase = 0;
     while (t >= plan[phase]) t -= plan[phase++];
+    // Tokachi pedestrian heads flash green only in the last four seconds
+    // of walk. 3 = both lenses unlit. The car state machine stays unchanged.
+    if (pedestrian && phase === (group ? 3 : 0) && plan[phase]-t<=4 &&
+        (Math.floor((plan[phase]-t)*4)&1)) return 3;
     if (group === 0) return phase === 0 ? 0 : phase === 1 ? 1 : 2;
     return phase === 3 ? 0 : phase === 4 ? 1 : 2;
   }
@@ -1150,15 +1154,21 @@ const moving=new THREE.Group();
 let cars,people,elapsed=0,lightsAt,heads=0;
 function readLamp(head){
   if(head.signal===undefined){
-    let d=Infinity,nearest=-1;
-    for(let i=0;i<OSM.signals.length;i+=2){
+    // The road builder now passes the exact mapped node. Retain proximity
+    // lookup only at bespoke bridge approaches without a supplied node.
+    const direct=lightsAt.get(Math.round(head.a*10)*1000000+Math.round(head.b*10));
+    let d=Infinity,nearest=direct;
+    if(direct===undefined)for(let i=0;i<OSM.signals.length;i+=2){
       const x=OSM.signals[i],z=OSM.signals[i+1];
       const r=(x-head.a*10)**2+(z-head.b*10)**2;
       if(r<d){nearest=lightsAt.get(x*1000000+z);d=r}
     }
     head.signal=nearest;
   }
-  return [cars.state(head.signal,head.axis),cars.state(head.signal,1-head.axis)];
+  const colors=head.colors??=[0,0];
+  colors[0]=cars.state(head.signal,head.axis);
+  colors[1]=cars.state(head.signal,1-head.axis,true);
+  return colors;
 }
 function populate(){
   if(!cars){
@@ -1175,15 +1185,15 @@ function populate(){
     const [x,z]=focus();
     cars.update({x,z},elapsed,null,camera.position);
     people.update({x,z});
-  }
+  }else if(S.drive)cars.clock+=elapsed;
   heads=junction13.display(world,readLamp);
   elapsed=0;
 }
 function tick(dt){
   if(S.air||S.drive||Hall16.active)previous=null;
-  if(!cars||!moving.visible||S.air)return;
+  if(!cars||S.air||(S.drive?!S.run:!moving.visible))return;
   elapsed+=Math.max(0,dt);
-  if(elapsed>=(low?1/15:1/30)&&cars.live.size)dirty=true;
+  if(!S.drive&&elapsed>=(low?1/15:1/30)&&(cars.live.size||heads))dirty=true;
 }
 function stats(){
   return {cars:cars?.cars.length||0,live:cars?.live.size||0,lanes:cars?.lanes.length||0,

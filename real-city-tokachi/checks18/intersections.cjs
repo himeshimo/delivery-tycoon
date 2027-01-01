@@ -14,10 +14,28 @@ function trial(angle){
   Joints18:{hub:()=>false},Cuts18:{replace:()=>false},
   dst:(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),mix:(a,b,t)=>a+(b-a)*t};
  const pave=vm.runInNewContext(code+'\npave17',scope);pave.junctions();
- const totals=[];
- for(const material of [-1,18]){
+ const totals=[],walks=[];
+ for(const [a] of degrees){
+  const [near,far]=pave.trim(a);
+  assert(near>=4.3&&near<=15&&far===0);
+ }
+ for(const [material,verge] of [[-1,false],[18,false],[-1,true],[26,true]]){
   let sum=0;
-  const batch={face(q){
+  const width=verge?12.8:8;
+  let leg=0,checks=0;
+  const batch={face(q,c,tex,du,dv,sampled,custom){
+   assert(sampled&&tex===material);
+   if(material===18){
+    const [,[x,z]]=degrees[leg];
+    assert(custom);
+    for(const point of q){
+     const [X,,Z,,a,b]=point;
+     const lateral=.5+(X*z-Z*x)/(40*width);
+     assert(Math.abs(lateral-b)<1e-8&&a>=-1e-7&&a<=du+1e-7);
+     checks++;
+    }
+   }
+   if(custom&&tex===26)for(const v of q)assert(Number.isFinite(v[4]+v[5]));
    for(let j=2;j<q.length;j++){
     const [a,b,c]=[q[0],q[j-1],q[j]];
     const signed=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
@@ -25,11 +43,15 @@ function trial(angle){
     sum+=signed/2
    }
   }};
-  for(const [a,b] of degrees)pave(batch,-b[0]*.003,-b[1]*.003,b[0]*1.003,b[1]*1.003,8,.082,0x676e76,material,a);
-  const expected=4*40.12*8-64/Math.sin(angle);
+  for(const [a,b] of degrees){
+   pave(batch,-b[0]*.003,-b[1]*.003,b[0]*1.003,b[1]*1.003,width,.082,0x676e76,material,a,verge);
+   leg++;
+  }
+  if(material===18)assert(checks>60);
+  const expected=4*40.12*width-width*width/Math.sin(angle);
   assert(Math.abs(sum-expected)<1e-6,JSON.stringify({angle,expected,sum}));
-  totals.push(sum)
+  (verge?walks:totals).push(sum)
  }
- return {angle,totals}
+ return {angle,totals,walks}
 }
 console.log(JSON.stringify([45,60,85,90,112,136].map(a=>trial(a*Math.PI/180))))

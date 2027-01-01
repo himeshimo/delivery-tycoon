@@ -254,5 +254,5 @@ function atlas(group,point,angle,base,glowing){
  }
  return {add,finish}
 }
-return {shader,atlas};
+return {shader,atlas,textures};
 })();

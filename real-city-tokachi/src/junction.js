@@ -8,7 +8,9 @@ const METAL = "#b4b9b8", DARK = "#17191a", ZINC = "#a5abab";
 const paint = (geometry, value) => {
   const g = geometry.index ? geometry.toNonIndexed() : geometry, c = new THREE.Color(value);
   g.deleteAttribute("uv");
-  g.setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => [c.r, c.g, c.b]).flat(), 3));
+  const data=new Float32Array(g.attributes.position.count*3);
+  for(let i=0;i<data.length;i+=3){data[i]=c.r;data[i+1]=c.g;data[i+2]=c.b}
+  g.setAttribute("color",new THREE.BufferAttribute(data,3));
   return g;
 };
 const box = (w, h, d, x, y, z, tint) => paint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), tint);
@@ -117,6 +119,43 @@ function manMap(walking) {
 
 // In local space x points to the sidewalk, -z toward the approaching car.
 const steel=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.54,metalness:.13,side:THREE.DoubleSide});
+// Himeyama/nambu-simulator af340cc3 app/shade.js. Keep vertex AO
+// in the same draw call as metal. No network fetch in the offline build.
+const darken = (shader, value) => {
+  shader.fragmentShader = shader.fragmentShader.replace("#include <aomap_fragment>", `#include <aomap_fragment>
+    {
+      float open_ = ${value};
+      reflectedLight.indirectDiffuse *= open_;
+      reflectedLight.indirectSpecular *= open_ * open_;
+      reflectedLight.directDiffuse *= mix(0.6, 1.0, open_);
+      reflectedLight.directSpecular *= open_;
+    }`);
+};
+
+function shadePoints(material) {
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nattribute float shade; varying float vShade;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvShade = shade;");
+    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vShade;");
+    darken(shader, "vShade");
+  };
+  material.customProgramCacheKey = () => "tokachi-signals19-shade";
+  return material;
+}
+
+const bake19=typeof SHADE19==='string'?Uint8Array.from(atob(SHADE19),c=>c.charCodeAt(0)):null;
+function shadeModel19(shape,type){
+ if(!bake19)return;
+ const attribute=new Uint8Array(shape.attributes.position.count).fill(255);
+ if(type>=0){
+  const start=type===0?0:10212;
+  const end=type===0?10212:26448;
+  if(shape.attributes.position.count!==end-start||bake19.length!==26448)
+   throw Error('Unexpected vertex layout for signal-shade.bin');
+  attribute.set(bake19.subarray(start,end))
+ }
+ shape.setAttribute('shade',new THREE.BufferAttribute(attribute,1,true))
+}
+if(bake19)shadePoints(steel);
 const models=new Map();
 function signal(){
  const X=-2.8,Y=5.38;
@@ -169,11 +208,118 @@ function signal(){
  parts.push(...walkHead(true).map(turn));
  return parts
 }
+// Direct port of TYPES/head/whole and lens poses from app/lamps.js
+// af340cc3f68aa757d06a76080041c7ba3a898880. Keep cross-facing pedestrians.
+const X = -2.7, Y = 5.35; // 灯器の中心
+const TYPES = [
+  { lens: 0.125, pitch: 0.322, size: [0.99, 0.34], tilt: -0.2, z: -0.13, arms: [5.44, 5.3], arm: 0.022, body: "#8d979b" },
+  { lens: 0.15, pitch: 0.4, size: [1.2, 0.43], tilt: -0.07, z: -0.16, arms: [5.35], arm: 0.043, body: "#c9ced0" },
+];
+/** 灯器の、中心を原点にした形。正面は z = 0。 */
+function head(type, fine) {
+  const { lens, pitch, size: [w, h], body } = TYPES[type], parts = [], at = [pitch, 0, -pitch];
+  if (type === 0) {
+    parts.push(slab(w, h, 0.07, 0.05, 0.012, 0, 0, 0.035, body, fine));
+    for (const x of at) parts.push(ring(lens - 0.004, lens + 0.009, x, 0, -0.002, DARK, fine));
+    if (!fine) return parts;
+    parts.push(slab(w - 0.1, h - 0.1, 0.05, 0.04, 0.02, 0, 0, 0.09, body, fine)); // 裏のふくらみ
+    for (const x of [-0.37, 0, 0.37]) parts.push(box(0.05, 0.014, 0.03, x, h / 2 + 0.005, 0.03, ZINC)); // ふたの金具
+    for (const x of [-0.22, 0.22]) parts.push(box(0.018, 0.02, 0.03, x, -h / 2 - 0.006, 0.02, DARK));
+    for (const s of [1, -1]) parts.push(box(0.03, 0.15, 0.05, s * (w / 2 + 0.012), 0, 0.045, ZINC), box(0.02, 0.028, 0.028, s * (w / 2 + 0.032), 0.045, 0.045, DARK), box(0.02, 0.028, 0.028, s * (w / 2 + 0.032), -0.045, 0.045, DARK));
+    return parts;
+  }
+  for (const [i, x] of at.entries()) {
+    parts.push(slab(pitch - 0.006, h, 0.1, i === 1 ? 0.035 : 0.075, 0.022, x, 0, 0.05, body, fine));
+    parts.push(ring(lens - 0.002, lens + 0.022, x, 0, -0.003, "#24282a", fine), hood(lens + 0.02, 0.17, x, 0, 0, fine));
+    if (!fine) continue;
+    parts.push(slab(pitch - 0.07, h - 0.13, 0.06, 0.05, 0.025, x, 0.01, 0.12, body, fine)); // 裏の、台形のふくらみ
+    parts.push(box(0.07, 0.02, 0.022, x, -h / 2 + 0.014, -0.008, body), box(0.016, 0.022, 0.014, x, -h / 2 + 0.018, -0.022, ZINC)); // 留め金
+  }
+  if (fine) for (const s of [1, -1]) parts.push(tube([s * 0.59, 0, 0.055], [s * 0.66, 0, 0.055], 0.035, ZINC, 12), box(0.04, 0.05, 0.05, s * 0.655, 0, 0.055, METAL));
+  return parts;
+}
+
+function whole(type, fine) {
+  const t = TYPES[type], sides = fine ? 16 : 7, parts = [tube([0, -0.3, 0], [0, 6.35, 0], 0.095, METAL, sides, 0.075), tube([0, 6.35, 0], [0, 6.38, 0], 0.08, METAL, sides, 0.05)];
+  const end = X - t.size[0] / 2 - 0.12;
+  for (const y of t.arms) parts.push(tube([0, y, 0], [end, y, 0], t.arm, METAL, fine ? 10 : 5));
+  const tilt = new THREE.Matrix4().makeRotationX(t.tilt).setPosition(X, Y, t.z);
+  parts.push(...head(type, fine).map((g) => g.applyMatrix4(tilt)), ...walkHead(fine).map(g=>g.rotateY(Math.PI/2)));
+  if (!fine) return merge(parts);
+  for (const y of t.arms) parts.push(tube([0, y - 0.05, 0], [0, y + 0.05, 0], 0.102, ZINC, 16), box(0.05, 0.07, 0.15, 0, y, 0.09, ZINC), tube([end, y, 0], [end - 0.008, y, 0], t.arm + 0.004, DARK, 10));
+  if (type === 0) for (const s of [1, -1]) { // 2本の腕をはさむ縦の金具と、灯器の横へ回る平たい棒
+    const x = X + s * (t.size[0] / 2 + 0.025);
+    parts.push(box(0.045, 0.24, 0.012, x, 5.37, 0.03, ZINC), box(0.045, 0.24, 0.012, x, 5.37, -0.03, ZINC), box(0.008, 0.06, 0.13, x, Y, -0.07, ZINC));
+  } else for (const s of [1, -1]) parts.push(box(0.06, 0.13, 0.12, X + s * 0.655, Y, -0.03, ZINC), tube([X + s * 0.655 - 0.03, Y, 0], [X + s * 0.655 + 0.03, Y, 0], 0.055, ZINC, 14));
+  parts.push(tube([0, 6.25, 0], [X + 0.9, t.arms[0] + 0.02, 0], 0.012, ZINC, 6)); // 腕を吊る棒
+  parts.push(box(0.2, 0.32, 0.13, 0, 1.55, 0.16, "#aeb4b3"), box(0.17, 0.29, 0.01, 0, 1.55, 0.229, "#b9bfbe"), tube([0.05, 1.7, 0.13], [0.05, 5.2, 0.1], 0.014, "#8b9191", 6)); // 端子箱と配線の管
+  for (const y of [1.45, 1.66]) parts.push(tube([0, y - 0.012, 0], [0, y + 0.012, 0], 0.1, ZINC, 14));
+  parts.push(tube([X + 0.1, Y - 0.12, t.z + 0.12], [X + 0.35, Y - 0.1, -0.02], 0.009, DARK, 5)); // 灯器へ入る電線
+  return merge(parts);
+}
+
+// Painted masts, cableways and luminaire shells around the station. Leave
+// the dark visors, glass and galvanized fasteners in the source materials.
+const styles={
+ zinc:{type:-1},plaza:{type:-1,mast:'#365867',housing:'#425963'},
+ blue:{type:-1,mast:'#375f71',housing:'#12869a'},
+ garden:{type:1,mast:'#156561',housing:'#0c6163'},
+ north:{type:0,mast:'#325b61',housing:'#43676a'}
+};
+const tintMask=hex=>new THREE.Color(hex);
+const paintable=[METAL,'#aeb8be','#9aa3a6',...TYPES.map(t=>t.body)].map(tintMask);
+// Street luminaires share the mast at the north approach. No extra
+// shadow maps, draw calls or per-post textures. Scale from the 300 mm lens.
+function lantern(key,parts){
+ const h=key==='plaza'?7.52:7.98;
+ const length=key==='plaza'?2.65:2.04;
+ parts.push(
+  tube([0,6.33,0],[0,h+.17,0],.079,METAL,10,.072),
+  tube([0,h,0],[-length,h,0],.047,METAL),
+  tube([-.02,h-.19,0],[-length+.28,h-.071,0],.024,METAL,8),
+  box(.69,.141,.262,-length,h-.071,0,METAL),
+  box(.641,.045,.234,-length,h-.16,0,'#34414a'),
+  box(.529,.025,.18,-length,h-.192,0,'#f5f3e9'));
+ for(let i=-2;i<=2;i++)parts.push(box(.029,.03,.24,-length+.106*i,h+.005,0,ZINC));
+ return parts
+}
+function body(key){
+ if(models.has(key))return models.get(key);
+ const {type,mast,housing}=styles[key];
+ let shape=type<0?merge(signal()):whole(type,true);
+ // The first vertices retain upstream order. Street light extensions have
+ // no corresponding baked values. They receive scene shadows only.
+ shadeModel19(shape,type);
+ if(key==='plaza'||key==='north'||key==='blue'){
+  const baked=shape.attributes.shade;
+  shape=merge(lantern(key,[shape]));
+  if(baked){
+   const shade=new Uint8Array(shape.attributes.position.count).fill(255);
+   shade.set(baked.array);shape.setAttribute('shade',new THREE.BufferAttribute(shade,1,true))
+  }
+ }
+ if(mast){
+  const c=shape.attributes.color,post=tintMask(mast),shell=tintMask(housing);
+  for(let i=0;i<c.count;i+=3){
+   const use=paintable.findIndex(p=>abs(p.r-c.getX(i))<1e-5&&abs(p.g-c.getY(i))<1e-5&&abs(p.b-c.getZ(i))<1e-5);
+   if(use<0)continue;
+   const tone=use?shell:post;
+   for(let j=i;j<i+3;j++)c.setXYZ(j,tone.r,tone.g,tone.b)
+  }
+ }
+ models.set(key,shape);return shape
+}
 function merge(list){
  const g=new THREE.BufferGeometry();
  for(let name of ['position','normal','color']){
-  let a=[];for(let f of list)a.push(...f.attributes[name].array);
-  g.setAttribute(name,new THREE.Float32BufferAttribute(a,3))
+  const n=list.reduce((sum,f)=>sum+f.attributes[name].array.length,0);
+  const a=new Float32Array(n);
+  let start=0;
+  for(const f of list){
+   const src=f.attributes[name].array;
+   a.set(src,start);start+=src.length
+  }
+  g.setAttribute(name,new THREE.BufferAttribute(a,3))
  }
  g.userData.shared13=true;return g
 }
@@ -182,21 +328,33 @@ function attach(group,instances){
  if(instances.guides14)traffic14.attach(group,instances.guides14);
  const heads=instances.heads17;
  if(!heads?.length)return;
- if(!models.has('vertical'))models.set('vertical',merge(signal()));
- const m=new THREE.InstancedMesh(models.get('vertical'),steel,heads.length);
- heads.forEach(({pose},i)=>m.setMatrixAt(i,pose));
- m.castShadow=m.receiveShadow=true;
- group.add(m);group.userData.heads17=heads
+ const byStyle=new Map();
+ for(const h of heads){
+  if(!byStyle.has(h.style))byStyle.set(h.style,[]);
+  byStyle.get(h.style).push(h.pose)
+ }
+ for(const [style,poses] of byStyle){
+  const m=new THREE.InstancedMesh(body(style),steel,poses.length);
+  poses.forEach((pose,i)=>m.setMatrixAt(i,pose));
+  m.name='signal19.'+style;
+  m.castShadow=m.receiveShadow=true;
+  group.add(m)
+ }
+ group.userData.heads17=heads
 }
-function place(g,x,z,angle,green){
+function place(g,x,z,angle,green,a,b){
  const types=g.signals13??=new Map();
  const F=local(g,x,z,angle),base=(g.offset||ground)(x,z),previous=g.offset;
  const pose=new THREE.Matrix4().makeRotationY(-angle).setPosition(x,base,z);
- // world.road places the pole 8.2 m before the stop node, just beyond the curb.
- const [a,b]=F.point(-6.1,8.2);
- (types.heads17??=[]).push({pose,a,b,axis:green?0:1});
+ // Ordinary roads pass the exact stop-node coordinates. Retain the
+ // previous nearest-light fallback only for bespoke bridge approaches.
+ const site=traffic14.site(a,b);
+ if(a===undefined)[a,b]=F.point(-6.1,8.2);
+ const style=site?.style||'zinc';
+ (types.heads17??=[]).push({pose,a,b,axis:green?0:1,style,type:styles[style].type});
+ if(!site?.name)return;
  g.offset=()=>base;
- traffic14.plate(F,x,z);
+ traffic14.plate(F,site,angle);
  g.offset=previous
 }
 
@@ -210,17 +368,18 @@ class SignalLamps {
     this.men = [false, true].map((walking) => make(new THREE.PlaneGeometry(WALK.pane, WALK.pane).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(manMap(walking)) }), most));
     for (const m of [this.lenses, ...this.men]) m.setColorAt(0, new THREE.Color());
     this.spots=[-.4,0,.4].map(dy=>new THREE.Matrix4().makeTranslation(-2.8,5.38+dy,-.169).scale(new THREE.Vector3(.15,.15,1)));
+    this.horizontal = TYPES.map((t) => { const tilt = new THREE.Matrix4().makeRotationX(t.tilt).setPosition(X, Y, t.z); return [t.pitch, 0, -t.pitch].map((x) => tilt.clone().multiply(new THREE.Matrix4().makeTranslation(x, 0, -0.004)).scale(new THREE.Vector3(t.lens, t.lens, 1))); });
     this.panes=[WALK.gap,-WALK.gap].map(c=>new THREE.Matrix4().makeRotationY(Math.PI/2).setPosition(-.364,WALK.y+c,0));
     this.matrix = new THREE.Matrix4();
     this.color = new THREE.Color();
     this.previous=[];
   }
   begin(){this.count=0}
-  add(pose,state,across){
+  add(pose,state,across,type){
     const i=this.count++;
     const previous=this.previous[i], matrix=this.matrix;
     if(previous?.pose!==pose){
-    this.spots.forEach((m, k) => this.lenses.setMatrixAt(i * 3 + k, matrix.multiplyMatrices(pose, m)));
+    (type<0?this.spots:this.horizontal[type]).forEach((m, k) => this.lenses.setMatrixAt(i * 3 + k, matrix.multiplyMatrices(pose, m)));
     this.men.forEach((mesh, k) => mesh.setMatrixAt(i, matrix.multiplyMatrices(pose, this.panes[k])));
       for(const m of [this.lenses,...this.men])m.instanceMatrix.needsUpdate=true;
     }
@@ -234,7 +393,7 @@ class SignalLamps {
   }
   show(i, state, across) {
     for (let k = 0; k < 3; k++) this.lenses.setColorAt(i * 3 + k, k === state ? this.color.set(LIT[k]).multiplyScalar(2.6) : this.color.set(OFF[k]).multiplyScalar(2));
-    this.men.forEach((mesh, k) => { const on = (across === 0) === (k === 1); mesh.setColorAt(i, this.color.set(k ? LIT[0] : LIT[2]).multiplyScalar(on ? 2.4 : 0.06)); mesh.instanceColor.needsUpdate = true; });
+    this.men.forEach((mesh, k) => { const on = across!==3 && (across === 0) === (k === 1); mesh.setColorAt(i, this.color.set(k ? LIT[0] : LIT[2]).multiplyScalar(on ? 2.4 : 0.06)); mesh.instanceColor.needsUpdate = true; });
     this.lenses.instanceColor.needsUpdate = true;
   }
 }
@@ -248,7 +407,7 @@ function display(world,state){
    for(const head of list){
      if(lamps.count===512)return;
      const [car,pedestrian]=state(head);
-     lamps.add(head.pose,car,pedestrian);
+     lamps.add(head.pose,car,pedestrian,head.type);
    }
  });
  lamps.end();

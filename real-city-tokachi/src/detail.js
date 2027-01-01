@@ -14,6 +14,7 @@ function mallDetails(g,F,m){
   }
   tenantBoard(g,...L.point(12.5,2.44),a,'フレスポスズランプラザ',10.3);
   for(let j of [-27,27]){
+   Shops19.arcade(L,j);
    for(let k of [-1,1]){
     L.box(j+k*6.41,2.19,6.54,.29,4.38,.28,0x666e69);
     L.box(j+k*4.71,.48,6.38,2.4,.84,1.24,0x996451,13);
@@ -29,6 +30,7 @@ function mallDetails(g,F,m){
  }else if(n==='EDION'||n==='ケーズデンキ'||n==='ヤマダデンキ'){
   L.box(0,h-.95,.05,w,2.19,.44,bg);
   L.box(0,h-2.12,.06,w,.36,.5,n==='EDION'?0xee9729:0xffcd49);
+  if(n==='EDION')Shops19.edion(L);
   if(n==='ケーズデンキ'){
    L.box(0,7.89,.38,w,4.19,.61,0xc8382d,10);
    L.box(0,5.61,.39,w,.37,.64,0xf1c342);

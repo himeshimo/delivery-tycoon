@@ -9,7 +9,9 @@ const WIRES = [[9.86, -0.12, 0.013], [9.86, 0.45, 0.013], [9.86, 1, 0.013], [8.3
 function tint(g, value) {
   const f = g.index ? g.toNonIndexed() : g, c = new THREE.Color(value);
   f.deleteAttribute("uv");
-  f.setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: f.attributes.position.count }, () => [c.r, c.g, c.b]).flat(), 3));
+  const data=new Float32Array(f.attributes.position.count*3);
+  for(let i=0;i<data.length;i+=3){data[i]=c.r;data[i+1]=c.g;data[i+2]=c.b}
+  f.setAttribute("color",new THREE.BufferAttribute(data,3));
   return f;
 }
 const box = (w, h, d, x, y, z, value) => tint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), value);
@@ -120,9 +122,9 @@ function attach(group,bins){
 function mark(g,L,u,v,U,V,w,h,color){
  g.line(...L.point(u,v),...L.point(U,V),w,h,color,25)
 }
-function crossing(g,L,p,s,half,one,walk){
+function crossing(g,L,p,s,half,one,walk,d=Infinity){
  for(let j=-half+.6;j<half-.2;j+=.91)mark(g,L,p-1.7,j,p+1.7,j,.47,.11,ivory);
- const edge=half-.25,line=p+s*2.9;
+ const edge=half-.25,line=p+s*min(2.9,d-8.2-.22);
  // +u traffic is on the -v side of two-way streets in Japan.
  if(s<0||!one)mark(g,L,line,one?-edge:0,line,one?edge:s*edge,.38,.11,ivory);
  if(!walk)return;

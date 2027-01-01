@@ -1,0 +1,1184 @@
+{
+  "edge": "159.0.4402.78",
+  "sha256": "fa47c062838765d1e627c92f0a15dfb89d6f88cdf8fa94b5cf61154887dc31eb",
+  "net": [],
+  "errors": [],
+  "events": [
+    {
+      "pass": 1,
+      "idx": 55,
+      "location": "帯広駅 東西自由通路・改札",
+      "sync": 2.2,
+      "first": 159.7,
+      "elapsed": 831.6,
+      "frames": 42,
+      "peak": 624452561,
+      "end": 617207564,
+      "phases": {
+        "move": [
+          4.6,
+          0.5
+        ],
+        "blocks": [
+          17.7,
+          3.8
+        ],
+        "terrain": [
+          0.4,
+          0.1
+        ],
+        "facilities": [
+          32.2,
+          3.2
+        ],
+        "render": [
+          309.8,
+          141.7
+        ],
+        "other": [
+          5.4,
+          0.5
+        ]
+      },
+      "fps": 50.505,
+      "p50": 16.5,
+      "p95": 19.9,
+      "p99": 159.7,
+      "max": 159.7,
+      "over50": 1,
+      "over100": 1,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 359
+    },
+    {
+      "pass": 1,
+      "idx": 101,
+      "location": "帯広駅 改札内・階段下",
+      "sync": 1.7,
+      "first": 18.7,
+      "elapsed": 698.9,
+      "frames": 42,
+      "peak": 631727423,
+      "end": 631731435,
+      "phases": {
+        "move": [
+          3.4,
+          0.2
+        ],
+        "blocks": [
+          0.3,
+          0.1
+        ],
+        "terrain": [
+          0.3,
+          0.1
+        ],
+        "facilities": [
+          32,
+          2.4
+        ],
+        "render": [
+          166,
+          9.2
+        ],
+        "other": [
+          6.9,
+          1.8
+        ]
+      },
+      "fps": 60.094,
+      "p50": 16.4,
+      "p95": 18.7,
+      "p99": 22.7,
+      "max": 22.7,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 358
+    },
+    {
+      "pass": 1,
+      "idx": 102,
+      "location": "帯広駅 上りエスカレーター",
+      "sync": 0.9,
+      "first": 20.3,
+      "elapsed": 700,
+      "frames": 42,
+      "peak": 636497808,
+      "end": 619209772,
+      "phases": {
+        "move": [
+          3.4,
+          0.3
+        ],
+        "blocks": [
+          0.1,
+          0.1
+        ],
+        "terrain": [
+          0.4,
+          0.1
+        ],
+        "facilities": [
+          25,
+          1
+        ],
+        "render": [
+          152.4,
+          6.6
+        ],
+        "other": [
+          4.7,
+          0.3
+        ]
+      },
+      "fps": 60,
+      "p50": 16.6,
+      "p95": 17.5,
+      "p99": 20.3,
+      "max": 20.3,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 418
+    },
+    {
+      "pass": 1,
+      "idx": 103,
+      "location": "帯広駅 ホームから改札へ",
+      "sync": 1.2,
+      "first": 20.9,
+      "elapsed": 702.9,
+      "frames": 42,
+      "peak": 637650746,
+      "end": 612284974,
+      "phases": {
+        "move": [
+          3,
+          0.2
+        ],
+        "blocks": [
+          6.5,
+          2.7
+        ],
+        "terrain": [
+          0.2,
+          0.1
+        ],
+        "facilities": [
+          31.7,
+          1.4
+        ],
+        "render": [
+          174.6,
+          6.5
+        ],
+        "other": [
+          5.6,
+          0.9
+        ]
+      },
+      "fps": 59.752,
+      "p50": 16.8,
+      "p95": 19.9,
+      "p99": 20.9,
+      "max": 20.9,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 420
+    },
+    {
+      "pass": 1,
+      "idx": 90,
+      "location": "空港 1F 手続き",
+      "sync": 3.7,
+      "first": 79.5,
+      "elapsed": 931.6,
+      "frames": 53,
+      "peak": 641327435,
+      "end": 632246883,
+      "phases": {
+        "move": [
+          3.2,
+          0.5
+        ],
+        "blocks": [
+          76.6,
+          27.4
+        ],
+        "terrain": [
+          0.3,
+          0.1
+        ],
+        "facilities": [
+          9.1,
+          0.5
+        ],
+        "render": [
+          133.3,
+          38.9
+        ],
+        "other": [
+          5,
+          0.3
+        ]
+      },
+      "fps": 56.891,
+      "p50": 16.5,
+      "p95": 18.2,
+      "p99": 79.5,
+      "max": 79.5,
+      "over50": 1,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 385
+    },
+    {
+      "pass": 1,
+      "idx": 92,
+      "location": "空港 2F 出発",
+      "sync": 1,
+      "first": 21.3,
+      "elapsed": 700.1,
+      "frames": 42,
+      "peak": 635536447,
+      "end": 635540031,
+      "phases": {
+        "move": [
+          1.8,
+          0.2
+        ],
+        "blocks": [
+          1.1,
+          0.7
+        ],
+        "terrain": [
+          0.3,
+          0.1
+        ],
+        "facilities": [
+          10.6,
+          0.6
+        ],
+        "render": [
+          102.8,
+          6.9
+        ],
+        "other": [
+          4.4,
+          0.3
+        ]
+      },
+      "fps": 59.991,
+      "p50": 16.7,
+      "p95": 18,
+      "p99": 21.3,
+      "max": 21.3,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 401
+    },
+    {
+      "pass": 1,
+      "idx": 93,
+      "location": "空港 2F 搭乗口",
+      "sync": 1.2,
+      "first": 20,
+      "elapsed": 700.5,
+      "frames": 42,
+      "peak": 639202154,
+      "end": 639205738,
+      "phases": {
+        "move": [
+          2,
+          0.2
+        ],
+        "blocks": [
+          3.6,
+          1.6
+        ],
+        "terrain": [
+          0,
+          0
+        ],
+        "facilities": [
+          9.5,
+          0.5
+        ],
+        "render": [
+          80,
+          3.7
+        ],
+        "other": [
+          4,
+          0.3
+        ]
+      },
+      "fps": 59.957,
+      "p50": 16.8,
+      "p95": 17.6,
+      "p99": 20,
+      "max": 20,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 415
+    },
+    {
+      "pass": 1,
+      "idx": 94,
+      "location": "空港 2F 搭乗橋",
+      "sync": 1.2,
+      "first": 21.9,
+      "elapsed": 697.7,
+      "frames": 42,
+      "peak": 642706682,
+      "end": 642709738,
+      "phases": {
+        "move": [
+          0.1,
+          0.1
+        ],
+        "blocks": [
+          4,
+          3.5
+        ],
+        "terrain": [
+          0,
+          0
+        ],
+        "facilities": [
+          0.5,
+          0.3
+        ],
+        "render": [
+          5.2,
+          3.8
+        ],
+        "other": [
+          0.1,
+          0.1
+        ]
+      },
+      "fps": 60.198,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 21.9,
+      "max": 21.9,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 455
+    },
+    {
+      "pass": 2,
+      "idx": 55,
+      "location": "帯広駅 東西自由通路・改札",
+      "sync": 45.6,
+      "first": 60.9,
+      "elapsed": 2288.3,
+      "frames": 134,
+      "peak": 719828189,
+      "end": 715750219,
+      "phases": {
+        "move": [
+          25,
+          13
+        ],
+        "blocks": [
+          455.2,
+          8.5
+        ],
+        "terrain": [
+          0.9,
+          0.1
+        ],
+        "facilities": [
+          66.1,
+          1.6
+        ],
+        "render": [
+          404.9,
+          27.7
+        ],
+        "other": [
+          10.6,
+          0.4
+        ]
+      },
+      "fps": 58.559,
+      "p50": 16.7,
+      "p95": 20.3,
+      "p99": 56.2,
+      "max": 60.9,
+      "over50": 2,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 468
+    },
+    {
+      "pass": 2,
+      "idx": 101,
+      "location": "帯広駅 改札内・階段下",
+      "sync": 1.1,
+      "first": 22.6,
+      "elapsed": 701.2,
+      "frames": 42,
+      "peak": 720876873,
+      "end": 706863169,
+      "phases": {
+        "move": [
+          3.1,
+          0.2
+        ],
+        "blocks": [
+          4,
+          3.7
+        ],
+        "terrain": [
+          0.5,
+          0.1
+        ],
+        "facilities": [
+          30.2,
+          1.1
+        ],
+        "render": [
+          140.1,
+          5.4
+        ],
+        "other": [
+          3.4,
+          0.2
+        ]
+      },
+      "fps": 59.897,
+      "p50": 16.8,
+      "p95": 18.2,
+      "p99": 22.6,
+      "max": 22.6,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 468
+    },
+    {
+      "pass": 2,
+      "idx": 102,
+      "location": "帯広駅 上りエスカレーター",
+      "sync": 0.9,
+      "first": 38.9,
+      "elapsed": 734.6,
+      "frames": 42,
+      "peak": 721197329,
+      "end": 721207101,
+      "phases": {
+        "move": [
+          3.7,
+          0.3
+        ],
+        "blocks": [
+          0.3,
+          0.1
+        ],
+        "terrain": [
+          0.3,
+          0.1
+        ],
+        "facilities": [
+          26.6,
+          1.3
+        ],
+        "render": [
+          154,
+          25.7
+        ],
+        "other": [
+          2.7,
+          0.4
+        ]
+      },
+      "fps": 57.174,
+      "p50": 16.5,
+      "p95": 19.8,
+      "p99": 55,
+      "max": 55,
+      "over50": 1,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 537
+    },
+    {
+      "pass": 2,
+      "idx": 103,
+      "location": "帯広駅 ホームから改札へ",
+      "sync": 1,
+      "first": 19.6,
+      "elapsed": 700.7,
+      "frames": 42,
+      "peak": 721548477,
+      "end": 712897091,
+      "phases": {
+        "move": [
+          2.3,
+          0.2
+        ],
+        "blocks": [
+          6.2,
+          2.4
+        ],
+        "terrain": [
+          0.4,
+          0.1
+        ],
+        "facilities": [
+          30.4,
+          1.6
+        ],
+        "render": [
+          158.7,
+          6.5
+        ],
+        "other": [
+          3.6,
+          0.4
+        ]
+      },
+      "fps": 59.94,
+      "p50": 16.8,
+      "p95": 19.4,
+      "p99": 20.2,
+      "max": 20.2,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 536
+    },
+    {
+      "pass": 2,
+      "idx": 90,
+      "location": "空港 1F 手続き",
+      "sync": 3.2,
+      "first": 17.2,
+      "elapsed": 864.4,
+      "frames": 52,
+      "peak": 725550304,
+      "end": 725554576,
+      "phases": {
+        "move": [
+          3.2,
+          0.2
+        ],
+        "blocks": [
+          50.5,
+          3.5
+        ],
+        "terrain": [
+          0.6,
+          0.1
+        ],
+        "facilities": [
+          9.6,
+          0.4
+        ],
+        "render": [
+          105.7,
+          3.3
+        ],
+        "other": [
+          4.4,
+          0.4
+        ]
+      },
+      "fps": 60.157,
+      "p50": 16.6,
+      "p95": 18.2,
+      "p99": 18.4,
+      "max": 18.4,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 414
+    },
+    {
+      "pass": 2,
+      "idx": 92,
+      "location": "空港 2F 出発",
+      "sync": 1.2,
+      "first": 19.5,
+      "elapsed": 701.8,
+      "frames": 42,
+      "peak": 727210752,
+      "end": 702013660,
+      "phases": {
+        "move": [
+          1.9,
+          0.2
+        ],
+        "blocks": [
+          1.1,
+          0.8
+        ],
+        "terrain": [
+          0.4,
+          0.1
+        ],
+        "facilities": [
+          8.8,
+          0.4
+        ],
+        "render": [
+          87.4,
+          3.4
+        ],
+        "other": [
+          3.1,
+          0.3
+        ]
+      },
+      "fps": 59.846,
+      "p50": 16.7,
+      "p95": 18.2,
+      "p99": 19.5,
+      "max": 19.5,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 417
+    },
+    {
+      "pass": 2,
+      "idx": 93,
+      "location": "空港 2F 搭乗口",
+      "sync": 1.1,
+      "first": 18.4,
+      "elapsed": 700.5,
+      "frames": 42,
+      "peak": 705126144,
+      "end": 705129764,
+      "phases": {
+        "move": [
+          1.6,
+          0.2
+        ],
+        "blocks": [
+          2.5,
+          1
+        ],
+        "terrain": [
+          0.4,
+          0.1
+        ],
+        "facilities": [
+          8.2,
+          0.4
+        ],
+        "render": [
+          79.6,
+          3
+        ],
+        "other": [
+          3.6,
+          0.3
+        ]
+      },
+      "fps": 59.957,
+      "p50": 16.9,
+      "p95": 18,
+      "p99": 18.4,
+      "max": 18.4,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 427
+    },
+    {
+      "pass": 2,
+      "idx": 94,
+      "location": "空港 2F 搭乗橋",
+      "sync": 1.3,
+      "first": 18.9,
+      "elapsed": 695.7,
+      "frames": 42,
+      "peak": 708048726,
+      "end": 708051866,
+      "phases": {
+        "move": [
+          0.2,
+          0.1
+        ],
+        "blocks": [
+          3.5,
+          3
+        ],
+        "terrain": [
+          0,
+          0
+        ],
+        "facilities": [
+          0.7,
+          0.4
+        ],
+        "render": [
+          4.9,
+          2.8
+        ],
+        "other": [
+          0.1,
+          0.1
+        ]
+      },
+      "fps": 60.371,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 18.9,
+      "max": 18.9,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 449
+    },
+    {
+      "pass": 3,
+      "idx": 55,
+      "location": "帯広駅 東西自由通路・改札",
+      "sync": 32.6,
+      "first": 42.4,
+      "elapsed": 2605.3,
+      "frames": 155,
+      "peak": 803348648,
+      "end": 783462392,
+      "phases": {
+        "move": [
+          12.9,
+          3.3
+        ],
+        "blocks": [
+          567.8,
+          8.1
+        ],
+        "terrain": [
+          1.6,
+          0.1
+        ],
+        "facilities": [
+          84,
+          2.8
+        ],
+        "render": [
+          404.1,
+          19.8
+        ],
+        "other": [
+          8,
+          0.3
+        ]
+      },
+      "fps": 59.494,
+      "p50": 16.7,
+      "p95": 21.3,
+      "p99": 37.8,
+      "max": 42.4,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 468
+    },
+    {
+      "pass": 3,
+      "idx": 101,
+      "location": "帯広駅 改札内・階段下",
+      "sync": 1.1,
+      "first": 20.2,
+      "elapsed": 698.6,
+      "frames": 42,
+      "peak": 798616882,
+      "end": 798620430,
+      "phases": {
+        "move": [
+          4.6,
+          0.4
+        ],
+        "blocks": [
+          4.1,
+          3.5
+        ],
+        "terrain": [
+          0.3,
+          0.1
+        ],
+        "facilities": [
+          34.6,
+          1.1
+        ],
+        "render": [
+          150.6,
+          5.1
+        ],
+        "other": [
+          2.1,
+          0.3
+        ]
+      },
+      "fps": 60.12,
+      "p50": 16.7,
+      "p95": 17.6,
+      "p99": 20.2,
+      "max": 20.2,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 468
+    },
+    {
+      "pass": 3,
+      "idx": 102,
+      "location": "帯広駅 上りエスカレーター",
+      "sync": 0.8,
+      "first": 23,
+      "elapsed": 700.6,
+      "frames": 42,
+      "peak": 803092322,
+      "end": 788045250,
+      "phases": {
+        "move": [
+          2.3,
+          0.2
+        ],
+        "blocks": [
+          0.2,
+          0.1
+        ],
+        "terrain": [
+          0.5,
+          0.1
+        ],
+        "facilities": [
+          32.3,
+          1.3
+        ],
+        "render": [
+          147.7,
+          9
+        ],
+        "other": [
+          3.2,
+          0.3
+        ]
+      },
+      "fps": 59.949,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 24.2,
+      "max": 24.2,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 537
+    },
+    {
+      "pass": 3,
+      "idx": 103,
+      "location": "帯広駅 ホームから改札へ",
+      "sync": 0.8,
+      "first": 19.3,
+      "elapsed": 699.7,
+      "frames": 42,
+      "peak": 804019196,
+      "end": 782559004,
+      "phases": {
+        "move": [
+          1.8,
+          0.1
+        ],
+        "blocks": [
+          6.8,
+          2.8
+        ],
+        "terrain": [
+          0.3,
+          0.1
+        ],
+        "facilities": [
+          31.9,
+          1.2
+        ],
+        "render": [
+          136.6,
+          4.8
+        ],
+        "other": [
+          3,
+          0.2
+        ]
+      },
+      "fps": 60.026,
+      "p50": 16.6,
+      "p95": 18.2,
+      "p99": 19.3,
+      "max": 19.3,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 536
+    },
+    {
+      "pass": 3,
+      "idx": 90,
+      "location": "空港 1F 手続き",
+      "sync": 3.7,
+      "first": 16.9,
+      "elapsed": 864.9,
+      "frames": 52,
+      "peak": 807826906,
+      "end": 795824258,
+      "phases": {
+        "move": [
+          3.4,
+          0.3
+        ],
+        "blocks": [
+          52.1,
+          3.6
+        ],
+        "terrain": [
+          0.2,
+          0.1
+        ],
+        "facilities": [
+          9.4,
+          0.4
+        ],
+        "render": [
+          98,
+          2.9
+        ],
+        "other": [
+          3.1,
+          0.2
+        ]
+      },
+      "fps": 60.123,
+      "p50": 16.7,
+      "p95": 18.3,
+      "p99": 18.5,
+      "max": 18.5,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 414
+    },
+    {
+      "pass": 3,
+      "idx": 92,
+      "location": "空港 2F 出発",
+      "sync": 0.9,
+      "first": 20.9,
+      "elapsed": 700.5,
+      "frames": 42,
+      "peak": 798280010,
+      "end": 798283606,
+      "phases": {
+        "move": [
+          2.4,
+          0.2
+        ],
+        "blocks": [
+          1.8,
+          1.3
+        ],
+        "terrain": [
+          0.2,
+          0.1
+        ],
+        "facilities": [
+          9.4,
+          0.5
+        ],
+        "render": [
+          97.9,
+          4.1
+        ],
+        "other": [
+          3.1,
+          0.2
+        ]
+      },
+      "fps": 59.957,
+      "p50": 16.7,
+      "p95": 17.3,
+      "p99": 20.9,
+      "max": 20.9,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 417
+    },
+    {
+      "pass": 3,
+      "idx": 93,
+      "location": "空港 2F 搭乗口",
+      "sync": 0.9,
+      "first": 18.4,
+      "elapsed": 701.2,
+      "frames": 42,
+      "peak": 801342690,
+      "end": 801346166,
+      "phases": {
+        "move": [
+          1.9,
+          0.2
+        ],
+        "blocks": [
+          2.9,
+          1
+        ],
+        "terrain": [
+          0.4,
+          0.1
+        ],
+        "facilities": [
+          9.3,
+          0.4
+        ],
+        "render": [
+          89.8,
+          3.2
+        ],
+        "other": [
+          3.4,
+          0.3
+        ]
+      },
+      "fps": 59.897,
+      "p50": 16.7,
+      "p95": 17.4,
+      "p99": 18.4,
+      "max": 18.4,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 427
+    },
+    {
+      "pass": 3,
+      "idx": 94,
+      "location": "空港 2F 搭乗橋",
+      "sync": 1.1,
+      "first": 19.5,
+      "elapsed": 697.4,
+      "frames": 42,
+      "peak": 804231524,
+      "end": 804234772,
+      "phases": {
+        "move": [
+          0.1,
+          0.1
+        ],
+        "blocks": [
+          3.5,
+          2.9
+        ],
+        "terrain": [
+          0,
+          0
+        ],
+        "facilities": [
+          0.5,
+          0.3
+        ],
+        "render": [
+          4.3,
+          2.2
+        ],
+        "other": [
+          0,
+          0
+        ]
+      },
+      "fps": 60.224,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 19.5,
+      "max": 19.5,
+      "over50": 0,
+      "over100": 0,
+      "transfer": false,
+      "help": false,
+      "gl": 0,
+      "stationary": true,
+      "geometries": 449
+    }
+  ]
+}

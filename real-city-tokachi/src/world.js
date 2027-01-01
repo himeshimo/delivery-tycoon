@@ -137,19 +137,12 @@ function landscape(g,t,f,level){
 }
 const greens=[0x648c45,0x80a049,0x447445,0x649450,0x416f40,0x8daa52,0x58823d];
 function tree(g,x,z,h=6,lod=0,conifer=false){
- if(blocksTrack(x,z,h,min(3,h*.29))||overRoad(x,z,conifer?2.5:.21))return;let green=pick(greens),r=h*(conifer?.144:.31),N=lod?4:8;
+ if(blocksTrack(x,z,h,min(3,h*.29))||overRoad(x,z,conifer?2.5:.21))return;
+ const green=pick(greens);
  if(!conifer){canopy12(g,x,z,h,green,lod);return}
- if(!lod||conifer)g.pole(x,z,0,h*.54,h*.021,0x735746,5);
- let rings=lod?(conifer?[.77,1,.62,.04]:[1,.01]):[.46,.94,1,.72,.19],p;
- for(let j=0;j<rings.length;j++){
-  let q=[];for(let k=0;k<N;k++){
-   let a=k*tau/N+j*.23,R=r*rings[j]*(.72+.48*rnd());
-   q.push([x+R*cos(a),h*((conifer?.09:.32)+(conifer?.91:.68)*j/(rings.length-1)+.05*rnd()),z+R*sin(a)])
-  }
-  if(p)for(let k=0;k<N;k++){let v=(k+1)%N;g.face([p[k],p[v],q[v],q[k]],green)}
-  else if(!lod)for(let k=0;k<N;k++)g.face([[x,h*.28,z],q[k],q[(k+1)%N]],green)
-  p=q
- }
+ // Consume the former ring samples; subsequent ground details keep their RNG.
+ for(let i=0;i<(lod?32:80);i++)rnd();
+ nature16.row(g,x,z,h,lod)
 }
 function road(g,a,b,r,lod){
  if(!r[1]&&typeof Levees18!=='undefined'&&Levees18.crownPath?.(r[0]))return;
@@ -159,12 +152,18 @@ function road(g,a,b,r,lod){
  let A=atan2(Z-z,X-x),u=cos(A),v=sin(A),L=local(g,x,z,A),half=w/2,suburb=z>5650,walk=k>=3&&!suburb,main=k>=3;
  const junc=p=>(degree.get(pk(...p))||0)>2,light=p=>signals.has(pk(...p));
  let t=junc(a)?(main?6:3.2):0,U=d-(junc(b)?(main?6:3.2):0);
+ const trim=pave17.trim?.(a);
+ if(!bridge&&k>=2){
+  const cut=p=>main&&d>10&&light(p)&&!(d<21&&light(a)&&light(b));
+  t=max(t,trim?.[0]||0,cut(a)?11.5:0);
+  U=min(U,d-max(trim?.[1]||0,cut(b)?11.5:0));
+ }
  if(!k){if(lod<2)relief17r.path(g,L,x,z,d,w,id?0xbbbbaf:0xb09e7a);return}
  if(k===1&&lod<2&&(z< -1440||x>1540&&x<2950&&z<1350))
   relief17r.verge(g,L,d,w,.077,0x938b7d);
  let c=k===1?0x86898e:main?0x676e76:0x777b80;
  const central14=abs(x-192)<489&&z> -565&&z<464;
- if(lod<2&&!bridge&&k>=2)pave17(g,...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1);
+ if(lod<2&&!bridge&&k>=2)pave17(g,...L.point(-.12,0),...L.point(d+.12,0),w+(walk?4.8:1.05),.062,walk?0xb0aea8:0xbcb9a9,!lod&&walk?(central14?12:26):-1,a,true);
  pave17(g,x-u*.12,z-v*.12,X+u*.12,Z+v*.12,w,.078+k*.001,c,lod===0&&k>1&&w>3.1&&d>3?16+clamp(n||1,1,6):lod===0?0:-1,a);
  if(lod<2){
   if(!junc(a))g.disc(x,z,.076,half,c,10);
@@ -193,22 +192,18 @@ function road(g,a,b,r,lod){
     }
    }
    if(main||bridge)street16.mark(g,L,t,s*(half-.3),U,s*(half-.3),.145,.102,ivory);
-   if(!lod&&!suburb&&U-t>2&&walk){
-    L.box((t+U)/2,.13,s*(half+.13),U-t,.145,.25,0xbbb8b0,11);
-    if(!bridge&&central14){
-     const o=s*(half+.293);
-     L.line(t,o,U,o,.071,.074,0x555858);
-     for(let j=t+5.2;j<U-.85;j+=14.5){
-      L.box(j,.092,o+s*.155,.68,.052,.332,0x444747);
-      for(let k=-4;k<=4;k++)L.box(j+k*.071,.123,o+s*.151,.031,.017,.304,0x868783)
-     }
-    }
+   if(!lod&&walk&&U-t>.6){
+    if(!bridge){
+     Edge19.kerb(g,L,t,U,half,s,light(a)||junc(a),light(b)||junc(b),!['38','38;242'].includes(ref));
+    }else L.box((t+U)/2,.13,s*(half+.13),U-t,.145,.25,0xbbb8b0,11)
    }
    if(bridge){
     L.box((t+U)/2,.72,s*(half+.19),U-t,.16,.21,metal);
     for(let i=t;i<U;i+=4)L.box(i,.43,s*(half+.19),.12,.83,.14,metal)
    }
   }
+  if(!lod&&!bridge&&walk&&U-t>32&&w>5.4&&id%3!==0)
+   Edge19.cover(g,L,t+14,-Math.min(1.19,half*.4));
   if(main)for(let j=1;j<n;j++){
    let o=w*(j/n-.5);
    if(!one&&abs(o)<.1)street16.mark(g,L,t,o,U,o,.165,.104,suburb?0xf3ae40:0xf3eee1);
@@ -217,12 +212,12 @@ function road(g,a,b,r,lod){
  }
  if(lod)return;
  if(main&&!bridge&&!suburb&&(ref==='38'||ref==='38;242'))avenue15(g,L,A,t,U,d,half,one,x,z,light(b),light(a));
- if(main&&d>13&&!bridge)for(let h of [0,1]){
+ if(main&&d>10&&!bridge)for(let h of [0,1]){
   if(!light(h?b:a)||d<21&&light(a)&&light(b))continue;
   let p=h?d-8.2:8.2,s=h?-1:1;
-  street16.crossing(g,L,p,s,half,one,walk);
+  street16.crossing(g,L,p,s,half,one,walk,d);
   let o=(half+1.35)*s;
-  if((!one||h)&&!overRoad(...L.point(p,o),.2))junction13.place(g,...L.point(p,o),A+s*pi/2,abs(u)>abs(v))
+  if((!one||h)&&!overRoad(...L.point(p,o),.2))junction13.place(g,...L.point(p,o),A+s*pi/2,abs(u)>abs(v),...(h?b:a))
  }
   if(!bridge&&d>47&&['38','38;242','241','236'].includes(ref)&&
      (light(b)||(!one&&light(a))||d>90&&id%3===0)){
@@ -233,7 +228,7 @@ function road(g,a,b,r,lod){
   let hok=x>2520&&x<3360&&z>55&&z<650;
    const focusRoad=main&&!suburb&&(ref==='38'||ref==='38;242'||ref==='241'||ref==='1084'||ref==='236'||ref==='715'||abs(x)<245&&z>2630&&z<3900);
    const space=hok?32:suburb?85:focusRoad?35:48;
-  if(k>=3||hok||d>60)for(let j=max(11,t+3);j<d-7;j+=space){
+  if(k>=3||hok||d>60)for(let j=max(11,t+3);j<Math.min(d-7,U-.8);j+=space){
    let s=one?-1:1,o=s*(half+(walk?1.0:.88)),h=hok?8.7:9;
    if(main&&(light(a)&&j<14||light(b)&&d-j<14))continue;
    if(hok&&!main){street16.utility(g,L,j,d-7,o,A,space,id);continue}

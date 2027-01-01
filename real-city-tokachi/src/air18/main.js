@@ -690,6 +690,16 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    return room
  }
  const rooms=[];
+ // Warm the same meshes subsequently used at the terminal. Keep both
+ // street levels invisible until update() selects them. Deck stays lazy.
+ function prepare(renderer){
+   for(const k of [0,1]){
+     if(!rooms[k])rooms[k]=build(k);
+     rooms[k].visible=false;
+   }
+   carriage.visible=false;
+   for(const texture of Object.values(Finish18R.textures()))renderer.initTexture(texture)
+ }
  function update(){
    const show=!S.air&&!S.drive&&S.z>20725&&S.z<21010&&Math.hypot(S.x-1024,S.z-20860)<126;
    const [x,z]=show?uv():[0,0],h=show&&inPlan(x,z)?S.h-eye:0;
@@ -702,5 +712,5 @@ const glowing = (map, power = 0.75) => new THREE.MeshBasicMaterial({ map, color:
    }
    if(carriage)carriage.visible=show&&h<9&&z> -25;
  }
- return {point,uv,walk,resolve,inside,near,alight,prompt,canTransfer,stops,update,resetTrip};
+ return {point,uv,walk,resolve,inside,near,alight,prompt,canTransfer,stops,prepare,update,resetTrip};
 })();

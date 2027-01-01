@@ -10,7 +10,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
  const p=await b.newPage({offline:true,viewport:{width:1120,height:630}});
  p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
  p.on('console',m=>{if(m.type()==='error'){console.error(m.text().slice(-640));errors.push(m.text().slice(0,160))}});
- await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.8-R.html')).href,{timeout:90000});
+ await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.9.html')).href,{timeout:90000});
  await p.waitForFunction(()=>window.ready,null,{timeout:120000});
  const log=await p.evaluate(()=>{
    hideUI(true,false);

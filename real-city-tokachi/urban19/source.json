@@ -1,0 +1,139 @@
+{
+  "base": "92ba028e1192d225867c8439c39758bfe52d0a5a",
+  "nambu": "af340cc3f68aa757d06a76080041c7ba3a898880",
+  "kawasaki": "26d6667b4d03c737deb2643b73dcb5286e71ce79",
+  "bake": "582d2071852b524268524ce74bc416493602a8bc919a6b7fce6f075f2d0d615c",
+  "protected": {
+    "cuts18/main.js": "3257784c9b2af324ad75a012b9b9d3eaf523a533fcdddbddf6ee1da25fd1830f",
+    "land18/banks.js": "889fab2ab45b71bcfe9a2ca092b095e0d1dbb92f65fa8b7c24a55360ef133978",
+    "land18/pavement.js": "9eb22c1510888b46d9ff02f92fe0bce60db2184d3fd5cde203c7d49554576e96",
+    "land18/seiryu.js": "1c26a2b6d70b757a4d13d368c3ecaeaed25b436eb8cf3f380e22ce9c48ffc461",
+    "land18/joints.js": "8fc76e0ae54740c8b87009239b80ce5caedee23438b50a14e5de14e0750457fc",
+    "bridges15.js": "9bd40320cc8053c0e8b18de5f7c9b6e33b4be6fdcf1dfd614c8b77ef6181d24e",
+    "routes18/data.js": "79ef8c3d919eda18cd7a4d2bf2c018217d89c64941b94408de51da713d3a9e54",
+    "address17/data.js": "73a7e1bf9f36e5d30b7683a4dbcd8981dc2fd46e9ef3c17a510f06647c7a83fd",
+    "station16/walk.js": "064df0b5c754f4c67374e77b3d9326af9ccc3a56137adea1d81e9529b25434cb",
+    "lift18r/main.js": "d32c63f5360bab2a7589629ca63f921d350512a3e618595d60561d5b0a0848e7",
+    "air18/pier.js": "a42c2fa6f054cfffe50810f9c8fd95ed1c693ed7fa7aea9baab69aa17002509f",
+    "air18/link.js": "c1cb7d6e138c788defc82ff58c9ec2c7f93fae9725cc88a2b682105c8acba754"
+  },
+  "code": [
+    {
+      "project": "nambu",
+      "source": "lamps.js",
+      "target": "junction.js",
+      "extracts": [
+        [
+          15,
+          20,
+          "f774ec498d4bc07d70cb4d9d9de61fe7744247751f5048b4f59fabd43f299304"
+        ],
+        [
+          22,
+          54,
+          "fb8516710615dc376a581360f9b3fa83c45be557c0a5b23af832f6f9ed8473bd"
+        ],
+        [
+          79,
+          102,
+          "7db97813578fb2ea1f7420d7c83c41cc04e280fa1fbff5b85bc993597e41d027"
+        ],
+        [
+          124,
+          135,
+          "8b93a1088bbc260c9645669b735f7a1144f2001662dd9b09da4a1a6d058b419d"
+        ],
+        [
+          140,
+          170,
+          "66e99da8d3a591b58b3d184fadc3da248deb728821bf9218450a79a0f6463397"
+        ]
+      ]
+    },
+    {
+      "project": "nambu",
+      "source": "shade.js",
+      "target": "junction.js",
+      "extracts": [
+        [
+          41,
+          50,
+          "162b04f029a2b234fadb5bd86e315db13f66ca5ef68a7d3a53b1372facd8025b"
+        ],
+        [
+          65,
+          69,
+          "20d6e3f03e64ff1af799055c93c071baf1e861de81b86ec7a95106351d881202"
+        ]
+      ]
+    },
+    {
+      "project": "nambu",
+      "source": "shops.js",
+      "target": "shops19.js",
+      "extracts": [
+        [
+          241,
+          245,
+          "5ff0c840482a284c5f495c13555b752751216fc9bdfe8570cc979bf864cff667"
+        ],
+        [
+          278,
+          279,
+          "c8141404a93c3fc1634bfe424f612ce2771addd8b6bcc181f86b57c89dc0b446"
+        ]
+      ]
+    },
+    {
+      "project": "nambu",
+      "source": "yards.js",
+      "target": "homes19.js",
+      "extracts": [
+        [
+          18,
+          48,
+          "9f74bbeebaa1f51376b915964593a3b7bbde8f6af564690e217453519514bea1"
+        ],
+        [
+          206,
+          210,
+          "812096864601367ead27eafab3de5439532a4938d827f45e18282b6a8d088910"
+        ],
+        [
+          212,
+          217,
+          "7b7c811b6856b068eb5924181246ad3682ffe651cc839f7673e0d4487a35bcf4"
+        ]
+      ]
+    },
+    {
+      "project": "nambu",
+      "source": "props.js",
+      "target": "objects.js",
+      "extracts": [
+        [
+          31,
+          80,
+          "273b10d177adbca0430a8d942402d19ae626493abe2dcc0d9a5c8a7ada652684"
+        ],
+        [
+          82,
+          119,
+          "c71c6071418fc7d542a57af60bf019fbe5dbd42f94d56e2c2f9bc03f59f892f0"
+        ]
+      ]
+    },
+    {
+      "project": "kawasaki",
+      "source": "shop-faces.js",
+      "target": "shops19.js",
+      "extracts": [
+        [
+          12,
+          13,
+          "08d83c332bca151bcf673dbc931c7b877ecfd903b621bd0b29a0186d7996f2cd"
+        ]
+      ]
+    }
+  ]
+}

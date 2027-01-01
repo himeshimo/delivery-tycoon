@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十勝の道路と空港を比較する　REAL CITY 0.1.8-R</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十勝の街路と店先を比較する　REAL CITY 0.1.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;background:#0c1d23;color:#ebf0ed;--mint:#9eeaca}
 main{max-width:1536px;margin:auto;padding:19px 3vw 32px}header,.row,.tool,.set,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -32,17 +32,17 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 @media(max-width:650px){button,select,a{font-size:12px;padding:7px 8px}.set{gap:4px}#stem{font-size:12px}.row{margin:13px 0}figcaption b{font-size:11px;top:4px;left:4px}#post{right:4px}}
 </style></head><body>
 <main>
-<header><div class="brand">REAL CITY　<strong>TOKACHI</strong>　/　0.1.8-R</div><a id="launch">この場所を試遊する ↗</a></header>
+<header><div class="brand">REAL CITY　<strong>TOKACHI</strong>　/　0.1.9</div><a id="launch">この場所を試遊する ↗</a></header>
 <section class="row"><div><h1 id="title"></h1><small id="sub"></small></div>
 <div class="set"><button id="prev" aria-label="前の地点">←</button><select id="spot" aria-label="観察地点"></select><button id="next" aria-label="次の地点">→</button></div></section>
-<figure id="stage"><img id="old" alt="0.1.8"><img id="new" alt="0.1.8-R"><div id="cut"><span>↔</span></div>
-<figcaption><b id="pre">0.1.8</b><b id="post">0.1.8-R</b></figcaption></figure>
+<figure id="stage"><img id="old" alt="0.1.8-R"><img id="new" alt="0.1.9"><div id="cut"><span>↔</span></div>
+<figcaption><b id="pre">0.1.8-R</b><b id="post">0.1.9</b></figcaption></figure>
 <p id="stem" aria-live="polite"></p>
 <section class="tool">
 <div class="set" id="modes"><button data-v="c">運転席</button><button data-v="d">地上</button><button data-v="a">俯瞰</button><small id="readout"></small></div>
-<button id="left">旧版</button><input id="split" aria-label="0.1.8の表示割合" type="range" min="0" max="100" value="46" step="0.1"><button id="right">新版</button><button id="half">左右比較</button>
+<button id="left">旧版</button><input id="split" aria-label="0.1.8-Rの表示割合" type="range" min="0" max="100" value="46" step="0.1"><button id="right">新版</button><button id="half">左右比較</button>
 </section>
-<aside><p>境界をドラッグして、同じ平面位置・向き・画角の2枚を比較できます。左右キーで地点を移動します。標高は各版の地形に追従します。駅や空港の内装は「地上」で確認できます。「運転席」では屋外の比較地点に移ります。試遊リンクには同じフォルダの0.1.8-R試遊版が必要です。</p>
+<aside><p>境界をドラッグして、同じ平面位置・向き・画角の2枚を比較できます。左右キーで地点を移動します。標高は各版の地形に追従します。信号の点灯色と通行車両は撮影時刻により異なります。住宅の外装・庭・屋外設備は地域の傾向からの推定です。試遊リンクには同じフォルダの0.1.9試遊版が必要です。</p>
 <div class="set">現地資料（要接続）<a id="photo" target="_blank" rel="noopener noreferrer">地理院地図の航空写真 ↗</a><a id="source" target="_blank" rel="noopener noreferrer"></a></div>
 <nav id="nav"  aria-label="20地点の目次"></nav></aside></main>
 <script>
@@ -59,7 +59,7 @@ function paint(){
  const j=chosen[pos],s=buttons[j];
  $('spot').selectedIndex=pos;
  $('title').textContent=s[0];$('sub').textContent=String(pos+1).padStart(2,'0')+' / '+chosen.length+'　 '+s[1];
- $('stem').textContent=hints[j][mode];$('launch').href='REAL-CITY-TOKACHI-0.1.8-R.html#place='+destination(j,mode)+'&view='+mode;
+ $('stem').textContent=hints[j][mode];$('launch').href='REAL-CITY-TOKACHI-0.1.9.html#place='+destination(j,mode)+'&view='+mode;
  const [x,,z]=buttons[destination(j,mode)][3];
  $('photo').href='https://maps.gsi.go.jp/#17/'+(42.92-z/111094).toFixed(6)+'/'+(143.2+x/81650).toFixed(6)+'/&base=seamlessphoto&ls=seamlessphoto&disp=1';
  const info=refs[j];
@@ -67,7 +67,7 @@ function paint(){
  $('source').textContent=info?info[0]+' ↗':'';
  $('source').href=info?info[1]:$('photo').href;
  $('readout').textContent=' 縦画角 '+({c:64,d:61,a:50})[mode]+'°';
- $('old').alt='0.1.8　'+s[0]+'　'+modes[mode];$('new').alt='0.1.8-R　'+s[0]+'　'+modes[mode];
+ $('old').alt='0.1.8-R　'+s[0]+'　'+modes[mode];$('new').alt='0.1.9　'+s[0]+'　'+modes[mode];
  $('old').src=images['pre-'+j+mode];$('new').src=images['post-'+j+mode];
  for(let b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.v===mode);
  entries.forEach((b,i)=>b.setAttribute('aria-pressed',i===pos))

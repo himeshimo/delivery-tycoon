@@ -317,6 +317,19 @@ const Routes18=(()=>{
     if(!lod&&one&&n===2&&i%2===0)L.line(start,0,end,0,.15,.112,0xf9f5e6);
     if(!lod&&over&&i%2===0)L.box(c,-.604,0,.62,.14,1.4,0xffe7aa)
    }
+   // Rural snow delineators only on open, non-divided approaches.
+   // Keep shoulders of interchanges, retaining cuts and the three authored
+   // below-grade passages untouched. Height follows the longitudinal profile.
+   if(!lod&&!bridge&&!one&&!fw&&!ramp&&a[1]>6400&&l>49&&
+      (ref==='109'||ref==='236')&&typeof Edge19!=='undefined'){
+    const count=Math.max(1,Math.round(l/72));
+    for(let i=0;i<count;i++)for(const side of [-1,1]){
+     const u=(i+.5)*l/count,v=side*(half+1.5);
+     if(u>protectStart+12&&u<protectEnd-12&&clearRail(e,u,v)&&!crossing(id,...L.point(u,0))&&
+        !signs.get(id)?.some(row=>Math.hypot(row.x-L.point(u,v)[0],row.z-L.point(u,v)[1])<16))
+      Edge19.marker(g,L,u,side,half)
+    }
+   }
    if(id===208939893){
     // Two glazed-marker retaining walls and a soffit below the E60. A
     // daylight opening at each end leaves the transition to daylight visible.

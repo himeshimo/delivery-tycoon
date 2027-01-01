@@ -31,6 +31,10 @@ function windowBay12(g,U,l,h,floors,idx,entrance,roof,wall){
    if(!entrance&&((idx+k*3+r*7)%8===1||l<3))continue;
    let whole=entrance&&!k&&l>6.8,narrow=(idx+k*3+2*r)%4===0;
    let z=whole?.135:.051,y=h/floors*(k+.55),w=min(dx*.76,whole?2.22:narrow?.79:1.66),H=whole?1.8:narrow?1.09:1.43;
+   // A short clerestory above the tank and tall single lights next to it.
+   const overTank=whole&&idx%3!==1&&abs(x-l*.31)<w*.5+.76;
+   if(overTank){y=2.265;H=.76}
+   else if(narrow&&k&&idx%3!==1){y-=.076;w=min(.69,w);H=1.811}
    U.box(x,y,z*.5,w+.19,H+.19,z+.06,edge);
    U.box(x,y,z+.042,w,H,.04,(idx+r*3+k)%3?0x456172:0x636b6e,15);
    U.box(x,y-H*.5-.064,z+.059,w+.25,.092,.138,edge);
@@ -41,7 +45,7 @@ function windowBay12(g,U,l,h,floors,idx,entrance,roof,wall){
     // Deep reveal, drip flashing and a shadow gap at the top of the sash.
     for(let s of [-1,1])U.box(x+s*(w/2+.039),y,z+.073,.073,H+.124,.166,edge);
     U.box(x,y+H/2-.036,z+.059,w,.044,.131,0x333b3b);
-    U.box(x,y+.52,z+.081,w,.046,.052,edge);
+    if(!overTank)U.box(x,y+.52,z+.081,w,.046,.052,edge);
     U.box(x,y+H*.5+.019,z+.061,w+.15,.068,.163,edge)
    }
    if(idx%3===2&&k===0)U.box(x,y+H*.5+.21,z+.08,w+.48,.11,.4,roof)
@@ -88,25 +92,13 @@ function threshold12(g,F,len,idx,margin,roof,H){
   }
  }else if(margin>2.1){
   F.box(u,.356,1.03,1.17,.028,.542,0x484e49);
-  F.box(u-.98,1.51,1.281,.082,2.84,.1,roof)
+  if(len<=4.76||idx%2)F.box(u-.98,1.51,1.281,.082,2.84,.1,roof)
  }
+ if(margin>2.1&&len>4.76)homes19.porch(F,u,idx,roof);
  if(len<6.25||margin<2.6)return;
  let tank=len*.31;
  if(idx%3!==1){
-  // Folded steel tank with two support hoops, level tube, fill cap and pipe.
-  F.box(tank,1.105,.723,1.386,1.057,.56,0xe9e7da);
-  F.box(tank,1.672,.723,1.3,.092,.498,0xe8e6de);
-  F.box(tank,1.098,.722,1.43,.078,.615,0xc1c2bb);
-  for(let d of [-.52,.52]){
-   F.box(tank+d,.37,.723,.08,.63,.36,0x5b5957);
-   F.box(tank+d,.073,.723,.274,.18,.578,0xa2a096);
-   F.box(tank+d,1.786,.704,.106,.163,.113,d>0?coal:0x955343)
-  }
-  F.box(tank+.669,.36,.539,.032,.73,.033,0x8c694a);
-  F.box(tank+.672,.716,.967,.055,.6,.053,ivory)
-  F.box(tank+.332,1.349,1.014,.34,.113,.027,0xba4732);
-  for(let i of [-1,1])F.box(tank+i*.469,1.142,1.019,.048,.96,.033,0xbbbcb3);
-  F.box(tank,.211,.372,.048,.049,.811,0x775538)
+  homes19.tank(g,F,tank,idx);
  }else{
   F.box(tank,.484,.485,.97,.73,.459,0xe7e4d8);
   for(let i=0;i<8;i++)F.box(tank,.26+.063*i,.735,.73,.034,.036,0x63696d)
@@ -140,7 +132,7 @@ function yard12(g,F,len,idx,margin){
    for(let j=0;j<5;j++){
     let X=x+len*.122*(j%2?1:-1),Z=1.42+j*(d-2.16)*.23;
     let [a,b]=F.point(X,Z);
-    g.pole(a,b,.06,.189,.225,0x576d38,6);
+    nature16.grass(g,a,b,.36,.423,.092);
     g.disc(a,b,.254,.222,0x739551,7);
     for(let k of [-1,1])g.disc(a+k*.09,b,.258,.072,[0xb75156,0xe6bb50,0xdfd9d1][(idx+j)%3],6)
    }

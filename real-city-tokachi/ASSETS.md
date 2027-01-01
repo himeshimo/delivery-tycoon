@@ -1,4 +1,21 @@
-# 十勝 0.1.8-R　収録物と出典
+# 十勝 0.1.9　収録物と出典
+
+## 0.1.9　原本・変更点・公開範囲
+
+[0.1.8-R](https://github.com/himeshimo/delivery-tycoon/commit/92ba028e1192d225867c8439c39758bfe52d0a5a)を基点とし、南武の従来のホストを維持。下記の直接利用はユーザーから申告された制作者の許諾を前提とする。作業対象は十勝の開発ブランチと個人試遊版。南武全体や第三者制作物を一般向けに再配布できるとは判断していない。公開範囲の変更前に許諾内容と第三者の条件を確認する。
+
+| 原本 | 移植先・変更内容 | 照合先 |
+|---|---|---|
+| [南武 af340cc3](https://github.com/Himeyama/nambu-simulator/tree/af340cc3f68aa757d06a76080041c7ba3a898880/app) の lamps.js、shade.js、data/signal-shade.bin | src/junction.js と src/signals19/ に横型2種の灯体・支持具・頂点陰影を取り込み。街灯延長・緑色の仕上げと地名は十勝用。分離道路の信号ノードと既存制御を接続 | [信号の写真対応、原本SHA、生成方法](signals19/README.md)。26,448バイトの陰影は同一の生成物。標準Git、LFS追加なし |
+| 同版 shops.js、yards.js、props.js | 店頭庇、引き戸・枠、庭の部品を直接移植。既存の葉・遠景樹冠と同じ実装を照合して、防風林の樹形にも適用。支柱、植木、手すりの位置は地理や敷地ごとに調整 | [店舗](shops19/README.md) ／ [比較地点別資料](shops19/views.json) ／ [住宅](homes19/README.md) |
+| [南武 f55cace4](https://github.com/Himeyama/nambu-simulator/tree/f55cace443171e3b6fa390d719c99397c9f08187/app) | 既存のホスト、道路帯、動的交通、駅・空港設備を継続。車両の判定分岐を保ち、歩行者の点滅を追加。既存の空港内装材をPC起動時に準備 | engine17、mobility17、station18r の照合スクリプト。新しい版の宿河原の個別建物や店内の写真をそのまま持ち込んでいない |
+| [川崎 0.3.2-R](https://github.com/himeshimo/delivery-tycoon/tree/26d6667b4d03c737deb2643b73dcb5286e71ce79/real-city-kawasaki) | native032r/shop-faces.js の slot / owns を直接使用。pavement.js の色、側溝ピッチ、格子間隔は src/edge19.js に適用し、標高に合わせる断面形状は十勝で作成。従来の描画準備と可視範囲管理を維持 | [行と識別子](urban19/source.json) ／ [原本照合](urban19/audit.py)。川崎のデータ・成果物は含まない |
+| [北海道開発局 道路設計要領の固定式視線誘導柱](https://www.hkd.mlit.go.jp/ky/kn/dou_ken/ud49g70000001riu-att/splaat0000003vgr.pdf#page=57) | 高さ5 m、矢羽長1.2 m、軸幅0.15 m、最大幅0.35 m、路肩側の離隔1.5 mを参考に立体化。個々の設置地点、支柱の仕上げ、道路幅と路肩の対応は推定 | 出典の標準寸法のみ参照。設計図・写真は非収録 |
+| [国土地理院](https://maps.gsi.go.jp/development/ichiran.html)・[OpenStreetMap](https://www.openstreetmap.org/copyright) | 建物外形・標高・水域・道路・信号ノードの供給元、版、単位は[地理台帳](geo17/README.md)を継承。実景照合画面は要求時のみ撮影時期の異なる全国最新写真を読み込み、出典を表示。PLATEAUの[公開データ](https://www.mlit.go.jp/plateau/open-data/)も調査し、形状と属性・LODの分離を継続。今回の建物に新規CityGMLは使っていない | OSM派生地理データはODbL 1.0、クレジットと元データ抽出を維持。公開時には加工済み地理院成果の用途別手続も再点検する |
+
+新規の実景写真、動画・音声、公式ロゴ画像、地理院の写真タイル、店舗の写真や第三者のWebページ、個人用資料、住民情報はGitとZIPの両方から除外。看板の文字と図形は既存の描画部品やコードで作成し、実際の屋号や識別図形を含む。商標の権利は各権利者に帰属する。実物照合用の一時画像は作業用の別領域に置き、試遊者はリンクから原典を参照する。プレイ画面の画像は試遊者向けの別出力とZIPにのみ格納。地名のない場所でも実在の看板がないとは限らない。住宅は既存外形に地域的な特徴を付与したもので、個別住所の設備台帳ではない。
+
+以下は旧版ごとの記録。
 
 ## 0.1.8-R　追加・変更分
 

@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('node:fs');
 const {createHash}=require('node:crypto');
 (async()=>{
- const html=path.resolve(process.argv[2]||'REAL-CITY-TOKACHI-0.1.8-R.html');
+ const html=path.resolve(process.argv[2]||'REAL-CITY-TOKACHI-0.1.9.html');
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--enable-precise-memory-info']});
  try{
   const p=await b.newPage({viewport:{width:1360,height:768},offline:true});
@@ -56,7 +56,7 @@ const {createHash}=require('node:crypto');
   assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
   assert(events.every(e=>e.stationary&&!e.gl&&!e.transfer&&!e.help));
   const record={edge:b.version(),sha256:createHash('sha256').update(fs.readFileSync(html)).digest('hex'),net,errors,events};
-  fs.writeFileSync(process.argv[3]||'evidence/revisit18r.json',JSON.stringify(record,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v,2)+'\n');
+  fs.writeFileSync(process.argv[3]||'evidence/revisit19.json',JSON.stringify(record,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v,2)+'\n');
   console.log(events.length,'visits, max ms',Math.max(...events.map(e=>e.max)))
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -84,6 +84,7 @@ const traffic14=(()=>{
   })
  }
  function fill(g,cell){
+  plaza(g,cell);
   for(const {index,x,z,a,offset} of positions??=locate()){
    if(key(x,z)!==key(cell.x,cell.z))continue;
    const F=local(g,x,z,a),w=index===7?3.24:4.68,h=w*2/3,y=5.12+h/2;
@@ -130,29 +131,104 @@ const traffic14=(()=>{
   geometry.computeVertexNormals();
   const panel=new THREE.Mesh(geometry,material);panel.receiveShadow=true;group.add(panel)
  }
- // Locality identifiers rather than an assertion of official junction names.
- const areas=[
-  [-2986,-1015,390,'西17条北','Nishi 17 Kita'],
-  [3656,220,95,'札　内','Satsunai'],
-  [206,105,32,'帯広駅北口','Obihiro Sta. N.'],
-  [144,315,34,'帯広駅南口','Obihiro Sta. S.'],
-  [112,3142,200,'稲　田','Inada']
- ];
- function plate(F,x,z){
-  let i=areas.findIndex(([X,Z,r])=>hypot(x-X,z-Z)<r);if(i<0)return;
-  const u=-1.54;
-  F.box(u,5.62,-.186,1.66,.485,.058,metal);
-  for(let t of [-1,1])F.box(u+t*.59,5.94,-.095,.044,.879,.12,metal);
-  F.sign(u,5.62,-.222,1.636,.463,'@plate14'+i,ivory,coal,true)
+ // Signal fixtures at selected OSM nodes in local decimetres. Inscriptions
+ // are transcribed from photographs, never generated from Address17 or POIs.
+ // South gate approach uses two independent nodes on a divided road.
+ const sites=new Map([
+  ['1806,-1520',{style:'plaza',name:'西 2 南 9',en:'West 2 South 9',sign:'turn'}],
+  ['1935,-236',{style:'plaza'}],
+  ['2060,1051',{style:'blue',name:'西2南11',en:'West 2 South 11'}],
+  ['3341,925',{style:'plaza'}],
+  ['770,1173',{style:'north'}],['661,1181',{style:'north'}],
+  ['1388,3102',{style:'garden',name:'西 2 南 14',en:'West 2 South 14'}],
+  ['1486,3170',{style:'garden',name:'西 2 南 14',en:'West 2 South 14',sign:'40'}]
+ ]);
+ const site=(x,z)=>x===undefined?undefined:sites.get(round(10*x)+','+round(10*z));
+ // The short, split cross streets here are below the minimum size of the
+ // arterial generator. Derive incoming bearings directly from mapped lanes.
+ let gateSouth;
+ function plaza(g,cell){
+  if(key(cell.x,cell.z)!==key(138.8,310.2))return;
+  gateSouth??=[174717045,24275258,1371948636].map(id=>{
+   const r=OSM.roads.find(r=>r[0]===id),q=unpack(r[7]);
+   if(id===1371948636)q.reverse();
+   const [x,z]=q.at(-1),[u,v]=q.at(-2),a=atan2(z-v,x-u);
+   const L=local(null,x,z,a),half=r[2]/2;
+   const p=L.point(-9,-half-1.28);
+   return {p,x,z,a,half,one:r[4]}
+  });
+  for(const {p,x,z,a,half,one} of gateSouth){
+   if(overRoad(...p,.12))continue;
+   const L=local(g,x,z,a);
+   street16.crossing(g,L,-9,-1,half,one,true);
+   junction13.place(g,...p,a-pi/2,abs(cos(a))>abs(sin(a)),x,z)
+  }
+ }
+ function plate(F,site,angle){
+  const garden=site.style==='garden';
+  const u=garden?-2.47:-1.58,y=garden?6.09:5.39;
+  // Back shell, pressed channels, standoffs, cradle and mast bands.
+  const w=1.66,h=.596;
+  const {name,en}=site;
+  F.box(u,y,-.18,w,h,.037,0xbfc6c9);
+  for(const s of [-1,1]){
+   F.box(u,y+s*.171,-.141,1.57,.034,.044,metal);
+   F.box(u+s*.51,y-.035,-.083,.041,.487,.085,metal)
+  }
+  const color=garden?0x185c5d:site.style==='blue'?0x375f71:0x334f5a;
+  for(const v of garden?[6.08]:[5.19,5.68]){
+   F.box(-1.17,v,0,2.39,.061,.076,color);
+   F.box(-.067,v,0,.284,.135,.19,color)
+  }
+  if(garden)F.box(u,5.748,0,.056,.797,.061,color);
+  F.sign(u,y,-.204,w-.027,h-.022,'@junction19|'+name+'|'+en,ivory,coal,true);
+  // Regulatory discs are approach-specific. A missing directional reference
+  // leaves the post unmarked. Height and diameter estimated from lamp scale.
+  const southbound=cos(angle)>.8;
+  const towardStation=sin(angle)>.5;
+  if(!(site.sign==='40'&&towardStation||site.sign==='turn'&&southbound))return;
+  for(const [i,icon] of [site.sign,'park'].entries()){
+   const H=4.48-.689*i;
+   F.box(0,H,-.105,.078,.346,.121,metal);
+   F.sign(0,H,-.179,.654,.654,'@disc19'+icon,ivory,coal,true);
+   F.sign(0,H,-.164,.654,.654,'@disc19back',ivory,coal,false)
+  }
  }
  function plateInk(g,txt){
-  if(typeof txt!=='string'||!txt.startsWith('@plate14'))return false;
-  let a=areas[Number(txt.slice(8))];
+  if(typeof txt!=='string')return false;
+  if(txt.startsWith('@disc19')){
+   g.clearRect(0,0,512,128);g.translate(256,64);g.scale(4,1);
+   const disk=(r,c)=>{g.beginPath();g.arc(0,0,r,0,pi*2);g.fillStyle=c;g.fill()};
+   const id=txt.slice(7),blue='#125ba6',red='#bf272a',white='#f9f9ed';
+   disk(63,'#adb3b6');
+   if(id==='back'){g.fillStyle='#838c93';for(const s of [-1,1])g.fillRect(-48,s*25,96,4);return true}
+   disk(60,red);disk(50,id==='park'?blue:white);
+   if(id==='40'){
+    g.fillStyle=blue;g.textBaseline='middle';g.textAlign='center';
+    g.font='bold 64px Arial,sans-serif';g.fillText('40',0,3,89);return true
+   }
+   if(id==='turn'){
+    g.strokeStyle=blue;g.lineWidth=10;g.beginPath();g.moveTo(-21,28);g.lineTo(-21,-12);
+    g.arc(0,-12,21,pi,2*pi);g.lineTo(21,15);g.stroke();
+    g.fillStyle=blue;g.beginPath();g.moveTo(5,10);g.lineTo(37,10);g.lineTo(21,35);g.fill()
+   }
+   g.strokeStyle=red;g.lineWidth=10;g.beginPath();g.moveTo(-38,-38);g.lineTo(38,38);g.stroke();return true
+  }
+  if(!txt.startsWith('@junction19|'))return false;
+  const [,name,en]=txt.split('|');
+  const film=g.createLinearGradient(0,0,0,128);
+  film.addColorStop(0,'#e4e9e7');film.addColorStop(.42,'#fafbf6');film.addColorStop(1,'#d9dfdc');
+  g.fillStyle=film;g.fillRect(0,0,512,128);
+  g.lineWidth=4;g.fillStyle=g.strokeStyle='#144892';g.beginPath();g.roundRect(9,6,494,116,6);g.stroke();
   g.textAlign='center';g.textBaseline='middle';
-  g.fillStyle='#f3f4f0';g.fillRect(0,0,512,128);
-  g.fillStyle=g.strokeStyle='#164781';g.lineWidth=5;g.beginPath();g.roundRect(10,7,492,114,11);g.stroke();
-  g.font='bold 61px "Yu Gothic",Meiryo,sans-serif';g.fillText(a[3],256,48,446);
-  g.font='bold 33px Arial,sans-serif';g.fillText(a[4],256,99,440);return true
+  g.font='bold 70px "Yu Gothic",Meiryo,sans-serif';
+  g.save();g.translate(256,44);g.scale(1.65,1);g.fillText(name,0,0,263);g.restore();
+  g.font='bold 37px Arial,sans-serif';
+  g.save();g.translate(256,98);g.scale(1.36,1);g.fillText(en,0,0,309);g.restore();
+  for(const x of [19,493])for(const y of [17,111]){
+   g.fillStyle='#808994';g.beginPath();g.arc(x,y,3,0,pi*2);g.fill()
+  }
+  return true
  }
  // Forked brackets with a short return over the sidewalk. All sizes in metres.
  function street(g,L,j,o,h,s){
@@ -189,6 +265,6 @@ const traffic14=(()=>{
   }
   g.offset=previous
  }
- return {fill,attach,plate,plateInk,locate,street,cables}
+ return {fill,attach,site,plate,plateInk,locate,street,cables}
 })();
 function trafficInk14(g,txt){return traffic14.plateInk(g,txt)}

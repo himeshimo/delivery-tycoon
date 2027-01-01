@@ -5,37 +5,55 @@ import hashlib
 import json
 
 groups = {
-    '堤防の断面と天端': [75,76,77,78],
-    '橋詰と方向別案内': [96,97,98,99,100],
-    '立体道路の回帰': [82,83,84],
-    '空港ターミナル': [90,92,93,94],
-    '帯広駅とホーム': [55,101,102,103]
+    '交差点の灯器と地名板': [104, 105, 106, 107],
+    '国道38号・柏林台と札内': [108, 109, 110, 111],
+    '駅前・白樺通・弥生通': [112, 113, 114, 115],
+    '稲田と北栄町の店先': [116, 117, 118, 119],
+    '住宅地と道道109号': [120, 121, 122, 123],
 }
 details = {
-    75:'十勝川の草地から見上げる天端',76:'札内川の法面と階段',
-    77:'十勝川の天端と両側の法面',78:'札内川の堤防に沿う高低差',
-    96:'十勝大橋手前の斜め交差と停止線',97:'札内橋西詰の丁字路と床版の取付',
-    98:'札内橋東詰の横断歩道と右岸への取付',99:'札内清柳大橋の西詰と中央分離帯',
-    100:'鋼製トラスに並ぶ青い方向案内と中央線標示',
-    82:'中央壁と坑口',83:'鉄道の下を抜ける4車線の掘割',84:'対面2車線の車道と歩道',
-    90:'1階のチェックインカウンターと床',92:'出発ロビーと検査場の吊り案内',
-    93:'搭乗口の緑のラインと表示',94:'搭乗橋から見たターミナル',
-    55:'改札と開放された通路',101:'階段の踏面と踊り場',
-    102:'ホームに向かう乗り口',103:'ホームから改札へ戻る降り口'
+    104: '深緑の支柱と横型灯器、速度・駐車規制の組み合わせ',
+    105: '縦型の灯器、交差点名板と一体型街灯',
+    106: '駅への見通しと横断歩道の切り下げ',
+    107: '高架下へ続く道と交差点の灯器',
+    108: '赤い庇と縦の外壁材',
+    109: '柏林台駅前のガラス面と橙色の帯',
+    110: '国道38号沿いの正面と進入路',
+    111: '札内中央の軒下と色帯',
+    112: '駅前の豚丼店の木格子と暖簾',
+    113: '本店の店頭・歩道境界',
+    114: '白樺通の平屋店舗と駐車場',
+    115: '弥生通りの赤いファサードと入口',
+    116: '通路側のガラスと軒下',
+    117: '木調のルーバーと外構',
+    118: '稲田の大型店の連続窓と電飾帯',
+    119: '北栄町の併用住宅と美容室のガラス扉',
+    120: '住宅の外装と屋外タンク（配置は推定）',
+    121: '側庭と外装の違い（個別宅は推定）',
+    122: '電線・側溝と家ごとの屋根の違い',
+    123: '積雪時に路肩を示す固定式視線誘導柱（位置は推定）',
 }
-video='https://www.youtube.com/watch?v='
-road='https://www.hkd.mlit.go.jp/ky/kn/dou_kei/hokkaido-02-'
-airport='https://www.hokkaido-airports.com/ja/obihiro/floormap'
 refs = {
-    **{i:['十勝大橋の車載映像',video+'pP6vBgr5qEE'] for i in (75,77,96)},
-    **{i:['札内橋・弥生通沿線の車載映像',video+'qi5WLHfxRSI'] for i in (76,78,97,98)},
-    **{i:['清柳大橋の走行映像',video+'GOnKXC9WaX4'] for i in (99,100)},
-    82:['宮坂建設工業の施工写真','https://www.miyasaka-cc.co.jp/post_result/post_result-4012/'],
-    83:['北海道開発局の現地写真（PDF）',road+'023.pdf'],
-    84:['北海道開発局の現地写真（PDF）',road+'022.pdf'],
-    90:['空港公式 1F',airport+'/'],92:['空港公式 2F',airport+'2f/'],
-    **{i:['搭乗時の参考映像',video+'5whBlHX8JP0'] for i in (93,94)},
-    **{i:['帯広駅の参考映像',video+'VIbFIbCSXIQ'] for i in (55,101,102,103)}
+    104: ['駅南の交差点写真', 'https://obihiro.goguynet.jp/2024/04/24/obihiro_news_shingou/'],
+    105: ['北海道新聞', 'https://www.hokkaido-np.co.jp/article/1197005/'],
+    106: ['帯広市街の街路写真', 'https://geo.skygrass.net/townscape/01/obihiro/obihiro.html'],
+    107: ['ホテル公式の道順写真', 'https://www.jrhotels.co.jp/obihiro/access/car.html'],
+    108: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1009477/'],
+    109: ['店舗・所在地資料', 'https://store.seicomart.co.jp/detail.php?nbr=21198'],
+    110: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011103/1025758/'],
+    111: ['店舗・所在地資料', 'https://map.yahoo.co.jp/v3/place/F6tuG3b4Vao'],
+    112: ['店舗・所在地資料', 'https://www.ekiten.jp/shop_1829834/'],
+    113: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1000012/dtlphotolst/4/smp2/'],
+    114: ['店舗・所在地資料', 'https://obihiro.goguynet.jp/2022/08/28/mcdonalds_obihiro_newopen/'],
+    115: ['店舗・所在地資料', 'https://store.kitamura.jp/kitamura/detail/4085/'],
+    116: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1073339/'],
+    117: ['店舗・所在地資料', 'https://tabelog.com/hokkaido/A0111/A011101/1049359/'],
+    118: ['店舗・所在地資料', 'https://search.edion.com/e_store/spot/detail?code=0000020142'],
+    119: ['店舗・所在地資料', 'https://tiaretreeco.com/'],
+    120: ['タンクの形状資料', 'https://www.sundia.co.jp/model/model_490/'],
+    121: ['地域の屋根・外装事例', 'https://www.cryptn.net/2025/11/7267/'],
+    122: ['北海道の屋根形式', 'https://cubecise.com/archives/2840'],
+    123: ['北海道開発局・設計要領', 'https://www.hkd.mlit.go.jp/ky/kn/dou_ken/ud49g70000001riu-att/splaat0000003vgr.pdf#page=57'],
 }
 
 def captions(poses):
@@ -49,11 +67,11 @@ def captions(poses):
 
 def build():
     poses = json.loads(Path('views/poses.json').read_text('utf8'))
-    assert poses['versions'] == {'pre':'0.1.8','post':'0.1.8-R'}
+    assert poses['versions'] == {'pre':'0.1.8-R','post':'0.1.9'}
     assert not poses['errors'] and not poses['net']
     hints = captions(poses)
     assert list(hints) == poses['chosen'] == sum(groups.values(),[]) and len(hints)==20
-    assert poses['exterior']=={'90':20,'92':4,'93':39,'94':89,'55':0,'101':42,'102':0,'103':42}
+    assert poses['exterior']=={}
     entries = {(x['tag'],x['idx'],x['mode']):x for x in poses['list']}
     assert len(entries) == len(poses['list']) == 120
     images = {}

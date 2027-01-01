@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 (async()=>{
- const html=path.resolve('REAL-CITY-TOKACHI-0.1.8-R.html');
+ const html=path.resolve(process.argv[4]||'REAL-CITY-TOKACHI-0.1.9.html');
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--enable-precise-memory-info']});
  const issues=[];let timer;
  try{
@@ -49,7 +49,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   const late=beats.filter(x=>x.at>=stats.epoch).map(x=>[x.at-stats.epoch,x.dt]).sort((a,b)=>b[1]-a[1]).slice(0,10);
   delete stats.epoch;
   const output={sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(html)).digest('hex'),edge:b.version(),from,...stats,late};
-  fs.writeFileSync(process.argv[2]||'evidence/segment18r.json',JSON.stringify(output,null,2)+'\n');
+  fs.writeFileSync(process.argv[2]||'evidence/segment19.json',JSON.stringify(output,null,2)+'\n');
   console.log(stats.to,stats.fps,stats.p95,stats.p99,stats.max,stats.over50,late.length)
  }finally{clearInterval(timer);await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

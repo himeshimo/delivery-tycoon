@@ -165,7 +165,7 @@ class Batch{
   if(scratch15.length<2&&this.level12.buf.length<=262144)scratch15.push(this.work15);
   this.work15=this.level12=this.p=this.c=this.n=this.uv=this.idx=null
  }
- face(a,c,tex=-1,u=1,v=1,preSampled=false){
+ face(a,c,tex=-1,u=1,v=1,preSampled=false,projected=false){
   if(!this.work15)this.begin17();
   const k=this.level12.length,end=k+a.length;
   if(end>this.level12.buf.length){
@@ -182,7 +182,7 @@ class Batch{
    level[k+j]=p[1];pos[b]=p[0];pos[b+1]=p[1]+(preSampled?p[3]:base(p[0],p[2]));pos[b+2]=p[2];
    rgb[b]=t.r;rgb[b+1]=t.g;rgb[b+2]=t.b;
    normal[b]=nx/r;normal[b+1]=ny/r;normal[b+2]=nz/r;
-   uv[l]=tex<0?-1:512*tex+(j===1||j===2?u:0);uv[l+1]=j>1?v:0
+   uv[l]=tex<0?-1:512*tex+(projected?max(0,p[4]):j===1||j===2?u:0);uv[l+1]=projected?p[5]:j>1?v:0
   }
   // From the same Kawasaki geometry() index writer. Preserve triangle winding.
   let j=this.idx.length;

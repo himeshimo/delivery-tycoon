@@ -68,8 +68,7 @@ const sites15=(()=>{
    F.box(x,.217,z,.36,.34,.36,0x7b4a37,13);
    F.box(x,.389,z,.407,.066,.409,0xb27653);
    let h=.25+hash(seed,k,2)*.37;
-   F.box(x,.401+h/2,z,.429,h,.423,0x45692b);
-   F.box(x,.396+h,z,.322,.151,.299,0x678136)
+   homes19.shoots(g,F,x,z,h)
   }
  }
  // East forecourt. GSI 52670 is an open-sided link, not a block building.

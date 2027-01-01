@@ -176,6 +176,7 @@ async function boot() {
   addEventListener("resize", resize);
   await cartridge.load(stage, gradually);
   await stage(0.94, "空と街の色を整えています");
+  if(!TABLET&&!low&&post)cartridge.warm?.(renderer);
   world.traverse(adopt);
   const pictures = new Set(); // 絵を GPU へ送っておく
   scene.traverse(({ material }) => { for (const m of [material ?? []].flat()) for (const map of Object.values(m)) if (map?.isTexture && !map.isRenderTargetTexture && !map.isDepthTexture && map.image && map.image.complete !== false) pictures.add(map); });

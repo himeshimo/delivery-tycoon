@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-name = 'REAL-CITY-TOKACHI-0.1.8-R'
+name = 'REAL-CITY-TOKACHI-0.1.9'
 root = Path(__file__).resolve().parents[1]
 target = Path(sys.argv[1]).resolve()
 target.mkdir(exist_ok=True, parents=True)
@@ -34,9 +34,9 @@ require(Path('src/mobility17/contact.jpg') in files and Path('src/railwater17/tr
 gallery = json.loads((root/'views/poses.json').read_bytes())
 require(len(gallery['list'])==120 and gallery['sha256']['post']==digest(root/(name+'.html')),'comparison')
 files.update(Path('views')/(row['name']+'.jpg') for row in gallery['list'])
-files.update(Path(x) for x in [name+'.html','景観比較.html','実景照合.html','views/start.jpg','地形比較.jpg','地形俯瞰.jpg','道路比較.jpg','空港比較.jpg','帯広駅比較.jpg','橋詰検証.jpg','徒歩検証.jpg','views/poses.json'])
+files.update(Path(x) for x in [name+'.html','景観比較.html','実景照合.html','views/start.jpg','信号比較.jpg','街区俯瞰.jpg','沿道比較.jpg','商店比較.jpg','住宅と街路.jpg','橋詰検証.jpg','徒歩検証.jpg','views/poses.json'])
 files.update(Path('views/maps')/(x+'.jpg') for x in ['airport','city','corridor','hokuei','mobile','mobile-detail','station'])
-report=json.loads((root/'evidence/regression18r.json').read_bytes())
+report=json.loads((root/'evidence/regression19.json').read_bytes())
 for rel,expected in report['measurements'].items():
     require(Path(rel) in files and digest(root/rel)==expected,'unexpected measurement '+rel)
 for rel,expected in report['pictures'].items():

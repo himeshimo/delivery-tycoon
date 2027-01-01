@@ -7,7 +7,7 @@ const {createHash}=require('node:crypto');
  const errors=[],requests=[],runs=[];
  const rate=Number(process.argv[3]||16);
  assert([1,16].includes(rate));
- for(const version of [process.argv[2].endsWith('8-R.html')?'0.1.8-R':process.argv[2].endsWith('8.html')?'0.1.8':process.argv[2].endsWith('7-R.html')?'0.1.7-R':'0.1.7']){
+ for(const version of [process.argv[2].endsWith('9.html')?'0.1.9':process.argv[2].endsWith('8-R.html')?'0.1.8-R':process.argv[2].endsWith('8.html')?'0.1.8':process.argv[2].endsWith('7-R.html')?'0.1.7-R':'0.1.7']){
   const name=process.argv[2];
   const b=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--enable-precise-memory-info']});
   try{
@@ -54,13 +54,34 @@ const {createHash}=require('node:crypto');
       peakGeo=max(peakGeo,renderer.info.memory.geometries);
       if(S.s>=everyKm.length*1000)everyKm.push([round(S.s),active.size,queue.length,heap(),renderer.info.memory.geometries]);
     }
+    // Keep the 300 s protocol intact. Continue in the same session, retaining
+    // the same GPU resources and block state. Sort only after the last frame.
+    const baseline={grade:engine17.grade,geo:renderer.info.memory.geometries,distance:S.s,endHeap:heap(),lod:[...lod],cache:{...cache16},stats:{...engine17.city.stats},visibility:{...renderer.rcVisibility}};
+    let tail=null;
+    if(rate===1){
+     const samples=[],start=old;
+     let prev=start,peak=0,offs=0;
+     engine17.metrics.probe=null;
+     while(S.run&&prev-start<90000){
+      await tick();
+      const t=performance.now();
+      samples.push(t-prev);prev=t;
+      peak=max(peak,heap());if(!active.size)offs++
+     }
+     samples.sort((a,b)=>a-b);
+     const p=x=>samples[floor(samples.length*x)];
+     tail={seconds:(prev-start)/1000,from:baseline.distance,to:S.s,frames:samples.length,
+      fps:1000*samples.length/(prev-start),p50:p(.5),p95:p(.95),p99:p(.99),max:samples.at(-1),
+      over50:samples.filter(t=>t>50).length,peak,offs};
+     if(offs||tail.seconds<90||tail.to<=tail.from)throw Error('continuation stalled')
+    }
     frames.sort((a,b)=>a-b);
     const percentile=n=>frames[floor(frames.length*n/100)];
-    return {gpu,rate,times,programs:engine17.metrics.programs,visibility:renderer.rcVisibility,stats:engine17.city.stats,distance:S.s,frames:frames.length,seconds:(old-begin)/1000,fps:frames.length*1000/(old-begin),
+    return {gpu,rate,times,programs:engine17.metrics.programs,tail,visibility:baseline.visibility,stats:baseline.stats,distance:baseline.distance,frames:frames.length,seconds:(old-begin)/1000,fps:frames.length*1000/(old-begin),
       p50:percentile(50),p95:percentile(95),p99:percentile(99),max:frames.at(-1),
       over50:events.length,over100:events.filter(e=>e[1]>100).length,
-      worst:events.sort((a,b)=>b[1]-a[1]).slice(0,12),tiles,missing,maxQueue,peakGeo,heap:[init,peak,heap()],everyKm,
-      grades:[...lastGrade],lod:[...lod],cache:cache16,lost:gl.isContextLost(),error:gl.getError(),cab:S.cab,low};
+      worst:events.sort((a,b)=>b[1]-a[1]).slice(0,12),tiles,missing,maxQueue,peakGeo,heap:[init,peak,baseline.endHeap],everyKm,
+      grades:[...lastGrade],lod:[...lod],cache:baseline.cache,lost:gl.isContextLost(),error:gl.getError(),cab:S.cab,low};
    },rate);
    assert(result.cab&&!result.low&&!result.missing&&!result.error&&!result.lost);
    assert((rate===16?Math.abs(result.distance-24772.16)<.01:result.seconds>=300&&result.distance>2000)&&result.lod.length===3);

@@ -12,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
  p.on('console',m=>{if(m.type()==='error')result.issues.push(m.text().slice(0,160))});
  p.on('request',r=>{if(/^https?:/.test(r.url()))result.issues.push(r.url())});
  const wait=(fn,arg,t=60000)=>p.waitForFunction(fn,arg,{timeout:t});
- await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.8-R.html')).href,{timeout:90000});
+ await p.goto(pathToFileURL(path.resolve(process.env.OUT||'REAL-CITY-TOKACHI-0.1.9.html')).href,{timeout:90000});
  await wait(()=>window.ready,null,120000);
  await p.evaluate(()=>{
    hideUI(true,false);

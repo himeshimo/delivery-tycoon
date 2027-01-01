@@ -3,6 +3,7 @@
 const customHosts=new Set(),storeLog=[],retail=[];
 function extraSkip(x,z,i){return customHosts.has(i)||hypot(x+29.2,z-3180.8)<1||hypot(x-3456,z-216)<3}
 function brandArt(p,name,ratio,bg,fg){
+ if(Shops19.art(p,name,ratio,bg,fg))return;
  if(artwork14(p,name,ratio,bg,fg))return;
  if(shopArtwork12(p,name,bg,fg))return;
  if(name!=='BURGER KING'&&name!=='COFFEE CLUB'&&name!=='STARBUCKS COFFEE'&&name!=='BK'&&name!=='COFFEE')return;
@@ -67,6 +68,7 @@ function shopData(){
 }
 shopData();
 function initShops(){
+ Shops19.init();
  for(let t of retail)staticAreas.push({x:t.x,z:t.z,r:950,fn:g=>store(g,t)});
  staticAreas.push({x:168,z:230,r:950,fn:g=>tenantBoard(g,128.48,174.46,.553889+pi,'エスタ帯広',4.72)});
 }
@@ -94,7 +96,11 @@ function store(g,t){
    let s=cos(angle-a)*10+min(8,l*.5)-hypot(X-t.x,Z-t.z)*.11;
    if(s>score){score=s;F=local(g,X,Z,angle);w=min(l,12.5)}
   }
-  let W=min(w*.88,9.65);F.box(0,1.66,.11,W,2.99,.35,ivory,8);
+  // 西側で最も通りに近い六花亭の壁。長い奥の壁を選ぶと隣の棟に隠れる。
+  if(t.j===113){F=local(g,183.15,-245.65,atan2(9.1,.9));w=9.14}
+  let W=min(w*.88,9.65);
+  if(Shops19.inset(g,F,t,W))return;
+  F.box(0,1.66,.11,W,2.99,.35,ivory,8);
   entrance14(g,F,W,.31,tag,dine,cvs,bg);
   F.box(0,3.49,.32,W+.16,.94,.86,bg);
   lightRail14(F,0,3.975,.75,W);
@@ -120,7 +126,7 @@ function store(g,t){
 
  F.box(0,1.82,.14,w*.95,3.38,.29,0xd6e3e5,8);
  for(let i=-w*.46;i<w*.49;i+=2.45)F.box(i,1.8,.32,.08,3.45,.12,coal);
- entrance14(g,F,w*.95,.309,tag,dine,cvs,bg);
+ if(!Shops19.bay(g,F,t,w*.95))entrance14(g,F,w*.95,.309,tag,dine,cvs,bg);
  F.box(0,cvs?3.266:3.56,.52,w+.1,cvs?.106:.35,1.22,cvs?coal:bg);
  {
   let sy=y-.75,bh=cvs?1.22:min(2.88,y-3.91),W=min(w*.93,max(7,tag.length*1.49));
@@ -129,8 +135,8 @@ function store(g,t){
    convenience14(U,w,d,tag,bg);W=min(w*.48,5.89);sy=3.89;bh=.91
   }else lightRail14(F,0,sy+bh*.5+.09,.79,W);
   F.box(0,sy,.54,W+.32,bh+.19,.52,bg);F.sign(0,sy,.82,W,bh,tag,bg,fg);
-  if(/ラーメン|らーめん|焼肉|鳥せい|つぼ八|すき家|丸亀/.test(tag))diner14(F,w,tag,bg);
-  if(dine)for(let j of [-1,1]){F.box(j*w*.39,1.72,.51,1.07,3.46,.69,0x554036);F.box(j*w*.39,2.05,.91,.4,.96,.19,0xf9c976)}
+  if(/ラーメン|らーめん|焼肉|鳥せい|つぼ八|丸亀/.test(tag))diner14(F,w,tag,bg);
+  if(dine&&!t.drive)for(let j of [-1,1]){F.box(j*w*.39,1.72,.51,1.07,3.46,.69,0x554036);F.box(j*w*.39,2.05,.91,.4,.96,.19,0xf9c976)}
   if(w>32)for(let j=-w/2+2;j<w/2;j+=6.8)F.box(j,1.87,1.04,.26,3.7,.32,metal)
  }
  g.offset=null;
@@ -140,6 +146,7 @@ function store(g,t){
   L.box(0,3.16,1.16,4.3,.29,2.52,bg);
   L.sign(0,2.95,2.44,3.99,.5,'DRIVE THRU',bg,fg)
  }
+ Shops19.yard(g,U,F,t);
  let site=F.point(w*.42,4);
  if(!overRoad(...site,.8))board(g,...site,a,3.9,5.9,tag,bg,fg);
  let kids=SHOPS.filter(s=>s.host===t.name);
@@ -413,6 +420,7 @@ function driveStore12(g,t,U,F,star,bg,fg){
   F.box(-5.73,2.12,.37,1.03,4.18,.59,0x704e41,13);
   F.sign(-3.2,1.75,.452,1.16,1.64,poster,frame)
  }
+ Shops19.drive(g,F,star,door);
  driveLane12(g,U,F,t,star,brand,kiosk);
 }
 function driveLane12(g,U,F,t,star,brand,kiosk){

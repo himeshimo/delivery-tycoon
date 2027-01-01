@@ -137,7 +137,7 @@ function hud(force=false){
  if(force||x!==mapAt[0]||z!==mapAt[1]||scaleMap!==mapAt[2]||S.yaw+S.look!==lastMapYaw17){
   mapAt=[x,z,scaleMap];lastMapYaw17=S.yaw+S.look;paintMap($('map'),...mapAt)
  }
- if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.8-R</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
+ if($('hud').hidden)$('caption').innerHTML='<small>REAL CITY　 /　 TOKACHI　0.1.9</small>'+$('current').textContent+'　'+(S.air?'俯瞰':S.cab?'運転席':'地上視点')
 }
 function advanceTokachi17(dt){
  if(!modal()){
@@ -195,6 +195,13 @@ function controls(){
   if(k==='KeyW'||k==='ArrowUp')Hall16.unlock();
   if(k==='Space'||k.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;
   if(/^Digit[1-9]$/.test(k))selectSpot(+k.slice(-1)-1);
+  if(k==='KeyJ'){
+   const index=S.area-104;
+   const next=index>=0&&index<20?(index+(e.shiftKey?19:1))%20:e.shiftKey?19:0;
+   selectSpot(104+next,false);
+   notify('街路巡り　'+(next+1)+' / 20　'+stops[104+next][0]);
+   return
+  }
   if(k==='KeyC')mode12(S.air||!S.cab);if(k==='KeyN')cycle12();if(k==='KeyV')changeMode(!S.air);if(k==='KeyH')hideUI(!$('hud').hidden,false);
   if(k==='KeyM')$('openMap').click();if(k==='KeyR')selectSpot(S.area);
   if(k==='Space')pause();if(k==='Escape'){if(S.drive)leaveTour();$('places').hidden=true;hideUI(false)}

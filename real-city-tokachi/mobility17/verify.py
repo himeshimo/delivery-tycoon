@@ -39,6 +39,15 @@ for name, ranges in checks.items():
             piece.insert(59-start, "        lane.cutId = typeof Cuts18!=='undefined'?Cuts18.trafficWay(edges[id][6]):undefined;")
         if (name, start, end) == ('people.js', 190, 220):
             piece.insert(203-start, "          if(typeof Cuts18!=='undefined'&&Cuts18.footway(px,pz))continue;")
+        # 0.1.9 adds a flash interval before the two original vehicle branches.
+        if (name, start, end) == ('cars.js', 162, 169):
+            piece[1]=piece[1].replace('id, group)', 'id, group, pedestrian=false)')
+            piece[5:5]=[
+                '    // Tokachi pedestrian heads flash green only in the last four seconds',
+                '    // of walk. 3 = both lenses unlit. The car state machine stays unchanged.',
+                '    if (pedestrian && phase === (group ? 3 : 0) && plan[phase]-t<=4 &&',
+                '        (Math.floor((plan[phase]-t)*4)&1)) return 3;',
+            ]
         block = '\n'.join(piece).replace('export ', '')
         if block not in target:
             raise ValueError((name, start, end))

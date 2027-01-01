@@ -69,7 +69,9 @@ function mall(g,m){
   for(const side of [-1,1])t.box(side*11.2,2.28,y+6.62,.57,4.56,.57,0xf1e8e3);
   t.sign(0,5.94,y+7.03,11.1,2.51,name,bg,fg)
  }
- let H=min(4.5,h*.49),sill=H-.13;
+ // A low convenience store needs a full-height doorway below its fascia.
+ const seico=name==='Seicomart';
+ let H=seico?3.14:min(4.5,h*.49),sill=H-.13;
  const L=local(g,...t.point(0,y),a);
  g.line(...L.point(-w*.5,1.69),...L.point(w*.5,1.69),3.43,.175,0xd7d5ca,12);
  for(let s of [-1,1])L.box(s*(w/4+1.3),.115,3.33,w/2-2.53,.214,.19,0xc7cac5,11);
@@ -86,6 +88,7 @@ function mall(g,m){
  for(let k of [1.26,2.81])L.box(0,k,.41,w*.966,.071,.091,0x535b5f);
  mallDetails(g,t,m);
  L.box(0,H+.28,.81,w+.45,.51,2.42,square?c:bg);
+ if(seico)Shops19.kashi(g,L,w);
  L.box(0,H-.01,1.12,w+.23,.085,1.94,0x697071);
  if(name==='ケーズデンキ'||name==='ツルハドラッグ')L.box(0,H+.07,2.04,w+.22,.139,.094,0xffce41);
  for(let j=-w/2+1.3;j<w/2;j+=6.3){
@@ -118,11 +121,12 @@ function mall(g,m){
  if(name==='ケーズデンキ'){bw=28;bh=3.58;sy=h-2.54}
  if(name==='フクハラ'){bw=16;bh=2.71;sy=h-1.74}
  if(name==='DCM'&&w>105){bw=15;bh=6;sy=h-1}
- let offset=red?w*.27:0;
- t.box(offset,sy,y+.56,bw+.23,bh+.29,1.18,bg);
- lightRail14(L,offset,sy+bh*.5+.14,1.15,bw);
+ if(seico){bw=7.68;bh=.963;sy=3.843}
+ let offset=red?w*.27:0,lip=seico?1.16:0;
+ t.box(offset,sy,y+.56+lip,bw+.23,bh+.29,1.18,bg);
+ lightRail14(L,offset,sy+bh*.5+.14,1.15+lip,bw);
  if(red)lightRail14(L,-offset,sy+bh*.5+.09,1.04,bw);
- t.sign(offset,sy,y+1.16,bw,bh,name,bg,fg);
+ t.sign(offset,sy,y+1.16+lip,bw,bh,name,bg,fg);
  if(red){t.box(-offset,sy,y+.5,bw+.15,bh+.15,1.04,bg);t.sign(-offset,sy,y+1.05,bw,bh,'ユニ\nクロ',bg,fg)}
  if(name==='DCM'&&w>105){
   t.sign(35,7.18,y+.53,31,3.26,'ホームセンター',0x344c41);
@@ -421,7 +425,8 @@ function stationExtra(g){
   for(let t of [-7.2,7.2])T.box(t+u,10.28,14.1,1.35,2.7,2.94,0xd4dadd,6)
  }
  for(let j of [-1,1])for(let k=0;k<10;k++){
-  let z=80-k*32,x=201+(z-80)*.087+j*6.55;
+  let z=80-k*32,x=203.5+(z-80)*.097+j*8.48;
+  if(overRoad(x,z,.84))continue;
   let F=local(g,x,z,-.087);F.box(0,3.2,0,.13,6.4,.13,coal);F.box(0,6,0,1.7,.13,.17,coal);
   F.box(0,4.32,0,1.03,2.17,.164,0x24454c);
   F.box(0,.35,0,.245,.64,.245,coal);
