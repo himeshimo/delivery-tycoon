@@ -32,7 +32,7 @@ jobs:
       - name: Checkout pinned Kawasaki public package
         uses: actions/checkout@v4
         with:
-          ref: a9147f09db2f5ab6c17dd1c8f518bfa895e28ddc
+          ref: 472043e1a92b7f59f018049f28f6ab674b4a0ed6
           path: kawasaki-release
           persist-credentials: false
           sparse-checkout: kawasaki-web
@@ -44,7 +44,7 @@ jobs:
           from pathlib import Path
           import re
           manifest = Path('docs/SHA256SUMS.txt').read_text('utf8').splitlines()
-          assert len(manifest) == 2557
+          assert len(manifest) == 2564
           expected = set()
           for line in manifest:
               match = re.fullmatch(r'[0-9a-f]{64}  (.+)', line)
@@ -56,7 +56,7 @@ jobs:
           assert not any(p.is_symlink() for p in Path('.').rglob('*'))
           actual = {p.as_posix() for p in Path('.').rglob('*') if p.is_file()}
           assert actual == expected | {'.gitattributes','docs/SHA256SUMS.txt'}, (actual - expected, expected - actual)
-          assert '0.4-PCX.2-R · 川崎 ｜ Public Preview' in Path('index.html').read_text('utf8')
+          assert '0.4-DURVAN.1 · 川崎 ｜ Public Preview' in Path('index.html').read_text('utf8')
           print('Verified Kawasaki:', len(expected), 'checksums;', len(actual), 'files')
           PY
       - uses: actions/setup-python@v5
@@ -87,9 +87,9 @@ jobs:
           html = html.replace('北海道帯広市・十勝 · 0.1.6','北海道帯広市・十勝 · 0.2.0')
           html = html.replace('帯広駅、柏林台、札内、空港へ。街並みと橋、運転席から十勝を巡る。','帯広駅、柏林台、札内、空港へ。乗り物メニュー（T）で十勝バス、鉄道、航空機、自動車・二輪車を体験。')
           assert '神奈川県川崎市 · 0.3 Stations' in html
-          html = html.replace('神奈川県川崎市 · 0.3 Stations','神奈川県川崎市 · 0.4-PCX.2-R Public Preview')
-          html = html.replace('駅設備、街歩き、道路と鉄道の探索。','PCX 125で街を走り、駅構内の探索や列車への乗降を体験。')
-          html = html.replace('https://github.com/himeshimo/delivery-tycoon/tree/dev/kawasaki/real-city-kawasaki','https://github.com/himeshimo/delivery-tycoon/tree/a9147f09db2f5ab6c17dd1c8f518bfa895e28ddc/kawasaki-web')
+          html = html.replace('神奈川県川崎市 · 0.3 Stations','神奈川県川崎市 · 0.4-DURVAN.1 Public Preview')
+          html = html.replace('駅設備、街歩き、道路と鉄道の探索。','右ハンドルのDURVANとPCX 125で街を走り、徒歩で駅から列車へ。')
+          html = html.replace('https://github.com/himeshimo/delivery-tycoon/tree/dev/kawasaki/real-city-kawasaki','https://github.com/himeshimo/delivery-tycoon/tree/472043e1a92b7f59f018049f28f6ab674b4a0ed6/kawasaki-web')
           html = html.replace('https://github.com/himeshimo/delivery-tycoon/blob/dev/kawasaki/real-city-kawasaki/docs/ASSET-REGISTER.md','kawasaki/docs/CREDITS.txt')
           html = html.replace('川崎の素材台帳','川崎の出典・利用条件')
           html = html.replace('本展示は非公式','川崎は公開用に一部看板等を代替しています。初回読み込みは通信環境によって時間がかかります。十勝の搭乗口3で E を押してゲートを通り、搭乗橋の先の機体ドアで「移動する」を選ぶと京急川崎駅に着きます。</p><p>本展示は非公式')
