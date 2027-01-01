@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>都市部品の地域比較 | REAL CITY 0.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1ef;color:#162b34;font:15px/1.6 system-ui,sans-serif}
+main{width:min(1400px,96%);margin:2rem auto}small{letter-spacing:.16em;font-weight:bold;color:#37635e}
+h1{font-size:clamp(22px,3vw,34px);margin:.3rem 0}label{display:inline-block;margin:.5rem 1rem 1rem 0}
+select,button{font:inherit;background:white;border:1px solid #a9b9ba;padding:.4rem .8rem;border-radius:.4rem}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{background:white;overflow:hidden;border-radius:9px;box-shadow:0 2px 6px #25495719}
+h2{font-size:18px;margin:12px 16px}p{margin:12px 16px}canvas{display:block;width:100%;aspect-ratio:1.52}
+output{display:block;margin:1.2rem 0;color:#274e4f}input{accent-color:#24705f}
+@media(max-width:720px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<small>REAL CITY　/　0.3</small>
+<h1>都市部品の地域比較</h1>
+<label>表示　<select id="asset"><option value="">街区全体</option></select></label>
+<label>店舗　<select id="brand"><option value="family">FamilyMart</option><option value="yoshi">吉野家</option><option value="plain">無地</option></select></label>
+<label>視点　<input type="range" min="-60" max="60" value="18" id="yaw"></label>
+<section>
+<article><h2>川崎　/　駅近の街区</h2><canvas></canvas><p>幅員 6 m　・　建物間隔 13 m　・　集合住宅</p></article>
+<article><h2>十勝　/　郊外の街区</h2><canvas></canvas><p>幅員 9 m　・　建物間隔 18 m　・　戸建住宅</p></article>
+</section>
+<output id="info">読み込み中…</output>
+両地域とも比較用の架空の敷地です。実際の地図や十勝版のデータは使用していません。
+</main>
+<script src="../vendor/three.min.js"></script><script src="../signage.js"></script>
+<script src="people.js"></script><script src="traffic.js"></script><script src="grove.js"></script>
+<script src="surface.js"></script><script src="library.js"></script><script src="../engine/link03.js"></script>
+<script>
+(async()=>{
+ const T=THREE,L=CityLink03.library,assets=L.list(),$=id=>document.getElementById(id);
+ await Signage.ready;
+ for(const a of assets)$('asset').add(new Option(a.label,a.id));
+ const views=Array.from(document.querySelectorAll('canvas'),(canvas,i)=>{
+  const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1.52,.05,260);
+  renderer.setSize(988,650,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  scene.background=new T.Color(0xc8deeb);
+  const sun=new T.DirectionalLight(0xffeccd,2.4);sun.position.set(-19,25,14);sun.castShadow=true;
+  Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,far:95});sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.025;
+  const root=new T.Group();scene.add(sun,new T.HemisphereLight(0xf8fbff,0xffefe0,1.78),root);
+  return {renderer,scene,camera,root,plan:UrbanLibrary.plan(i?'tokachi':'kawasaki')}
+ });
+ function draw(){
+  const angle=+$('yaw').value*Math.PI/180;
+  for(const {renderer,camera,scene,target,radius} of views){
+   camera.position.set(Math.sin(angle)*radius,.38*radius,Math.cos(angle)*radius).add(target);
+   camera.lookAt(target);renderer.render(scene,camera)
+  }
+ }
+ function build(){
+  const id=$('asset').value,a=assets.find(r=>r.id===id),brand=$('brand').value;
+  for(const view of views){
+   const {root,plan:{lots,roadWidth,region}}=view;
+   for(const obj of [...root.children])L.dispose(obj);
+   if(a){
+    const part=L.create(T,id,{region,brand:a.variants.includes(brand)?brand:'plain'});
+    root.add(part);view.target=new T.Box3().setFromObject(part,true).getCenter(new T.Vector3());view.radius=Math.max(...a.size)*1.95
+   }else{
+    view.target=new T.Vector3(0,2,-3);view.radius=49;
+    for(const lot of lots){
+     const obj=L.create(T,lot.id,{region,brand:lot.brand?brand:'plain',variant:lot.variant});
+     obj.position.set(lot.x,0,lot.z);obj.rotation.y=lot.yaw||0;root.add(obj)
+    }
+   }
+   function strip(width,z,depth,y,color,x=0){
+    const m=new T.Mesh(new T.BoxGeometry(width,.06,depth),new T.MeshStandardMaterial({color}));
+    m.position.set(x,y-.03,z);root.add(m)
+   }
+   strip(155,-12,100,-.09,0x9fae80);
+   if(!a){
+    strip(100,-10,23.6,0,0xc1c1ba);
+    strip(100,1.8+roadWidth/2,roadWidth,-.04,0x575e63);
+    for(let x=-36;x<=36;x+=6)strip(3,1.8+roadWidth/2,.14,-.03,0xffffff,x)
+   }
+   root.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}})
+  }
+  $('info').textContent=a?[a.id,a.size.join(' × ')+' m',a.material,a.source,a.license].join('　/　'):'同じ店舗と街路設備で、道路幅・建物の後退・住宅形式・樹形の違いを比較できます。';
+  draw();document.body.dataset.ready='true'
+ }
+ $('asset').onchange=$('brand').onchange=build;$('yaw').oninput=draw;build()
+})().catch(e=>{document.getElementById('info').textContent=e.message;throw e})
+</script></html>

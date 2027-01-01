@@ -1,0 +1,1137 @@
+{
+  "upstream": "f55cace443171e3b6fa390d719c99397c9f08187",
+  "excluded": [
+    "train-nambu-v0.2.2.mp3",
+    "train-yokosuka-v1.0.0.mp3"
+  ],
+  "files": {
+    "upstream": 2328,
+    "fused": 2382,
+    "identical": 2316
+  },
+  "edited": {
+    "app/light.js": {
+      "original": "a96b56b1f53ecfc61b33ca44b5848a32591585241107c9cc6adc7ebfbc3ae891",
+      "fused": "1ec093e18094e369de6499fd3056eec398a19763a4bfa32f8f910900c7309051"
+    },
+    "app/main.js": {
+      "original": "8282ce5924510896144383eff33f5ebe1c502612304ed38472e1c4bfb4bcfcd1",
+      "fused": "26ab2f3c1d41d6a09d6c31c72cb08cf761e101a8e5bbe7ad0639a8fcd82ae676"
+    },
+    "app/noborito-inside.js": {
+      "original": "b4089c4f7d11e9be4490efc2e1ffdc69d62c80c2a1a503f61dfcbd336f402a51",
+      "fused": "048d9abe2e38391be6373f32ec678f2d2b6ea05b29007b778f5f37cf71f31ab2"
+    },
+    "app/noborito.js": {
+      "original": "59c07c29d9dace1946771a4e7121efcfc7967a6486f23e0362bbaad48c12ad88",
+      "fused": "ae5a423ad626990d19b19525069263f03e6e1f9676ac4f42cc9ca073163b3f0f"
+    },
+    "app/people.js": {
+      "original": "dc501c776c65faf8abda1f7f9988f399eb9667b8312570e8a6e6457dd590e24b",
+      "fused": "4f9b7087e0374c79a9a2c0e59e5fea43ef628cecc392831e41ec006d715c1a6b"
+    },
+    "app/photos.js": {
+      "original": "fe75b760ba8a59820790aec3f5544ac6a1c5d0d7beb5d0a492e5f7f23af5ced8",
+      "fused": "f24fb05625d764424b8ab3c3d21e44bc819eb50b1e129189072dbc5fc9908c1c"
+    },
+    "app/shops.js": {
+      "original": "b0f71b7d60c27a1e642e16d4727ee57ed0a0b2435002b7cb9eb3b949e9ca7d71",
+      "fused": "48ab3364be76b5d8ba0abc761a84523aa7a4863018b5f5de4e8a2823aefad23d"
+    },
+    "app/shukugawara.js": {
+      "original": "7f7cc926823d3ee445995ac687d7b1a874716e7e446a8198f5b5ee5ce6542873",
+      "fused": "6e631f5d8845c8484c110b523b2876329dda4c537ae549bdbc7e7c29ca6c7481"
+    },
+    "app/sound.js": {
+      "original": "19898ae382175b91298cd5395c8ba22df9bfc9bd7e547c03e513026eeb1dda10",
+      "fused": "0ed7e1983607357f3f1551141adbfa9d9b3c8710de13e05ea8491d8c7d90b630"
+    },
+    "app/stations.js": {
+      "original": "103212459bf001fa974b6bce8e698a3b48c40d0196b2ee301be4d82e83df1902",
+      "fused": "eb2a32894fce5bb0b51cf3e627ab500e9ab103dae791a0da834bf4c86cdf9f14"
+    },
+    "app/yuen.js": {
+      "original": "0ef5bf9b0b1c90067f0aa7e15501a3af2368c01bc15d3db130373848df07c39e",
+      "fused": "4a038c34f44604cf4db80c258234a591c701b66bf802c1e89dd64fed8c614a38"
+    },
+    "index.html": {
+      "original": "e2cf5a3e28c3d42c859f02947e421c0d47c7f17dbc07ef80012084f94a419fb8",
+      "fused": "559130076b3b4cdd3bff99b8e77dcde10f73aa092071774d23fe538ef597d181"
+    }
+  },
+  "uneditedJS": [
+    "avatar.js",
+    "azalea.js",
+    "bake.js",
+    "blocks.js",
+    "buffers.js",
+    "cabin.js",
+    "cars.js",
+    "catenary.js",
+    "city.js",
+    "clear.js",
+    "concourse.js",
+    "couplers.js",
+    "crossings.js",
+    "curve.js",
+    "desk.js",
+    "doorheads.js",
+    "drinks.js",
+    "e233.js",
+    "entrances.js",
+    "escalators.js",
+    "facades.js",
+    "fares.js",
+    "fences.js",
+    "fixtures.js",
+    "fleet.js",
+    "forest.js",
+    "fronts.js",
+    "gait.js",
+    "gallery.js",
+    "gates.js",
+    "grass.js",
+    "ground.js",
+    "helmet.js",
+    "houses.js",
+    "kawasaki-north.js",
+    "kawasaki.js",
+    "keikyu-kawasaki.js",
+    "keikyu.js",
+    "lamps.js",
+    "lazona.js",
+    "led.js",
+    "lines.js",
+    "loading.js",
+    "lots.js",
+    "marks.js",
+    "mascon.js",
+    "minimap.js",
+    "motion.js",
+    "nakahara.js",
+    "near-worker.js",
+    "numerals.js",
+    "overpasses.js",
+    "passage.js",
+    "photo-worker.js",
+    "piers.js",
+    "places.js",
+    "plates.js",
+    "plaza-data.js",
+    "plaza.js",
+    "post.js",
+    "props.js",
+    "rails.js",
+    "ramps.js",
+    "rides.js",
+    "roadsigns.js",
+    "roam.js",
+    "roomlight.js",
+    "rooms.js",
+    "route.js",
+    "scenery.js",
+    "scooter.js",
+    "sellers.js",
+    "shade.js",
+    "sign-shapes.js",
+    "signals.js",
+    "signs.js",
+    "site.js",
+    "skyline.js",
+    "smalls.js",
+    "solid.js",
+    "stations-data.js",
+    "stock.js",
+    "streets.js",
+    "surface.js",
+    "terrain.js",
+    "towers.js",
+    "trains.js",
+    "turnouts.js",
+    "underground.js",
+    "utility.js",
+    "walker.js",
+    "water.js",
+    "ways.js",
+    "wickets.js",
+    "yards.js"
+  ],
+  "walk": {
+    "north": {
+      "distance": 52.112,
+      "frames": 1063,
+      "checks": {},
+      "maxFrameMove": 0.289,
+      "events": [
+        {
+          "stage": "plaza",
+          "t": 0,
+          "u": -22.15,
+          "v": -8.1,
+          "h": -0.501
+        },
+        {
+          "stage": "northUp",
+          "t": 0.309,
+          "u": -22.15,
+          "v": -8.1,
+          "h": -0.501
+        },
+        {
+          "stage": "northConcourse",
+          "t": 12.882,
+          "u": -22.15,
+          "v": 12.825,
+          "h": 6.811
+        },
+        {
+          "stage": "northHead",
+          "t": 14.212,
+          "u": -17.169,
+          "v": 12.999,
+          "h": 6.811
+        },
+        {
+          "stage": "northDown",
+          "t": 15.773,
+          "u": -21.998,
+          "v": 13,
+          "h": 6.811
+        },
+        {
+          "stage": "complete",
+          "t": 28.9,
+          "u": -22.15,
+          "v": -8.091,
+          "h": -0.501
+        }
+      ],
+      "success": true,
+      "fast": true
+    },
+    "jr": {
+      "distance": 203.761,
+      "frames": 1036,
+      "checks": {
+        "outsideUpCarry": {
+          "horizontal": 0.58,
+          "rise": 0.4
+        },
+        "entry": true,
+        "insideDownCarry": {
+          "horizontal": 0.581,
+          "rise": -0.4
+        },
+        "boarded": {
+          "car": 4,
+          "z": 7.407,
+          "auto": true
+        },
+        "insideUpCarry": {
+          "horizontal": 0.555,
+          "rise": 0.2
+        },
+        "exit": true
+      },
+      "maxFrameMove": 0.744,
+      "events": [
+        {
+          "stage": "plaza",
+          "t": 0,
+          "u": -24.24,
+          "v": 7,
+          "h": -0.508
+        },
+        {
+          "stage": "outsideUp",
+          "t": 0.357,
+          "u": -24.24,
+          "v": 7,
+          "h": -0.508
+        },
+        {
+          "stage": "deck",
+          "t": 6.672,
+          "u": -24.241,
+          "v": -17.456,
+          "h": 6.4
+        },
+        {
+          "stage": "entryLine",
+          "t": 7.692,
+          "u": -24.24,
+          "v": -22.02,
+          "h": 6.4
+        },
+        {
+          "stage": "entry",
+          "t": 11.835,
+          "u": -2.139,
+          "v": -22.2,
+          "h": 6.416
+        },
+        {
+          "stage": "hall",
+          "t": 19.852,
+          "u": -2.05,
+          "v": -13.535,
+          "h": 6.414
+        },
+        {
+          "stage": "transfer",
+          "t": 21.768,
+          "u": -2.05,
+          "v": -2.484,
+          "h": 6.414
+        },
+        {
+          "stage": "insideDown",
+          "t": 23.238,
+          "u": 4.069,
+          "v": -2.399,
+          "h": 6.406
+        },
+        {
+          "stage": "platform",
+          "t": 28.16,
+          "u": 3.998,
+          "v": -19.526,
+          "h": 1.1
+        },
+        {
+          "stage": "doorway",
+          "t": 29.519,
+          "u": 3.275,
+          "v": -23.905,
+          "h": 1.1
+        },
+        {
+          "stage": "boarding",
+          "t": 31.372,
+          "u": 3.118,
+          "v": -22.745,
+          "h": 1.112
+        },
+        {
+          "stage": "alighting",
+          "t": 34.246,
+          "u": 0.735,
+          "v": -22.59,
+          "h": 1.13
+        },
+        {
+          "stage": "returnPlatform",
+          "t": 36.509,
+          "u": 3.323,
+          "v": -22.596,
+          "h": 1.112
+        },
+        {
+          "stage": "insideUp",
+          "t": 37.548,
+          "u": 5.429,
+          "v": -20,
+          "h": 1.112
+        },
+        {
+          "stage": "returnHall",
+          "t": 42.567,
+          "u": 5.73,
+          "v": -2.519,
+          "h": 6.406
+        },
+        {
+          "stage": "exitLine",
+          "t": 44.786,
+          "u": -2.016,
+          "v": -2.4,
+          "h": 6.414
+        },
+        {
+          "stage": "exit",
+          "t": 47.273,
+          "u": -2.051,
+          "v": -13.307,
+          "h": 6.414
+        },
+        {
+          "stage": "returnDeck",
+          "t": 52.604,
+          "u": -2.05,
+          "v": -22.1,
+          "h": 6.416
+        },
+        {
+          "stage": "stairsDown",
+          "t": 56.103,
+          "u": -22.235,
+          "v": -22.2,
+          "h": 6.4
+        },
+        {
+          "stage": "returnPlaza",
+          "t": 73.346,
+          "u": -22.401,
+          "v": 5.674,
+          "h": -0.508
+        },
+        {
+          "stage": "complete",
+          "t": 74.626,
+          "u": -24.212,
+          "v": 6.981,
+          "h": -0.508
+        }
+      ],
+      "success": true,
+      "fast": true
+    },
+    "shuku": {
+      "distance": 46.292,
+      "frames": 749,
+      "checks": {
+        "entry": true,
+        "exit": true
+      },
+      "maxFrameMove": 0.387,
+      "events": [
+        {
+          "stage": "plaza",
+          "t": 0,
+          "u": -31,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "entryHall",
+          "t": 0.302,
+          "u": -31,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "entryLine",
+          "t": 2.069,
+          "u": -21.66,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "entry",
+          "t": 2.667,
+          "u": -20.652,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "stairsFoot",
+          "t": 6.749,
+          "u": -13.857,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "shukuPlatform",
+          "t": 6.75,
+          "u": -13.857,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "stairsBack",
+          "t": 10.77,
+          "u": -7.833,
+          "v": 5.5,
+          "h": 1.1
+        },
+        {
+          "stage": "exitLine",
+          "t": 15.325,
+          "u": -13.521,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "exit",
+          "t": 15.325,
+          "u": -13.521,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "returnPlaza",
+          "t": 19.405,
+          "u": -20.339,
+          "v": 5.5,
+          "h": -0.488
+        },
+        {
+          "stage": "complete",
+          "t": 21.63,
+          "u": -30.957,
+          "v": 5.5,
+          "h": -0.488
+        }
+      ],
+      "success": true,
+      "fast": true
+    },
+    "west": {
+      "distance": 35.768,
+      "frames": 508,
+      "checks": {},
+      "maxFrameMove": 0.305,
+      "events": [
+        {
+          "stage": "plaza",
+          "t": 0,
+          "u": -64.4,
+          "v": -45.8,
+          "h": -0.39
+        },
+        {
+          "stage": "westStepsUp",
+          "t": 0.345,
+          "u": -64.4,
+          "v": -45.8,
+          "h": -0.39
+        },
+        {
+          "stage": "westLanding",
+          "t": 8.346,
+          "u": -64.401,
+          "v": -59.897,
+          "h": 5.006
+        },
+        {
+          "stage": "westTurn",
+          "t": 9.402,
+          "u": -61.967,
+          "v": -60.014,
+          "h": 5
+        },
+        {
+          "stage": "westBack",
+          "t": 10.354,
+          "u": -61.802,
+          "v": -57.742,
+          "h": 5
+        },
+        {
+          "stage": "westHead",
+          "t": 11.508,
+          "u": -61.8,
+          "v": -59.886,
+          "h": 5
+        },
+        {
+          "stage": "westStepsDown",
+          "t": 12.468,
+          "u": -64.241,
+          "v": -60.015,
+          "h": 5.006
+        },
+        {
+          "stage": "complete",
+          "t": 20.946,
+          "u": -64.4,
+          "v": -45.814,
+          "h": -0.39
+        }
+      ],
+      "success": true,
+      "fast": true
+    }
+  },
+  "controls": {
+    "errors": [],
+    "elapsed": 42466,
+    "locations": {
+      "start": {
+        "feet": [
+          -9051.552857735993,
+          20.233624009391196,
+          -7270.224258284454
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 123,
+        "activeCars": 238,
+        "geometries": 2358,
+        "textures": 444,
+        "shops": true
+      },
+      "follow": {
+        "feet": [
+          -9051.552857735993,
+          20.233624009391196,
+          -7270.224258284454
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 126,
+        "activeCars": 221,
+        "geometries": 2382,
+        "textures": 461,
+        "shops": true
+      },
+      "road": {
+        "feet": [
+          -9095,
+          19.99999961853027,
+          -7228
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 127,
+        "activeCars": 226,
+        "geometries": 2422,
+        "textures": 461,
+        "shops": true
+      },
+      "ride": {
+        "feet": [
+          -9074.994623216544,
+          19.88461995545502,
+          -7210.777085878644
+        ],
+        "riding": true,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 218,
+        "geometries": 2532,
+        "textures": 461,
+        "shops": true
+      },
+      "entry": {
+        "feet": [
+          -9152.051756295037,
+          20.395073953924463,
+          -7298.82064473629
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 225,
+        "geometries": 2570,
+        "textures": 461,
+        "shops": true
+      },
+      "arcade": {
+        "feet": [
+          -9122.471312224043,
+          21.21535398742968,
+          -7275.482437762481
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 218,
+        "geometries": 2597,
+        "textures": 461,
+        "shops": true
+      },
+      "arcade-night": {
+        "feet": [
+          -9122.471312224043,
+          21.21535398742968,
+          -7275.482437762481
+        ],
+        "riding": false,
+        "night": true,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 213,
+        "geometries": 2598,
+        "textures": 461,
+        "shops": true
+      },
+      "hall": {
+        "feet": [
+          -9133.686139315641,
+          20.49671142268562,
+          -7288.648930329923
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 206,
+        "geometries": 2706,
+        "textures": 461,
+        "shops": true
+      },
+      "north": {
+        "feet": [
+          -9565.862623786907,
+          21.291329048081035,
+          -6949.260828133427
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 136,
+        "geometries": 2641,
+        "textures": 439,
+        "shops": true
+      },
+      "north-night": {
+        "feet": [
+          -9565.862623786907,
+          21.291329048081035,
+          -6949.260828133427
+        ],
+        "riding": false,
+        "night": true,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 132,
+        "geometries": 2642,
+        "textures": 440,
+        "shops": true
+      },
+      "south": {
+        "feet": [
+          -9568.18296447897,
+          21.293180227764985,
+          -6846.945381793515
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 113,
+        "geometries": 2701,
+        "textures": 440,
+        "shops": true
+      },
+      "south-night": {
+        "feet": [
+          -9568.18296447897,
+          21.293180227764985,
+          -6846.945381793515
+        ],
+        "riding": false,
+        "night": true,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 113,
+        "geometries": 2701,
+        "textures": 440,
+        "shops": true
+      },
+      "shuku": {
+        "feet": [
+          -8216.213740962938,
+          18.247684170203787,
+          -6673.8140912823255
+        ],
+        "riding": false,
+        "night": false,
+        "quality": 0,
+        "materials": 128,
+        "activeCars": 253,
+        "geometries": 2514,
+        "textures": 405,
+        "shops": true
+      }
+    },
+    "resources": 381,
+    "travelled": 26.398052646858005
+  },
+  "frames": {
+    "8930": {
+      "startup": 31983,
+      "browser": "159.0.4402.78",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "locations": {
+        "station": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9051.2437670053,
+            21.605559235425464,
+            -7270.062454108656
+          ],
+          "forward": [
+            -0.8831163734107916,
+            0.07991469396913668,
+            -0.4622976451395686
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 227,
+          "measurements": {
+            "average": 24.323995621680794,
+            "low": 13.067624959163734,
+            "max": 83.39999999999418,
+            "heap": 1481392526
+          },
+          "n": 360
+        },
+        "deck": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9079.453101401277,
+            28.635116681893802,
+            -7279.278950516855
+          ],
+          "forward": [
+            0.7527498555380191,
+            -0.2570805518926308,
+            0.6060340294291007
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 200,
+          "measurements": {
+            "average": 24.836321740750204,
+            "low": 13.708019191227415,
+            "max": 76.39999999999418,
+            "heap": 1551575844
+          },
+          "n": 360
+        },
+        "west": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9115.602276353722,
+            21.552990490246643,
+            -7257.708541465541
+          ],
+          "forward": [
+            -0.8920833675694084,
+            0.09983341664658334,
+            -0.4407046110794549
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 186
+        },
+        "road": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9095.26364178284,
+            21.438422023823286,
+            -7228.226972970007
+          ],
+          "forward": [
+            0.7532622366808951,
+            -0.10977830083728203,
+            0.648494200017066
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 184,
+          "measurements": {
+            "average": 22.783944913484312,
+            "low": 15.974440894568133,
+            "max": 69.40000000000873,
+            "heap": 1599557572
+          },
+          "n": 360
+        },
+        "north": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9566.0221595305,
+            22.642488957955553,
+            -6949.568501648883
+          ],
+          "forward": [
+            0.45581641026376873,
+            0.13954311464427074,
+            0.8790671870167988
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 118
+        },
+        "south": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9568.025999523361,
+            22.644340137639503,
+            -6846.63638883517
+          ],
+          "forward": [
+            -0.44847130174758565,
+            0.13954311464352115,
+            -0.8828370238409868
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 97
+        },
+        "shuku": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -8216.368809452482,
+            19.6127424743774,
+            -6673.502269471923
+          ],
+          "forward": [
+            0.4430528272683687,
+            0.09983341664678524,
+            -0.8909194582958295
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 254
+        }
+      },
+      "requests": 370,
+      "errors": [],
+      "repeat": {
+        "station": {
+          "average": 22.68431001890358,
+          "low": 14.030164854436753,
+          "max": 76.5,
+          "heap": 1566912650
+        },
+        "deck": {
+          "average": 19.14089292265485,
+          "low": 11.754334410813888,
+          "max": 97.19999999999709,
+          "heap": 1650764781
+        },
+        "road": {
+          "average": 16.88381123899035,
+          "low": 1.7131354661869824,
+          "max": 2007.7000000000116,
+          "heap": 1640814707
+        }
+      }
+    },
+    "8932": {
+      "startup": 67886,
+      "browser": "159.0.4402.78",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "locations": {
+        "station": {
+          "eye": 9.5e-05,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9051.2437670053,
+            21.60565386650199,
+            -7270.062454108656
+          ],
+          "forward": [
+            -0.8831163734107916,
+            0.07991469396913668,
+            -0.4622976451395686
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 223,
+          "measurements": {
+            "average": 11.399583915187094,
+            "low": 2.4402147388970272,
+            "max": 506.8999999999942,
+            "heap": 1593498090
+          },
+          "n": 360
+        },
+        "deck": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9079.453101401277,
+            28.635116681893802,
+            -7279.278950516855
+          ],
+          "forward": [
+            0.7527498555380191,
+            -0.2570805518926308,
+            0.6060340294291007
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 174,
+          "measurements": {
+            "average": 11.190376276402294,
+            "low": 1.9719976336028453,
+            "max": 666.8999999999942,
+            "heap": 1719414442
+          },
+          "n": 360
+        },
+        "west": {
+          "eye": 0.17648,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9115.602276353722,
+            21.72947070709552,
+            -7257.708541465541
+          ],
+          "forward": [
+            -0.8920833675694084,
+            0.09983341664658334,
+            -0.4407046110794549
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 160
+        },
+        "road": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9095.26364178284,
+            21.438422023823286,
+            -7228.226972970007
+          ],
+          "forward": [
+            0.7532622366808951,
+            -0.10977830083728203,
+            0.648494200017066
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 154,
+          "measurements": {
+            "average": 12.984530374784033,
+            "low": 1.209921355111907,
+            "max": 1312.7000000000116,
+            "heap": 1430312909
+          },
+          "n": 360
+        },
+        "north": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9566.0221595305,
+            22.642488957955553,
+            -6949.568501648883
+          ],
+          "forward": [
+            0.45581641026376873,
+            0.13954311464427074,
+            0.8790671870167988
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 105
+        },
+        "south": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -9568.025999523361,
+            22.644340137639503,
+            -6846.63638883517
+          ],
+          "forward": [
+            -0.44847130174758565,
+            0.13954311464352115,
+            -0.8828370238409868
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 78
+        },
+        "shuku": {
+          "eye": 0.0,
+          "axis": 0.0,
+          "eyeTarget": [
+            -8216.368809452482,
+            19.6127424743774,
+            -6673.502269471923
+          ],
+          "forward": [
+            0.4430528272683687,
+            0.09983341664678524,
+            -0.8909194582958295
+          ],
+          "fov": 50,
+          "size": [
+            1600,
+            901
+          ],
+          "cars": 248
+        }
+      },
+      "requests": 380,
+      "errors": [],
+      "repeat": {
+        "station": {
+          "average": 15.205014275818952,
+          "low": 5.331911490269282,
+          "max": 361,
+          "heap": 1623225693
+        },
+        "deck": {
+          "average": 24.71797477393352,
+          "low": 15.145778114349456,
+          "max": 69.5,
+          "heap": 1725951549
+        },
+        "road": {
+          "average": 19.920759644967802,
+          "low": 11.514104778352712,
+          "max": 104.20000000001164,
+          "heap": 1754496235
+        }
+      }
+    }
+  },
+  "profile": {
+    "render": 45.75000002980232,
+    "interval": 56.89999997615814,
+    "calls": 3293.5,
+    "triangles": 10750327.0
+  }
+}

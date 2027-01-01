@@ -1,0 +1,26 @@
+{
+  "jp.ttf": [
+    "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+    "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+  ],
+  "jp-OFL.txt": [
+    "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosansjp/OFL.txt",
+    "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  ],
+  "sc.ttf": [
+    "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+  ],
+  "sc-OFL.txt": [
+    "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt",
+    "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  ],
+  "kr.ttf": [
+    "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
+    "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252"
+  ],
+  "kr-OFL.txt": [
+    "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanskr/OFL.txt",
+    "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  ]
+}

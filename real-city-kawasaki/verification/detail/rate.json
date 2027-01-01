@@ -1,0 +1,82 @@
+{
+  "version": "159.0.4402.78",
+  "resolution": [
+    1440,
+    900
+  ],
+  "records": [
+    {
+      "version": "Layout 3",
+      "boot": 4744,
+      "scene": 4,
+      "fps": 142.5,
+      "p95ms": 7.1,
+      "frames": 499,
+      "triangles": 2534087,
+      "calls": 92,
+      "heapMiB": 179,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "version": "Layout 3",
+      "boot": 4744,
+      "scene": 10,
+      "fps": 144,
+      "p95ms": 7,
+      "frames": 504,
+      "triangles": 2302462,
+      "calls": 140,
+      "heapMiB": 179,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "version": "Layout 3",
+      "boot": 4744,
+      "scene": 11,
+      "fps": 144,
+      "p95ms": 7.1,
+      "frames": 504,
+      "triangles": 2287664,
+      "calls": 112,
+      "heapMiB": 179,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "version": "Detail 1",
+      "boot": 3638,
+      "scene": 4,
+      "fps": 144,
+      "p95ms": 7,
+      "frames": 504,
+      "triangles": 2547545,
+      "calls": 96,
+      "heapMiB": 179,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "version": "Detail 1",
+      "boot": 3638,
+      "scene": 10,
+      "fps": 144,
+      "p95ms": 7.1,
+      "frames": 504,
+      "triangles": 2315942,
+      "calls": 155,
+      "heapMiB": 179,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "version": "Detail 1",
+      "boot": 3638,
+      "scene": 11,
+      "fps": 144,
+      "p95ms": 7.1,
+      "frames": 504,
+      "triangles": 2301134,
+      "calls": 122,
+      "heapMiB": 179,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "errors": []
+}

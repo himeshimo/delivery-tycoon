@@ -1,0 +1,25 @@
+building.house 7.00 × 6.60 × 7.00
+building.flats 12.00 × 12.00 × 9.00
+building.office 10.00 × 15.00 × 9.00
+shop.mart 12.00 × 4.00 × 9.00
+shop.diner 9.00 × 4.00 × 8.00
+shop.panel 4.80 × 0.80 × 0.15
+shop.canopy 4.00 × 0.24 × 1.30
+person.walker 0.55 × 1.73 × 0.38
+vehicle.compact 1.80 × 1.49 × 3.54
+vehicle.wagon 1.92 × 1.53 × 4.26
+vehicle.van 1.74 × 1.87 × 3.44
+road.signal 1.30 × 4.78 × 0.33
+road.stop 0.74 × 2.63 × 0.15
+rail.crossing 0.89 × 3.44 × 0.31
+utility.pole 1.90 × 9.00 × 0.32
+utility.span 14.00 × 0.35 × 0.02
+road.lamp 0.32 × 4.50 × 0.72
+road.barrier 4.00 × 0.84 × 0.24
+street.bench 1.75 × 0.85 × 0.52
+street.vendor 1.00 × 1.84 × 0.76
+rail.gate 0.34 × 1.04 × 1.72
+green.tree 4.00 × 6.00 × 3.46
+green.shrub 2.03 × 0.84 × 0.94
+surface.paving 4.00 × 0.08 × 4.00
+OK 96 assets across two LODs and two regions

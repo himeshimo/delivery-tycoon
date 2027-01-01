@@ -1,0 +1,520 @@
+{
+  "version": "0.3 Rail Direct",
+  "approval": "pending",
+  "sha256": "fa95dc3fd682f2fc8b304b3dda49394d8585a42059293755f32240866b9b9df1",
+  "edge": {
+    "browser": "159.0.4402.78",
+    "offline": true,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "readyMs": 12142,
+    "first": {
+      "trains": [
+        {
+          "name": "E233 Nambu",
+          "count": 6,
+          "interiors": 6,
+          "detailBogies": true,
+          "source": "e233-nambu-6cars.glb",
+          "consist": 6,
+          "lead": "Car6",
+          "destination": "立川",
+          "doorCars": 6,
+          "side": 0,
+          "open": 0,
+          "cabinScreens": 2
+        },
+        {
+          "name": "Odakyu 4000",
+          "count": 10,
+          "interiors": 10,
+          "detailBogies": true,
+          "source": "odakyu-4000.glb",
+          "consist": 10,
+          "lead": "Car6",
+          "destination": "新宿",
+          "doorCars": 10,
+          "side": 0,
+          "open": 0,
+          "cabinScreens": 0
+        }
+      ],
+      "stations": 4,
+      "signals": 2,
+      "track": {
+        "ways": 71,
+        "paths": 19,
+        "toes": 25,
+        "cells": 17,
+        "masts": 222,
+        "spans": 356,
+        "arms": 222,
+        "pulls": 2,
+        "active": 192
+      },
+      "detail": true,
+      "escalators": [
+        "Escalators",
+        "Escalators",
+        "Escalators"
+      ]
+    },
+    "rooms": [
+      {
+        "id": "inside-jr",
+        "charted": 42,
+        "lanes": 12,
+        "meshes": 102,
+        "passed": true
+      },
+      {
+        "id": "inside-od",
+        "charted": 34,
+        "lanes": 14,
+        "meshes": 104,
+        "passed": true
+      },
+      {
+        "id": "inside-north",
+        "charted": 0,
+        "lanes": 12,
+        "meshes": 69,
+        "passed": true
+      },
+      {
+        "id": "inside-south",
+        "charted": 0,
+        "lanes": 12,
+        "meshes": 69,
+        "passed": true
+      },
+      {
+        "id": "inside-shuku",
+        "charted": 0,
+        "lanes": 4,
+        "meshes": 18,
+        "passed": true
+      }
+    ],
+    "platforms": [
+      {
+        "id": "jr",
+        "board": "12:00/12:07/立川",
+        "due": "12:00",
+        "gate": 0.991227272727268,
+        "fps": 144,
+        "triangles": 2265147,
+        "drawCalls": 255
+      },
+      {
+        "id": "shuku",
+        "board": "12:01/12:08/立川",
+        "due": "12:01",
+        "gate": 0.991318181818179,
+        "fps": 144,
+        "triangles": 2927820,
+        "drawCalls": 650
+      },
+      {
+        "id": "od",
+        "board": "12:01/12:06/新宿",
+        "due": "12:01",
+        "gate": 0.9912727272727253,
+        "fps": 144,
+        "triangles": 2207007,
+        "drawCalls": 255
+      },
+      {
+        "id": "yuen",
+        "board": "12:01/12:06/新宿",
+        "due": "12:01",
+        "gate": null,
+        "fps": 144,
+        "triangles": 2755283,
+        "drawCalls": 663
+      }
+    ],
+    "http": [],
+    "errors": []
+  },
+  "rooms": {
+    "browser": "159.0.4402.78",
+    "results": [
+      {
+        "id": "jr",
+        "passed": 3,
+        "rejected": true,
+        "gates": 10,
+        "machines": 4
+      },
+      {
+        "id": "shuku",
+        "passed": 3,
+        "rejected": true,
+        "gates": 3,
+        "machines": 4
+      },
+      {
+        "id": "od",
+        "passed": 3,
+        "rejected": true,
+        "gates": 7,
+        "machines": 3
+      },
+      {
+        "id": "south",
+        "passed": 3,
+        "rejected": true,
+        "gates": 5,
+        "machines": 4
+      },
+      {
+        "id": "north",
+        "passed": 3,
+        "rejected": true,
+        "gates": 4,
+        "machines": 4
+      }
+    ],
+    "rides": [
+      {
+        "id": "esc",
+        "start": [
+          66.5578115328421,
+          532.1111882276964,
+          21.91
+        ],
+        "end": [
+          54.616153160366245,
+          515.1867693883979,
+          28.94
+        ]
+      },
+      {
+        "id": "jrUp",
+        "start": [
+          148.264454,
+          504.888123,
+          22.67999985476923
+        ],
+        "end": [
+          130.22741642878088,
+          514.1442554542608,
+          28.925
+        ]
+      },
+      {
+        "id": "jrDown",
+        "start": [
+          130.130701,
+          518.33016,
+          28.925
+        ],
+        "end": [
+          148.61101552241584,
+          508.84654949530034,
+          22.32025226766499
+        ]
+      }
+    ],
+    "http": [],
+    "errors": []
+  },
+  "regression": {
+    "os": "Windows 11 Home",
+    "browser": "159.0.4402.78",
+    "time": "2026-12-30T23:15:38.419Z",
+    "protocol": "file:",
+    "offline": true,
+    "errors": [],
+    "scenes": 11,
+    "stoppedAndResumed": true,
+    "export": true,
+    "restart": true,
+    "stores": true,
+    "driver": true
+  },
+  "wide": {
+    "total": {
+      "stations": 16,
+      "platforms": 30,
+      "labels": 316,
+      "leaves": 1374
+    },
+    "made": 16,
+    "released": 16,
+    "peak": 1,
+    "rows": [
+      {
+        "name": "久地",
+        "markerOffset": 1.97,
+        "edge": 0.531,
+        "labels": 12,
+        "leaves": 96,
+        "platformM": 256,
+        "platforms": 2,
+        "models": 70,
+        "railMetres": 1126,
+        "geometries": 69
+      },
+      {
+        "name": "津田山",
+        "markerOffset": 1.01,
+        "edge": 0.534,
+        "labels": 12,
+        "leaves": 96,
+        "platformM": 141,
+        "platforms": 1,
+        "models": 92,
+        "railMetres": 1871,
+        "geometries": 103
+      },
+      {
+        "name": "武蔵溝ノ口",
+        "markerOffset": 2.02,
+        "edge": 0.533,
+        "labels": 22,
+        "leaves": 144,
+        "platformM": 294,
+        "platforms": 2,
+        "models": 93,
+        "railMetres": 7228,
+        "geometries": 96
+      },
+      {
+        "name": "武蔵新城",
+        "markerOffset": 0.02,
+        "edge": 0.529,
+        "labels": 20,
+        "leaves": 96,
+        "platformM": 185,
+        "platforms": 1,
+        "models": 84,
+        "railMetres": 2375,
+        "geometries": 85
+      },
+      {
+        "name": "武蔵中原",
+        "markerOffset": 1.03,
+        "edge": 0.535,
+        "labels": 32,
+        "leaves": 192,
+        "platformM": 342,
+        "platforms": 2,
+        "models": 124,
+        "railMetres": 2461,
+        "geometries": 127
+      },
+      {
+        "name": "武蔵小杉",
+        "markerOffset": 0.98,
+        "edge": 0.535,
+        "labels": 12,
+        "leaves": 96,
+        "platformM": 284,
+        "platforms": 2,
+        "models": 87,
+        "railMetres": 13223,
+        "geometries": 103
+      },
+      {
+        "name": "向河原",
+        "markerOffset": 2.01,
+        "edge": 0.533,
+        "labels": 12,
+        "leaves": 96,
+        "platformM": 283,
+        "platforms": 2,
+        "models": 68,
+        "railMetres": 13552,
+        "geometries": 98
+      },
+      {
+        "name": "平間",
+        "markerOffset": 2.03,
+        "edge": 0.533,
+        "labels": 12,
+        "leaves": 96,
+        "platformM": 274,
+        "platforms": 2,
+        "models": 72,
+        "railMetres": 5992,
+        "geometries": 98
+      },
+      {
+        "name": "鹿島田",
+        "markerOffset": 2,
+        "edge": 0.532,
+        "labels": 12,
+        "leaves": 96,
+        "platformM": 279,
+        "platforms": 2,
+        "models": 74,
+        "railMetres": 6276,
+        "geometries": 101
+      },
+      {
+        "name": "矢向",
+        "markerOffset": 2.02,
+        "edge": 0.533,
+        "labels": 16,
+        "leaves": 144,
+        "platformM": 291,
+        "platforms": 2,
+        "models": 68,
+        "railMetres": 7546,
+        "geometries": 91
+      },
+      {
+        "name": "尻手",
+        "markerOffset": 0.05,
+        "edge": 0.528,
+        "labels": 14,
+        "leaves": 126,
+        "platformM": 295,
+        "platforms": 2,
+        "models": 66,
+        "railMetres": 8580,
+        "geometries": 68
+      },
+      {
+        "name": "川崎",
+        "markerOffset": 0.01,
+        "edge": 0.53,
+        "labels": 20,
+        "leaves": 96,
+        "platformM": 200,
+        "platforms": 1,
+        "models": 61,
+        "railMetres": 12408,
+        "geometries": 71
+      },
+      {
+        "name": "生田",
+        "markerOffset": 5.92,
+        "edge": 0.529,
+        "labels": 20,
+        "leaves": 0,
+        "platformM": 426,
+        "platforms": 2,
+        "models": 105,
+        "railMetres": 2818,
+        "geometries": 117
+      },
+      {
+        "name": "百合ヶ丘",
+        "markerOffset": 5.52,
+        "edge": 0.536,
+        "labels": 20,
+        "leaves": 0,
+        "platformM": 420,
+        "platforms": 2,
+        "models": 101,
+        "railMetres": 2751,
+        "geometries": 109
+      },
+      {
+        "name": "読売ランド前",
+        "markerOffset": 2.84,
+        "edge": 0.529,
+        "labels": 20,
+        "leaves": 0,
+        "platformM": 420,
+        "platforms": 2,
+        "models": 81,
+        "railMetres": 2619,
+        "geometries": 85
+      },
+      {
+        "name": "新百合ヶ丘",
+        "markerOffset": 20.81,
+        "edge": 0.527,
+        "labels": 60,
+        "leaves": 0,
+        "platformM": 630,
+        "platforms": 3,
+        "models": 165,
+        "railMetres": 6304,
+        "geometries": 150
+      }
+    ],
+    "browser": "159.0.4402.78",
+    "errors": []
+  },
+  "doors": [
+    {
+      "name": "JR登戸",
+      "carCount": 6,
+      "doors": 24,
+      "type": "wall",
+      "pairs": 24,
+      "open": 1,
+      "side": 1,
+      "facing": 0.999881,
+      "heading": 295.593628,
+      "sameSide": true,
+      "offset": 0.061286,
+      "sill": 0.049265,
+      "minEdge": 0.063846,
+      "maxEdge": 0.214978,
+      "minMargin": 0.243713,
+      "closed": true
+    },
+    {
+      "name": "宿河原",
+      "carCount": 6,
+      "doors": 24,
+      "type": "bar",
+      "pairs": 24,
+      "open": 1,
+      "side": 1,
+      "facing": 0.999996,
+      "heading": 297.084385,
+      "sameSide": true,
+      "offset": 0.023046,
+      "sill": 0.046588,
+      "minEdge": 0.199566,
+      "maxEdge": 0.274355,
+      "minMargin": 0.281934,
+      "closed": true
+    },
+    {
+      "name": "小田急登戸",
+      "carCount": 10,
+      "doors": 40,
+      "type": "panel",
+      "pairs": 40,
+      "open": 1,
+      "side": -1,
+      "facing": 1,
+      "heading": 27.809888,
+      "sameSide": true,
+      "offset": 0.033363,
+      "sill": 0.03,
+      "minEdge": 0.154048,
+      "maxEdge": 0.274227,
+      "minMargin": 0.421628,
+      "closed": true
+    },
+    {
+      "name": "向ヶ丘遊園",
+      "carCount": 10,
+      "doors": 40,
+      "type": null,
+      "pairs": 0,
+      "open": null,
+      "side": -1,
+      "facing": 1,
+      "heading": 64.670764,
+      "sameSide": true,
+      "offset": 0.068256,
+      "sill": 0.083076,
+      "minEdge": 0.115456,
+      "maxEdge": 0.285318,
+      "minMargin": null,
+      "closed": true
+    }
+  ]
+}

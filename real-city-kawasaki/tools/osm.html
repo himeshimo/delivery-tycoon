@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>REAL CITY | OSM 変換</title>
+<style>body{max-width:660px;margin:8vh auto;padding:28px;background:#132128;color:#e8faf9;font:16px/1.75 system-ui}a{color:#60edd0}button,input{font:inherit}button{background:#60edd0;border:0;border-radius:8px;padding:.75em 1.3em;cursor:pointer}button[disabled]{opacity:.5}pre{white-space:pre-wrap;background:#202f36;padding:18px;border-radius:8px}a[download]{display:block;padding:9px}</style>
+<h1>登戸・向ヶ丘遊園　地物の取得</h1>
+<p>中心から東西南北 1,024 m を切り出します。Private.coffee の Overpass API に接続し、失敗時は VK Maps に切り替えます。</p>
+<button id="start">OSM 取得・変換・保存</button>
+<pre id="status" aria-live="polite">接続待ち</pre><div id="files"></div>
+<details><summary>手動で Overpass JSON を変換</summary><p><input type="file" id="file" accept=".json"></p><textarea id="ql" rows="7" style="width:100%" readonly></textarea></details>
+<p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>　<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+<script src="osm.js"></script><script>
+const el=id=>document.getElementById(id);el('ql').value=RealOSM.query;
+function log(s){el('status').textContent+=s+'\n'}
+function link(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.textContent=name+' を保存';el('files').append(a);return a}
+async function run(fn){el('files').replaceChildren();el('status').textContent='';el('start').disabled=true;
+try {let {data,raw}=await fn();const text=JSON.stringify(data);log('道路 '+data.roads.length+'　鉄道 '+data.rails.length+'　POIほか '+data.points.length+'　建物 '+data.buildings.length+'\n出力 '+new Blob([text]).size+' bytes');const a=link('osm.json',text);if(raw)link('osm-overpass.json',raw);a.click();log('完了。保存されない場合は下のリンクを使用してください。')}
+catch(e){log('取得・変換できませんでした。\n'+e.message)}
+finally {el('start').disabled=false}}
+el('start').onclick=()=>run(()=>RealOSM.download(log,true));el('file').onchange=e=>run(async()=>({data:RealOSM.convert(JSON.parse(await e.target.files[0].text()),'local')}));</script></html>

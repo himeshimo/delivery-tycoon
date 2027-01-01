@@ -1,0 +1,61 @@
+{
+  "version": "159.0.4402.78",
+  "offline": true,
+  "errors": [],
+  "library": 24,
+  "light": {
+    "time": "morning",
+    "traffic": {
+      "lanes": 22,
+      "vehicles": 133,
+      "visible": 0,
+      "waitingRed": 6,
+      "waitingRail": 0,
+      "stopped": 6,
+      "resumed": 0,
+      "railDepartures": 0,
+      "signalDepartures": 0,
+      "time": 6.304399999999991
+    },
+    "people": {
+      "total": 46,
+      "visible": 0,
+      "near": 0,
+      "walking": 0,
+      "waiting": 0,
+      "tracks": 10
+    },
+    "blocks": {
+      "fronts": 6079,
+      "active": 0,
+      "visible": 0,
+      "parts": 0,
+      "built": 14,
+      "evictions": 14,
+      "peakMs": 1.5,
+      "queued": 0,
+      "indexed": 627
+    },
+    "resident": [
+      14,
+      20,
+      13,
+      19,
+      15,
+      21,
+      8,
+      7,
+      12,
+      18,
+      9,
+      6
+    ],
+    "textures": 26,
+    "geometries": 116,
+    "paint": [
+      3.199999988079071
+    ]
+  },
+  "reenabled": true,
+  "comparison": 6
+}

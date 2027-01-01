@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登戸陸橋・堰・多摩水道橋 ｜ REAL CITY 川崎 0.3.3-R2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#202d34;font:15px/1.65 system-ui,'Yu Gothic UI',sans-serif;--navy:#15323b;--ink:#075c50;--line:#d5d7d2;--mint:#a8f3d6}main{margin:auto;max-width:1680px;padding:0 clamp(12px,3vw,56px) 26px}header,nav,.row,.tools,.options,figcaption,.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.top{justify-content:space-between}header{color:white;background:var(--navy);padding:12px 3vw;border-bottom:4px solid #f6c042}header span,small{font-size:13px}header strong{font:800 19px/1.5 system-ui;letter-spacing:.055em}
+header em{color:var(--mint);font-size:12px;letter-spacing:.14em;font-style:normal;margin-left:12px}button,select{background:#fff;font-weight:600;font-family:inherit;font-size:14px;line-height:1.6;padding:7px 15px;border:1px solid #c3cdc9;border-radius:6px;color:var(--navy);cursor:pointer}
+nav{border-bottom:1px solid var(--line);gap:25px;margin-bottom:19px}nav button{border:none;border-radius:0;background:none;padding:13px 2px 10px;border-bottom:3px solid transparent;font-weight:700;color:#54646a}nav [aria-pressed=true]{color:var(--ink);border-color:#07866a}
+.tools{gap:7px}.options{gap:4px}.options [aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}.options button{padding:5px 14px}
+button:hover,select:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ec9a31;outline-offset:3px}
+h1{font-size:clamp(22px,2.1vw,34px);letter-spacing:.02em;margin:0 0 4px}h2{font-size:18px;margin:20px 0 8px}p{margin:8px 0 13px}small,footer{color:#52666b}#category{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:13px 0 8px}figure{margin:0;border-radius:6px;overflow:hidden;background:white;box-shadow:0 0 0 1px var(--line)}figcaption{justify-content:space-between;font-weight:700;font-size:15px;padding:8px 12px;border-left:5px solid #859197}
+.updated figcaption{border-color:#0d987b;color:var(--ink)}figcaption small{font-weight:500}img,video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#122934}
+#grid.wipe{display:block;position:relative;overflow:hidden;border-radius:6px;background:#162c39}#grid.wipe figure{border-radius:0;box-shadow:none}#grid.wipe figure:first-child{position:absolute;inset:0;z-index:1;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#grid.wipe figcaption{display:none}#grid.wipe:after{position:absolute;content:"";left:var(--cut);top:0;bottom:0;width:2px;background:white;pointer-events:none;z-index:2}
+#lens{margin-top:13px}#lens input{flex:1;accent-color:var(--ink);min-width:80px}#controls .tools{margin-bottom:15px}#controls img{max-height:64vh}video{max-height:60vh}footer{margin-top:20px;padding-top:13px;border-top:1px solid var(--line);font-size:12px}a{color:var(--ink);text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;background:white}td,th{padding:12px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{background:#e3eae6}.scroll{overflow:auto}td b{color:var(--ink)}.note{background:#e7ece6;border-left:3px solid #198668;padding:11px 18px}
+[hidden]{display:none!important}@media(max-width:830px){#grid{grid-template-columns:1fr}header{gap:5px}header span{font-size:11px}nav{gap:13px}nav button{font-size:13px}select{max-width:calc(100vw - 135px);text-overflow:ellipsis}.options button{padding:6px 10px;font-size:13px}.tools{max-width:100%}.row{gap:8px}#lens small{font-size:11px}body{font-size:14px}}
+main{max-width:1580px}#film{background:#10191d;max-height:68vh}#grid figure{background:#fff}#sections{flex-wrap:wrap}#numbers td{white-space:nowrap}#desc{min-height:1.5em}#address{overflow-wrap:anywhere}
+</style></head><body>
+<header><strong>REAL CITY<em>KAWASAKI</em></strong><span>0.3.3-R2　／　登戸陸橋・堰・多摩水道橋　・　個人試遊用</span></header>
+<main>
+<nav aria-label="記録の種類"><button data-panel="views">景観の比較</button><button data-panel="controls">走行動画・動作確認</button><button data-panel="perf">描画性能</button></nav>
+<section id="views">
+<div class="top"><div><div id="category"></div><h1 id="title"></h1></div>
+<div class="tools"><button id="prev" aria-label="前の地点">←</button><select id="point" aria-label="比較地点"></select><button id="next" aria-label="次の地点">→</button></div></div>
+<p id="desc" aria-live="polite"></p>
+<div class="row"><div class="options" id="sections"></div><button id="split" aria-pressed="false">重ねて比較</button></div>
+<div id="lens" class="row" hidden><small id="left"></small><input id="cut" type="range" min="0" max="100" aria-label="比較境界" value="50"><small id="right"></small></div>
+<div id="grid"></div>
+<small>画像を選ぶと原寸で開きます。撮影位置・画角・詳細設定を揃えました。車両や通行人、日照の一部は撮影ごとに変わります。道路の高さは地形と旧版の形状を使った推定を含みます。</small>
+</section>
+<section id="controls" hidden>
+<h1>運転席から見る5地点</h1>
+<p id="walk"></p><p><a href="drive.mp4" target="_blank" rel="noopener">5区間のまとめ映像を開く</a>　音声なし。ブラウザーでの実走を収録しています。</p>
+<div class="tools"><select id="route" aria-label="操作の記録"></select><small id="address"></small></div>
+<a id="large" target="_blank" rel="noopener"><img alt="川崎版の操作試験" id="capture"></a>
+<video id="film" controls playsinline muted preload="metadata" hidden></video>
+<p>Windows実機でスクーターの加速、ブレーキ、左右のキー操作を自動化して収録した無音映像です。各区間の開始位置を個別に設定しています。</p>
+</section>
+<section id="perf" hidden><h1>登戸駅南側 ｜ 160 m 運転試験</h1><label for="trial">比較対象　</label><select id="trial"><option value="final">0.3.3-R と 0.3.3-R2</option></select><p id="start"></p>
+<div class="scroll"><table><thead><tr><th>条件</th><th>平均 FPS</th><th>1% Low</th><th>最長 ms</th><th>100 ms 超</th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p>各欄は 0.3.3-R → 0.3.3-R2 の順です。Windows 11、Core i5-13400F、RTX 4060、16 GB、Edge、1600×900、詳細、影あり。起動ごとの初回と同じページでの再走を分けました。平均と1% Lowは該当する全区間を集めて計算しています。</p>
+<p class="note" id="limits"></p>
+<h2>道路の接続確認</h2><p id="long"></p>
+<h2>現地との照合範囲</h2><p id="release"></p>
+<h2>各走行の記録</h2><p>起動直後の走行と、同じ区間を走り直した結果をすべて掲載しています。別に行った診断走行と動画の収録は集計に含めていません。棒の長さは最長フレーム時間の対数に比例します。</p>
+<div class="scroll"><table><thead><tr><th>版と試験番号</th><th>走行</th><th>平均 FPS</th><th>1% Low</th><th>最長 ms</th><th>100 ms 超</th><th>JS ヒープ MiB</th></tr></thead><tbody id="allRuns"></tbody></table></div>
+</section>
+<footer>南武線シミュレーター © Himeyama　<a href="https://github.com/Himeyama/nambu-simulator/commit/af340cc3f68aa757d06a76080041c7ba3a898880" target="_blank" rel="noopener">採用した南武原版</a>　／　© OpenStreetMap contributors　／　PLATEAU・地理院タイルを加工。写真・図柄・商標は各権利者に帰属します。個人用の比較資料です。第三者への配布はお控えください。</footer>
+</main>
+<script>
+const report=/*DATA*/{},points=report.views,$=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
+const names={r:'REAL CITY　0.3.3-R',u:'REAL CITY　0.3.3-R2'}
+const captions={r:'改修前',u:'改修後'}
+let index=0,split=false
+const groups=[...new Set(points.map(p=>p.group))]
+for(const group of groups){
+ const b=document.createElement('button')
+ b.textContent=group;b.onclick=()=>draw(points.findIndex(p=>p.group===group))
+ $('sections').append(b)
+}
+function tab(panel){for(const b of all('[data-panel]')){const active=b.dataset.panel===panel;b.setAttribute('aria-pressed',active);$(b.dataset.panel).hidden=!active}if(panel!=='controls')$('film').pause()}
+for(const b of all('[data-panel]'))b.onclick=()=>tab(b.dataset.panel)
+points.forEach(({label,group},i)=>$('point').add(new Option(group+'　'+label,i)))
+function draw(i){
+ index=(i+points.length)%points.length
+ const p=points[index],tags=['r','u'],swipe=split&&tags.length===2
+ $('point').value=index;$('title').textContent=p.label;$('desc').textContent=p.note
+ $('category').textContent=p.group+'　／　'+String(index+1).padStart(2,'0')+'  —  '+points.length
+ for(const b of all('#sections button'))b.setAttribute('aria-pressed',p.group===b.textContent)
+ $('split').disabled=tags.length!==2;$('split').setAttribute('aria-pressed',swipe);$('split').textContent=swipe?'並べて比較':'重ねて比較'
+ $('lens').hidden=!swipe;$('left').textContent=names[tags[0]];$('right').textContent=names[tags[1]]
+ const grid=$('grid');grid.className=swipe?'wipe':'';grid.replaceChildren()
+ for(const key of tags){
+  const f=document.createElement('figure'),cap=document.createElement('figcaption'),small=document.createElement('small'),a=document.createElement('a'),img=new Image()
+  if(['u','up'].includes(key))f.className='updated'
+  cap.textContent=names[key];small.textContent=captions[key];cap.append(small)
+  img.alt=p.label+'　'+names[key];a.href=img.src=key+'-'+p.key+'.jpg';a.target='_blank';a.rel='noopener';a.append(img);f.append(cap,a);grid.append(f)
+ }
+}
+$('cut').oninput=()=>$('grid').style.setProperty('--cut',$('cut').value+'%')
+$('cut').oninput()
+$('split').onclick=()=>{split=!split;draw(index)}
+$('prev').onclick=()=>draw(index-1);$('next').onclick=()=>draw(index+1)
+$('point').onchange=()=>draw(+$('point').value)
+document.addEventListener('keydown',e=>{if(!$('views').hidden&&!e.altKey&&!e.ctrlKey&&!['SELECT','INPUT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();draw(index+(e.key==='ArrowLeft'?-1:1))}})
+for(const [key,label] of report.routes)$('route').add(new Option(label,key))
+$('route').onchange=()=>{
+ const k=$('route').value,video=k.endsWith('.mp4')
+ $('film').pause();$('film').hidden=!video;$('large').hidden=video
+ $('address').textContent=report.addresses[k]||''
+ if(video)$('film').src=k;else $('capture').src=$('large').href=k+'.jpg'
+}
+$('walk').textContent=report.access
+
+$('limits').textContent=report.limits
+$('long').textContent=report.long
+$('release').textContent=report.release
+$('trial').onchange=()=>{
+const trial=report[$('trial').value]
+$('start').textContent=trial.start
+$('numbers').replaceChildren()
+$('allRuns').replaceChildren()
+for(const [k,label] of Object.entries({first:'初回',repeat:'再走行',all:'同じ本数の総合'})){
+ const tr=$('numbers').insertRow();tr.insertCell().textContent=label
+ const [a,b]=trial.pairs[k]
+ for(const f of ['fps','low','maxMs','over100']){
+  const cell=tr.insertCell(),el=document.createElement('b');cell.textContent=a[f]+' → ';el.textContent=b[f];cell.append(el)
+ }
+}
+for(const [id,v] of Object.entries(trial.cases)){
+ v.runs.forEach((r,i)=>{
+ const tr=$('allRuns').insertRow(),title=tr.insertCell()
+ title.textContent=(id[0]==='a'?'0.3.3-R':'0.3.3-R2')+'　'+id.toUpperCase()
+ tr.insertCell().textContent=i===0?'初回':'再走 '+i
+ for(const f of ['fps','low','maxMs','over100','heap']){
+   const cell=tr.insertCell();cell.textContent=r[f]
+   if(f==='maxMs')cell.style.background='linear-gradient(90deg,'+(r[f]>100?'#fbd3a6':'#c7ebdb')+' '+Math.round(Math.log2(1+r[f]/30)*16)+'%,transparent 0)'
+ }
+ })
+}
+}
+$('trial').onchange();$('route').onchange();tab('views');draw(0)
+</script></body></html>

@@ -1,0 +1,723 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "edge": "159.0.4402.78",
+  "photos": [
+    0,
+    2,
+    3
+  ],
+  "scenes": [
+    {
+      "view": {
+        "id": "jr",
+        "label": "宿河原",
+        "title": "南武線の先頭車",
+        "note": "立川行きの前面表示、ワイパーとスカート、先頭台車の見え方を比較します。",
+        "area": 3,
+        "train": 0,
+        "side": 4,
+        "forward": 5.2
+      },
+      "old": {
+        "id": "jr",
+        "image": "old-jr.jpg",
+        "eye": [
+          990.2628298552543,
+          -55.84879323226038,
+          21.246095741802915
+        ],
+        "sight": [
+          0.6005644429377649,
+          0.009482746268457215,
+          0.7995201232001983
+        ],
+        "fov": 54,
+        "night": false,
+        "train": {
+          "station": "宿河原",
+          "d": 1174.971257552324,
+          "v": 0,
+          "consist": 6
+        },
+        "detailed": null,
+        "triangles": 1783278,
+        "calls": 117
+      },
+      "new": {
+        "id": "jr",
+        "image": "new-jr.jpg",
+        "eye": [
+          990.2628298552543,
+          -55.84879323226038,
+          21.246095741802915
+        ],
+        "sight": [
+          0.6005644429377649,
+          0.009482746268457215,
+          0.7995201232001983
+        ],
+        "fov": 54,
+        "night": false,
+        "train": {
+          "station": "宿河原",
+          "d": 1174.971257552324,
+          "v": 0,
+          "consist": 6
+        },
+        "detailed": [
+          {
+            "name": "E233 Nambu / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "E233 Nambu / middle / skin",
+            "count": 4
+          }
+        ],
+        "triangles": 2084619,
+        "calls": 119
+      }
+    },
+    {
+      "view": {
+        "id": "oda",
+        "label": "小田急登戸",
+        "title": "小田急線のホーム",
+        "note": "新宿行きの貫通扉、ライト、側面の帯とホーム端の間隔に注目してください。",
+        "area": 0,
+        "train": 1,
+        "side": 4,
+        "forward": 5.2
+      },
+      "old": {
+        "id": "oda",
+        "image": "old-oda.jpg",
+        "eye": [
+          119.75809559195119,
+          642.136610053223,
+          36.6
+        ],
+        "sight": [
+          -0.8070656842647553,
+          0.008768135572978494,
+          0.5903965625584523
+        ],
+        "fov": 54,
+        "night": false,
+        "train": {
+          "station": "小田急登戸",
+          "d": 1417.6242226885788,
+          "v": 0,
+          "consist": 10
+        },
+        "detailed": null,
+        "triangles": 2490530,
+        "calls": 277
+      },
+      "new": {
+        "id": "oda",
+        "image": "new-oda.jpg",
+        "eye": [
+          119.75809559195119,
+          642.136610053223,
+          36.6
+        ],
+        "sight": [
+          -0.8070656842647553,
+          0.008768135572978494,
+          0.5903965625584523
+        ],
+        "fov": 54,
+        "night": false,
+        "train": {
+          "station": "小田急登戸",
+          "d": 1417.6242226885788,
+          "v": 0,
+          "consist": 10
+        },
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "triangles": 2861018,
+        "calls": 262
+      }
+    },
+    {
+      "view": {
+        "id": "jrplatform",
+        "label": "宿河原",
+        "title": "跨線橋と南武線の編成",
+        "note": "反対側から、停車中の6両と線路、上屋、跨線橋の位置を確認します。",
+        "area": 3,
+        "train": 0,
+        "side": 7.2,
+        "forward": 6,
+        "h": 2.7,
+        "aim": -5
+      },
+      "old": {
+        "id": "jrplatform",
+        "image": "old-jrplatform.jpg",
+        "eye": [
+          991.0075276337734,
+          -52.63547326396146,
+          21.837152960390835
+        ],
+        "sight": [
+          0.49522039082568475,
+          -0.03891417442733246,
+          0.8678954150927952
+        ],
+        "fov": 54,
+        "night": false,
+        "train": {
+          "station": "宿河原",
+          "d": 1174.971257552324,
+          "v": 0,
+          "consist": 6
+        },
+        "detailed": null,
+        "triangles": 1792947,
+        "calls": 119
+      },
+      "new": {
+        "id": "jrplatform",
+        "image": "new-jrplatform.jpg",
+        "eye": [
+          991.0075276337734,
+          -52.63547326396146,
+          21.837152960390835
+        ],
+        "sight": [
+          0.49522039082568475,
+          -0.03891417442733246,
+          0.8678954150927952
+        ],
+        "fov": 54,
+        "night": false,
+        "train": {
+          "station": "宿河原",
+          "d": 1174.971257552324,
+          "v": 0,
+          "consist": 6
+        },
+        "detailed": [
+          {
+            "name": "E233 Nambu / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "E233 Nambu / middle / skin",
+            "count": 4
+          }
+        ],
+        "triangles": 2094278,
+        "calls": 121
+      }
+    },
+    {
+      "view": {
+        "id": "deck",
+        "label": "登戸",
+        "title": "デッキから見た駅前広場",
+        "note": "乗降場、植栽帯、広場に面する商業ビルの位置を比較します。",
+        "area": 0,
+        "nob": 2,
+        "fov": 64
+      },
+      "old": {
+        "id": "deck",
+        "image": "old-deck.jpg",
+        "eye": [
+          95.55,
+          494.85,
+          29.21
+        ],
+        "sight": [
+          0.9422168919542984,
+          -0.12864251607417232,
+          0.3093193035911086
+        ],
+        "fov": 64,
+        "night": false,
+        "detailed": null,
+        "triangles": 2148824,
+        "calls": 164
+      },
+      "new": {
+        "id": "deck",
+        "image": "new-deck.jpg",
+        "eye": [
+          95.55,
+          494.85,
+          29.21
+        ],
+        "sight": [
+          0.9422168919542984,
+          -0.12864251607417232,
+          0.3093193035911086
+        ],
+        "fov": 64,
+        "night": false,
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "triangles": 2619057,
+        "calls": 181
+      }
+    },
+    {
+      "view": {
+        "id": "rotary",
+        "label": "登戸",
+        "title": "交通広場の全景",
+        "note": "駅舎と連絡通路、導流帯や乗降場のつながりを見渡します。",
+        "area": 0,
+        "nob": 0,
+        "fov": 57
+      },
+      "old": {
+        "id": "rotary",
+        "image": "old-rotary.jpg",
+        "eye": [
+          145,
+          445,
+          87.1
+        ],
+        "sight": [
+          -0.16894340005737257,
+          -0.8110822713207713,
+          -0.560003282781622
+        ],
+        "fov": 57,
+        "night": false,
+        "detailed": null,
+        "triangles": 1988880,
+        "calls": 235
+      },
+      "new": {
+        "id": "rotary",
+        "image": "new-rotary.jpg",
+        "eye": [
+          145,
+          445,
+          87.1
+        ],
+        "sight": [
+          -0.16894340005737257,
+          -0.8110822713207713,
+          -0.560003282781622
+        ],
+        "fov": 57,
+        "night": false,
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "triangles": 2141105,
+        "calls": 245
+      }
+    },
+    {
+      "view": {
+        "id": "passage",
+        "label": "登戸",
+        "title": "高架下の店舗前",
+        "note": "右手前のスターバックスとその先の吉野家、床の誘導ブロックを見比べます。",
+        "area": 0,
+        "nob": 10,
+        "fov": 68
+      },
+      "old": {
+        "id": "passage",
+        "image": "old-passage.jpg",
+        "eye": [
+          74.35389970077651,
+          511.58126262437787,
+          22.63
+        ],
+        "sight": [
+          -0.43490105315908995,
+          -0.029607984714730327,
+          -0.8999913561819618
+        ],
+        "fov": 68,
+        "night": false,
+        "detailed": null,
+        "triangles": 1892778,
+        "calls": 213
+      },
+      "new": {
+        "id": "passage",
+        "image": "new-passage.jpg",
+        "eye": [
+          74.35389970077651,
+          511.58126262437787,
+          22.63
+        ],
+        "sight": [
+          -0.43490105315908995,
+          -0.029607984714730327,
+          -0.8999913561819618
+        ],
+        "fov": 68,
+        "night": false,
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "triangles": 2417675,
+        "calls": 215
+      }
+    },
+    {
+      "view": {
+        "id": "exit",
+        "label": "登戸",
+        "title": "③から通路へ",
+        "note": "駅から出て左がロータリー側、右が踏切側です。正面の扉と左手の案内板が目印です。",
+        "area": 0,
+        "nob": 4,
+        "fov": 66
+      },
+      "old": {
+        "id": "exit",
+        "image": "old-exit.jpg",
+        "eye": [
+          64.36063218445457,
+          522.9159264635583,
+          22.06
+        ],
+        "sight": [
+          -0.6095332882332483,
+          -0.1443281534777574,
+          0.7795117411875623
+        ],
+        "fov": 66,
+        "night": false,
+        "detailed": null,
+        "triangles": 2612995,
+        "calls": 159
+      },
+      "new": {
+        "id": "exit",
+        "image": "new-exit.jpg",
+        "eye": [
+          64.36063218445457,
+          522.9159264635583,
+          22.06
+        ],
+        "sight": [
+          -0.6095332882332483,
+          -0.1443281534777574,
+          0.7795117411875623
+        ],
+        "fov": 66,
+        "night": false,
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "triangles": 3092885,
+        "calls": 164
+      }
+    },
+    {
+      "view": {
+        "id": "hidaka",
+        "label": "登戸",
+        "title": "小下がりと階段",
+        "note": "夜の小下がりから、日高屋と吉野家、通路へ上がる階段を確認します。",
+        "area": 0,
+        "nob": 5,
+        "fov": 66,
+        "night": true
+      },
+      "old": {
+        "id": "hidaka",
+        "image": "old-hidaka.jpg",
+        "eye": [
+          67.27568766768265,
+          530.6378078100763,
+          21.91
+        ],
+        "sight": [
+          0.1194987143616746,
+          0.02189190326960965,
+          0.9925929688634416
+        ],
+        "fov": 66,
+        "night": true,
+        "detailed": null,
+        "triangles": 2567222,
+        "calls": 269
+      },
+      "new": {
+        "id": "hidaka",
+        "image": "new-hidaka.jpg",
+        "eye": [
+          67.27568766768265,
+          530.6378078100763,
+          21.91
+        ],
+        "sight": [
+          0.1194987143616746,
+          0.02189190326960965,
+          0.9925929688634416
+        ],
+        "fov": 66,
+        "night": true,
+        "detailed": [
+          {
+            "name": "Odakyu 4000 / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "Odakyu 4000 / middle / skin",
+            "count": 8
+          }
+        ],
+        "triangles": 3045984,
+        "calls": 272
+      }
+    },
+    {
+      "view": {
+        "id": "south",
+        "label": "向ヶ丘遊園",
+        "title": "南口の黒い駅名文字",
+        "note": "庇の上の切り文字と、時計のある妻面の位置を比べます。",
+        "area": 2,
+        "board": 0
+      },
+      "old": {
+        "id": "south",
+        "image": "old-south.jpg",
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "fov": 54,
+        "night": false,
+        "detailed": null,
+        "triangles": 1885176,
+        "calls": 81
+      },
+      "new": {
+        "id": "south",
+        "image": "new-south.jpg",
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "fov": 54,
+        "night": false,
+        "detailed": [],
+        "triangles": 1915591,
+        "calls": 85
+      }
+    },
+    {
+      "view": {
+        "id": "southnight",
+        "label": "向ヶ丘遊園",
+        "title": "夜の南口",
+        "note": "暖白色に点灯した日本語・英字と、黒のままのロゴを比較します。",
+        "area": 2,
+        "board": 0,
+        "night": true
+      },
+      "old": {
+        "id": "southnight",
+        "image": "old-southnight.jpg",
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "fov": 54,
+        "night": true,
+        "detailed": null,
+        "triangles": 1892894,
+        "calls": 83
+      },
+      "new": {
+        "id": "southnight",
+        "image": "new-southnight.jpg",
+        "eye": [
+          -363.8519561626225,
+          89.901909640314,
+          23.87591262722016
+        ],
+        "sight": [
+          -0.10879780799564293,
+          0.33163411461502806,
+          -0.9371135742261179
+        ],
+        "fov": 54,
+        "night": true,
+        "detailed": [],
+        "triangles": 1923309,
+        "calls": 87
+      }
+    },
+    {
+      "view": {
+        "id": "north",
+        "label": "向ヶ丘遊園",
+        "title": "夜の北口",
+        "note": "文字そのものを発光させず、従来の投光で壁面を照らします。",
+        "area": 2,
+        "board": 5,
+        "night": true
+      },
+      "old": {
+        "id": "north",
+        "image": "old-north.jpg",
+        "eye": [
+          -342.6499510997716,
+          186.30035518305482,
+          26.041431848526
+        ],
+        "sight": [
+          0.4724841499803492,
+          0.019694577095986567,
+          0.8811190905038644
+        ],
+        "fov": 54,
+        "night": true,
+        "detailed": null,
+        "triangles": 2209320,
+        "calls": 114
+      },
+      "new": {
+        "id": "north",
+        "image": "new-north.jpg",
+        "eye": [
+          -342.6499510997716,
+          186.30035518305482,
+          26.041431848526
+        ],
+        "sight": [
+          0.4724841499803492,
+          0.019694577095986567,
+          0.8811190905038644
+        ],
+        "fov": 54,
+        "night": true,
+        "detailed": [],
+        "triangles": 2209320,
+        "calls": 114
+      }
+    },
+    {
+      "view": {
+        "id": "shuku",
+        "label": "宿河原",
+        "title": "改札正面と駅名看板",
+        "note": "南武線の帯と桜をあしらった三角形の看板、その下の改札口を比べます。",
+        "area": 3,
+        "board": 4
+      },
+      "old": {
+        "id": "shuku",
+        "image": "old-shuku.jpg",
+        "eye": [
+          982.7421217049534,
+          -87.90453773321173,
+          20.35995528411865
+        ],
+        "sight": [
+          0.5761384691095481,
+          0.15085384581543268,
+          -0.8033103893357785
+        ],
+        "fov": 54,
+        "night": false,
+        "detailed": null,
+        "triangles": 1757175,
+        "calls": 94
+      },
+      "new": {
+        "id": "shuku",
+        "image": "new-shuku.jpg",
+        "eye": [
+          982.7421217049534,
+          -87.90453773321173,
+          20.35995528411865
+        ],
+        "sight": [
+          0.5761384691095481,
+          0.15085384581543268,
+          -0.8033103893357785
+        ],
+        "fov": 54,
+        "night": false,
+        "detailed": [
+          {
+            "name": "E233 Nambu / cab / skin",
+            "count": 2
+          },
+          {
+            "name": "E233 Nambu / middle / skin",
+            "count": 4
+          }
+        ],
+        "triangles": 2060024,
+        "calls": 107
+      }
+    }
+  ]
+}

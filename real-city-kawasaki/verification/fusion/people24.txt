@@ -1,0 +1,23 @@
+Plaza vehicle centre samples, nearest in m 4.888
+0 noborito.bay 196 0 0 0
+1 noborito.bay 196 0 0 0
+2 noborito.bay 137 0 0 0
+3 noborito.bay 114 0 0 0
+4 noborito.bay 159 0 0 0
+5 noborito.retail 130 0 0 0
+6 noborito.retail 104 0 0 0
+7 yuen.north 149 0 0 0
+8 yuen.south 131 0 0 0
+9 shukugawara.apron 172 0 0 0
+10 noborito.bay 1 0 0 0
+11 noborito.bay 1 0 0 0
+12 noborito.bay 1 0 0 0
+13 noborito.bay 1 0 0 0
+14 noborito.bay 1 0 0 0
+15 noborito.bay 1 0 0 0
+16 noborito.retail 1 0 0 0
+17 yuen.north 1 0 0 0
+18 yuen.south 1 0 0 0
+19 shukugawara.apron 1 0 0 0
+20 shukugawara.apron 1 0 0 0
+{"total":46,"visible":31,"near":24,"walking":24,"waiting":7,"tracks":10} 1499

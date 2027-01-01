@@ -1,0 +1,233 @@
+{
+ "length": 610.1331800509838,
+ "seconds": 43.0717,
+ "air": 0,
+ "off": 0,
+ "peak": 607.8999999999942,
+ "over100": [
+  [
+   33695.4,
+   607.9
+  ]
+ ],
+ "gc": {
+  "MajorGC": {
+   "count": 12,
+   "max": 2.428,
+   "ms": 14.591
+  },
+  "MinorGC": {
+   "count": 220,
+   "max": 1.319,
+   "ms": 149.25199999999998
+  }
+ },
+ "changes": {
+  "chunks": {
+   "add": 7,
+   "remove": 7
+  },
+  "tiles": {
+   "add": 5,
+   "remove": 0
+  },
+  "detached": {
+   "add": 7,
+   "remove": 6
+  },
+  "forest": {
+   "add": 382,
+   "remove": 12
+  }
+ },
+ "stages": {
+  "post": {
+   "n": 2886,
+   "ms": 33415.3,
+   "max": 601.5,
+   "peakAt": 33134.7
+  },
+  "shadow": {
+   "n": 2886,
+   "ms": 5906.1,
+   "max": 8,
+   "peakAt": 21838.7
+  },
+  "scene": {
+   "n": 2886,
+   "ms": 33075,
+   "max": 601.4,
+   "peakAt": 33134.7
+  },
+  "others": {
+   "n": 2886,
+   "ms": 255.7,
+   "max": 10.9,
+   "peakAt": 29641.3
+  },
+  "walker": {
+   "n": 2886,
+   "ms": 1392.3,
+   "max": 6.9,
+   "peakAt": 39989.4
+  },
+  "townLight": {
+   "n": 2886,
+   "ms": 51.4,
+   "max": 5.6,
+   "peakAt": 15539.2
+  },
+  "town": {
+   "n": 2886,
+   "ms": 147,
+   "max": 18.8,
+   "peakAt": 38246
+  },
+  "land": {
+   "n": 2886,
+   "ms": 296.3,
+   "max": 6.1,
+   "peakAt": 12902.3
+  },
+  "city": {
+   "n": 2886,
+   "ms": 210.4,
+   "max": 14.5,
+   "peakAt": 17228.3
+  },
+  "forest": {
+   "n": 2886,
+   "ms": 872.5,
+   "max": 11,
+   "peakAt": 34032.5
+  },
+  "solid.update": {
+   "n": 2886,
+   "ms": 730.9,
+   "max": 6.6,
+   "peakAt": 39989.4
+  },
+  "gl.compileShader": {
+   "n": 2,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  },
+  "gl.linkProgram": {
+   "n": 1,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  },
+  "gl.generateMipmap": {
+   "n": 7,
+   "ms": 0.1,
+   "max": 0.1,
+   "peakAt": 32983.4
+  },
+  "gl.bufferData": {
+   "n": 1275,
+   "ms": 6.8,
+   "max": 0.2,
+   "peakAt": 36197.9
+  },
+  "gl.bufferSubData": {
+   "n": 272721,
+   "ms": 390.9,
+   "max": 0.2,
+   "peakAt": 24370.1
+  },
+  "gl.texImage2D": {
+   "n": 0,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  },
+  "gl.texSubImage2D": {
+   "n": 168,
+   "ms": 11.1,
+   "max": 1.5,
+   "peakAt": 21176.6
+  },
+  "gl.texImage3D": {
+   "n": 0,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  },
+  "gl.texSubImage3D": {
+   "n": 0,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  },
+  "gl.compressedTexImage2D": {
+   "n": 0,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  },
+  "gl.compressedTexSubImage2D": {
+   "n": 0,
+   "ms": 0,
+   "max": 0,
+   "peakAt": 0
+  }
+ },
+ "cold": {
+  "metres": 610.2095458459888,
+  "peakMs": 605.6,
+  "over100": 1,
+  "off": 1,
+  "air": 0,
+  "programs": [
+   119,
+   120
+  ],
+  "events": [
+   {
+    "k": "linkProgram",
+    "d": 0,
+    "time": 33386,
+    "programCount": 119,
+    "tex": 108,
+    "height": 512,
+    "material": "MeshStandardMaterial"
+   },
+   {
+    "k": "getProgramInfoLog",
+    "d": 583,
+    "time": 33969,
+    "programCount": 120,
+    "tex": 108,
+    "height": 512,
+    "material": "MeshStandardMaterial"
+   },
+   {
+    "k": "renderBufferDirect",
+    "d": 586,
+    "time": 33970,
+    "programCount": 120,
+    "tex": 108,
+    "height": 512,
+    "material": "MeshStandardMaterial",
+    "maps": [
+     "map",
+     "emissiveMap"
+    ]
+   }
+  ]
+ },
+ "prepared": {
+  "metres": 610.0811088639921,
+  "peakMs": 70.8,
+  "over100": 0,
+  "off": 2,
+  "air": 0,
+  "programs": [
+   120,
+   120
+  ],
+  "events": []
+ }
+}

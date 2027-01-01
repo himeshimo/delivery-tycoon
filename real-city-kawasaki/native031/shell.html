@@ -1,0 +1,25 @@
+<div id="city" hidden>
+  <header>
+    <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand">REAL CITY<small>KAWASAKI　/　0.3.1</small></div>
+    <div class="spot"><select id="jump" aria-label="開始地点を選択"></select></div>
+  </header>
+  <nav aria-label="街の操作">
+    <button id="eye">追従視点</button><button id="motor">スクーター</button>
+    <button id="time">夜にする</button><button id="noise">音を入れる</button>
+    <button id="guide" aria-expanded="false" aria-controls="how">操作案内</button>
+  </nav>
+  <aside id="how" hidden>
+    <h2>駅から街へ</h2>
+    <p>登戸駅前から、緑の案内板の下を左のエスカレーターで上がります。デッキを右に曲がってJR改札へ。ホームで開いたドアから乗り込むと列車が発車します。</p>
+    <dl>
+      <dt>W A S D</dt><dd>移動・運転</dd><dt>Shift ／ Space</dt><dd>走る ／ ジャンプ</dd>
+      <dt>ドラッグ ／ 矢印</dt><dd>周りを見渡す</dd><dt>ホイール ／ V</dt><dd>距離調整 ／ 視点切替</dd>
+      <dt>F ／ G</dt><dd>表示中の操作</dd><dt>R ／ M</dt><dd>乗降車 ／ 音の切替</dd>
+      <dt>H</dt><dd>案内と地図の表示切替</dd>
+    </dl>
+    <label>描画設定<select id="quality"><option value="0">詳細（標準）</option><option value="1">陰影軽減</option><option value="2">軽量</option></select></label>
+    <button id="credits">出典・クレジット</button>
+  </aside>
+  <footer><span id="travel">徒歩</span><span class="brief"><b>W A S D</b> 移動　<b>ドラッグ</b> 視点　<b>H</b> 表示</span></footer>
+</div>
