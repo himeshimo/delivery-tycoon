@@ -1,0 +1,823 @@
+{
+  "browser": "159.0.4402.78",
+  "settings": {
+    "shadows": true,
+    "size": [
+      1600,
+      901
+    ],
+    "grade": 0,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "heading": 0.851,
+    "pitch": 0.115,
+    "fov": 68
+  },
+  "cases": {
+    "u2": {
+      "readyMs": 36617,
+      "runs": [
+        {
+          "m": 160.021,
+          "frames": 671,
+          "fps": 53.4,
+          "low": 26.2,
+          "maxMs": 50,
+          "over100": 0,
+          "heap": 424.8,
+          "groups": 2703,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0122,
+          "render": 14.52,
+          "busy": 99.09
+        },
+        {
+          "m": 160.001,
+          "frames": 620,
+          "fps": 48.31,
+          "low": 8.08,
+          "maxMs": 200,
+          "over100": 4,
+          "heap": 464.2,
+          "groups": 2704,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0298,
+          "render": 16.61,
+          "busy": 98.74
+        },
+        {
+          "m": 160.037,
+          "frames": 579,
+          "fps": 46.08,
+          "low": 23.92,
+          "maxMs": 83.3,
+          "over100": 0,
+          "heap": 503.8,
+          "groups": 2705,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0122,
+          "render": 18.51,
+          "busy": 98.8
+        }
+      ]
+    },
+    "u1": {
+      "readyMs": 34880,
+      "runs": [
+        {
+          "m": 160.053,
+          "frames": 579,
+          "fps": 46.07,
+          "low": 18.94,
+          "maxMs": 66.7,
+          "over100": 0,
+          "heap": 562.3,
+          "groups": 2757,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0122,
+          "render": 17.36,
+          "busy": 99.77
+        },
+        {
+          "m": 160.031,
+          "frames": 599,
+          "fps": 47.67,
+          "low": 27.56,
+          "maxMs": 50,
+          "over100": 0,
+          "heap": 628.1,
+          "groups": 2758,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0122,
+          "render": 16.79,
+          "busy": 95.92
+        },
+        {
+          "m": 160.04,
+          "frames": 596,
+          "fps": 47.43,
+          "low": 18.92,
+          "maxMs": 83.4,
+          "over100": 0,
+          "heap": 411.2,
+          "groups": 2759,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0125,
+          "render": 17.81,
+          "busy": 99.14
+        }
+      ]
+    },
+    "v2": {
+      "readyMs": 35265,
+      "runs": [
+        {
+          "m": 160.075,
+          "frames": 526,
+          "fps": 41.86,
+          "low": 17.99,
+          "maxMs": 66.7,
+          "over100": 0,
+          "heap": 1100.5,
+          "groups": 2819,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0093,
+          "render": 18.55,
+          "busy": 99.92
+        },
+        {
+          "m": 160.079,
+          "frames": 483,
+          "fps": 38.44,
+          "low": 14.99,
+          "maxMs": 66.8,
+          "over100": 0,
+          "heap": 1115.0,
+          "groups": 2820,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0174,
+          "render": 21.26,
+          "busy": 99.92
+        },
+        {
+          "m": 160.061,
+          "frames": 364,
+          "fps": 17.86,
+          "low": 0.98,
+          "maxMs": 1533.4,
+          "over100": 34,
+          "heap": 1142.4,
+          "groups": 2822,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0237,
+          "render": 44.22,
+          "busy": 99.92
+        }
+      ]
+    },
+    "v3": {
+      "readyMs": 36862,
+      "runs": [
+        {
+          "m": 160.124,
+          "frames": 520,
+          "fps": 41.11,
+          "low": 9.23,
+          "maxMs": 149.9,
+          "over100": 2,
+          "heap": 443.1,
+          "groups": 2837,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0138,
+          "render": 18.8,
+          "busy": 99.91
+        },
+        {
+          "m": 160.365,
+          "frames": 581,
+          "fps": 45.1,
+          "low": 7.34,
+          "maxMs": 316.6,
+          "over100": 2,
+          "heap": 482.4,
+          "groups": 2838,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0075,
+          "render": 18.07,
+          "busy": 99.85
+        },
+        {
+          "m": 160.047,
+          "frames": 574,
+          "fps": 45.68,
+          "low": 19.98,
+          "maxMs": 83.3,
+          "over100": 0,
+          "heap": 522.9,
+          "groups": 2839,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0128,
+          "render": 18.28,
+          "busy": 99.49
+        },
+        {
+          "m": 160.058,
+          "frames": 547,
+          "fps": 43.53,
+          "low": 27.59,
+          "maxMs": 50,
+          "over100": 0,
+          "heap": 564.3,
+          "groups": 2840,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0087,
+          "render": 19.09,
+          "busy": 99.85
+        },
+        {
+          "m": 160.063,
+          "frames": 507,
+          "fps": 40.34,
+          "low": 14.99,
+          "maxMs": 83.4,
+          "over100": 0,
+          "heap": 591.8,
+          "groups": 2840,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0137,
+          "render": 20.83,
+          "busy": 99.87
+        },
+        {
+          "m": 160.46,
+          "frames": 431,
+          "fps": 31.58,
+          "low": 3.23,
+          "maxMs": 683.2,
+          "over100": 4,
+          "heap": 626.6,
+          "groups": 2841,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0097,
+          "render": 26.61,
+          "busy": 99.93
+        },
+        {
+          "m": 160.117,
+          "frames": 459,
+          "fps": 34.99,
+          "low": 4.92,
+          "maxMs": 633.3,
+          "over100": 3,
+          "heap": 675.9,
+          "groups": 2842,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0128,
+          "render": 24.24,
+          "busy": 99.39
+        },
+        {
+          "m": 160.126,
+          "frames": 405,
+          "fps": 32.19,
+          "low": 14.98,
+          "maxMs": 116.7,
+          "over100": 1,
+          "heap": 435.0,
+          "groups": 2842,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0087,
+          "render": 26.73,
+          "busy": 99.17
+        },
+        {
+          "m": 160.367,
+          "frames": 477,
+          "fps": 36.37,
+          "low": 5.0,
+          "maxMs": 516.6,
+          "over100": 3,
+          "heap": 438.5,
+          "groups": 2843,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0255,
+          "render": 23.07,
+          "busy": 99.9
+        }
+      ]
+    },
+    "v4": {
+      "readyMs": 71560,
+      "runs": [
+        {
+          "m": 160.166,
+          "frames": 355,
+          "fps": 28.25,
+          "low": 15.98,
+          "maxMs": 66.6,
+          "over100": 0,
+          "heap": 889.6,
+          "groups": 2818,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.013,
+          "render": 26.93,
+          "busy": 99.91
+        },
+        {
+          "m": 160.386,
+          "frames": 406,
+          "fps": 32.26,
+          "low": 19.96,
+          "maxMs": 50.2,
+          "over100": 0,
+          "heap": 902.5,
+          "groups": 2819,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.013,
+          "render": 25.46,
+          "busy": 99.91
+        },
+        {
+          "m": 160.121,
+          "frames": 387,
+          "fps": 30.8,
+          "low": 19.91,
+          "maxMs": 50.3,
+          "over100": 0,
+          "heap": 951.0,
+          "groups": 2820,
+          "textures": 534,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0112,
+          "render": 27.21,
+          "busy": 99.91
+        }
+      ]
+    },
+    "u3": {
+      "readyMs": 69096,
+      "runs": [
+        {
+          "m": 160.122,
+          "frames": 567,
+          "fps": 45.12,
+          "low": 15.65,
+          "maxMs": 66.7,
+          "over100": 0,
+          "heap": 593.0,
+          "groups": 2738,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0121,
+          "render": 17.18,
+          "busy": 99.46
+        },
+        {
+          "m": 160.002,
+          "frames": 550,
+          "fps": 43.77,
+          "low": 17.97,
+          "maxMs": 66.9,
+          "over100": 0,
+          "heap": 410.0,
+          "groups": 2738,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0168,
+          "render": 18.53,
+          "busy": 98.86
+        },
+        {
+          "m": 160.112,
+          "frames": 412,
+          "fps": 32.79,
+          "low": 18.72,
+          "maxMs": 66.3,
+          "over100": 0,
+          "heap": 440.8,
+          "groups": 2739,
+          "textures": 543,
+          "air": 0,
+          "stall": 0,
+          "stepM": 0.0135,
+          "render": 25.83,
+          "busy": 99.91
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "first": [
+      {
+        "frames": 1817,
+        "fps": 48.2,
+        "low": 18.08,
+        "maxMs": 66.7,
+        "over100": 0
+      },
+      {
+        "frames": 1401,
+        "fps": 37.08,
+        "low": 12.49,
+        "maxMs": 149.9,
+        "over100": 2
+      }
+    ],
+    "repeat": [
+      {
+        "frames": 3356,
+        "fps": 44.35,
+        "low": 14.46,
+        "maxMs": 200,
+        "over100": 4
+      },
+      {
+        "frames": 2795,
+        "fps": 33.45,
+        "low": 2.6,
+        "maxMs": 1533.4,
+        "over100": 36
+      }
+    ],
+    "all": [
+      {
+        "frames": 5173,
+        "fps": 45.63,
+        "low": 15.51,
+        "maxMs": 200,
+        "over100": 4
+      },
+      {
+        "frames": 4196,
+        "fps": 34.58,
+        "low": 3.39,
+        "maxMs": 1533.4,
+        "over100": 38
+      }
+    ]
+  },
+  "trace": [
+    {
+      "i": 293,
+      "m": 104.789,
+      "ms": 500,
+      "post": 170.1,
+      "walker": 150.3,
+      "town": 0.1,
+      "land": 0.2,
+      "streetcars": 6.3,
+      "shops": 0,
+      "forest": 0.5,
+      "programs": 133,
+      "geometries": 2804,
+      "textures": 534
+    },
+    {
+      "i": 294,
+      "m": 106.456,
+      "ms": 500,
+      "post": 1223,
+      "walker": 7.2,
+      "town": 0,
+      "land": 0.1,
+      "streetcars": 96.6,
+      "shops": 0.3,
+      "forest": 0.4,
+      "programs": 133,
+      "geometries": 2804,
+      "textures": 534
+    },
+    {
+      "i": 295,
+      "m": 108.123,
+      "ms": 1533.4,
+      "post": 338.9,
+      "walker": 10,
+      "town": 0.1,
+      "land": 0.1,
+      "streetcars": 118.1,
+      "shops": 0.3,
+      "forest": 0.4,
+      "programs": 133,
+      "geometries": 2804,
+      "textures": 534
+    },
+    {
+      "i": 296,
+      "m": 109.789,
+      "ms": 566.5,
+      "post": 500.3,
+      "walker": 0.9,
+      "town": 0.8,
+      "land": 1.4,
+      "streetcars": 16.2,
+      "shops": 0,
+      "forest": 3.6,
+      "programs": 133,
+      "geometries": 2804,
+      "textures": 534
+    },
+    {
+      "i": 297,
+      "m": 111.456,
+      "ms": 566.8,
+      "post": 397,
+      "walker": 38.3,
+      "town": 0,
+      "land": 0.1,
+      "streetcars": 8.5,
+      "shops": 0,
+      "forest": 0.6,
+      "programs": 133,
+      "geometries": 2804,
+      "textures": 534
+    }
+  ],
+  "controls": {
+    "addresses": {
+      "ground": "川崎市多摩区登戸",
+      "district": "川崎市多摩区登戸",
+      "free": "川崎市多摩区登戸",
+      "wide": "川崎市多摩区登戸",
+      "driver": "川崎市多摩区登戸",
+      "follow": "川崎市多摩区登戸",
+      "map": "川崎市多摩区登戸",
+      "north": "川崎市多摩区登戸",
+      "south": "川崎市多摩区登戸",
+      "night": "川崎市多摩区登戸",
+      "shuku": "川崎市多摩区宿河原三丁目",
+      "arcade": "川崎市多摩区登戸",
+      "hall": "川崎市多摩区登戸"
+    },
+    "drive": 31.533955510013616,
+    "lift": 64.09181012956986
+  },
+  "walks": {
+    "jr": {
+      "distance": 203.578,
+      "checks": {
+        "outsideUpCarry": {
+          "horizontal": 0.578,
+          "rise": 0.2
+        },
+        "entry": true,
+        "insideDownCarry": {
+          "horizontal": 0.261,
+          "rise": -0.2
+        },
+        "boarded": {
+          "car": 4,
+          "z": 7.41,
+          "auto": true
+        },
+        "insideUpCarry": {
+          "horizontal": 0.585,
+          "rise": 0.4
+        },
+        "exit": true
+      }
+    },
+    "west": {
+      "distance": 35.655,
+      "checks": {}
+    },
+    "north": {
+      "distance": 52.238,
+      "checks": {}
+    },
+    "shuku": {
+      "distance": 46.338,
+      "checks": {
+        "entry": true,
+        "exit": true
+      }
+    }
+  },
+  "bridge": {
+    "segments": 12,
+    "deck": 29.597011372852897,
+    "rail": 21.7772,
+    "shared": 47,
+    "gap": 0.0009247537867800304,
+    "travel": 109.16045836265369,
+    "other": 105.28344183500059
+  },
+  "comparison": {
+    "count": 24,
+    "delta": 1.8189894035458565e-12
+  },
+  "weave": {
+    "input": 274304,
+    "folds": 1611,
+    "fills": 2238,
+    "tiles": 507,
+    "triangles": 1160895,
+    "bytes": 66463848,
+    "areas": {
+      "road": 3767369.294,
+      "walk": 925062.943,
+      "multiRoad": 137227.377,
+      "roadWalk": 1206104.277,
+      "multiWalk": 182275.826
+    }
+  },
+  "field": {
+    "tiles": 507,
+    "road": 3754461.579098905,
+    "walk": 895432.4006528336,
+    "triangles": 1160892,
+    "contacts": 48350,
+    "delta": 3.907985046680551e-13,
+    "missed": 0,
+    "roadRemoved": 12907.714901095256,
+    "walkRemoved": 29630.542347166338
+  },
+  "grade": {
+    "gridEdits": 142370,
+    "protected": 16419,
+    "sampleCount": 183907,
+    "limitM": 0.68,
+    "u": {
+      "crossP95": 13.456371208694975,
+      "over5": 20987,
+      "over10": 12523,
+      "kinkP95": 4.06059288696694,
+      "kinkOver6": 5524,
+      "longP95": 7.116025733657616
+    },
+    "v": {
+      "crossP95": 6.629303957161471,
+      "over5": 12219,
+      "over10": 6002,
+      "kinkP95": 3.205808916679398,
+      "kinkOver6": 3832,
+      "longP95": 6.7819197251180015
+    }
+  },
+  "package-check": {
+    "files": 2528,
+    "bytes": 246642340,
+    "sha256": "428a5002d0556e2c1f993b58c0960c6d2f6d59a6b5daa91bf38d131a8068f50a"
+  },
+  "unclipped": {
+    "noborito": {
+      "n": 555,
+      "over": [
+        39,
+        23,
+        12,
+        2
+      ],
+      "walk": 23,
+      "area": 190.4,
+      "center": 2,
+      "ends": 0
+    },
+    "yuen": {
+      "n": 680,
+      "over": [
+        66,
+        41,
+        23,
+        2
+      ],
+      "walk": 31,
+      "area": 306.6,
+      "center": 5,
+      "ends": 0
+    },
+    "shuku": {
+      "n": 1280,
+      "over": [
+        113,
+        51,
+        7,
+        0
+      ],
+      "walk": 3,
+      "area": 172.3,
+      "center": 0,
+      "ends": 0
+    },
+    "wide": {
+      "n": 58693,
+      "over": [
+        1641,
+        1023,
+        371,
+        22
+      ],
+      "walk": 1788,
+      "area": 5749.3,
+      "center": 2,
+      "ends": 0
+    },
+    "all": {
+      "n": 58693,
+      "over": [
+        5018,
+        2819,
+        799,
+        36
+      ],
+      "walk": 1788,
+      "area": 13577.5,
+      "center": 25,
+      "ends": 10
+    }
+  },
+  "building-audit": {
+    "noborito": {
+      "n": 555,
+      "over": [
+        39,
+        0,
+        0,
+        0
+      ],
+      "walk": 1,
+      "area": 5.6,
+      "center": 2,
+      "ends": 0
+    },
+    "yuen": {
+      "n": 680,
+      "over": [
+        66,
+        0,
+        0,
+        0
+      ],
+      "walk": 0,
+      "area": 8.7,
+      "center": 5,
+      "ends": 0
+    },
+    "shuku": {
+      "n": 1280,
+      "over": [
+        109,
+        0,
+        0,
+        0
+      ],
+      "walk": 0,
+      "area": 11.2,
+      "center": 0,
+      "ends": 0
+    },
+    "wide": {
+      "n": 58693,
+      "over": [
+        1612,
+        1,
+        0,
+        0
+      ],
+      "walk": 1,
+      "area": 240.3,
+      "center": 2,
+      "ends": 0
+    },
+    "all": {
+      "n": 58693,
+      "over": [
+        4910,
+        5,
+        0,
+        0
+      ],
+      "walk": 1,
+      "area": 669.0,
+      "center": 25,
+      "ends": 10
+    }
+  },
+  "movie": {
+    "frames": 317,
+    "seconds": 13.663228034973145,
+    "meters": 160.7659485853195
+  }
+}

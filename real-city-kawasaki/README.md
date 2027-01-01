@@ -1,4 +1,10 @@
-# REAL CITY 川崎 0.3.2-U　Upstream Update
+# REAL CITY 川崎 0.3.3　Urban Finalization
+
+[試遊・検証報告](native033/README.md) ｜ [道路面と勾配](native033/ROADS.md) ｜ [高架](native033/BRIDGE.md) ｜ [性能対策](native033/PERF.md) ｜ [車両接続仕様](native033/VEHICLE.md) ｜ [十勝向け手順](engine-prep/MIGRATION.md)
+
+個人試遊用。南武の採用元は前版と同じ af340cc3。地上道路を交差点でつなぎ、陸橋の材質と勾配、室内の準備処理を調整した。走行の安定性と一部の道路整合に課題が残り、第一期の完了承認は保留。
+
+## REAL CITY 川崎 0.3.2-U　Upstream Update
 
 [試遊・取込と検証報告](native032u/README.md) ｜ [宿河原の比較](native032u/SHOPS.md) ｜ [移植元と許諾](native032u/SOURCES.md) ｜ [実機結果](native032u/results.json) ｜ [十勝への手順](engine-prep/MIGRATION.md)
 
